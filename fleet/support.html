@@ -32,10 +32,10 @@
 <header class="site-header"><a class="brand" href="support.html" aria-label="Fleet support"><span class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 18V6h5v12M10 18V3h5v15M16 18V9h5v9"/></svg></span><span>Fleet</span></a><nav class="site-nav" aria-label="Fleet help"><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a></nav></header>
 <main id="main">
 <div class="hero"><p class="eyebrow">Help for your workspace</p><h1>Fleet support</h1><p class="lede">Set up your account, share reports across your devices, and understand what your portfolio is showing.</p><a class="button" href="mailto:support@hypersage.ai?subject=Fleet%20support">Email Fleet support </a></div>
-<div class="layout"><aside class="contents"><nav aria-label="On this page"><h2>On this page</h2><ol><li><a href="#download">Download for Mac</a></li><li><a href="#get-started">Connect your account</a></li><li><a href="#sharing">Share with your devices</a></li><li><a href="#updates">Keep reports current</a></li><li><a href="#reports">Understand missing figures</a></li><li><a href="#controls">Notifications &amp; disconnecting</a></li><li><a href="#contact">Contact support</a></li></ol></nav></aside><div class="document">
+<div class="layout"><aside class="contents"><nav aria-label="On this page"><h2>On this page</h2><ol><li><a href="#download">Download for Mac</a></li><li><a href="#get-started">Connect your account</a></li><li><a href="#apple-ads">Connect Apple Ads</a></li><li><a href="#sharing">Share with your devices</a></li><li><a href="#updates">Keep reports current</a></li><li><a href="#reports">Understand missing figures</a></li><li><a href="#controls">Notifications &amp; disconnecting</a></li><li><a href="#contact">Contact support</a></li></ol></nav></aside><div class="document">
 <section id="download"><h2>Fleet 1.3 for Mac</h2>
 <p>For Apple silicon Macs running macOS 14 or later.</p>
-<p><a class="button" href="https://hypersage.ai/fleet/downloads/Fleet-1.3-4-arm64.zip" download="Fleet-1.3-4-arm64.zip">Download Fleet 1.3 for Mac</a></p>
+<p><a class="button" href="https://hypersage.ai/fleet/downloads/Fleet-1.3-6-arm64.zip" download="Fleet-1.3-6-arm64.zip">Download Fleet 1.3 for Mac</a></p>
 <ol>
 <li><strong>Unzip the download.</strong> Open the downloaded ZIP file in Finder to extract Fleet.</li>
 <li><strong>Move Fleet to Applications.</strong> Drag the Fleet app into your Applications folder.</li>
@@ -50,11 +50,24 @@
 </ol>
 <div class="note"><p class="note-title">What you need</p><p>Fleet supports Apple silicon Macs running macOS 14 or later, and iPhone or iPad running iOS or iPadOS 17 or later. Live reporting starts with Fleet for Mac and your own App Store Connect account. Shared-workspace devices display the saved reports.</p></div>
 </section>
+<section id="apple-ads"><h2>Connect Apple Ads (optional)</h2>
+<p>Apple Ads reporting is a separate, optional connection in the Mac workspace that reads your App Store Connect account. You can use Fleet without it.</p>
+<ol>
+<li><strong>Open Workspace settings on that Mac.</strong> Under <strong>Apple Ads</strong>, choose <strong>Connect Apple Ads</strong>.</li>
+<li><strong>Create a reporting key.</strong> Choose <strong>Create reporting key</strong>, then <strong>Copy public key</strong>. Fleet stores the private key in this Mac’s Keychain; only the public key is shown or copied.</li>
+<li><strong>Register the public key with Apple.</strong> Open Apple Ads and sign in with an API-enabled user. Under <strong>Account Settings → API</strong>, paste the full public key and save it. An administrator can grant <strong>API Account Read Only</strong> access in User Management. <a href="https://developer.apple.com/documentation/apple-ads-platform-api/implementing-oauth-for-the-apple-ads-platform-api">Apple’s API setup guide</a> explains this step.</li>
+<li><strong>Enter the IDs and choose an account.</strong> Copy the client ID, team ID and key ID shown by Apple into Fleet. Select <strong>Find advertising accounts</strong>, pick one account from the selector, then choose <strong>Connect selected account</strong>. Fleet checks access again before saving the connection.</li>
+</ol>
+<p>You can cancel setup or reopen Fleet and continue with the same saved key. To abandon that setup key, choose <strong>Remove setup key…</strong>; this leaves an active connection intact. If you already have a registered key, expand <strong>Advanced: use an existing private key</strong> and choose the matching private-key file. Fleet copies it to Keychain only after verifying access; the original file is unchanged.</p>
+<p>Fleet reads reports automatically while the source Mac is running and online. Reports cover apps in the workspace; spend keeps the advertising account’s currency. Apple Ads uses that account’s reporting time zone, which may differ from App Store reports. Apple’s processing and your file provider affect when new figures reach other devices.</p>
+<p>Fleet reads campaign performance only. It does not create or change campaigns, budgets or bids. Shared devices receive saved reports, not your Ads credentials, and configure no advertising connection of their own.</p>
+<p>To switch accounts, choose <strong>Change connection</strong>. Changing a public key registered at Apple may interrupt the old connection; Fleet keeps its current settings until the replacement passes verification. To stop reporting, choose <strong>Disconnect…</strong> under Apple Ads and confirm <strong>Disconnect and remove key</strong>. This removes the active Ads key and any pending setup key. Saved reports remain labeled as disconnected; your campaigns and existing shared copies are unchanged.</p>
+</section>
 <section id="sharing"><h2>Share with your devices</h2>
 <p><strong>Fleet for iPhone and iPad is coming soon.</strong></p>
 <p>On the connected Mac, choose <strong>Share workspace…</strong> and save the <code>.fleetworkspace</code> file in a private iCloud Drive folder or another file provider accessible from your devices.</p>
-<p>On iPhone or iPad, choose <strong>Open workspace</strong> and select that file in Files. On another Mac, choose <strong>Open shared workspace…</strong> and select the same original file. The originating Mac updates it; receiving devices only read it. Those devices do not receive your App Store Connect private key.</p>
-<p>A shared workspace contains your portfolio and reports. It is a readable JSON file, and Fleet does not password-encrypt it. Keep it in a private folder and share it only with people who should see the included data.</p>
+<p>On iPhone or iPad, choose <strong>Open workspace</strong> and select that file in Files. On another Mac, choose <strong>Open shared workspace…</strong> and select the same original file. The originating Mac updates it; receiving devices only read it. Those devices do not receive your App Store Connect or Apple Ads private keys.</p>
+<p>A shared workspace contains your portfolio and reports, including saved Apple Ads figures when connected. It is a readable JSON file, and Fleet does not password-encrypt it. Keep it in a private folder and share it only with people who should see the included data.</p>
 </section>
 <section id="updates"><h2>Keep reports current</h2>
 <p>Keep Fleet running on the connected Mac, with the Mac awake and online. Fleet fetches available reports and updates the selected shared file after successful refreshes. Your file provider then delivers that file to the other devices.</p>
@@ -67,11 +80,12 @@
 <p>Apple can make the app list available before analytics reports are ready. Reading reports and managing report requests require the appropriate App Store Connect permissions. See <a href="https://developer.apple.com/documentation/appstoreconnectapi/downloading-analytics-reports">Apple’s analytics report documentation</a> for availability and access requirements.</p>
 <p>Fleet keeps an unavailable figure distinct from a measured zero. USD proceeds use Apple’s analytics estimates; Fleet does not relabel another settlement currency as dollars. Reporting periods, available report types, and Apple’s processing can explain differences from other App Store Connect views.</p>
 <p>An optional vendor number enables the corresponding sales-report path where your account is authorized to use it.</p>
+<p>If Apple Ads has not been connected or has not returned a report yet, the Ads section shows that state. An unavailable report is not zero spend. Check the selected advertising account and its reporting access in Workspace settings; Fleet keeps the last available reports during a temporary connection failure.</p>
 </section>
 <section id="controls"><h2>Notifications &amp; disconnecting</h2>
 <p>Release notifications are optional and local. On your phone, choose <strong>Enable release notifications</strong> in settings to request permission. A notification can appear only after Fleet reads a relevant change. Use <strong>Open notification settings</strong> to manage permission.</p>
-<p>Disconnecting an account on the Mac removes Fleet’s Keychain copy of its private key and stops future automatic refresh for that connection. Saved reports remain. Disconnecting on the phone clears its active file connection, dashboard cache where available, and widget source.</p>
-<p>Disconnecting does not remove the original shared file, the original <code>.p8</code> file, other devices’ copies, or provider backups. It does not revoke the API key at Apple. Revoke a key in App Store Connect and use your file provider’s controls to remove shared copies.</p>
+<p>Disconnecting an account on the Mac removes its App Store Connect and optional Apple Ads keys from this Mac’s Keychain and stops future automatic refresh for that connection. Saved reports remain. Disconnecting on the phone clears its active file connection, dashboard cache where available, and widget source.</p>
+<p>Disconnecting does not remove the original shared file, the original <code>.p8</code> file, other devices’ copies, or provider backups. It does not revoke credentials at Apple. Use App Store Connect or Apple Ads to revoke the corresponding access, and your file provider’s controls to remove shared copies.</p>
 <div class="note"><p class="note-title">Already using a hosted Fleet connection?</p><p><strong>Use existing hosted connection</strong> is for previously configured internal installations. It uses a separate dashboard and passphrase. New customers should connect their own App Store Connect account on the Mac. Read about this mode in <a href="privacy.html#hosting">Fleet privacy</a>.</p></div>
 </section>
 <section id="contact" class="contact"><h2>Contact support</h2>
