@@ -57,17 +57,6 @@
   ]
 }
 </script>
-<script>
-  /* Progressive enhancement only: content is visible by default. The reveal
-     class is added before paint, and only when motion is welcome. */
-  (function () {
-    try {
-      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('js-reveal');
-      }
-    } catch (e) {}
-  })();
-</script>
 <style>
 :root {
   color-scheme: dark;
@@ -172,7 +161,10 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
 .window-bar span { flex: 1; text-align: center; color: #6a747c; font: 600 .78rem/1 var(--font); margin-right: 52px; }
 .float { position: absolute; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(16,38,34,.06), 0 24px 60px -18px rgba(0,0,0,.6), 0 8px 24px -8px rgba(0,0,0,.35); background: #fff; }
 .float-changes { width: 360px; right: -56px; bottom: 64px; }
-.hero-caption { margin-top: 18px; color: var(--faint); font-size: .82rem; text-align: center; }
+.download-notice { margin: 14px auto 0; max-width: 40rem; color: var(--muted); font-size: .875rem; line-height: 1.6; text-align: center; }
+.download .download-notice { margin-top: 14px; max-width: 40rem; font-size: .875rem; }
+.hero-caption { margin-top: 18px; color: var(--faint); font-size: .875rem; text-align: center; }
+.hero-caption a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; }
 
 /* ---------- Proof strip ---------- */
 .proof { padding: 72px 0 24px; }
@@ -212,7 +204,8 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
 /* Staggered right, never overlapping: every capture has real rows down to its bottom edge. */
 .stage .card.offset { width: 78%; margin-left: auto; margin-top: 16px; }
 .stage .card.narrow { width: 62%; }
-.stage-caption { position: absolute; left: 44px; bottom: 14px; color: rgba(238,242,243,.55); font-size: .74rem; letter-spacing: .02em; }
+.stage-caption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; margin-top: 12px; color: var(--muted); font-size: .875rem; }
+.stage-caption a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* ---------- Devices ---------- */
 .devices { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 64px; align-items: center; }
@@ -296,6 +289,7 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
 /* ---------- Reveal (progressive enhancement) ---------- */
 .js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
 .js-reveal .reveal.in { opacity: 1; transform: none; }
+.js-reveal .reveal:focus-within { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1240px) {
@@ -332,11 +326,10 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
   .tile.wide { grid-column: auto; }
   .section { padding: 72px 0; }
   .section-head { margin-bottom: 44px; }
-  .stage { padding: 14px 14px 36px; border-radius: 18px; }
+  .stage { padding: 14px; border-radius: 18px; }
   .stage .card { border-radius: 7px; }
   .stage .card.offset { width: 92%; margin-top: 12px; }
   .stage .card.narrow { width: 86%; }
-  .stage-caption { left: 16px; bottom: 11px; }
   .phones { gap: 14px; }
   .phone { padding: 6px; border-radius: 34px; }
   .phone-screen { border-radius: 29px; }
@@ -351,7 +344,8 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn { transition: none; }
+  .btn, .faq summary::after { transition: none; }
+  .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
 }
 @media (prefers-contrast: more) {
   :root { --muted: #c9d1d6; --faint: #b3bec5; --line: #4a545a; --line-strong: #5e696f; }
@@ -377,7 +371,7 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
       <a href="#how">How it works</a>
       <a href="#privacy">Privacy</a>
       <a href="#faq">FAQ</a>
-      <a href="https://hypersage.ai/fleet/support.html">Support</a>
+      <a href="/fleet/support.html">Support</a>
       <a class="btn btn-primary btn-sm nav-cta" href="#download">Download</a>
     </nav>
     <details class="menu">
@@ -387,18 +381,18 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
         <a href="#how">How it works</a>
         <a href="#privacy">Privacy</a>
         <a href="#faq">FAQ</a>
-        <a href="https://hypersage.ai/fleet/support.html">Support</a>
+        <a href="/fleet/support.html">Support</a>
         <a href="#download">Download for Mac</a>
       </div>
     </details>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="container">
-    <a class="pill" href="#download"><span class="pill-tag">New</span>Fleet 1.3 for Mac · Free download <span aria-hidden="true">→</span></a>
+    <a class="pill" href="#download"><span class="pill-tag">New</span>Fleet 1.3 for Mac · Free download</a>
     <h1 id="hero-title">Your apps. <span class="accent">A clearer view.</span></h1>
     <p class="lede">Fleet brings every app you ship on the App Store into one focused Mac workspace: release status, downloads and estimated proceeds, read directly from Apple with your own API key.</p>
     <div class="cta-row">
@@ -408,6 +402,7 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
       </a>
       <a class="btn btn-ghost" href="#how">See how it works</a>
     </div>
+    <p class="download-notice">By downloading Fleet for Mac, you agree to its <a href="/fleet/terms.html#license">Mac license terms</a>. Read the <a href="/fleet/privacy.html">privacy guide</a> for how it handles your data.</p>
     <p class="fine">
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free, no subscription</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>macOS 14 or later, Apple silicon</span>
@@ -421,7 +416,7 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
       <img src="shots/mac-overview.webp" width="2200" height="1375" alt="Fleet's Portfolio overview on Mac: 280 first-time downloads, $39.20 estimated proceeds, 5 active trials and 2 of 2 apps live, above a 28-day download trend, a release pipeline and an apps table. Demo workspace." fetchpriority="high">
     </div>
     <img class="float float-changes" src="shots/card-changes.webp" width="1036" height="242" alt="Recent changes card: Trail Journal moved from Being prepared to Waiting for review on Nov 24.">
-    <figcaption class="hero-caption">Fleet for Mac, shown with its built-in demo workspace. All figures are sample data.</figcaption>
+    <figcaption class="hero-caption">Fleet for Mac, shown with its built-in demo workspace. All figures are sample data.<br><a href="/fleet-app/shots/mac-overview.webp">View the full-size Mac screenshot</a></figcaption>
   </figure>
 </section>
 
@@ -474,7 +469,7 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
       <div class="stage">
         <img class="card" src="shots/card-apps.webp" width="1928" height="608" alt="All apps table: Orbit Notes and Trail Journal, both live, each with a 14-day trend sparkline and 140 downloads in 28 days. Sorted by downloads." loading="lazy">
         <img class="card offset" src="shots/card-needs.webp" width="1928" height="284" alt="Needs you card: no action items to show." loading="lazy">
-        <span class="stage-caption">Demo workspace</span>
+        <span class="stage-caption">Demo workspace <a href="/fleet-app/shots/card-apps.webp" aria-label="View full-size apps screenshot">View full size</a></span>
       </div>
     </article>
 
@@ -491,25 +486,25 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
       </div>
       <div class="stage">
         <img class="card" src="shots/card-daily.webp" width="1928" height="1036" alt="Day by day chart: 280 first-time downloads in 28 days, peak 15 on Nov 24, with the last two days drawn paler as provisional." loading="lazy">
-        <span class="stage-caption">Demo workspace</span>
+        <span class="stage-caption">Demo workspace <a href="/fleet-app/shots/card-daily.webp" aria-label="View full-size analytics screenshot">View full size</a></span>
       </div>
     </article>
 
     <article class="feature reveal">
       <div class="feature-copy">
         <span class="eyebrow">Releases &amp; activity</span>
-        <h3>Know the moment a release moves.</h3>
-        <p>Fleet follows each build through App Review and keeps a running record of what changed, next to the latest written reviews. Turn on release notifications for a heads-up when something moves.</p>
+        <h3>Follow every release.</h3>
+        <p>See where each version stands in App Review and what changed since the last refresh, next to the latest written reviews.</p>
         <ul class="ticks">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Release pipeline</b> shows every version still in progress.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Recent changes</b> records each status move with its date.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Notifications are optional</b> and created on your device.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Optional iPhone notifications</b> are coming with the mobile app. They appear after Fleet reads a release change.</span></li>
         </ul>
       </div>
       <div class="stage">
         <img class="card narrow" src="shots/card-release.webp" width="698" height="404" alt="Release pipeline: Trail Journal version 1.2, build 18, in the review queue." loading="lazy">
         <img class="card offset" src="shots/card-status.webp" width="1296" height="384" alt="Release details: Trail Journal is moving, v1.2 build 18 waiting for review while v1.0 is live; Orbit Notes v1.0 is live on the App Store." loading="lazy">
-        <span class="stage-caption">Demo workspace</span>
+        <span class="stage-caption">Demo workspace <a href="/fleet-app/shots/card-status.webp" aria-label="View full-size release details screenshot">View full size</a></span>
       </div>
     </article>
   </div>
@@ -519,7 +514,7 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
   <div class="container devices">
     <div class="feature-copy reveal">
       <span class="badge">Coming soon to the App Store</span>
-      <h3 id="devices-title" style="margin-top: 20px; font-size: clamp(2rem, 4.2vw, 3.15rem); line-height: 1.08; letter-spacing: -.035em;">Your portfolio, in your pocket.</h3>
+      <h2 id="devices-title" style="margin-top: 20px; font-size: clamp(2rem, 4.2vw, 3.15rem); line-height: 1.08; letter-spacing: -.035em;">Your portfolio, in your pocket.</h2>
       <p>Share a workspace from your Mac to iCloud Drive and open it in Fleet for iPhone and iPad. See your latest saved dashboard, follow release changes and add a Home Screen widget.</p>
       <ul class="ticks">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Keys stay on the Mac.</b> Shared files carry reports, never credentials.</span></li>
@@ -607,7 +602,7 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
         <p>In Workspace settings, choose <span class="path">Enable analytics reports</span> with an Admin key. Your app list loads right away; Apple usually prepares the first ongoing reports within 1–2 days.</p>
       </li>
     </ol>
-    <p class="demo-note reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Sales and Trends reports are optional: add your vendor number when you want them. <a href="https://hypersage.ai/fleet/support.html#get-started">Read the full setup guide</a></p>
+    <p class="demo-note reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Sales and Trends reports are optional: add your vendor number when you want them. <a href="/fleet/support.html#get-started">Read the full setup guide</a></p>
   </div>
 </section>
 
@@ -616,8 +611,8 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
     <div class="split-copy reveal">
       <span class="eyebrow">Privacy</span>
       <h2 id="privacy-title">Your keys stay on your Mac.</h2>
-      <p>Fleet connects your Mac to Apple, and that&rsquo;s the whole path. Your own-account connection doesn&rsquo;t upload your portfolio or your private key to a Fleet-operated service.</p>
-      <a class="btn btn-ghost" href="https://hypersage.ai/fleet/privacy.html">Read the Fleet privacy guide <span aria-hidden="true">→</span></a>
+      <p>Your Mac reads reports directly from Apple. Your own-account connection doesn&rsquo;t upload your portfolio or your private key to a Fleet-operated service. Sharing a workspace uses the file provider you choose.</p>
+      <a class="btn btn-ghost" href="/fleet/privacy.html">Read the Fleet privacy guide</a>
     </div>
     <div class="vault reveal">
       <div class="tile">
@@ -700,6 +695,7 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
         </a>
         <a class="btn btn-ghost" href="mailto:support@hypersage.ai?subject=Fleet">Email support</a>
       </div>
+      <p class="download-notice">By downloading Fleet for Mac, you agree to its <a href="/fleet/terms.html#license">Mac license terms</a>. Read the <a href="/fleet/privacy.html">privacy guide</a> for how it handles your data.</p>
       <ul class="specs" aria-label="Download details">
         <li>Version 1.3 (8)</li>
         <li>Apple silicon</li>
@@ -738,9 +734,9 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
         <div class="footer-col">
           <h3>Help</h3>
           <ul>
-            <li><a href="support.html">Support</a></li>
-            <li><a href="privacy.html">Privacy</a></li>
-            <li><a href="terms.html">Terms</a></li>
+            <li><a href="/fleet/support.html">Support</a></li>
+            <li><a href="/fleet/privacy.html">Privacy</a></li>
+            <li><a href="/fleet/terms.html">Terms</a></li>
             <li><a href="mailto:support@hypersage.ai?subject=Fleet">support@hypersage.ai</a></li>
           </ul>
         </div>
@@ -764,22 +760,45 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
 <script>
   (function () {
     var root = document.documentElement;
-    if (!root.classList.contains('js-reveal')) return;
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var items = document.querySelectorAll('.reveal');
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (el) { io.observe(el); });
-    // Safety net: never leave content hidden if the observer misses something.
-    setTimeout(function () { items.forEach(function (el) { el.classList.add('in'); }); }, 2500);
+    try {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      // Hide only after the observer exists; incomplete loads stay readable.
+      setTimeout(function () { root.classList.remove('js-reveal'); io.disconnect(); }, 4000);
+      root.classList.add('js-reveal');
+      items.forEach(function (el) { io.observe(el); });
+    } catch (e) { root.classList.remove('js-reveal'); }
   })();
   (function () {
     var menu = document.querySelector('.menu');
     if (!menu) return;
+    var summary = menu.querySelector('summary');
+    function closeMenu(restoreFocus) {
+      menu.removeAttribute('open');
+      if (restoreFocus) summary.focus();
+    }
     menu.addEventListener('click', function (event) {
-      if (event.target.closest('.menu-panel a')) menu.removeAttribute('open');
+      var link = event.target.closest('.menu-panel a');
+      if (!link) return;
+      closeMenu(false);
+      if (link.hash && link.pathname === location.pathname) {
+        var target = document.getElementById(link.hash.slice(1));
+        if (target) { target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }
+      }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menu.open) { event.preventDefault(); closeMenu(true); }
+    });
+    document.addEventListener('click', function (event) {
+      if (menu.open && !menu.contains(event.target)) closeMenu(menu.contains(document.activeElement));
+    });
+    menu.addEventListener('focusout', function (event) {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) closeMenu(false);
     });
   })();
 </script>
