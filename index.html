@@ -64,6 +64,8 @@
       { "@type": "MobileApplication", "name": "Loam", "applicationCategory": "Productivity", "operatingSystem": "iOS", "url": "https://hypersage.ai/loam/", "publisher": { "@id": "https://hypersage.ai/#org" } },
       { "@type": "VideoGame", "name": "Gemburrow", "applicationCategory": "Game", "operatingSystem": "Web", "url": "https://hypersage.ai/gemburrow/", "publisher": { "@id": "https://hypersage.ai/#org" } },
       { "@type": "MobileApplication", "name": "Holohound", "applicationCategory": "Utilities", "operatingSystem": "iOS", "url": "https://hypersage.ai/holohound/", "publisher": { "@id": "https://hypersage.ai/#org" } },
+      { "@type": "SoftwareApplication", "name": "Fleet", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS 14 or later (Apple silicon)", "url": "https://hypersage.ai/fleet-app/", "publisher": { "@id": "https://hypersage.ai/#org" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://hypersage.ai/fleet-app/#download" } },
       { "@type": "VideoGame", "name": "Hoardling", "applicationCategory": "Game", "operatingSystem": "Web", "url": "https://hypersage.ai/hoardling/", "publisher": { "@id": "https://hypersage.ai/#org" } }
     ]
   }
@@ -109,6 +111,7 @@
       --c-hoard: #FF6B3D;
       --c-gem:       #FFD75E;
   --c-holohound: #4EE1FF;
+      --c-fleet:     #88D5C9;
 
       /* Text-safe tones for accents that fail WCAG AA as links on --panel.
          The card's top-border accent is left unchanged. */
@@ -935,7 +938,7 @@
     .approach-row h3 { font-size: 1.17rem; }
     .cta { margin: 0 24px 60px; padding: 64px 0; border: 1px solid #A7B7F333; border-radius: 30px; background: radial-gradient(ellipse at 15% 100%,#25736B55,transparent 65%),radial-gradient(ellipse at 90% 0%,#6753A54D,transparent 65%),#101725; }
     footer.site { background: #080B14; }
-    @media (min-width: 1180px) { .products-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } .products-grid > aside { grid-column: 2 / -1 !important; } .product { --card-padding: 25px; } }
+    @media (min-width: 1180px) { .products-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } .products-grid > aside { grid-column: auto !important; } .products-grid[data-filter="all"] > article:last-of-type:nth-of-type(3n+1) ~ aside { grid-column: 2 / -1 !important; } .products-grid[data-filter="all"] > article:last-of-type:nth-of-type(3n) ~ aside { grid-column: 1 / -1 !important; } .product { --card-padding: 25px; } }
     @media (min-width: 1700px) { .hero h1 { font-size: 4.6rem; } }
     @media (max-width: 1099px) and (min-width: 761px) {
       .hero-stage { grid-template-areas: 'eyebrow engine' 'title engine' 'copy engine'; gap: 0 28px; grid-template-columns: 1fr 1fr; }
@@ -982,8 +985,7 @@
 
 
     @media (min-width: 701px) {
-      .products-grid[data-filter="apps"] > aside,
-      .products-grid[data-filter="games"] > aside { grid-column: auto !important; }
+      .products-grid:not([data-filter="all"]) > aside { grid-column: auto !important; }
     }
     @media (prefers-contrast: more) {
       :root { --muted: #C5CEDB; --faint: #B5C0D0; --line: #FFFFFF44; --line-strong: #FFFFFF66; }
@@ -1278,6 +1280,7 @@
       <a class="word" href="#product-rowan"><img src="icons/rowan.webp" alt="" width="26" height="26" loading="lazy">Rowan</a>
       <a class="word" href="#product-alder"><img src="icons/alder.webp" alt="" width="26" height="26" loading="lazy">Alder</a>
       <a class="word" href="#product-mythkin"><img src="icons/mythkin.webp" alt="" width="26" height="26" loading="lazy">Mythkin</a>
+      <a class="word" href="#product-fleet"><img src="icons/fleet.webp" alt="" width="26" height="26" loading="lazy">Fleet</a>
       <a class="word" href="#product-hexhunter"><img src="icons/hexhunter.webp" alt="" width="26" height="26" loading="lazy">Hexhunter</a>
       <a class="word" href="#product-mythwright"><img src="icons/mythwright.webp" alt="" width="26" height="26" loading="lazy">Mythwright</a>
       <a class="word" href="#product-waddleton"><img src="icons/waddleton.webp" alt="" width="26" height="26" loading="lazy">Waddleton</a>
@@ -1293,13 +1296,14 @@
         <span class="eyebrow">Our apps</span>
         <h2>Find your kind of wonderful.</h2>
         
-        <p>Thoughtful iPhone apps and original games. Explore what’s available now and what we’re making next.</p>
+        <p>Thoughtful iPhone apps, original games, and a Mac workspace for app developers. Explore what’s available now and what we’re making next.</p>
       </div>
 
       <div class="product-filters" hidden role="group" aria-label="Filter products">
-        <button type="button" class="filter-chip" data-filter="all" aria-pressed="true" aria-label="Everything, 16 products">Everything <span class="filter-total" aria-hidden="true">16</span></button>
+        <button type="button" class="filter-chip" data-filter="all" aria-pressed="true" aria-label="Everything, 17 products">Everything <span class="filter-total" aria-hidden="true">17</span></button>
         <button type="button" class="filter-chip" data-filter="apps" aria-pressed="false" aria-label="Apps for life, 11 apps">Apps for life <span class="filter-total" aria-hidden="true">11</span></button>
         <button type="button" class="filter-chip" data-filter="games" aria-pressed="false" aria-label="Games, 5 games">Games <span class="filter-total" aria-hidden="true">5</span></button>
+        <button type="button" class="filter-chip" data-filter="tools" aria-pressed="false" aria-label="For developers, 1 app">For developers <span class="filter-total" aria-hidden="true">1</span></button>
         <span class="filter-status sr-only" role="status" aria-live="polite"></span>
       </div>
       </div>
@@ -1522,6 +1526,26 @@
           </ul>
           <div class="foot">
             <a class="link" aria-label="Explore Mythkin" href="mythkin/">Explore <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="product" id="product-fleet" data-category="tools" style="--accent: var(--c-fleet);">
+          <div class="top">
+            <img class="app-icon" src="icons/fleet.webp" alt="" width="58" height="58" loading="lazy">
+            <div class="titleblock">
+              <h3><a class="product-title" href="fleet-app/">Fleet</a></h3>
+              <div class="cat">App Store Portfolio for Mac</div>
+            </div>
+            <span class="status live">Mac · Available</span>
+          </div>
+          <p class="desc">Every app you ship on the App Store in one Mac workspace: release status, downloads and estimated proceeds, read directly from Apple with your own API key.</p>
+          <ul role="list">
+            <li>Daily charts that label estimates and keep a missing day distinct from zero</li>
+            <li>Reads your numbers, never publishes, and keeps your key in your Mac&rsquo;s Keychain</li>
+          </ul>
+          <div class="foot">
+            <a class="btn-store" aria-label="Free for Mac: download Fleet" href="fleet-app/#download"><span class="play-symbol" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M9 3h2v8.2l3.3-3.3 1.4 1.4L10 15 4.3 9.3l1.4-1.4L9 11.2V3zM4 16.4h12v1.8H4z"/></svg></span><span>Free for Mac</span><span class="play-arrow" aria-hidden="true">→</span></a>
+            <a class="link" aria-label="Explore Fleet" href="fleet-app/">Explore <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
@@ -2433,7 +2457,7 @@
         cards.forEach(function (card) { card.hidden = kind !== 'all' && card.dataset.category !== kind; if (!card.hidden) count++; });
         buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.filter === kind)); });
         document.querySelector('.products-grid').dataset.filter = kind;
-        bar.querySelector('.filter-status').textContent = announce ? count + ' products shown' : '';
+        bar.querySelector('.filter-status').textContent = announce ? count + (count === 1 ? ' product shown' : ' products shown') : '';
       }
       bar.hidden = false;
       buttons.forEach(function (button) { button.addEventListener('click', function () { show(button.dataset.filter, true); }); });

@@ -40,6 +40,7 @@ FONTS = {
     'hexhunter': 'family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800',
     'gemburrow': '',
     'loam': '',
+    'fleet-app': '',
 }
 
 # Per-site card: colors are the site's own :root values, copy is the page's own
@@ -433,6 +434,36 @@ CARDS = {
         "kicker": "Holohound · For collectors",
         "h1": 'Your cards.<br><span class="grad">A whole new light.</span>',
         "sub": "Free, unlimited card scanning. Five games in one binder. And Hound, your AI card companion.",
+    },
+    "fleet-app": {
+        # The public product page lives at /fleet-app/ because /fleet/ is the
+        # private board. Art is the page's own hero capture (demo workspace).
+        "art": "shots/mac-overview.webp",
+        "css": """
+  /* Every hex is fleet-app/index.html :root: --bg-deep/--bg/--surface ink,
+     --accent/--accent-strong mint, --teal glow, --ink/--muted type. */
+  .og { background:
+        radial-gradient(ellipse 62% 78% at 92% 46%, rgba(32,147,142,0.34), transparent 64%),
+        radial-gradient(ellipse 52% 60% at 4% 104%, rgba(136,213,201,0.08), transparent 70%),
+        linear-gradient(160deg, #171b1e 0%, #121517 46%, #0d1012 100%); }
+  .og-left { flex: none; width: 640px; padding: 0 0 0 80px; }
+  .kicker, .sub { font-family: -apple-system, 'SF Pro Text', 'Inter', sans-serif; }
+  .kicker { color: #88d5c9; letter-spacing: 0.12em; }
+  h1 { font-family: -apple-system, 'SF Pro Display', 'Inter', sans-serif; font-weight: 700;
+       font-size: 76px; line-height: 1.04; letter-spacing: -0.035em;
+       background-image: linear-gradient(180deg, #eef2f3 30%, #a5b0b7 150%); }
+  h1 .grad { background-image: linear-gradient(180deg, #a0e2d7 0%, #88d5c9 70%); }
+  .sub { color: #a5b0b7; font-size: 25px; max-width: 520px; }
+  .og-right { justify-content: flex-start; }
+  /* The window bleeds off the right edge, like the page hero's frame. */
+  .art { flex: none; width: 820px; height: auto; margin-left: 24px; border-radius: 16px;
+         border: 1px solid #343c41; object-fit: contain;
+         box-shadow: 0 34px 90px rgba(0,0,0,0.6), 0 0 0 6px rgba(255,255,255,0.025); }
+""",
+        "kicker_svg": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 19v-6"/><path d="M12 19V9"/><path d="M18 19V5"/></svg>',
+        "kicker": "Fleet \u00b7 For Mac",
+        "h1": 'Your apps.<br><span class="grad">A clearer view.</span>',
+        "sub": "Release status, downloads and estimated proceeds for every app you ship, in one focused Mac workspace.",
     },
     "hexhunter": {
         "art": "assets/art/cover.jpg",
