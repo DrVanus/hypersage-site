@@ -39,7 +39,7 @@
 <main>
   <div class="container">
     <h1>Support</h1>
-    <p class="last-updated">Last updated: November 14, 2026</p>
+    <p class="last-updated">Last updated: December 9, 2026</p>
 
     <div class="draft-note">
       Support for Saffra is handled over email by the person who builds it. There is no phone line and no live chat. Write to <a href="mailto:support@hypersage.ai">support@hypersage.ai</a> and you will get a reply from a human.
@@ -61,14 +61,15 @@
 
     <h3>Start here</h3>
     <ul>
-      <li><strong>Saffra needs an internet connection.</strong> The chef, recipe search, recipe adaptation, meal plans, and syncing all run on our server — they cannot work offline. If you see "Check your connection and try again" or "I'm offline", it means Saffra can't connect right now.</li>
+      <li><strong>Check which feature needs a connection.</strong> In Saffra 1.4, you can search recipes on your iPhone by title or ingredient while offline or with AI sharing turned off. To ask the chef, broaden a search by meaning, adapt a recipe, generate a meal plan or sync account changes, reconnect to the internet. AI features also need your AI data-sharing permission.</li>
       <li><strong>Force-quit and reopen.</strong> Swipe up from the bottom of the screen, flick Saffra away, and launch it again.</li>
       <li><strong>Check your iOS version.</strong> Saffra requires <strong>iOS 18.6 or later</strong>. Older versions can't install or run it.</li>
       <li><strong>Update the app</strong> from the App Store, then try again. Several failures people report have already been fixed in a newer build.</li>
     </ul>
 
     <h3>The camera won't scan a barcode or a receipt</h3>
-    <p>Saffra needs camera access. Open iPhone Settings → Saffra → and turn <strong>Camera</strong> on. If you're picking an existing photo instead, <strong>Photos</strong> access needs to be allowed too.</p>
+    <p>To scan with the camera, open iPhone Settings → Apps → Saffra and turn <strong>Camera</strong> on. For a package, hold the whole barcode in view. In version 1.4, you can tap <strong>Enter barcode number</strong> and type the digits printed under it, including any leading zeroes. If Saffra can’t find the product, add it by name.</p>
+    <p>For a receipt, you can choose an existing image with the photo picker. If a page is unreadable, lay it flat in good light and rescan. For a multipage receipt in version 1.4, you can also continue with just the readable pages.</p>
 
     <h3>Voice cooking doesn't hear me</h3>
     <p>Hands-free cooking needs two permissions, both in iPhone Settings → Saffra: <strong>Microphone</strong> and <strong>Speech Recognition</strong>. If either is off, Saffra can't listen. Speech recognition is handled by Apple's Speech framework, which is server-backed — see "Where your data goes" below.</p>
@@ -135,24 +136,23 @@
     <h3>Where your data goes</h3>
     <p>The short version, with the full detail in our <a href="privacy.html">Privacy Policy</a>:</p>
     <ul>
-      <li><strong>OpenAI (chat)</strong> — your chat messages, plus a summary of your profile and pantry, are sent to OpenAI to generate and adapt the chef's replies. Your recipe searches and imported recipe text also go to OpenAI to create the embeddings that power recipe search — there is no external web-search provider.</li>
+      <li><strong>OpenAI (chat)</strong> — your chat messages, plus a summary of your profile and pantry, are sent to OpenAI to generate and adapt the chef's replies. With AI sharing enabled, online search can send your search words to OpenAI to find recipes with a similar meaning. In version 1.4, searches with AI sharing off run on your iPhone. With your permission, OpenAI also processes text for recipe imports.</li>
       <li><strong>ElevenLabs or OpenAI (premium voice)</strong> — the text Saffra reads aloud with the premium voice. If you've accepted the updated voice disclosure in the app, that provider is ElevenLabs; otherwise, including on earlier versions of the app, it is OpenAI. Turn off Premium voice in Settings → Voice to use on-device iOS voices only, in which case no text leaves your device to be spoken.</li>
       
       <li><strong>Apple (speech recognition)</strong> — the audio you speak in voice mode. The app does not request on-device recognition, so Apple's Speech framework runs server-backed and the audio reaches Apple; it does not reach us.</li>
       <li><strong>OpenAI (Whisper)</strong> — the audio you speak in Cooking Mode, sent for a second, more accurate transcription. It runs for <em>every</em> spoken question, not only when Apple's transcript is poor, and also whenever Apple returns nothing or something Saffra can't parse; a cleanly recognized &ldquo;next&rdquo; or &ldquo;back&rdquo; is not sent, and composer dictation is never sent. The audio is not retained.</li>
-      <li><strong>OpenAI (vision)</strong> — the photo you take of a fridge or pantry shelf when you ask Saffra to identify what's on it, and any photo you attach to a message in the chat tab. Both are read to answer you, and neither is retained. Receipt and cookbook photos do not go this way.</li>
+      <li><strong>OpenAI (vision)</strong> — the photo you take of a fridge or pantry shelf when you ask Saffra to identify what's on it, and any photo you attach to a message in the chat tab. With your AI data-sharing permission, our server sends the selected image to OpenAI for that request. See the Privacy Policy for provider retention details.</li>
       <li><strong>Apple and Google</strong> — sign-in.</li>
       <li><strong>USDA FoodData Central</strong> (ingredient names, for nutrition) and <strong>Open Food Facts</strong> (just the barcode number). No personal data either way.</li>
       <li><strong>Fly.io, Cloudflare R2, Upstash Redis</strong> — hosting infrastructure.</li>
     </ul>
     
-    <p>One thing stays on your iPhone: <strong>receipt and cookbook OCR</strong> runs on-device via Apple's Vision framework — those images never leave your phone, only the extracted text is sent for parsing.</p>
+    <p><strong>Receipt and cookbook scans.</strong> Apple Vision reads these images on your iPhone. After you allow AI sharing, Saffra sends the extracted receipt text or the cookbook text you review through our server to OpenAI. The original image stays on your phone in these flows.</p>
     <p>We do not sell your data, we do not use it to train models, and we do not share it with advertisers. None of the providers above are authorized to use your data for their own purposes.</p>
 
     <h2>Things Saffra doesn't do</h2>
     <ul>
       <li>It is <strong>iOS only</strong>. There is no Android app and no web app.</li>
-      <li>It does <strong>not work offline</strong> for anything that involves the chef, search, adaptation, meal plans, or sync.</li>
       <li>It does <strong>not give medical, nutritional, or dietary advice</strong>, and it is not a replacement for a professional.</li>
       <li>It does <strong>not</strong> collect your location, contacts, calendar, browsing history, or financial data.</li>
     </ul>
