@@ -1,0 +1,243 @@
+{
+  "schema": "quietoak-website-screenshots/v1",
+  "preparedDate": "2026-12-10",
+  "nativeCaptureDate": "2026-12-10",
+  "description": "Full-image optimized copies of seven genuine native Release captures. No app pixels were redrawn, removed, replaced or retouched. These selected captures completed before the walkthrough later failed while navigating away from Gentle Grounding toward Plus; the full run is not a passing end-to-end test.",
+  "sourceRepository": "anchor-ios",
+  "sourceBranch": "codex/quietoak-wellness-20261210",
+  "sourceSet": "release-live30-r2",
+  "sourceCommit": "0463c6aa8cd7617f8445576083e0e88255d85e77",
+  "sourceCaptureReceiptSHA256": "5edbb91895e990286f791cfddc7e9cc65ba70f084c9bae8a7c64dadcb20f39b2",
+  "sourceCaptureRunResult": "FAILED_OR_INCOMPLETE",
+  "selectedImageReview": "Seven exported app screens visually inspected and source hashes matched to the capture receipt.",
+  "appVersion": "1.0.0",
+  "appBuild": "30",
+  "configuration": "Release",
+  "productionTree": "a522bddc457a6978d0e61c2066c1410c1ae6924a",
+  "binarySHA256": "442fecd43e3de7143906b16d174b324ecba95e23d9a709f49727a621a470339b",
+  "captureDevice": "iPhone 17 Pro Max Simulator, iOS 27.0",
+  "mockReplies": false,
+  "fictionalUserContentOnly": true,
+  "conversion": {
+    "operation": "Full-image Lanczos downsampling and WebP encoding only",
+    "colorMode": "RGB",
+    "quality": 90,
+    "method": 6,
+    "pillowVersion": "11.3.0",
+    "widths": [
+      720,
+      1080
+    ],
+    "showcaseWidth": 420
+  },
+  "frames": [
+    {
+      "id": "01-companion-chat",
+      "alt": "Quietoak conversation with Willow, labelled as an AI companion, with a reply about pausing and a STOP skill card.",
+      "sourceRawFile": "01-companion-chat.png",
+      "sourceRawSHA256": "a0b97ed181b9eaf81493c90aabe05daaffdbc83ba9f31e60939f203f9ebc1542",
+      "sourceDimensions": [
+        1320,
+        2868
+      ],
+      "variants": [
+        {
+          "file": "01-companion-chat-720.webp",
+          "width": 720,
+          "height": 1564,
+          "bytes": 103680,
+          "sha256": "c72704678eb9c836be99d3b56c67050c5d0b8443fe5bc1d40b4e85a4e9617550"
+        },
+        {
+          "file": "01-companion-chat.webp",
+          "width": 1080,
+          "height": 2347,
+          "bytes": 167150,
+          "sha256": "08dc77990485bd62682e094da43d106b5a075624cc2d0113c7a19c30695c55b9"
+        }
+      ]
+    },
+    {
+      "id": "02-companions",
+      "alt": "Quietoak companion picker showing Willow, Sage, River and Sol with personality descriptions and voice previews.",
+      "sourceRawFile": "02-companions.png",
+      "sourceRawSHA256": "a9b7a21b682d5fcf7ec0924d93e0b494ef7d4f608b9ecc1cb2dbbb241696b1d5",
+      "sourceDimensions": [
+        1320,
+        2868
+      ],
+      "variants": [
+        {
+          "file": "02-companions-720.webp",
+          "width": 720,
+          "height": 1564,
+          "bytes": 81184,
+          "sha256": "580b4f331b95f726629d8679cab54658aad4f77a89df04e43f51cd668d373def"
+        },
+        {
+          "file": "02-companions.webp",
+          "width": 1080,
+          "height": 2347,
+          "bytes": 131102,
+          "sha256": "8e62a787e90d6612328a1cea899b7e4cf2c61377582dde49d2a34253341e45e7"
+        }
+      ]
+    },
+    {
+      "id": "03-practice-plan",
+      "alt": "A saved Quietoak practice plan with a thought, a cue to notice, a response to try, and optional rehearsal.",
+      "sourceRawFile": "03-practice-plan.png",
+      "sourceRawSHA256": "9679761d284e3342525a3770f50b09a172c24301e6590497c2e7030ed3d963b6",
+      "sourceDimensions": [
+        1320,
+        2868
+      ],
+      "variants": [
+        {
+          "file": "03-practice-plan-720.webp",
+          "width": 720,
+          "height": 1564,
+          "bytes": 73776,
+          "sha256": "8b8e06b3a01a4b96e3c372a534c23d137ea6b9f9b61cbef6fa43e2414209398d"
+        },
+        {
+          "file": "03-practice-plan.webp",
+          "width": 1080,
+          "height": 2347,
+          "bytes": 121348,
+          "sha256": "71c07f8225cc9a7d96511fb3e2ef5a3292631130798f0ec0a63cdccd01053617"
+        }
+      ]
+    },
+    {
+      "id": "04-rehearsal",
+      "alt": "An editable rehearsal message with an Add to message button and a disclosure that nothing is sent from this screen.",
+      "sourceRawFile": "04-rehearsal.png",
+      "sourceRawSHA256": "3efc0b3a06744339f4ff7d920082d5eb09d61fbc05a40d627d4c2ee5ec0ce21a",
+      "sourceDimensions": [
+        1320,
+        2868
+      ],
+      "variants": [
+        {
+          "file": "04-rehearsal-720.webp",
+          "width": 720,
+          "height": 1564,
+          "bytes": 94884,
+          "sha256": "2121e66fcdc554e950e1dfcb03ce65b633a7b0bd0b167807d9e7fc575b640f92"
+        },
+        {
+          "file": "04-rehearsal.webp",
+          "width": 1080,
+          "height": 2347,
+          "bytes": 156144,
+          "sha256": "d1b24666e70bce61e6d8a080280ca009cfe998b6f0badccf8db361d68f6178f5"
+        }
+      ]
+    },
+    {
+      "id": "05-guided-practice",
+      "alt": "Quietoak guided STOP practice with Willow, a breathing cue, and Back and Next controls.",
+      "sourceRawFile": "05-guided-practice.png",
+      "sourceRawSHA256": "844b5d155978b6bac48bfbab04b27fa06fc9c738e9823289a34d9ebb5f70b681",
+      "sourceDimensions": [
+        1320,
+        2868
+      ],
+      "variants": [
+        {
+          "file": "05-guided-practice-720.webp",
+          "width": 720,
+          "height": 1564,
+          "bytes": 60118,
+          "sha256": "f3c0f50fdfde81f4af3a78ed0c8d232ce3f4ef13164f1d5f091ac70bb4606c2c"
+        },
+        {
+          "file": "05-guided-practice.webp",
+          "width": 1080,
+          "height": 2347,
+          "bytes": 95696,
+          "sha256": "ef958516250afbf2a86c448c9d996d5f7645ad858f065911a136e509973315ae"
+        }
+      ]
+    },
+    {
+      "id": "06-diary",
+      "alt": "Quietoak diary with personal mood and emotion ratings and a reminder that these are not health measurements or an assessment.",
+      "sourceRawFile": "06-diary.png",
+      "sourceRawSHA256": "eb6a022fcf01d83186503f0d8ba92443ad3abb8ecf892566602a3938f264e531",
+      "sourceDimensions": [
+        1320,
+        2868
+      ],
+      "variants": [
+        {
+          "file": "06-diary-720.webp",
+          "width": 720,
+          "height": 1564,
+          "bytes": 48494,
+          "sha256": "aa3ec90b6eeb1b9f9a3b30dff9c996a9aa8196427ad7d9baa31fb0f6be34c9df"
+        },
+        {
+          "file": "06-diary.webp",
+          "width": 1080,
+          "height": 2347,
+          "bytes": 77818,
+          "sha256": "0bb18c943129d8087d7c86356c091f649e85d9e3098bb78ee4799b580bfaa9ce"
+        }
+      ]
+    },
+    {
+      "id": "07-record-attempt",
+      "alt": "A personally recorded practice attempt marked Tried it and Helpful, with the user’s own note.",
+      "sourceRawFile": "07-record-attempt.png",
+      "sourceRawSHA256": "ddd90f38a677f534946bf964542923c628f2d05e88bb23c205e4f525c257be02",
+      "sourceDimensions": [
+        1320,
+        2868
+      ],
+      "variants": [
+        {
+          "file": "07-record-attempt-720.webp",
+          "width": 720,
+          "height": 1564,
+          "bytes": 71752,
+          "sha256": "9ed6035ee09a7c5da912ab20b7ebe74beea8ad19261aab4ba8c5488fdf1830a7"
+        },
+        {
+          "file": "07-record-attempt.webp",
+          "width": 1080,
+          "height": 2347,
+          "bytes": 118884,
+          "sha256": "70dda0da160890441798b00c1f5df33296e1f0636408b84ca4f6e8072c63916a"
+        }
+      ]
+    }
+  ],
+  "showcaseThumbnails": [
+    {
+      "file": "assets/showcase/quietoak-journey-1-20261210.webp",
+      "width": 420,
+      "height": 913,
+      "sourceRawFile": "01-companion-chat.png",
+      "sourceRawSHA256": "a0b97ed181b9eaf81493c90aabe05daaffdbc83ba9f31e60939f203f9ebc1542",
+      "sha256": "4496e04ba5b9a3decd1d977cab2bae088b9f9bc8a37a10b2395dcd8bdb32f509"
+    },
+    {
+      "file": "assets/showcase/quietoak-journey-2-20261210.webp",
+      "width": 420,
+      "height": 913,
+      "sourceRawFile": "03-practice-plan.png",
+      "sourceRawSHA256": "9679761d284e3342525a3770f50b09a172c24301e6590497c2e7030ed3d963b6",
+      "sha256": "ae171b93bfc36f589d0fcd21c03d6731041791ebf745ef05b6592c679e716dfe"
+    },
+    {
+      "file": "assets/showcase/quietoak-journey-3-20261210.webp",
+      "width": 420,
+      "height": 913,
+      "sourceRawFile": "05-guided-practice.png",
+      "sourceRawSHA256": "844b5d155978b6bac48bfbab04b27fa06fc9c738e9823289a34d9ebb5f70b681",
+      "sha256": "280bdae128c7c791f042dc4c362b34b2fc24cb1df4c82e86f7d4ccb3d7442d12"
+    }
+  ]
+}
