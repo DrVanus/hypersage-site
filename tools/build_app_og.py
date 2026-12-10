@@ -205,7 +205,7 @@ CARDS = {
 """,
         "kicker": 'Quiet<span class="oak">oak</span>',
         "h1": 'Talk it through.<br><em>Find a next step.</em>',
-        "sub": "Six AI companions, guided DBT practice, diary cards and plans to try.",
+        "sub": "Six AI companions, guided skills practice, a personal diary and plans to try.",
     },
     "rowan": {
         "art": "art/rowan_welcome.png",
