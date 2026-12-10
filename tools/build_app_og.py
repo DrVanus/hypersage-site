@@ -59,14 +59,14 @@ CARDS = {
   h1 { font-family: ui-serif, 'New York', Charter, Georgia, serif; font-weight: 700;
        font-size: 72px; color: #292317; -webkit-text-fill-color: #292317; background: none; }
   h1 em { font-style: italic; color: #59683D; -webkit-text-fill-color: #59683D; }
-  .sub { color: #756B58; }
+  .sub { color: #756B58; text-wrap: pretty; }
   .art { width: 430px; height: auto; border-radius: 0;
          filter: drop-shadow(0 22px 44px rgba(41,35,23,0.22)); }
 """,
         "kicker_svg": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 9.5 9.5 7 6 7c0 3.5 2.5 6 6 6z"/><path d="M12 13c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6z"/></svg>',
         "kicker": "Notes, tended \u00b7 Coming to iOS",
-        "h1": "The notes companion<br>that <em>asks first.</em>",
-        "sub": "Tidies your slips in place, never rephrases you \u2014 and records changes in a Ledger, with undo and redo where supported.",
+        "h1": "A notebook that<br><em>shows its work.</em>",
+        "sub": "Write, ramble, record. Review proposed tidying before it lands, with a Ledger that shows what changed.",
     },
     "nightshelf": {
         "art": "app-icon.png",
@@ -257,21 +257,21 @@ CARDS = {
   h1 { font-family: ui-serif, Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 72px;
        background-image: linear-gradient(180deg, #F5EDE3 0%, #F5EDE3 100%); }
   /* The hero's .soft span is flat --tint and NOT italic. The shell only clips
-     .grad/.ital, so em carries its own clip; nowrap keeps "at 3am." whole. */
+     .grad/.ital, so em carries its own clip; nowrap keeps "for a craving." whole. */
   h1 em { font-style: normal; white-space: nowrap; color: transparent;
           -webkit-background-clip: text; background-clip: text;
           background-image: linear-gradient(180deg, #E0A458 0%, #E0A458 100%); }
   .sub { font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, system-ui, sans-serif;
-         color: #A99C8C; }
+         color: #A99C8C; text-wrap: pretty; }
   /* The companion ships RGB with a baked dark field, so the page's own mask feathers
      it into the card instead of pasting a square onto it. */
   .art { width: 470px; height: 470px;
          -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 92%);
          mask-image: radial-gradient(closest-side, #000 58%, transparent 92%); }
 """,
-        "kicker": "Sobriety companion · Coming to iOS · 18+",
-        "h1": "Someone to<br>talk to <em>at 3am.</em>",
-        "sub": "It counts your sober time, sits with you through a craving, and never shames a lapse. No account.",
+        "kicker": "Recovery journal · Coming to iOS · 18+",
+        "h1": "Your own plan<br><em>for a craving.</em>",
+        "sub": "Write down what you want to do the next time a craving shows up. When it does, open SOS. No account.",
     },
     "wingmate": {
         "art": "assets/screens/screen-ava-20261016.webp",

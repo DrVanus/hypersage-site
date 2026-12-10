@@ -233,6 +233,8 @@
       color: var(--faint); font-size: 0.85rem;
     }
     @media (max-width: 960px) { .hero-trust { justify-content: center; } }
+    /* On the narrowest phones the row cannot fit: stack it, and drop the dots that would dangle. */
+    @media (max-width: 385px) { .hero-trust { flex-direction: column; gap: 6px; } .hero-trust .dot { display: none; } }
     .hero-trust .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--faint); opacity: 0.7; }
     .hero-trust b { color: var(--muted); font-weight: 600; }
 

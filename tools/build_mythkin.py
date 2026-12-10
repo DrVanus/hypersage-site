@@ -931,7 +931,7 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
     <a href="#safety-short">Safety</a>
     <a href="privacy.html">Privacy</a>
   </nav>
-  <div class="themepick" id="themepick" role="group" aria-label="Colour theme">
+  <div class="themepick" id="themepick" role="group" aria-label="Color theme">
     <button type="button" data-theme-set="system" aria-pressed="true">Auto</button>
     <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
     <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
@@ -1059,8 +1059,8 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
            copy would have advertised a gap that is not there. A KIND of
            character claims nothing a roster change can falsify. -->
       <p>A philosopher out of a footnote. A river god from your own county. A
-      cottage witch who always has tea on. Set their warmth, humour, energy and
-      candour. Write their backstory and their first line. Their portrait is
+      cottage witch who always has tea on. Set their warmth, humor, energy and
+      candor. Write their backstory and their first line. Their portrait is
       painted the moment they exist.</p>
       <p>Or paint one from photographs of yourself, of someone who agreed, or of
       someone you have lost. The photos are deleted once the painting is done,

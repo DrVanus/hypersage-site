@@ -5,4 +5,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hypersage.ai/mythwright/sitemap.xml
+Sitemap: https://hypersage.ai/sitemap.xml
