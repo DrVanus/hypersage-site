@@ -42,7 +42,8 @@ one product still on its own origin.
   step. The hero comes first, then `#products`, `#ai`, `#about` and `#contact`; the
   desktop and mobile navigation must point at those sections in the same order.
   The hero shows three real feature screens from each app, with an app selector,
-  pause and manual controls. The separate AI walkthrough remains under AI features.
+  pause and manual controls. Fleet and Waddleton show their desktop window with
+  the iPhone app in front of it. The separate AI walkthrough remains under AI features.
 - `privacy.html` — studio-site privacy policy, scoped to the studio pages by name,
   because the subfolders share this origin and each product page has its own policy.
 - `terms.html` — website-only terms.

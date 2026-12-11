@@ -17,7 +17,7 @@
   <meta property="og:description" content="Apps that help with cooking, conversations, notes, health records and bedtime stories, plus original games, from an independent studio.">
   <meta property="og:url" content="https://hypersage.ai/">
   <meta property="og:site_name" content="HyperSage AI Labs">
-  <meta property="og:image" content="https://hypersage.ai/og-image.png?v=20261210a">
+  <meta property="og:image" content="https://hypersage.ai/og-image.png?v=20261211a">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="HyperSage AI Labs — Independent App &amp; Game Studio">
   <meta name="twitter:description" content="Apps that help with cooking, conversations, notes, health records and bedtime stories, plus original games, from an independent studio.">
-  <meta name="twitter:image" content="https://hypersage.ai/og-image.png?v=20261210a">
+  <meta name="twitter:image" content="https://hypersage.ai/og-image.png?v=20261211a">
   <meta name="twitter:image:alt" content="HyperSage AI Labs — an independent product studio">
 
   <link rel="icon" type="image/png" href="favicon.png">
@@ -42,7 +42,7 @@
         "legalName": "HyperSage AI Labs LLC",
         "url": "https://hypersage.ai/",
         "logo": "https://hypersage.ai/apple-touch-icon.png",
-        "image": "https://hypersage.ai/og-image.png?v=20261210a",
+        "image": "https://hypersage.ai/og-image.png?v=20261211a",
         "description": "An independent studio making apps and original games.",
         "email": "support@hypersage.ai",
         "address": { "@type": "PostalAddress", "addressRegion": "DE", "addressCountry": "US" }
@@ -895,9 +895,9 @@
     .universe-orbit::after { content: ''; position: absolute; inset: 24px -24px; border: 1px solid #72DFC320; border-radius: 50%; }
     .showcase-phone { position: absolute; display: block; width: 34%; top: 58px; transition: transform .24s ease; }
     .phone-glass { display: block; padding: 5px; border-radius: 25px; background: #151B29; border: 1px solid #A1B7CE55; box-shadow: 0 24px 60px #0009, inset 0 0 0 1px #ffffff0C; }
-    .phone-glass img { display: block; width: 100%; height: auto; aspect-ratio: 420 / 913; object-fit: contain; background: #10131C; border-radius: 20px; }
     .phone-glass { position: relative; }
-    .phone-glass img.screen-incoming { position: absolute; top: 5px; left: 5px; width: calc(100% - 10px); }
+    .phone-screen { display: block; position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 420 / 913; background: #10131C; border-radius: 20px; }
+    .phone-screen img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
     .phone-left { left: 0; transform: rotate(-8deg); z-index: 1; }
     .phone-featured { left: 32%; width: 37%; top: 8px; z-index: 3; }
     .phone-right { right: 0; transform: rotate(8deg); z-index: 2; }
@@ -968,7 +968,7 @@
       .showcase-phone { top: 32px; }
       .phone-featured { top: 0; }
       .phone-glass { padding: 3px; border-radius: 19px; }
-      .phone-glass img { border-radius: 15px; }
+      .phone-screen { border-radius: 15px; }
       .phone-caption { font-size: .7rem; margin-top: 12px; }
       .phone-caption small { display: none; }
       .universe-caption { font-size: .7rem; bottom: -5px; }
@@ -1053,11 +1053,18 @@
     .journey .phone-left .phone-glass { transform: rotate(-8deg); }
     .journey .phone-right .phone-glass { transform: rotate(8deg); }
     .journey .phone-caption { position: relative; margin-top: max(15px, 1em); }
-    .product-universe[data-layout="wide"] .phone-left, .product-universe[data-layout="wide"] .phone-right { display: none; }
-    .journey[data-layout="wide"] .phone-featured { grid-column: 1 / -1; align-self: center; margin-top: 0; }
-    .product-universe[data-layout="wide"] .phone-glass { border-radius: 16px; }
-    .product-universe[data-layout="wide"] .phone-glass img { aspect-ratio: auto; border-radius: 11px; }
-    .journey[data-layout="wide"] .phone-caption small { display: block; }
+    /* A Mac or browser product shows its desktop window with its iPhone app in
+       front of it. The window reuses the featured slot and the phone the right
+       one, so both layouts share one set of frames. */
+    .journey .showcase-stage[data-layout="duo"] .phone-left { display: none; }
+    .journey .showcase-stage[data-layout="duo"] .phone-featured { grid-column: 1 / span 87; margin-top: 30px; z-index: 1; }
+    .journey .showcase-stage[data-layout="duo"] .phone-right { grid-column: 71 / span 30; margin-top: 96px; z-index: 3; }
+    .journey .showcase-stage[data-layout="duo"] .phone-right .phone-glass { transform: none; box-shadow: 0 24px 60px #000C, -14px 10px 40px #0007, inset 0 0 0 1px #ffffff0C; }
+    .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-glass { padding: 20px 4px 4px; border-radius: 13px; }
+    .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-glass::before { content: ''; position: absolute; top: 7px; left: 10px; width: 6px; height: 6px; border-radius: 50%; background: #A1B7CE70; box-shadow: 10px 0 #A1B7CE4D, 20px 0 #A1B7CE4D; }
+    .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-screen { border-radius: 4px 4px 9px 9px; }
+    .journey .showcase-stage[data-layout="duo"] .phone-caption small { display: block; }
+    .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-caption { padding-right: 16%; }
     .journey .phone-name { max-width: 100%; overflow-wrap: anywhere; }
     .showcase-explore { flex-wrap: wrap; justify-content: center; max-width: 100%; }
     .showcase-explore-name { white-space: nowrap; }
@@ -1065,9 +1072,13 @@
     .showcase-controls { flex-wrap: wrap; justify-content: center; }
     .showcase-select { flex: 0 0 auto; width: 10em; max-width: 100%; }
     @media (min-width: 761px) and (max-width: 1099px) {
-      .journey .showcase-stage { min-height: 430px; }
+      .journey .showcase-stage { min-height: 436px; }
       .journey .showcase-phone { margin-top: 60px; }
       .journey .phone-featured { margin-top: 15px; }
+      .journey .showcase-stage[data-layout="duo"] .phone-featured { margin-top: 40px; }
+      .journey .showcase-stage[data-layout="duo"] .phone-right { margin-top: 84px; }
+      .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-glass { padding: 16px 3px 3px; }
+      .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-glass::before { top: 5px; left: 8px; }
     }
     @media (max-width: 760px) {
       .journey .showcase-stage { min-height: 0; }
@@ -1081,11 +1092,23 @@
       }
       .journey .showcase-phone { margin-top: 32px; }
       .journey .phone-featured { margin-top: 0; }
+      .journey .showcase-stage[data-layout="duo"] .phone-featured { margin-top: 26px; }
+      .journey .showcase-stage[data-layout="duo"] .phone-right { margin-top: 62px; }
+      .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-glass { padding: 15px 3px 3px; border-radius: 11px; }
+      .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-glass::before { top: 5px; left: 8px; width: 5px; height: 5px; box-shadow: 8px 0 #A1B7CE4D, 16px 0 #A1B7CE4D; }
+      .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-screen { border-radius: 3px 3px 8px 8px; }
     }
     @media (max-width: 400px) {
       .showcase-controls { gap: 0; padding: 4px; }
       .showcase-select { width: 9.2em; }
+      .showcase-summary { min-height: 84px; }
+      .journey .showcase-stage[data-layout="duo"] .phone-featured { margin-top: 18px; }
+      .journey .showcase-stage[data-layout="duo"] .phone-right { margin-top: 44px; }
     }
+    /* While two layouts trade places, the outgoing scene is a copy laid over
+       the stage. It is decoration: the live scene underneath owns the content. */
+    .showcase-ghost { position: absolute; inset: 0 0 auto 0; z-index: 5; pointer-events: none; }
+    .phone-screen img.screen-entering { box-shadow: 0 0 34px 10px #0009; }
     @container showcase (max-width: 15em) {
       .showcase-controls {
         display: grid;
@@ -1262,9 +1285,9 @@
 
         <figure class="product-universe journey" aria-label="Explore HyperSage apps">
           <div class="showcase-stage"><div class="universe-orbit" aria-hidden="true"></div>
-          <div class="showcase-phone phone-left"><span class="phone-glass"><img src="assets/showcase/nightshelf-familiar-20261113.webp" alt="Nightshelf: the illustrated Familiar Tales shelf, with Cinderella, Snow White, Sleeping Beauty and Beauty and the Beast" width="420" height="913"></span><span class="phone-caption"><span class="phone-name">Find a story</span><small></small></span></div>
-          <div class="showcase-phone phone-featured"><span class="phone-glass"><img src="assets/showcase/nightshelf-reader-pro-20261113.webp" alt="Nightshelf Pro: The Wind in the Willows reader paused with Mira chosen, a 30-minute sleep timer set and every timer preset unlocked" width="420" height="913" fetchpriority="high"></span><span class="phone-caption"><span class="phone-name">Listen with Pro</span><small></small></span></div>
-          <div class="showcase-phone phone-right"><span class="phone-glass"><img src="assets/showcase/nightshelf-story-20261113.webp" alt="Nightshelf with Pro: the bedtime-story creator with an idea, a Pastoral mood and a 30-minute length" width="420" height="913"></span><span class="phone-caption"><span class="phone-name">Create with Pro</span><small></small></span></div>
+          <div class="showcase-phone phone-left"><span class="phone-glass"><span class="phone-screen"><img src="assets/showcase/nightshelf-familiar-20261113.webp" alt="Nightshelf: the illustrated Familiar Tales shelf, with Cinderella, Snow White, Sleeping Beauty and Beauty and the Beast" width="420" height="913"></span></span><span class="phone-caption"><span class="phone-name">Find a story</span><small></small></span></div>
+          <div class="showcase-phone phone-featured"><span class="phone-glass"><span class="phone-screen"><img src="assets/showcase/nightshelf-reader-pro-20261113.webp" alt="Nightshelf Pro: The Wind in the Willows reader paused with Mira chosen, a 30-minute sleep timer set and every timer preset unlocked" width="420" height="913" fetchpriority="high"></span></span><span class="phone-caption"><span class="phone-name">Listen with Pro</span><small></small></span></div>
+          <div class="showcase-phone phone-right"><span class="phone-glass"><span class="phone-screen"><img src="assets/showcase/nightshelf-story-20261113.webp" alt="Nightshelf with Pro: the bedtime-story creator with an idea, a Pastoral mood and a 30-minute length" width="420" height="913"></span></span><span class="phone-caption"><span class="phone-name">Create with Pro</span><small></small></span></div>
           </div><div class="showcase-summary"><p class="showcase-tagline">A story for tonight</p><a class="showcase-explore" href="nightshelf/">Explore <span class="showcase-explore-name">Nightshelf</span> <span class="showcase-explore-arrow" aria-hidden="true">→</span></a></div>
           <div class="showcase-controls" hidden role="group" aria-label="Product showcase controls"><button class="showcase-control" type="button" id="showcase-prev" aria-label="Previous app"><span aria-hidden="true">←</span></button><label class="sr-only" for="showcase-app">Choose an app to explore</label><select class="showcase-select" id="showcase-app">
             <option value="0">Nightshelf</option>
@@ -2458,13 +2481,13 @@
 <script>
 
     /* Real screens show what each app can do. A shared timer changes the whole
-       composition. The first
-       scene is complete HTML; enhancement never makes it depend on loading. */
+       composition. The first scene is complete HTML; enhancement never makes
+       it depend on loading. */
     (function () {
       var figure = document.querySelector('.product-universe');
       if (!figure || !('IntersectionObserver' in window)) return;
       var apps = [{"name": "Nightshelf", "href": "nightshelf/", "tagline": "A story for tonight"}, {"name": "Wingmate", "href": "wingmate/", "tagline": "Find the words that feel like you"}, {"name": "Hexhunter", "href": "hexhunter/", "tagline": "Survive the horde. Draft your doom."}, {"name": "Loam", "href": "loam/", "tagline": "Your notes, tidied with your OK"}, {"name": "Quietoak", "href": "quietoak/", "tagline": "A little room to breathe"}, {"name": "Fleet", "href": "fleet-app/", "tagline": "Every app you ship, in one Mac workspace"}, {"name": "Saffra", "href": "saffra/", "tagline": "From what’s in the fridge to dinner"}, {"name": "Gemburrow", "href": "gemburrow/", "tagline": "Dig gems, fill orders, feed the dragon"}, {"name": "Rowan", "href": "rowan/", "tagline": "Your day, ready for your next visit"}, {"name": "Holohound", "href": "holohound/", "tagline": "From a card to a collection"}, {"name": "Hoardling", "href": "hoardling/", "tagline": "Tower defense from the dragon’s side of the cave"}, {"name": "CryptoSage AI", "href": "https://cryptosageai.io/", "tagline": "See why your portfolio moved"}, {"name": "Alder", "href": "alder/", "tagline": "Steady support for recovery"}, {"name": "Waddleton", "href": "waddleton/", "tagline": "A snowy island, right in your browser"}, {"name": "Mythkin", "href": "mythkin/", "tagline": "Conversations across history and imagination"}, {"name": "StoryVault AI", "href": "storyvault/", "tagline": "Stories shaped by your choices"}];
-      var scenes = [[{"name": "Find a story", "href": "nightshelf/", "src": "assets/showcase/nightshelf-familiar-20261113.webp", "alt": "Nightshelf: the illustrated Familiar Tales shelf, with Cinderella, Snow White, Sleeping Beauty and Beauty and the Beast", "caption": "", "width": 420, "height": 913, "app": "Nightshelf"}, {"name": "Listen with Pro", "href": "nightshelf/", "src": "assets/showcase/nightshelf-reader-pro-20261113.webp", "alt": "Nightshelf Pro: The Wind in the Willows reader paused with Mira chosen, a 30-minute sleep timer set and every timer preset unlocked", "caption": "", "width": 420, "height": 913, "app": "Nightshelf"}, {"name": "Create with Pro", "href": "nightshelf/", "src": "assets/showcase/nightshelf-story-20261113.webp", "alt": "Nightshelf with Pro: the bedtime-story creator with an idea, a Pastoral mood and a 30-minute length", "caption": "", "width": 420, "height": 913, "app": "Nightshelf"}], [{"name": "Keep the context", "href": "wingmate/", "src": "assets/showcase/wingmate-journey-1.webp", "alt": "Wingmate: Connections with example conversations for Olivia, Sophia, Emma, and Chloe", "caption": "", "width": 420, "height": 913, "app": "Wingmate"}, {"name": "Ask your coach", "href": "wingmate/", "src": "assets/showcase/wingmate-journey-2.webp", "alt": "Wingmate: Ava suggests a playful Sunday walk and coffee reply in an example conversation", "caption": "", "width": 420, "height": 913, "app": "Wingmate"}, {"name": "Save your favorites", "href": "wingmate/", "src": "assets/showcase/wingmate-journey-3.webp", "alt": "Wingmate: six saved openers with individual Copy controls", "caption": "", "width": 420, "height": 913, "app": "Wingmate"}], [{"name": "Pick a hunter", "href": "hexhunter/", "src": "assets/showcase/hexhunter-journey-20261209-1.webp", "alt": "Hexhunter: choosing Silas the Pilgrim and the Ossuary arena before a hunt", "caption": "", "width": 420, "height": 912, "app": "Hexhunter"}, {"name": "Survive the horde", "href": "hexhunter/", "src": "assets/showcase/hexhunter-journey-20261209-2.webp", "alt": "Hexhunter: a level 13 hunt in the Ossuary, Vess surrounded by enemies, hexes and glowing pickups as a MASSACRE streak lands", "caption": "", "width": 420, "height": 912, "app": "Hexhunter"}, {"name": "Draft an upgrade", "href": "hexhunter/", "src": "assets/showcase/hexhunter-journey-20261209-3.webp", "alt": "Hexhunter: the level-up draft offers Quickened, Garlic Ring, Plague Rats and Runic Might, with Reroll and Banish controls", "caption": "", "width": 420, "height": 912, "app": "Hexhunter"}], [{"name": "Keep your notes", "href": "loam/", "src": "assets/showcase/loam-journey-1.webp", "alt": "Loam Notes with pinned notes, collection filters, a digest of tended notes and a New note button.", "caption": "", "width": 420, "height": 913, "app": "Loam"}, {"name": "Review a tidy", "href": "loam/", "src": "assets/showcase/loam-journey-2.webp", "alt": "A Kitchen reno note with a Tidied by Loam banner, View original and Undo tidy controls, and commitment marks offering Remind me or Dismiss.", "caption": "", "width": 420, "height": 913, "app": "Loam"}, {"name": "Ask your notes", "href": "loam/", "src": "assets/showcase/loam-journey-3.webp", "alt": "Loam answering What did I promise Tom from the sample Kitchen reno note, with a source-note link, Copy and Ask again controls.", "caption": "", "width": 420, "height": 913, "app": "Loam"}], [{"name": "Talk it through", "href": "quietoak/", "src": "assets/showcase/quietoak-journey-1-20261210.webp", "alt": "Quietoak: a conversation with Willow, labeled as an AI companion, and a STOP skill card", "caption": "", "width": 420, "height": 913, "app": "Quietoak"}, {"name": "Make a plan", "href": "quietoak/", "src": "assets/showcase/quietoak-journey-2-20261210.webp", "alt": "Quietoak: a saved practice plan with a cue, response, and rehearsal controls", "caption": "", "width": 420, "height": 913, "app": "Quietoak"}, {"name": "Try one small step", "href": "quietoak/", "src": "assets/showcase/quietoak-journey-3-20261210.webp", "alt": "Quietoak: guided STOP practice with Willow, with Next and Back controls", "caption": "", "width": 420, "height": 913, "app": "Quietoak"}], [{"name": "Your App Store portfolio", "href": "fleet-app/", "src": "assets/showcase/fleet-journey-20261209-1.webp", "alt": "Fleet’s Portfolio overview on Mac: first-time downloads, estimated proceeds, active trials and live apps above a 28-day download trend, a release pipeline and an apps table, in a demo workspace", "caption": "Demo workspace", "width": 1200, "height": 750, "app": "Fleet"}], [{"name": "Find a recipe", "href": "saffra/", "src": "assets/showcase/saffra-journey-1.webp", "alt": "Saffra: Aglio e Olio and a row of quick dinner recipes", "caption": "", "width": 420, "height": 913, "app": "Saffra"}, {"name": "Ask your cook", "href": "saffra/", "src": "assets/showcase/saffra-journey-2.webp", "alt": "Saffra checks a sample pantry and suggests Chicken Thigh Puttanesca for a thirty-minute dinner", "caption": "", "width": 420, "height": 913, "app": "Saffra"}, {"name": "Cook step by step", "href": "saffra/", "src": "assets/showcase/saffra-journey-3.webp", "alt": "Saffra: Cooking Mode for Aglio e Olio, with voice controls and a suggested fifteen-minute timer", "caption": "", "width": 420, "height": 913, "app": "Saffra"}], [{"name": "Start a dig", "href": "gemburrow/", "src": "assets/showcase/gemburrow-journey-20261209-1.webp", "alt": "Gemburrow’s lantern-lit workshop and main menu, with Career, Daily Dig and Free Dig", "caption": "", "width": 420, "height": 910, "app": "Gemburrow"}, {"name": "Fill the orders", "href": "gemburrow/", "src": "assets/showcase/gemburrow-journey-20261209-2.webp", "alt": "A Career dig in Gemburrow: customer orders, a seven-slot satchel and a glass jar of gems and rocks", "caption": "", "width": 420, "height": 910, "app": "Gemburrow"}, {"name": "Keep a great gem", "href": "gemburrow/", "src": "assets/showcase/gemburrow-journey-20261209-3.webp", "alt": "A great amber offers Lift intact for two swings, Split for one swing, or Leave it for now", "caption": "", "width": 420, "height": 910, "app": "Gemburrow"}], [{"name": "Check in today", "href": "rowan/", "src": "assets/showcase/rowan-journey-1.webp", "alt": "Rowan: a sample mood check-in, symptom log, upcoming neurology appointment, and medication section", "caption": "", "width": 420, "height": 909, "app": "Rowan"}, {"name": "Log a symptom", "href": "rowan/", "src": "assets/showcase/rowan-journey-2.webp", "alt": "Rowan: Quick log with Fatigue selected and a sample severity rating of five out of ten", "caption": "", "width": 420, "height": 909, "app": "Rowan"}, {"name": "Prepare your visit", "href": "rowan/", "src": "assets/showcase/rowan-journey-3.webp", "alt": "Rowan: a sample neurology visit brief with a patient question, health background, conditions, and allergies", "caption": "", "width": 420, "height": 909, "app": "Rowan"}], [{"name": "Scan your cards", "href": "holohound/", "src": "assets/showcase/holohound-journey-20261030-1.webp", "alt": "HoloHound demo viewfinder recognizing an Umbreon VMAX card, with search, capture and batch controls.", "caption": "", "width": 420, "height": 913, "app": "Holohound"}, {"name": "Read the report", "href": "holohound/", "src": "assets/showcase/holohound-journey-20261030-2.webp", "alt": "HoloHound Umbreon VMAX report with card details, a cached quote with source date, and separately attributed US and European prices.", "caption": "", "width": 420, "height": 913, "app": "Holohound"}, {"name": "Track your binder", "href": "holohound/", "src": "assets/showcase/holohound-journey-20261030-3.webp", "alt": "HoloHound Home with a sample collection value and history, card movers, and Scan a card and Ask Hound actions.", "caption": "", "width": 420, "height": 913, "app": "Holohound"}], [{"name": "Meet Wick", "href": "hoardling/", "src": "assets/showcase/hoardling-journey-20261209-1.webp", "alt": "The Hoardling title screen: Wick, a small red dragon in goggles holding a wrench, on a heap of gold above the four campaign keeps", "caption": "", "width": 420, "height": 909, "app": "Hoardling"}, {"name": "Stop the getaway", "href": "hoardling/", "src": "assets/showcase/hoardling-journey-20261209-2.webp", "alt": "Hoardling, wave 10 of 20: a crowned raider carries 25 coins away from the castle’s pile while Wick crews a crossbow", "caption": "", "width": 420, "height": 909, "app": "Hoardling"}, {"name": "Duel a rival", "href": "hoardling/", "src": "assets/showcase/hoardling-journey-20261209-3.webp", "alt": "A Hoardling duel: two castles side by side, with raiders marching up both roads past rival machines", "caption": "", "width": 420, "height": 909, "app": "Hoardling"}], [{"name": "Follow the market", "href": "https://cryptosageai.io/", "src": "assets/showcase/cryptosage-journey-1.webp", "alt": "CryptoSage AI: demo Home with a portfolio chart, watchlist, and market movers", "caption": "", "width": 420, "height": 913, "app": "CryptoSage AI"}, {"name": "See your holdings", "href": "https://cryptosageai.io/", "src": "assets/showcase/cryptosage-journey-2.webp", "alt": "CryptoSage AI: portfolio allocation and holdings using demo data", "caption": "", "width": 420, "height": 913, "app": "CryptoSage AI"}, {"name": "Ask a question", "href": "https://cryptosageai.io/", "src": "assets/showcase/cryptosage-journey-3.webp", "alt": "CryptoSage AI: an educational AI answer about watchlists, charts, and technical signals", "caption": "", "width": 420, "height": 913, "app": "CryptoSage AI"}], [{"name": "Track recovery", "href": "alder/", "src": "assets/showcase/alder-journey-1.webp", "alt": "Alder Today with a painted night tree, example recovery counters for Alcohol and Vaping, and Talk to Alder and Check in buttons.", "caption": "", "width": 420, "height": 909, "app": "Alder"}, {"name": "Daily check-in", "href": "alder/", "src": "assets/showcase/alder-journey-2.webp", "alt": "Alder Check in with a selected daily mood, separate Alcohol and Vaping craving ratings, a Tired factor, a sample note and Save check-in.", "caption": "", "width": 420, "height": 909, "app": "Alder"}, {"name": "Try a tool", "href": "alder/", "src": "assets/showcase/alder-journey-3.webp", "alt": "Alder Toolbox listing Urge surfing, Play the tape forward, DEADS and SOBER breathing, with duration labels and explanations.", "caption": "", "width": 420, "height": 909, "app": "Alder"}], [{"name": "Waddle around Town Square", "href": "waddleton/", "src": "assets/showcase/waddleton-journey-20261209-1.webp", "alt": "Waddleton’s Town Square in play: four penguins on the oval ice rink under a green-and-violet aurora, with the Cozy Beak, the shop and signposts to the Slopes, the Shore and Snow Forts", "caption": "", "width": 1100, "height": 733, "app": "Waddleton"}], [{"name": "Meet the cast", "href": "mythkin/", "src": "assets/showcase/mythkin-journey-1.webp", "alt": "Mythkin Discover with Find a kin, Read a story and Create a kin actions, a Start a Hearth control, featured Oedipus and painted character collections.", "caption": "", "width": 420, "height": 911, "app": "Mythkin"}, {"name": "Talk with a kin", "href": "mythkin/", "src": "assets/showcase/mythkin-journey-2.webp", "alt": "A Mythkin conversation with Sherlock Holmes about a torn ticket found in a coat pocket; the header identifies an AI character, not a person.", "caption": "", "width": 420, "height": 911, "app": "Mythkin"}, {"name": "Create your kin", "href": "mythkin/", "src": "assets/showcase/mythkin-journey-3.webp", "alt": "Mythkin New kin form partially filled for Maeve, a cottage witch, with a silhouette preview, personality, name, description and story fields.", "caption": "", "width": 420, "height": 911, "app": "Mythkin"}], [{"name": "Find a world", "href": "storyvault/", "src": "assets/showcase/storyvault-journey-1.webp", "alt": "StoryVault Original Worlds with painted covers for Beowulf at Heorot, The Scribes of the Veiled Mere, The Same Day at Vialdi and Veilkeep Manor.", "caption": "", "width": 420, "height": 912, "app": "StoryVault AI"}, {"name": "Choose your path", "href": "storyvault/", "src": "assets/showcase/storyvault-journey-2.webp", "alt": "An illustrated Dracula adventure with a castle scene, story passage, Listen control, three choices and a field for a custom response.", "caption": "", "width": 420, "height": 912, "app": "StoryVault AI"}, {"name": "Write your story", "href": "storyvault/", "src": "assets/showcase/storyvault-journey-3.webp", "alt": "StoryVault Write Your Own Story with an idea field, quick-start inspirations including Heist Caper and Haunted Mystery, Help build my brief and Begin Story controls.", "caption": "", "width": 420, "height": 912, "app": "StoryVault AI"}]];
+      var scenes = [[{"name": "Find a story", "href": "nightshelf/", "src": "assets/showcase/nightshelf-familiar-20261113.webp", "alt": "Nightshelf: the illustrated Familiar Tales shelf, with Cinderella, Snow White, Sleeping Beauty and Beauty and the Beast", "caption": "", "width": 420, "height": 913, "app": "Nightshelf"}, {"name": "Listen with Pro", "href": "nightshelf/", "src": "assets/showcase/nightshelf-reader-pro-20261113.webp", "alt": "Nightshelf Pro: The Wind in the Willows reader paused with Mira chosen, a 30-minute sleep timer set and every timer preset unlocked", "caption": "", "width": 420, "height": 913, "app": "Nightshelf"}, {"name": "Create with Pro", "href": "nightshelf/", "src": "assets/showcase/nightshelf-story-20261113.webp", "alt": "Nightshelf with Pro: the bedtime-story creator with an idea, a Pastoral mood and a 30-minute length", "caption": "", "width": 420, "height": 913, "app": "Nightshelf"}], [{"name": "Keep the context", "href": "wingmate/", "src": "assets/showcase/wingmate-journey-1.webp", "alt": "Wingmate: Connections with example conversations for Olivia, Sophia, Emma, and Chloe", "caption": "", "width": 420, "height": 913, "app": "Wingmate"}, {"name": "Ask your coach", "href": "wingmate/", "src": "assets/showcase/wingmate-journey-2.webp", "alt": "Wingmate: Ava suggests a playful Sunday walk and coffee reply in an example conversation", "caption": "", "width": 420, "height": 913, "app": "Wingmate"}, {"name": "Save your favorites", "href": "wingmate/", "src": "assets/showcase/wingmate-journey-3.webp", "alt": "Wingmate: six saved openers with individual Copy controls", "caption": "", "width": 420, "height": 913, "app": "Wingmate"}], [{"name": "Pick a hunter", "href": "hexhunter/", "src": "assets/showcase/hexhunter-journey-20261209-1.webp", "alt": "Hexhunter: choosing Silas the Pilgrim and the Ossuary arena before a hunt", "caption": "", "width": 420, "height": 912, "app": "Hexhunter"}, {"name": "Survive the horde", "href": "hexhunter/", "src": "assets/showcase/hexhunter-journey-20261209-2.webp", "alt": "Hexhunter: a level 13 hunt in the Ossuary, Vess surrounded by enemies, hexes and glowing pickups as a MASSACRE streak lands", "caption": "", "width": 420, "height": 912, "app": "Hexhunter"}, {"name": "Draft an upgrade", "href": "hexhunter/", "src": "assets/showcase/hexhunter-journey-20261209-3.webp", "alt": "Hexhunter: the level-up draft offers Quickened, Garlic Ring, Plague Rats and Runic Might, with Reroll and Banish controls", "caption": "", "width": 420, "height": 912, "app": "Hexhunter"}], [{"name": "Keep your notes", "href": "loam/", "src": "assets/showcase/loam-journey-1.webp", "alt": "Loam Notes with pinned notes, collection filters, a digest of tended notes and a New note button.", "caption": "", "width": 420, "height": 913, "app": "Loam"}, {"name": "Review a tidy", "href": "loam/", "src": "assets/showcase/loam-journey-2.webp", "alt": "A Kitchen reno note with a Tidied by Loam banner, View original and Undo tidy controls, and commitment marks offering Remind me or Dismiss.", "caption": "", "width": 420, "height": 913, "app": "Loam"}, {"name": "Ask your notes", "href": "loam/", "src": "assets/showcase/loam-journey-3.webp", "alt": "Loam answering What did I promise Tom from the sample Kitchen reno note, with a source-note link, Copy and Ask again controls.", "caption": "", "width": 420, "height": 913, "app": "Loam"}], [{"name": "Talk it through", "href": "quietoak/", "src": "assets/showcase/quietoak-journey-1-20261210.webp", "alt": "Quietoak: a conversation with Willow, labeled as an AI companion, and a STOP skill card", "caption": "", "width": 420, "height": 913, "app": "Quietoak"}, {"name": "Make a plan", "href": "quietoak/", "src": "assets/showcase/quietoak-journey-2-20261210.webp", "alt": "Quietoak: a saved practice plan with a cue, response, and rehearsal controls", "caption": "", "width": 420, "height": 913, "app": "Quietoak"}, {"name": "Try one small step", "href": "quietoak/", "src": "assets/showcase/quietoak-journey-3-20261210.webp", "alt": "Quietoak: guided STOP practice with Willow, with Next and Back controls", "caption": "", "width": 420, "height": 913, "app": "Quietoak"}], [{"name": "Your App Store portfolio", "href": "fleet-app/", "src": "assets/showcase/fleet-journey-20261211-mac.webp", "alt": "Fleet’s Portfolio overview on Mac with its Sample data banner: 280 first-time downloads, $39.20 proceeds, 5 active trials and 2 of 2 apps live for Oct 28 to Nov 24, 2026, with 1d, 7d, 28d and Dates controls, a Needs you item and $83.44 of Apple Ads spend. Demo workspace.", "caption": "On your Mac · Demo workspace", "width": 1200, "height": 750, "app": "Fleet"}, {"name": "On your iPhone", "href": "fleet-app/", "src": "assets/showcase/fleet-journey-20261211-phone.webp", "alt": "Fleet for iPhone: Portfolio overview with the Sample data notice, 1d, 7d, 28d and Dates controls, downloads, proceeds, trials and apps live, and a Needs you item. Demo workspace.", "caption": "Coming soon", "width": 420, "height": 855, "app": "Fleet"}], [{"name": "Find a recipe", "href": "saffra/", "src": "assets/showcase/saffra-journey-1.webp", "alt": "Saffra: Aglio e Olio and a row of quick dinner recipes", "caption": "", "width": 420, "height": 913, "app": "Saffra"}, {"name": "Ask your cook", "href": "saffra/", "src": "assets/showcase/saffra-journey-2.webp", "alt": "Saffra checks a sample pantry and suggests Chicken Thigh Puttanesca for a thirty-minute dinner", "caption": "", "width": 420, "height": 913, "app": "Saffra"}, {"name": "Cook step by step", "href": "saffra/", "src": "assets/showcase/saffra-journey-3.webp", "alt": "Saffra: Cooking Mode for Aglio e Olio, with voice controls and a suggested fifteen-minute timer", "caption": "", "width": 420, "height": 913, "app": "Saffra"}], [{"name": "Start a dig", "href": "gemburrow/", "src": "assets/showcase/gemburrow-journey-20261209-1.webp", "alt": "Gemburrow’s lantern-lit workshop and main menu, with Career, Daily Dig and Free Dig", "caption": "", "width": 420, "height": 910, "app": "Gemburrow"}, {"name": "Fill the orders", "href": "gemburrow/", "src": "assets/showcase/gemburrow-journey-20261209-2.webp", "alt": "A Career dig in Gemburrow: customer orders, a seven-slot satchel and a glass jar of gems and rocks", "caption": "", "width": 420, "height": 910, "app": "Gemburrow"}, {"name": "Keep a great gem", "href": "gemburrow/", "src": "assets/showcase/gemburrow-journey-20261209-3.webp", "alt": "A great amber offers Lift intact for two swings, Split for one swing, or Leave it for now", "caption": "", "width": 420, "height": 910, "app": "Gemburrow"}], [{"name": "Check in today", "href": "rowan/", "src": "assets/showcase/rowan-journey-1.webp", "alt": "Rowan: a sample mood check-in, symptom log, upcoming neurology appointment, and medication section", "caption": "", "width": 420, "height": 909, "app": "Rowan"}, {"name": "Log a symptom", "href": "rowan/", "src": "assets/showcase/rowan-journey-2.webp", "alt": "Rowan: Quick log with Fatigue selected and a sample severity rating of five out of ten", "caption": "", "width": 420, "height": 909, "app": "Rowan"}, {"name": "Prepare your visit", "href": "rowan/", "src": "assets/showcase/rowan-journey-3.webp", "alt": "Rowan: a sample neurology visit brief with a patient question, health background, conditions, and allergies", "caption": "", "width": 420, "height": 909, "app": "Rowan"}], [{"name": "Scan your cards", "href": "holohound/", "src": "assets/showcase/holohound-journey-20261030-1.webp", "alt": "HoloHound demo viewfinder recognizing an Umbreon VMAX card, with search, capture and batch controls.", "caption": "", "width": 420, "height": 913, "app": "Holohound"}, {"name": "Read the report", "href": "holohound/", "src": "assets/showcase/holohound-journey-20261030-2.webp", "alt": "HoloHound Umbreon VMAX report with card details, a cached quote with source date, and separately attributed US and European prices.", "caption": "", "width": 420, "height": 913, "app": "Holohound"}, {"name": "Track your binder", "href": "holohound/", "src": "assets/showcase/holohound-journey-20261030-3.webp", "alt": "HoloHound Home with a sample collection value and history, card movers, and Scan a card and Ask Hound actions.", "caption": "", "width": 420, "height": 913, "app": "Holohound"}], [{"name": "Meet Wick", "href": "hoardling/", "src": "assets/showcase/hoardling-journey-20261209-1.webp", "alt": "The Hoardling title screen: Wick, a small red dragon in goggles holding a wrench, on a heap of gold above the four campaign keeps", "caption": "", "width": 420, "height": 909, "app": "Hoardling"}, {"name": "Stop the getaway", "href": "hoardling/", "src": "assets/showcase/hoardling-journey-20261209-2.webp", "alt": "Hoardling, wave 10 of 20: a crowned raider carries 25 coins away from the castle’s pile while Wick crews a crossbow", "caption": "", "width": 420, "height": 909, "app": "Hoardling"}, {"name": "Duel a rival", "href": "hoardling/", "src": "assets/showcase/hoardling-journey-20261209-3.webp", "alt": "A Hoardling duel: two castles side by side, with raiders marching up both roads past rival machines", "caption": "", "width": 420, "height": 909, "app": "Hoardling"}], [{"name": "Follow the market", "href": "https://cryptosageai.io/", "src": "assets/showcase/cryptosage-journey-1.webp", "alt": "CryptoSage AI: demo Home with a portfolio chart, watchlist, and market movers", "caption": "", "width": 420, "height": 913, "app": "CryptoSage AI"}, {"name": "See your holdings", "href": "https://cryptosageai.io/", "src": "assets/showcase/cryptosage-journey-2.webp", "alt": "CryptoSage AI: portfolio allocation and holdings using demo data", "caption": "", "width": 420, "height": 913, "app": "CryptoSage AI"}, {"name": "Draft a trade to review", "href": "https://cryptosageai.io/", "src": "assets/showcase/cryptosage-journey-20261211-3.webp", "alt": "CryptoSage AI chat: asked how limit orders work, the assistant explains them; asked to prepare a limit sell draft for 0.25 SOL at $95.25, it says it cannot execute trades and shows a Sell SOL/USD limit card with a Set Up Trade button for review in the Trading tab", "caption": "", "width": 420, "height": 913, "app": "CryptoSage AI"}], [{"name": "Track recovery", "href": "alder/", "src": "assets/showcase/alder-journey-1.webp", "alt": "Alder Today with a painted night tree, example recovery counters for Alcohol and Vaping, and Talk to Alder and Check in buttons.", "caption": "", "width": 420, "height": 909, "app": "Alder"}, {"name": "Daily check-in", "href": "alder/", "src": "assets/showcase/alder-journey-2.webp", "alt": "Alder Check in with a selected daily mood, separate Alcohol and Vaping craving ratings, a Tired factor, a sample note and Save check-in.", "caption": "", "width": 420, "height": 909, "app": "Alder"}, {"name": "Try a tool", "href": "alder/", "src": "assets/showcase/alder-journey-3.webp", "alt": "Alder Toolbox listing Urge surfing, Play the tape forward, DEADS and SOBER breathing, with duration labels and explanations.", "caption": "", "width": 420, "height": 909, "app": "Alder"}], [{"name": "Waddle around Town Square", "href": "waddleton/", "src": "assets/showcase/waddleton-journey-20261209-1.webp", "alt": "Waddleton’s Town Square in play: four penguins on the oval ice rink under a green-and-violet aurora, with the Cozy Beak, the shop and signposts to the Slopes, the Shore and Snow Forts", "caption": "In your browser", "width": 1100, "height": 733, "app": "Waddleton"}, {"name": "On your iPhone", "href": "waddleton/", "src": "assets/showcase/waddleton-journey-20261211-phone.webp", "alt": "Waddleton on iPhone: a penguin named Pebble on the Town Square ice beside two resident penguins and the ice penguin statue, under a green-and-violet aurora, with the Island Guide and chat bar below", "caption": "Coming soon", "width": 420, "height": 913, "app": "Waddleton"}], [{"name": "Meet the cast", "href": "mythkin/", "src": "assets/showcase/mythkin-journey-1.webp", "alt": "Mythkin Discover with Find a kin, Read a story and Create a kin actions, a Start a Hearth control, featured Oedipus and painted character collections.", "caption": "", "width": 420, "height": 911, "app": "Mythkin"}, {"name": "Talk with a kin", "href": "mythkin/", "src": "assets/showcase/mythkin-journey-2.webp", "alt": "A Mythkin conversation with Sherlock Holmes about a torn ticket found in a coat pocket; the header identifies an AI character, not a person.", "caption": "", "width": 420, "height": 911, "app": "Mythkin"}, {"name": "Create your kin", "href": "mythkin/", "src": "assets/showcase/mythkin-journey-3.webp", "alt": "Mythkin New kin form partially filled for Maeve, a cottage witch, with a silhouette preview, personality, name, description and story fields.", "caption": "", "width": 420, "height": 911, "app": "Mythkin"}], [{"name": "Find a world", "href": "storyvault/", "src": "assets/showcase/storyvault-journey-1.webp", "alt": "StoryVault Original Worlds with painted covers for Beowulf at Heorot, The Scribes of the Veiled Mere, The Same Day at Vialdi and Veilkeep Manor.", "caption": "", "width": 420, "height": 912, "app": "StoryVault AI"}, {"name": "Choose your path", "href": "storyvault/", "src": "assets/showcase/storyvault-journey-2.webp", "alt": "An illustrated Dracula adventure with a castle scene, story passage, Listen control, three choices and a field for a custom response.", "caption": "", "width": 420, "height": 912, "app": "StoryVault AI"}, {"name": "Write your story", "href": "storyvault/", "src": "assets/showcase/storyvault-journey-3.webp", "alt": "StoryVault Write Your Own Story with an idea field, quick-start inspirations including Heist Caper and Haunted Mystery, Help build my brief and Begin Story controls.", "caption": "", "width": 420, "height": 912, "app": "StoryVault AI"}]];
       var sides = ['.phone-left','.phone-featured','.phone-right'].map(function (selector) { return figure.querySelector(selector); });
       var controls = figure.querySelector('.showcase-controls');
       var count = figure.querySelector('.showcase-count');
@@ -2481,7 +2504,7 @@
       var visible = false, hovered = false, focused = false;
       var explicitPlay = false, pointerOnPlay = false;
       var current = 0, requested = 0, version = 0, timer = null, pendingManual = false;
-      var INTERVAL = 10000;
+      var INTERVAL = 8000;
       function restricted() { return motion.matches || !!(connection && connection.saveData); }
       function canRotate() {
         // Explicit Play works while its button still has focus or hover.
@@ -2504,7 +2527,7 @@
       function schedule() {
         clearTimeout(timer);
         timer = null;
-        if (canRotate()) timer = setTimeout(function () { show((current + 1) % scenes.length, false); }, INTERVAL);
+        if (canRotate()) timer = setTimeout(function () { show((current + 1) % scenes.length, false, 1); }, INTERVAL);
       }
       function loadScreen(item) {
         return new Promise(function (resolve, reject) {
@@ -2518,51 +2541,116 @@
           image.src = item.src;
         });
       }
+      var stage = figure.querySelector('.showcase-stage');
       var summary = figure.querySelector('.showcase-summary');
-      function shown() {
-        return sides.filter(function (el) { return getComputedStyle(el).display !== 'none'; }).concat(summary);
+      var STAGGER = 100, GLIDE = 'cubic-bezier(.5,0,.15,1)';
+      var swaps = [], fetched = {}, slow = null;
+      // Two screens are a Mac or browser window with its iPhone app in front.
+      function layoutOf(index) { return scenes[index].length === 2 ? 'duo' : 'trio'; }
+      function slotsFor(index) { return layoutOf(index) === 'duo' ? [sides[1], sides[2]] : sides; }
+      function dress(image, item) {
+        image.alt = item.alt;
+        image.width = item.width; image.height = item.height;
+        image.className = '';
       }
-      // A one-screen scene is a Mac or browser product: it gets one wide frame
-      // in place of the three phones. Between two phone scenes each new screen
-      // fades in over the old one, so a frame is never empty, while the phone
-      // lifts a little; the three run left to right.
-      function commit(index, images, crossfade) {
-        var scene = scenes[index], wide = scene.length === 1;
-        if (wide) figure.setAttribute('data-layout', 'wide'); else figure.removeAttribute('data-layout');
-        (wide ? [sides[1]] : sides).forEach(function (link, i) {
-          var item = scene[i], image = images[i];
-          var old = link.querySelector('.phone-glass img');
-          image.alt = item.alt;
-          image.width = image.naturalWidth; image.height = image.naturalHeight;
-          if (crossfade) {
-            image.className = 'screen-incoming';
-            old.after(image);
-            image.animate([{opacity: 0}, {opacity: 1}], {duration: 480, delay: i * 90, easing: 'ease-out', fill: 'backwards'})
-              .finished.catch(function () {}).then(function () { if (old.parentNode) old.remove(); image.className = ''; });
-            link.animate([{transform: 'none'}, {transform: 'translateY(-7px)', offset: .4}, {transform: 'none'}],
-              {duration: 640, delay: i * 90, easing: 'ease-in-out'});
-            link.querySelector('.phone-caption').animate([{opacity: 0}, {opacity: 1}],
-              {duration: 360, delay: 120 + i * 90, easing: 'ease-out', fill: 'backwards'});
-          } else {
-            old.replaceWith(image);
-          }
-          if (link.tagName === 'A') {
-            link.href = item.href;
-            link.setAttribute('aria-label', 'Explore ' + item.app);
-          }
-          link.querySelector('.phone-name').textContent = item.name;
-          link.querySelector('small').textContent = item.caption;
+      function label(slot, item) {
+        slot.querySelector('.phone-name').textContent = item.name;
+        slot.querySelector('small').textContent = item.caption;
+      }
+      function describe(index) {
+        tagline.textContent = apps[index].tagline;
+        explore.href = apps[index].href;
+        explore.querySelector('.showcase-explore-name').textContent = apps[index].name;
+        var leaves = /^https?:/.test(apps[index].href);
+        explore.querySelector('.showcase-explore-arrow').textContent = leaves ? '↗' : '→';
+        if (leaves) { explore.target = '_blank'; explore.rel = 'noopener'; } else { explore.removeAttribute('target'); explore.removeAttribute('rel'); }
+      }
+      // Words change while they are invisible: out, swap, back in.
+      function retext(el, delay, change) {
+        var done = false;
+        function apply() { if (!done) { done = true; change(); } }
+        swaps.push(apply);
+        var out = el.animate([{opacity: 1}, {opacity: 0}], {duration: 150, delay: delay, easing: 'ease-in', fill: 'forwards'});
+        out.finished.then(function () {
+          apply();
+          out.cancel();
+          el.animate([{opacity: 0}, {opacity: 1}], {duration: 320, easing: 'ease-out'});
+        }, function () {});
+      }
+      // The scene with no motion at all: first choice for reduced motion, and
+      // the state every transition ends in.
+      function place(index, images) {
+        var scene = scenes[index], duo = layoutOf(index) === 'duo';
+        if (duo) stage.setAttribute('data-layout', 'duo'); else stage.removeAttribute('data-layout');
+        slotsFor(index).forEach(function (slot, i) {
+          var screen = slot.querySelector('.phone-screen');
+          dress(images[i], scene[i]);
+          screen.textContent = '';
+          screen.appendChild(images[i]);
+          screen.style.aspectRatio = duo ? scene[i].width + ' / ' + scene[i].height : '';
+          label(slot, scene[i]);
         });
-        if (crossfade) summary.animate([{opacity: 0}, {opacity: 1}], {duration: 360, delay: 200, easing: 'ease-out', fill: 'backwards'});
+      }
+      // Phones to phones: the frames hold still and each screen is covered by
+      // the next one sliding across it, left phone first. A frame is never
+      // empty and two screens are never blended into each other.
+      function advance(index, images, dir) {
+        scenes[index].forEach(function (item, i) {
+          var slot = sides[i], screen = slot.querySelector('.phone-screen');
+          var old = screen.querySelector('img'), image = images[i];
+          var timing = {duration: 780, delay: i * STAGGER, easing: GLIDE, fill: 'both'};
+          dress(image, item);
+          image.className = 'screen-entering';
+          screen.appendChild(image);
+          old.animate([{transform: 'none', filter: 'brightness(1)'}, {transform: 'translateX(' + (-24 * dir) + '%)', filter: 'brightness(.45)'}], timing);
+          var slide = image.animate([{transform: 'translateX(' + (101 * dir) + '%)'}, {transform: 'none'}], timing);
+          slide.finished.then(function () { if (old.parentNode) old.remove(); image.className = ''; slide.cancel(); }, function () {});
+          retext(slot.querySelector('.phone-caption'), i * STAGGER + 200, function () { label(slot, item); });
+        });
+      }
+      // Between phones and a desktop pair the frames themselves change, so the
+      // old scene lifts away as a copy while the new one rises through it.
+      function exchange(index, images) {
+        var ghost = document.createElement('div');
+        ghost.className = 'showcase-stage showcase-ghost';
+        if (stage.hasAttribute('data-layout')) ghost.setAttribute('data-layout', stage.getAttribute('data-layout'));
+        ghost.setAttribute('aria-hidden', 'true');
+        var fresh = sides.map(function (slot) { return slot.cloneNode(true); });
+        sides.forEach(function (slot) { ghost.appendChild(slot); });
+        fresh.forEach(function (slot) { stage.appendChild(slot); });
+        sides = fresh;
+        figure.insertBefore(ghost, stage.nextSibling);
+        place(index, images);
+        var leaving = Array.prototype.filter.call(ghost.children, function (slot) { return getComputedStyle(slot).display !== 'none'; });
+        var exits = leaving.map(function (slot, i) {
+          return slot.animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateY(-14px) scale(.96)'}],
+            {duration: 240, delay: i * 40, easing: 'cubic-bezier(.4,0,.8,.3)', fill: 'both'}).finished;
+        });
+        Promise.all(exits).then(function () { ghost.remove(); }, function () {});
+        slotsFor(index).forEach(function (slot, i) {
+          slot.animate([{opacity: 0, transform: 'translateY(30px) scale(.95)'}, {opacity: 1, transform: 'none'}],
+            {duration: 680, delay: 150 + i * 110, easing: 'cubic-bezier(.16,.84,.3,1)', fill: 'backwards'});
+        });
       }
       // Jump any transition still running to its end state.
       function finalize() {
-        sides.concat(summary).forEach(function (el) {
+        [stage, summary].forEach(function (el) {
           if (el.getAnimations) el.getAnimations({subtree: true}).forEach(function (animation) { animation.cancel(); });
-          var screens = el.querySelectorAll('.phone-glass img');
+        });
+        Array.prototype.forEach.call(figure.querySelectorAll('.showcase-ghost'), function (ghost) { ghost.remove(); });
+        var waiting = swaps; swaps = [];
+        waiting.forEach(function (apply) { apply(); });
+        sides.forEach(function (slot) {
+          var screens = slot.querySelectorAll('.phone-screen img');
           for (var k = 0; k < screens.length - 1; k++) screens[k].remove();
           if (screens.length) screens[screens.length - 1].className = '';
         });
+      }
+      // Warm the next scene so Next, and the timer, never wait on the network.
+      function prefetch(index) {
+        if (fetched[index] || (connection && connection.saveData)) return;
+        fetched[index] = true;
+        scenes[index].forEach(function (item) { var image = new Image(); image.decoding = 'async'; image.src = item.src; });
       }
       function settle(index, manual) {
         current = requested = index;
@@ -2570,53 +2658,44 @@
         restingNote = (index + 1) + ' of ' + apps.length + ' apps · Real screens';
         note.textContent = restingNote;
         menu.value = String(index);
-        tagline.textContent = apps[index].tagline;
-        explore.href = apps[index].href;
-        explore.querySelector('.showcase-explore-name').textContent = apps[index].name;
-        var leaves = /^https?:/.test(apps[index].href);
-        explore.querySelector('.showcase-explore-arrow').textContent = leaves ? '↗' : '→';
-        if (leaves) { explore.target = '_blank'; explore.rel = 'noopener'; } else { explore.removeAttribute('target'); explore.removeAttribute('rel'); }
         count.textContent = (index + 1) + ' / ' + scenes.length;
         count.setAttribute('aria-label', 'App ' + (index + 1) + ' of ' + scenes.length);
         if (manual) announcement.textContent = apps[index].name + '. App ' + (index + 1) + ' of ' + scenes.length + '.';
+        prefetch((index + 1) % scenes.length);
         schedule();
       }
       function tidy(token) { setTimeout(function () { if (token === version) finalize(); }, 1500); }
-      function show(index, manual) {
+      function show(index, manual, dir) {
         clearTimeout(timer);
+        clearTimeout(slow);
         var token = ++version;
         requested = index;
         pendingManual = manual;
-        if (manual) { announcement.textContent = ''; note.textContent = 'Loading the next view…'; }
+        if (manual) {
+          announcement.textContent = '';
+          // Only a slow connection ever sees this; a warm scene changes at once.
+          slow = setTimeout(function () { if (token === version) note.textContent = 'Loading the next view…'; }, 400);
+        }
         Promise.all(scenes[index].map(loadScreen)).then(function (images) {
           if (token !== version || (!manual && !canRotate())) return;
+          clearTimeout(slow);
           // The old scene stays fully usable while the new one decodes, or if a
           // screen cannot load.
           finalize();
           var moving = !restricted() && !!figure.animate;
-          var relayout = scenes[index].length === 1 || figure.getAttribute('data-layout') === 'wide';
-          if (!moving || !relayout) { commit(index, images, moving); settle(index, manual); tidy(token); return; }
-          // Into or out of a wide frame: the old scene lifts away and the new
-          // one is dealt in from below.
-          var outs = shown().map(function (el, i) {
-            return el.animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateY(-10px) scale(.985)'}],
-              {duration: 180, delay: i * 40, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards'});
-          });
-          var lifted = Promise.all(outs.map(function (a) { return a.finished.catch(function () {}); }));
-          return Promise.race([lifted, new Promise(function (done) { setTimeout(done, 450); })]).then(function () {
-            if (token !== version) { outs.forEach(function (a) { a.cancel(); }); return; }
-            commit(index, images, false);
-            outs.forEach(function (a) { a.cancel(); });
-            if (!restricted()) shown().forEach(function (el, i) {
-              el.animate([{opacity: 0, transform: 'translateY(22px) scale(.97)'}, {opacity: 1, transform: 'none'}],
-                {duration: 560, delay: i * 90, easing: 'cubic-bezier(.16,.84,.32,1)', fill: 'backwards'});
-            });
-            settle(index, manual);
-            tidy(token);
-          });
+          if (!moving) { place(index, images); describe(index); }
+          else {
+            if (layoutOf(index) === 'trio' && layoutOf(current) === 'trio') advance(index, images, dir < 0 ? -1 : 1);
+            else exchange(index, images);
+            retext(summary, 260, function () { describe(index); });
+          }
+          settle(index, manual);
+          tidy(token);
         }).catch(function () {
           if (token !== version) return;
+          clearTimeout(slow);
           pendingManual = false; requested = current; menu.value = String(current);
+          note.textContent = restingNote;
           if (manual) {
             note.textContent = 'Couldn’t load that view. Please try again.';
             announcement.textContent = 'These screens could not load. The current apps are still available. Try Next or Previous again.';
@@ -2628,11 +2707,11 @@
         paused = true; explicitPlay = false;
         stopAutomatic();
         updatePlay();
-        show((requested + direction + scenes.length) % scenes.length, true);
+        show((requested + direction + scenes.length) % scenes.length, true, direction);
       }
       figure.querySelector('#showcase-prev').addEventListener('click', function () { step(-1); });
       figure.querySelector('#showcase-next').addEventListener('click', function () { step(1); });
-      menu.addEventListener('change', function () { paused = true; explicitPlay = false; stopAutomatic(); updatePlay(); show(Number(menu.value), true); });
+      menu.addEventListener('change', function () { paused = true; explicitPlay = false; stopAutomatic(); updatePlay(); show(Number(menu.value), true, Number(menu.value) < current ? -1 : 1); });
       play.addEventListener('click', function () {
         paused = !paused;
         explicitPlay = !paused;
@@ -2670,7 +2749,7 @@
       function preferencesChanged() {
         if (restricted()) {
           paused = true; explicitPlay = false;
-          sides.forEach(function (side) { if (side.getAnimations) side.getAnimations({subtree:true}).forEach(function (animation) { animation.cancel(); }); });
+          finalize();
         }
         stopAutomatic(); updatePlay(); schedule();
       }
@@ -2682,6 +2761,8 @@
       restingNote = '1 of ' + apps.length + ' apps · Real screens';
       note.textContent = restingNote;
       updatePlay();
+      if (document.readyState === 'complete') prefetch(1);
+      else addEventListener('load', function () { prefetch(1); });
     })();
   </script>
 </body>
