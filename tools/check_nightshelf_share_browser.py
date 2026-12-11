@@ -46,6 +46,11 @@ try:
                 ('bedtime_snow_white', 'Snow White', 'Free on Nightshelf'),
                 ('bedtime_cinderella', 'Cinderella', 'Included with Nightshelf Pro'),
                 ('bedtime_sleepy_hollow', 'The Legend of Sleepy Hollow', 'Included with Nightshelf Pro'),
+                # Once held, now shipped: shared-book-release-20261018.js (0a3735cf) gives the
+                # 1.9.15 and 1.9.16 titles a version-qualified card.
+                ('peter_pan', 'Peter Pan', 'Requires Nightshelf 1.9.15 build 81 or later. Free on Nightshelf'),
+                ('irish_fairy_tales', 'Irish Fairy Tales',
+                 'Requires Nightshelf 1.9.15 build 81 or later. Included with Nightshelf Pro'),
             ]:
                 page.goto(base + '?book=' + book, wait_until='networkidle')
                 assert page.locator('#shared-book').is_visible(), book
@@ -57,11 +62,15 @@ try:
                 if book.startswith('original_'):
                     assert page.locator('#shared-book-author').inner_text() == 'A Nightshelf Original'
                     assert 'Created with AI for Nightshelf.' in page.locator('#shared-book-description').inner_text()
+                if edition.startswith('Requires Nightshelf '):
+                    assert 'Open this story on your iPhone.' in page.locator('#shared-book-help').inner_text(), book
                 if captures and book in ['meditations', 'bedtime_snow_white', 'bedtime_cinderella']:
                     page.screenshot(path=str(captures / f'share-{book}-{width}.png'))
-            for held in ['peter_pan', 'irish_fairy_tales', 'pinocchio', 'custom_private']:
-                page.goto(base + '?book=' + held, wait_until='networkidle')
-                assert page.locator('#shared-book').is_hidden()
+            # Never a card: `pinocchio` is no app id (only `pinocchio_italian` is), and
+            # `custom_private` stands for a reader's own story.
+            for unknown in ['pinocchio', 'custom_private']:
+                page.goto(base + '?book=' + unknown, wait_until='networkidle')
+                assert page.locator('#shared-book').is_hidden(), unknown
             assert ' '.join(page.locator('h1').inner_text().split()) == 'Stories to drift off to'
             page.goto(base, wait_until='networkidle')
             assert page.locator('#shared-book').is_hidden()
@@ -71,6 +80,6 @@ try:
             assert not errors, errors
             page.close()
         browser.close()
-    print('PASS: classics, familiar free/Pro selections, philosophy, prior and new free/Pro Originals, unknown and normal pages at 320px, 390px and 1440px; AI disclosure intact, no script errors or horizontal overflow')
+    print('PASS: classics, version-qualified release titles, familiar free/Pro selections, philosophy, prior and new free/Pro Originals, unknown and normal pages at 320px, 390px and 1440px; AI disclosure intact, no script errors or horizontal overflow')
 finally:
     server.shutdown()

@@ -68,6 +68,9 @@ for (const [id, book] of Object.entries(versioned)) {
   assert.match(elements['shared-book-help'].textContent, /update when that version becomes available/);
 }
 
+// These layers alone reject peter_pan and irish_fairy_tales. On the page,
+// shared-book-release-20261018.js gives both a version-qualified card, which
+// check_nightshelf_share_browser.py covers.
 const rejected = ['?book=middlemarch&book=wind_in_willows', '?book=Middlemarch', '?book=middlemarch%2Fevil', '?book=peter_pan', '?book=irish_fairy_tales', '?book=pinocchio', '', '?book=', '?book=missing', '?book=custom_private',
   '?book=__proto__', '?book=constructor', '?book=toString',
   '?book=%3Cscript%3Ealert(1)%3C/script%3E', '?book=javascript%3Aalert(1)',
@@ -152,15 +155,27 @@ assert.match(html, /which choices are free and which are included with Pro/i);
 assert.match(html, /Some features require Nightshelf Pro/i);
 assert.match(html, /Availability follows your installed version/i);
 assert.match(html, /More options → About this book/);
-// 2026-11-13: the 1.9.28 (107) set — authentic native captures with StoreKit Pro,
-// paused Mira timer, real Mira preview, no free-tier locks (shots/20261113/).
-for (const shot of ['home', 'familiar-tales', 'book-details', 'reader', 'narrators', 'sounds', 'story',
-                    'up-next', 'find-place', 'history', 'romance']) {
-  const imagePath = 'shots/20261113/' + shot + '.jpg';
+// 2026-12-11: the 1.9.36 (119) set — native captures with StoreKit Pro, a paused Mira
+// timer, Mira's real preview, no free-tier locks, and living-cover loops whose stills are
+// their first frames (shots/20261211/).
+for (const shot of ['home', 'familiar-tales', 'fantasy', 'peter-pan-cover', 'book-details', 'reader',
+                    'narrators', 'sounds', 'story', 'up-next', 'find-place', 'myths']) {
+  const imagePath = 'shots/20261211/' + shot + '.jpg';
   const imageURL = imagePath;
   assert.ok(html.includes('src="' + imageURL + '"'), shot + ' must use the current approved capture');
   assert.ok(fs.existsSync(path.join(root, imagePath)), shot + ' capture must exist');
 }
+const loops = ['home', 'familiar-tales', 'fantasy', 'peter-pan-cover'];
+for (const loop of loops) {
+  const videoPath = 'shots/20261211/' + loop + '.mp4';
+  assert.ok(html.includes('data-src="' + videoPath + '"'), loop + ' must load its living-cover loop');
+  assert.ok(fs.existsSync(path.join(root, videoPath)), loop + ' loop must exist');
+}
+// Loops load from script over their stills, so the page reads the same without them,
+// and every moving screen has a pause control.
+assert.doesNotMatch(html, /<video\b[^>]*\s(?:autoplay|src=)/, 'living covers must not autoplay or load without script');
+assert.equal((html.match(/<video\b/g) || []).length, loops.length);
+assert.equal((html.match(/class="living-toggle"/g) || []).length, loops.length, 'every loop needs its pause control');
 for (const name of ['index.html', 'support.html', 'terms.html', 'privacy.html']) {
   const page = fs.readFileSync(path.join(root, name), 'utf8');
   assert.doesNotMatch(page, /\b(?:82(?: complete)? (?:books|classics|works)|eighty-two|eighty(?:-one)?|seventy-seven|(?:thirteen|fifteen)(?: of| free)|fourteen(?: of| free)|sixty-four|sixty-six|sixty-nine)\b/i,

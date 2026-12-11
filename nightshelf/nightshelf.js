@@ -185,3 +185,49 @@ update();
  const menu=document.querySelector('.mobile-nav');
  menu?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.open=false;}));
 })();
+
+// Living covers: muted loops of real app screens, laid over a still of their first frame.
+// Nothing loads without script, with reduced motion, or with Save-Data; a Play button
+// stays available. Loops pause off screen, in hidden tabs, and when the visitor asks.
+(() => {
+ const videos = [...document.querySelectorAll('video[data-living]')];
+ const toggles = [...document.querySelectorAll('.living-toggle')];
+ if (!videos.length) return;
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+ let motion = !reduce.matches && !navigator.connection?.saveData;
+ const near = new Set();
+ const render = () => toggles.forEach(button => {
+  button.hidden = false;
+  button.dataset.motion = motion ? 'on' : 'off';
+  button.setAttribute('aria-label', motion ? 'Pause cover motion' : 'Play cover motion');
+ });
+ const start = video => {
+  if (!video.getAttribute('src')) { video.src = video.dataset.src; video.preload = 'auto'; }
+  video.play().catch(error => {
+   if (error.name === 'AbortError') return;
+   // Autoplay refused (Low Power Mode, for one): keep the still and offer Play.
+   motion = false; render(); sync();
+  });
+ };
+ const sync = () => videos.forEach(video => {
+  if (motion && !document.hidden && near.has(video)) { if (video.paused) start(video); }
+  else if (!video.paused) video.pause();
+ });
+ videos.forEach(video => {
+  video.muted = true; // Inline autoplay needs the property as well as the attribute.
+  video.addEventListener('playing', () => video.classList.add('is-playing'));
+  video.addEventListener('error', () => video.classList.remove('is-playing'));
+ });
+ if ('IntersectionObserver' in window) {
+  const watcher = new IntersectionObserver(entries => {
+   entries.forEach(entry => entry.isIntersecting ? near.add(entry.target) : near.delete(entry.target));
+   sync();
+  }, {rootMargin: '150px 0px'});
+  videos.forEach(video => watcher.observe(video));
+ } else videos.forEach(video => near.add(video));
+ toggles.forEach(button => button.addEventListener('click', () => { motion = !motion; render(); sync(); }));
+ const onReduce = () => { if (reduce.matches) motion = false; render(); sync(); };
+ if (reduce.addEventListener) reduce.addEventListener('change', onReduce); else reduce.addListener?.(onReduce);
+ document.addEventListener('visibilitychange', sync);
+ render(); sync();
+})();
