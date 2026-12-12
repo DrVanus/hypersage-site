@@ -284,7 +284,6 @@
        from the last hero control to this rule, and 233px from the diagram — which
        is what read as a hole. One owner for that gap now: the hero's padding. */
     .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 26px 0; background: rgba(255,255,255,0.012); }
-    .jump-toggle { display: none; }
     .strip .label { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint); }
     /* Balance complete product names across desktop rows instead of leaving an orphan. */
     @media (min-width: 701px) {
@@ -772,24 +771,44 @@
       .example-controls { flex-wrap: wrap; }
     }
 
-    /* Secondary detail stays available without becoming another section of copy. */
-    .model-note { color: var(--faint); font-size: .82rem; margin: 6px auto 0; max-width: 760px; }
-    .model-note > summary {
-      display: flex; align-items: center; justify-content: center; gap: 9px;
-      width: fit-content; min-height: 44px; margin: 0 auto; padding: 6px 10px;
-      list-style: none; cursor: pointer; color: var(--muted); font-weight: 500;
-      border-radius: 8px;
+    /* The walkthrough and its explanation share a width at every breakpoint. */
+    .model-note {
+      margin: 14px auto 0; max-width: 600px; overflow-wrap: anywhere; scroll-margin-top: max(88px, 5.5rem);
+      color: var(--muted); font-size: .96rem; line-height: 1.6;
+      border: 1px solid var(--line); border-radius: 18px;
+      background: linear-gradient(115deg, #11202A80, #11192780);
     }
+    @container demo (min-width: 44rem) { .model-note { max-width: 1000px; } }
+    @container demo (min-width: 64rem) { .model-note { max-width: none; } }
+    .model-note > summary {
+      display: flex; align-items: center; gap: 12px; min-height: 58px;
+      list-style: none; cursor: pointer; color: var(--fg); font-weight: 600;
+      padding: 14px clamp(16px, 3vw, 30px); border-radius: inherit;
+    }
+    .model-note > summary svg { color: var(--brand-a); flex: none; }
     .model-note > summary::-webkit-details-marker { display: none; }
     .model-note > summary::after {
-      content: ''; width: 6px; height: 6px; flex: 0 0 auto;
+      content: ''; width: 8px; height: 8px; flex: none; margin: 0 3px 0 auto;
       border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
       transform: translateY(-2px) rotate(45deg);
     }
     .model-note[open] > summary::after { transform: translateY(2px) rotate(225deg); }
-    .model-note > summary:hover { color: var(--fg); background: rgba(255,255,255,.035); }
-    .model-note-content { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); line-height: 1.6; }
-    .model-note-content p + p { margin-top: 8px; }
+    .model-note > summary:hover { background: #FFFFFF07; }
+    .model-note-content { padding: 0 clamp(16px, 3vw, 30px) 22px; text-wrap: pretty; }
+    .model-note-content strong { color: var(--fg); font-weight: 600; }
+    .model-note-content > p { max-width: 82ch; }
+    .model-note dl { margin-block: 20px 16px; border-top: 1px solid var(--line); }
+    .model-note dl > div {
+      display: grid; align-items: baseline; gap: 6px 24px; padding: 18px 0;
+      border-bottom: 1px solid var(--line); break-inside: avoid;
+    }
+    .model-note dt { display: flex; align-items: baseline; gap: 12px; color: var(--fg); font-weight: 600; }
+    .model-note dt span { font: 500 .75rem 'JetBrains Mono', monospace; color: var(--brand-a); }
+    .model-note dd { max-width: 76ch; }
+    .model-note .model-limits { font-size: .87rem; }
+    @container demo (min-width: 49rem) {
+      .model-note dl > div { grid-template-columns: minmax(13rem, 26%) 1fr; }
+    }
     #ai { padding-bottom: 24px; }
     @media (max-width: 560px) { #ai { padding-bottom: 20px; } }
 
@@ -993,28 +1012,34 @@
     .strip .word { font-size: .83rem; gap: 8px; min-height: 44px; }
     .strip .word img { width: 22px; height: 22px; border-radius: 6px; }
     @media screen and (max-width: 700px) {
-      .strip { padding: 6px 0 12px; }
-      .strip .container { display: grid; grid-template-columns: 1fr auto; align-items: center; }
-      .strip .label { padding-block: 10px; }
-      .jump-toggle:not([hidden]) {
-        display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px;
-        background: none; color: var(--brand-a); font: inherit; font-size: .84rem;
-        font-weight: 600; cursor: pointer; border: 0; border-radius: 6px;
+      .strip { position: relative; padding: 0; overflow: clip; }
+      .strip .container {
+        --fade: linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent);
+        display: flex; align-items: center; gap: 21px;
+        padding: 13px 18px; overflow-x: auto; overscroll-behavior-x: contain;
+        scroll-padding-inline: 18px; scroll-snap-type: x proximity;
       }
-      .jump-toggle::after {
-        content: ""; width: 6px; height: 6px; border: solid currentColor;
-        border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg);
+      .strip .label, .strip .word { flex: none; white-space: nowrap; scroll-snap-align: start; }
+      .strip .label { font-size: .64rem; letter-spacing: .13em; }
+      .strip .word { font-size: .81rem; gap: 6px; border-radius: 6px; scroll-margin-top: 84px; }
+      /* Distribute spare space between the label and the first three shortcuts. */
+      @media (min-width: 375px) {
+        .strip .container { gap: clamp(12px, calc((100vw - 21.375rem) / 3), 28px); }
       }
-      .jump-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
-      #jump-links {
-        grid-column: 1 / -1; display: grid; column-gap: 12px;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.5rem, 45%)), 1fr));
+      #jump-links { display: flex; gap: inherit; flex: none; }
+      /* Match the fades to the gutters so the first and last names always clear them. */
+      @media (forced-colors: none) {
+        .strip .container { -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+        .strip[data-scroll] .container { scrollbar-width: none; }
+        .strip[data-scroll] .container::-webkit-scrollbar { display: none; }
+        .strip[data-scroll]::after {
+          content: ""; position: absolute; bottom: 0; left: 0; pointer-events: none;
+          height: 2px; width: var(--thumb); transform: translateX(var(--offset));
+          background: linear-gradient(90deg, #2DD4BF, #86A8FF); border-radius: 2px; opacity: .65;
+        }
       }
-      #jump-links .word { min-width: 0; overflow-wrap: anywhere; border-radius: 6px; }
-      .jump-toggle:not([hidden])[aria-expanded="false"] + #jump-links .word:nth-child(n+5) { display: none; }
-    }
-    @media screen and (min-width: 600px) and (max-width: 700px) {
-      #jump-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .strip .container:has(:focus-visible) { scroll-snap-type: none; -webkit-mask-image: none; mask-image: none; }
+      @media (prefers-reduced-motion: reduce) { .strip .container { scroll-snap-type: none; } }
     }
     section.block { padding: 86px 0; }
     .section-head { margin-bottom: 36px; }
@@ -1509,7 +1534,6 @@
   <nav class="strip" aria-label="Jump to a product">
     <div class="container">
       <span class="label">Jump to</span>
-      <button type="button" class="jump-toggle" aria-controls="jump-links" aria-expanded="false" hidden></button>
       <div id="jump-links">
         <a class="word" href="#product-nightshelf"><img src="icons/nightshelf.webp?v=20261211c" alt="" width="26" height="26" loading="lazy">Nightshelf</a>
         <a class="word" href="#product-wingmate"><img src="icons/wingmate.webp" alt="" width="26" height="26" loading="lazy">Wingmate</a>
@@ -1906,14 +1930,14 @@
       <div class="section-head">
         <span class="eyebrow">Inside HyperSage AI</span>
         <h2>AI with a job to do.</h2>
-        <p>We build a layer of intelligence for each app, from the way a companion speaks to the tools and checks behind its answers.</p>
+        <p>We build a layer of intelligence around Claude and GPT for each app. It lets Saffra match recipes to your pantry and Loam check a quote against your original note.</p>
       </div>
       <div class="context-engine" role="region" aria-label="Product walkthroughs">
         <ul class="example-jobs" aria-label="Choose a task">
           <li class="proof-card" data-example="nightshelf">
             <a href="#product-nightshelf"><img src="icons/nightshelf.webp?v=20261211c" width="26" height="26" alt="" loading="lazy"><span>Tell a bedtime story</span></a>
             <div class="proof-head"><span>In Nightshelf</span> <span class="availability">Live on iOS · Pro</span></div>
-            <p>Nightshelf uses your chosen mood to set the scene and fits the story to your listening time.</p>
+            <p>Nightshelf plans the chapters around your listening time and gives the story a gentle ending.</p>
           </li>
           <li class="proof-card" data-example="wingmate">
             <a href="#product-wingmate"><img src="icons/wingmate.webp" width="26" height="26" alt="" loading="lazy"><span>Write a reply</span></a>
@@ -1928,7 +1952,7 @@
           <li class="proof-card" data-example="storyvault">
             <a href="#product-storyvault"><img src="icons/storyvault.webp" width="26" height="26" alt="" loading="lazy"><span>Choose a path</span></a>
             <div class="proof-head"><span>In StoryVault AI</span> <span class="availability">Live on iOS</span></div>
-            <p>StoryVault weaves your choices into the next scene, drawing on your role and the current chapter.</p>
+            <p>StoryVault uses your role, recent scenes and earlier decisions to write what happens next.</p>
           </li>
           <li class="proof-card" data-example="rowan">
             <a href="#product-rowan"><img src="icons/rowan.webp" width="26" height="26" alt="" loading="lazy"><span>Prepare for a visit</span></a>
@@ -1948,7 +1972,7 @@
           <li class="proof-card" data-example="loam">
             <a href="#product-loam"><img src="icons/loam.webp" width="26" height="26" alt="" loading="lazy"><span>Find a promise</span></a>
             <div class="proof-head"><span>In Loam</span> <span class="availability">Coming soon</span></div>
-            <p>Loam finds the relevant note and links back to it so you can check the exact wording.</p>
+            <p>Loam finds the promise in your notes, checks any quotes against the text and links to the source.</p>
           </li>
           <li class="proof-card" data-example="holohound">
             <a href="#product-holohound"><img src="icons/holohound.webp" width="26" height="26" alt="" loading="lazy"><span>Identify a card</span></a>
@@ -2046,12 +2070,38 @@
         <div class="viewer-image"></div>
         <p id="viewer-note"></p>
       </dialog>
-      <details class="model-note">
-        <summary>Models and safeguards</summary>
+      <details class="model-note" id="models-and-safeguards">
+        <summary>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            <path d="m12 3 10 5-10 5L2 8Z"/><path d="m2 12 10 5 10-5M2 16l10 5 10-5"/>
+          </svg>
+          Models and safeguards
+        </summary>
         <div class="model-note-content">
-          <p>For writing and conversation, we use Claude from Anthropic in some features and GPT models from OpenAI in others. We also use OpenAI to generate images.</p>
-          <p>We design the instructions, tools and checks for each companion. CryptoSage does the math before the model explains your portfolio. Wingmate compares Quick Replies after the model writes them and filters out suggestions that sound alike.</p>
-          <p>AI can make mistakes. Safeguards vary by feature. Each app’s privacy policy explains what it sends, what it saves and which providers it uses. Most artwork is made ahead of time and ships with the app.</p>
+          <p>For writing and conversation, we use <strong>Claude</strong> from Anthropic in some features and <strong>GPT models</strong> from OpenAI in others. We design each companion’s instructions and build the software that finds relevant details, runs calculations or checks a reply.</p>
+          <dl>
+            <div>
+              <dt><span aria-hidden="true">01</span> A distinct voice</dt>
+              <dd>In <strong>Quietoak</strong>, Willow might guide you through a slow breath while River starts with a question. In <strong>Mythkin</strong>, each character’s backstory and sample dialogue shape the way they speak.</dd>
+            </div>
+            <div>
+              <dt><span aria-hidden="true">02</span> Context and memory</dt>
+              <dd><strong>StoryVault AI</strong> pairs recent scenes with a summary of earlier choices, so a decision can matter chapters later. In <strong>Holohound</strong>, Hound can use the card’s exact printing, its condition and a summary of your binder to explain a trade.</dd>
+            </div>
+            <div>
+              <dt><span aria-hidden="true">03</span> Planning and tools</dt>
+              <dd><strong>Nightshelf Pro</strong> turns listening time into a chapter plan with a target word count. <strong>Saffra</strong> ranks recipes by how many ingredients you already have. <strong>CryptoSage AI</strong> calculates each holding’s share of your portfolio before the model explains it.</dd>
+            </div>
+            <div>
+              <dt><span aria-hidden="true">04</span> Checks on replies</dt>
+              <dd><strong>Wingmate</strong> filters out similar Quick Replies so you get different ways to respond. <strong>Loam</strong> compares quotes with your notes and removes quotation marks when the words don’t match. <strong>Quietoak</strong> checks both the message and the reply for safety.</dd>
+            </div>
+            <div>
+              <dt><span aria-hidden="true">05</span> What you share</dt>
+              <dd><strong>Rowan</strong> builds a visit brief on your phone. You can edit an excerpt before sending it to chat. <strong>Alder</strong> keeps written notes out of automatic check-in summaries. You choose whether to share a journal entry.</dd>
+            </div>
+          </dl>
+          <p class="model-limits">Examples include upcoming apps. Safeguards vary by feature, and AI can make mistakes. We also use OpenAI for image generation and ElevenLabs for some voices. Each app’s privacy policy explains what it shares and with whom.</p>
         </div>
       </details>
     </div>
@@ -2241,10 +2291,15 @@
   </footer>
 
   <script>
-    /* Include the full model disclosure in print, then restore the reading state. */
+    /* A link to the explanation opens it. Printing preserves the reader’s choice. */
     (function () {
       var note = document.querySelector('.model-note');
       if (!note) return;
+      function openLinkedNote() {
+        if (location.hash === '#' + note.id) note.open = true;
+      }
+      openLinkedNote();
+      window.addEventListener('hashchange', openLinkedNote);
       var wasOpen = null;
       window.addEventListener('beforeprint', function () {
         if (wasOpen === null) wasOpen = note.open;
@@ -2256,20 +2311,41 @@
       });
     })();
 
-    /* The full list remains visible without JavaScript, in print and on desktop. */
+    /* Native scrolling handles swipes. The position marker follows the visible fraction. */
     (function () {
-      var toggle = document.querySelector('.jump-toggle');
-      var count = document.getElementById('jump-links').childElementCount;
-      function expand(open) {
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.textContent = open ? 'Show fewer' : 'Show all ' + count;
+      var strip = document.querySelector('.strip');
+      var row = strip.querySelector('.container');
+      var range = 0, width = 0;
+      function position() {
+        if (!range) return;
+        var x = Math.max(0, Math.min(range, row.scrollLeft));
+        strip.style.setProperty('--offset', (100 * x / width) + '%');
       }
-      if (count <= 4) return;
-      toggle.addEventListener('click', function () {
-        expand(toggle.getAttribute('aria-expanded') !== 'true');
+      function measure() {
+        width = row.clientWidth;
+        range = row.scrollWidth - width;
+        strip.toggleAttribute('data-scroll', range > 0);
+        if (range <= 0) return;
+        strip.style.setProperty('--thumb', (100 * width / row.scrollWidth) + '%');
+        position();
+      }
+      row.addEventListener('scroll', position, { passive: true });
+      row.addEventListener('focusin', function (event) {
+        var link = event.target.closest('.word');
+        if (!link || !range || !link.matches(':focus-visible')) return;
+        var box = link.getBoundingClientRect(), edge = row.getBoundingClientRect();
+        if (box.left < edge.left + 8 || box.right > edge.right - 8) {
+          link.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
+        }
       });
-      expand(false);
-      toggle.hidden = false;
+      if ('ResizeObserver' in window) {
+        var observer = new ResizeObserver(measure);
+        observer.observe(row);
+        observer.observe(document.getElementById('jump-links'));
+      } else {
+        window.addEventListener('resize', measure);
+      }
+      measure();
     })();
 
     /* The task list, native picker, arrows and screen viewer share one selection. */
