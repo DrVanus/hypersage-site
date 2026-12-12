@@ -16,14 +16,14 @@
   <meta property="og:description" content="Four AI dating coaches, four perspectives. Share a screenshot and get a reply that fits the app you're on.">
   <meta property="og:url" content="https://hypersage.ai/wingmate/">
   <meta property="og:site_name" content="Wingmate">
-  <meta property="og:image" content="https://hypersage.ai/wingmate/og-image.png?v=20261212a">
+  <meta property="og:image" content="https://hypersage.ai/wingmate/og-image.png?v=20261212b">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Wingmate — Find your words. Keep your spark.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Wingmate — Find your words. Keep your spark.">
   <meta name="twitter:description" content="Four AI dating coaches, four perspectives. Share a screenshot and get a reply that fits the app you're on.">
-  <meta name="twitter:image" content="https://hypersage.ai/wingmate/og-image.png?v=20261212a">
+  <meta name="twitter:image" content="https://hypersage.ai/wingmate/og-image.png?v=20261212b">
   <meta name="twitter:image:alt" content="Wingmate — Find your words. Keep your spark.">
 
   <link rel="icon" type="image/png" href="app-icon-180.png">
@@ -151,7 +151,7 @@
     /* ===== NAV ===== */
     nav.site {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(19,21,26,0.82);
+      background: rgba(19,21,26,0.96);
       backdrop-filter: saturate(160%) blur(20px);
       -webkit-backdrop-filter: saturate(160%) blur(20px);
       border-bottom: 1px solid var(--line);
@@ -194,19 +194,14 @@
     }
 
     /* ===== DEVICE FRAME (shared) ===== */
-    /* The analyze player: six real frames of one session, crossfaded in the
-       device bezel. The insights frame (.rest) stands for no-JS and
-       reduced-motion; .playing is added by JS only when motion is welcome. */
+    /* The first screen remains readable without scripts. */
     .analyze-player-fig { max-width: 320px; margin: 0 auto; }
     .analyze-player { position: relative; aspect-ratio: 828 / 1799; border-radius: 34px; overflow: hidden; isolation: isolate; }
     .analyze-player img {
       position: absolute; inset: 0; width: 100%; height: auto; display: block;
-      /* The outgoing frame holds still until the next one has faded in over it. */
-      opacity: 0; transition: opacity 0s linear 0.45s;
+      opacity: 0;
     }
-    .analyze-player img.rest { opacity: 1; z-index: 1; transition: opacity 0.45s ease; }
-    .analyze-player.playing img.rest:not(.on) { opacity: 0; z-index: auto; transition: opacity 0s linear 0.45s; }
-    .analyze-player.playing img.on { opacity: 1; z-index: 1; transition: opacity 0.45s ease; }
+    .analyze-player img[data-current] { opacity: 1; z-index: 1; }
     .analyze-caption {
       position: relative; z-index: 1; /* above the phone's drop shadow */
       margin-top: 14px; text-align: center; color: var(--muted, #9aa0ae);
@@ -267,38 +262,14 @@
       pointer-events: none; z-index: -1;
     }
 
-    /* Hero carousel — crossfades real app screenshots inside the phone frame. */
+    [data-walkthrough] { --step-color: var(--amber-light); --dot-width: 176px; }
     .carousel { position: relative; isolation: isolate; }
-    .carousel .screen img,
-    .carousel img {
-      position: absolute; inset: 0;
-      /* The outgoing screen holds still until the next one has faded in over it, so the phone never dims. */
-      opacity: 0; transition: opacity 0s linear 0.6s; will-change: opacity;
-    }
-    .carousel img.active { opacity: 1; z-index: 1; transition: opacity 0.6s ease; }
+    .carousel img { position: absolute; inset: 0; opacity: 0; }
+    .carousel img[data-current] { opacity: 1; z-index: 1; }
     .carousel-caption {
-      margin-top: 22px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em;
-      color: var(--muted); min-height: 1.2em; text-align: center;
-      transition: opacity .4s ease;
+      position: relative; z-index: 1; margin-top: 14px; font-size: .84rem;
+      color: var(--amber-light); font-weight: 550; text-align: center; text-wrap: balance;
     }
-    .carousel-caption span { color: var(--amber); }
-    .carousel-dots { display: flex; justify-content: center; gap: 0; margin-top: 5px; }
-    .carousel-dots button {
-      position: relative; width: 32px; height: 32px; padding: 0; border: 0;
-      cursor: pointer; border-radius: 999px; background: transparent;
-    }
-    .carousel-dots button::before {
-      content: ''; position: absolute; left: 50%; top: 50%;
-      width: 8px; height: 8px; border-radius: 999px;
-      transform: translate(-50%, -50%); background: rgba(232,168,56,0.60);
-      transition: width .3s ease, background .3s ease, box-shadow .3s ease;
-    }
-    .carousel-dots button:hover::before { background: rgba(232,168,56,0.82); }
-    .carousel-dots button.active::before {
-      width: 22px; background: var(--amber);
-      box-shadow: 0 0 14px rgba(232,168,56,0.30);
-    }
-    .carousel-dots button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 
     /* ===== SECTION SCAFFOLD ===== */
     section.block { padding: 96px 0; position: relative; }
@@ -624,10 +595,6 @@
     section[id], #top { scroll-margin-top: 90px; }
     .theme-toggle { display: none; }
     .js .theme-toggle { display: inline-flex; }
-    .carousel-dots button { width: 44px; height: 44px; }
-    .analyze-controls { text-align: center; margin-top: 14px; }
-    .analyze-controls[hidden] { display: none; }
-    .analyze-control { min-height: 44px; padding: 10px 20px; font: inherit; }
     @media (prefers-reduced-motion: reduce) {
       .js-reveal .section-head, .js-reveal .feature-card, .js-reveal .screen-card,
       .js-reveal .coach-card, .js-reveal .step, .js-reveal .cta .container { opacity: 1 !important; transform: none !important; }
@@ -663,7 +630,6 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
       .feature-card:hover, .coach-card:hover, .step:hover, .btn:hover, .screen-card:hover .device, .platform-card:hover { transform: none !important; }
-      .carousel img, .carousel img.active { transition: none; }
     }
     /* Connection atlas: a quiet, static constellation built from the coach palette. */
     body::before {
@@ -680,7 +646,7 @@
     .hero-layout { grid-template-columns: 1.12fr .88fr; gap: 40px; }
     .hero-text h1 { font-size: clamp(2.75rem, 5.3vw, 4.45rem); line-height: 1.08; letter-spacing: -.055em; margin-bottom: 24px; }
     .hero-text h1 .grad-text { display: inline-block; padding-bottom: .13em; }
-    .hero-text .lede { max-width: 480px; font-size: 1.08rem; color: #B5B4BE; }
+    .hero-text .lede { max-width: 480px; font-size: 1.08rem; color: #B5B4BE; text-wrap: balance; }
     .hero-text .eyebrow { font-size: .65rem; letter-spacing: .15em; margin-bottom: 24px; }
     .hero-trust { gap: 12px; font-size: .78rem; }
     .hero-art { padding: 10px 28px 0; }
@@ -693,8 +659,6 @@
     .orbit-jade { --orbit: var(--jade); right: 0; top: 32%; }
     .orbit-eli { --orbit: var(--eli); left: -2%; top: 64%; }
     .orbit-ava { --orbit: var(--ava); right: 5%; top: 83%; }
-    .carousel-caption { position: relative; z-index: 1; margin-top: 19px; font-size: .78rem; }
-    .carousel-dots { flex-wrap: wrap; max-width: 310px; }
     section.block { padding: 78px 0; }
     .section-head .eyebrow { display: inline-block; background: none; border: 0; padding: 0; letter-spacing: .2em; }
     .section-head h2 { letter-spacing: -.04em; }
@@ -712,12 +676,15 @@
     .cta { position: relative; isolation: isolate; }
     .cta::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .6; background: url(assets/connection-atlas.svg) center / cover no-repeat; pointer-events: none; }
     @media (max-width: 960px) {
-      section.hero { padding: 50px 0; }
+      section.hero { padding: 40px 0 50px; }
       .hero-layout { grid-template-columns: 1fr; gap: 40px; }
       .hero-text h1 { font-size: clamp(2.75rem, 7.5vw, 4.5rem); }
       .hero-text .lede { max-width: 520px; }
       .hero-art { width: min(100%, 430px); margin-inline: auto; }
-      section.hero::before { background-position: 64% 100%; background-size: auto 100%; }
+      section.hero::before {
+        background-position: 64% 100%; background-size: auto 100%;
+        mask-image: linear-gradient(transparent 25%, #000 55%, #000 80%, transparent 97%);
+      }
       #analyze-live .container { gap: 40px; }
     }
     @media (max-width: 700px) {
@@ -727,6 +694,7 @@
       .hero-text .lede { font-size: 1rem; margin-bottom: 25px; }
       .hero-cta { gap: 12px; margin-bottom: 24px; }
       .hero-trust { gap: 9px; font-size: .72rem; }
+      .carousel-caption { min-height: 3em; }
       .hero-art { padding-inline: 26px; }
       .hero-art .device { max-width: 265px; }
       .coach-orbit { width: 46px; height: 46px; }
@@ -734,11 +702,6 @@
       .feature-rows { gap: 60px; }
       .section-head { margin-bottom: 36px; }
       section.cta { padding-left: 0; padding-right: 0; } /* the container inside has the margin */
-      /* The pattern fades out above the caption, so none of its dots lands on the words. */
-      section.hero::before {
-        background-position: 64% 100%, 0 0;
-        -webkit-mask-image: linear-gradient(#000 60%, transparent 88%); mask-image: linear-gradient(#000 60%, transparent 88%);
-      }
     }
     @media (max-width: 400px) { .orbit-ava { top: 72%; } }
     #keyboard, #connections { overflow-x: clip; }
@@ -849,6 +812,8 @@
 }
 </script>
   <script src="/v.js" defer></script>
+  <link rel="stylesheet" href="/assets/walkthrough.css?v=20261212a">
+  <script src="/assets/walkthrough.js?v=20261212a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -893,7 +858,7 @@
         <div class="hero-text">
           <span class="eyebrow">Your AI dating wingmate · iPhone</span>
           <h1>Find your words.<br><span class="grad-text">Keep your spark.</span></h1>
-          <p class="lede">Four AI coaches to help you read the moment, find a reply, and make your next move. Start with a screenshot. Keep it sounding like you.</p>
+          <p class="lede">Share a screenshot. Four AI coaches help you read the moment and write a reply that sounds like you.</p>
           <div class="hero-cta">
             <a href="https://apps.apple.com/app/id6792772729" class="btn btn-primary" target="_blank" rel="noopener" aria-label="Download Wingmate on the App Store"><span>Download on the App Store</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a href="#screens" class="btn btn-ghost"><span>See it in action</span></a>
@@ -911,17 +876,22 @@
           <span class="coach-orbit orbit-jade" aria-hidden="true"><img src="assets/coaches/coach-jade.webp" alt="" width="48" height="48"></span>
           <span class="coach-orbit orbit-eli" aria-hidden="true"><img src="assets/coaches/coach-eli.webp" alt="" width="48" height="48"></span>
           <span class="coach-orbit orbit-ava" aria-hidden="true"><img src="assets/coaches/coach-ava.webp" alt="" width="48" height="48"></span>
-          <div class="carousel-column">
+          <div class="carousel-column" data-walkthrough="gallery">
             <div class="device">
-              <div class="screen carousel" id="heroCarousel" role="group" aria-roledescription="carousel" aria-label="Wingmate app screenshots">
-                <img width="828" height="1799" src="assets/screens/screen-ava-20261212.webp" alt="Ava suggests a playful reply about a Sunday walk and finding a coffee spot." class="active" fetchpriority="high" data-caption="Ava · Find a reply that feels like you">
+              <div class="screen carousel" id="heroCarousel" data-frames role="group" aria-roledescription="carousel" aria-label="Wingmate app screenshots">
+                <img width="828" height="1799" src="assets/screens/screen-ava-20261212.webp" alt="Ava suggests a playful reply about a Sunday walk and finding a coffee spot." data-current fetchpriority="high" data-caption="Ava · Find a reply that feels like you">
                 <img width="828" height="1799" src="assets/screens/screen-jade-20261212.webp" alt="Jade explains why a generic question falls flat and suggests asking for Olivia's go-to brunch order." aria-hidden="true" loading="lazy" data-caption="Jade · See how your message lands">
                 <img width="828" height="1799" src="assets/screens/screen-coaches-20261212.webp" alt="Marcus suggests a live music date, with Auto, Marcus, Jade, Eli and Ava in the coach picker." aria-hidden="true" loading="lazy" data-caption="Four perspectives · One conversation">
                 <img width="828" height="1799" src="assets/screens/screen-openers-20261212.webp" alt="Six saved openers with Copy buttons, including a starred used-bookstore line." aria-hidden="true" loading="lazy" data-caption="Your favorite lines · Ready when you are">
               </div>
             </div>
-            <div class="carousel-caption" id="heroCaption" aria-live="polite"><span>Ava · Find a reply that feels like you</span></div>
-            <div class="carousel-dots" id="heroDots" role="group" aria-label="Choose a screenshot"></div>
+            <div data-controls role="group" aria-label="Choose a Wingmate screen" hidden>
+            <button type="button" data-prev aria-label="Previous screen" aria-controls="heroCarousel">←</button>
+            <div data-dots id="heroDots"></div>
+            <button type="button" data-next aria-label="Next screen" aria-controls="heroCarousel">→</button>
+          </div>
+          <div role="status"></div>
+            <div class="carousel-caption" id="heroCaption" data-legend aria-live="polite">Ava · Find a reply that feels like you</div>
           </div>
         </div>
       </div>
@@ -934,22 +904,25 @@
       <div class="section-head">
         <span class="eyebrow">From unsure to ready</span>
         <h2>A fresh perspective.<br><span class="grad-text">A next move.</span></h2>
-        <p>Ava finds the reply. Jade offers another perspective. Your connection profile keeps the context. Take a look through these real app screens from an example conversation.</p>
+        <p>She asks about your perfect Sunday. Ava picks up on the pancake joke in your chat and works it into a reply. Share examples of how you text and your coach can match your style.</p>
         <ol class="moment-steps"><li>Find the words with Ava.</li><li>Get a second perspective from Jade.</li><li>Keep the details that matter.</li></ol>
       </div>
-      <figure class="analyze-player-fig">
+      <figure data-walkthrough="demo" class="analyze-player-fig">
         <div class="device">
-          <div class="analyze-player" id="analyze-player" role="img" aria-label="Ava suggests a playful coffee reply in Wingmate.">
-            <img width="828" height="1799" src="assets/screens/screen-ava-20261212.webp" alt="" class="rest" decoding="async">
-            <img width="828" height="1799" src="assets/screens/screen-jade-20261212.webp" alt="" loading="lazy" decoding="async">
-            <img width="828" height="1799" src="assets/screens/screen-memory-20261016.webp" alt="" loading="lazy" decoding="async">
+          <div class="analyze-player" id="analyze-player" data-frames role="img" aria-label="Ava suggests a playful reply about coffee.">
+            <img data-current data-caption="Ava suggests a playful reply about coffee." data-hold="5200" width="828" height="1799" src="assets/screens/screen-ava-20261212.webp" alt="" decoding="async">
+            <img data-caption="Jade explains how your opener might land." data-hold="5200" width="828" height="1799" src="assets/screens/screen-jade-20261212.webp" alt="" loading="lazy" decoding="async">
+            <img data-caption="Keep notes and coaching history together." data-hold="5200" width="828" height="1799" src="assets/screens/screen-memory-20261016.webp" alt="" loading="lazy" decoding="async">
           </div>
         </div>
-        <figcaption class="analyze-caption" id="analyze-caption">Ava · A reply you can make your own</figcaption>
-        <div class="analyze-controls" id="analyze-controls" hidden>
-          <button class="btn btn-ghost analyze-control" id="analyze-control" type="button" aria-controls="analyze-player" aria-pressed="false">Play walkthrough</button>
-        </div>
-      </figure>
+        <div data-controls role="group" aria-label="Wingmate coaching demo" hidden>
+            <button type="button" data-prev aria-label="Previous screen" aria-controls="analyze-player">←</button>
+            <button type="button" data-play aria-controls="analyze-player" id="analyze-control">Play demo</button>
+            <button type="button" data-next aria-label="Next screen" aria-controls="analyze-player">→</button>
+          </div>
+          <div role="status"></div>
+          <figcaption class="analyze-caption" id="analyze-caption"><span data-position aria-hidden="true"></span><span data-legend aria-live="polite">Ava suggests a playful reply about coffee.</span></figcaption>
+        </figure>
     </div>
   </section>
 
@@ -985,7 +958,7 @@
       <div class="section-head">
         <span class="eyebrow">What you get</span>
         <h2>Stop guessing <span class="grad-text">what to&nbsp;say.</span></h2>
-        <p>Wingmate reads your conversations, knows the app you're on, and gives you advice that fits the moment.</p>
+        <p>Your coach can draw on the messages, profile details and notes you choose to share.</p>
       </div>
       <div class="features-grid">
 
@@ -1141,12 +1114,12 @@
         <div class="step">
           <div class="num"></div>
           <h3>Share your situation</h3>
-          <p>Drop a screenshot, describe the person, or just say what's on your mind. Your coach already knows the platform and your history.</p>
+          <p>Share a screenshot or describe the moment. Add a note about the person or the app where you met.</p>
         </div>
         <div class="step">
           <div class="num"></div>
           <h3>Get coached</h3>
-          <p>Specific advice, a reply to send, and the reasoning behind it.</p>
+          <p>See why a reply fits. Wingmate filters out similar Quick Replies so you can choose between different approaches.</p>
         </div>
       </div>
     </div>
@@ -1304,127 +1277,6 @@
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
       els.forEach(function (e) { io.observe(e); });
-    })();
-  </script>
-
-  <script>
-    (function () {
-      var carousel = document.getElementById('heroCarousel');
-      var dotsWrap = document.getElementById('heroDots');
-      var caption = document.getElementById('heroCaption');
-      if (!carousel || !dotsWrap) return;
-      var slides = Array.prototype.slice.call(carousel.querySelectorAll('img'));
-      if (slides.length < 2) return;
-
-      // Manual selection keeps each real screen readable for as long as needed.
-      var dots = slides.map(function (slide, idx) {
-        var button = document.createElement('button');
-        button.type = 'button';
-        button.setAttribute('aria-label', slide.getAttribute('data-caption') || ('Screenshot ' + (idx + 1)));
-        button.setAttribute('aria-controls', 'heroCarousel');
-        button.addEventListener('click', function () { show(idx); });
-        dotsWrap.appendChild(button);
-        return button;
-      });
-      var wanted = 0;
-      function show(index) {
-        var chosen = slides[index];
-        wanted = index;
-        dots.forEach(function (dot, i) {
-          dot.classList.toggle('active', i === index);
-          dot.setAttribute('aria-pressed', String(i === index));
-        });
-        // On a slow connection, keep the current screen until the chosen one is here.
-        if (!chosen.classList.contains('active') && !(chosen.complete && chosen.naturalWidth)) {
-          chosen.addEventListener('load', function () { if (wanted === index) show(index); }, { once: true });
-          return;
-        }
-        slides.forEach(function (slide, i) {
-          slide.classList.toggle('active', i === index);
-          slide.setAttribute('aria-hidden', String(i !== index));
-        });
-        if (caption) {
-          var label = document.createElement('span');
-          label.textContent = slides[index].getAttribute('data-caption') || '';
-          caption.replaceChildren(label);
-        }
-      }
-      show(0);
-    })();
-  </script>
-
-  <script>
-    /* The finished screenshot is the default. The walkthrough starts only on
-       request and stops when hidden, offscreen, or reduced motion is enabled. */
-    (function () {
-      var player = document.getElementById('analyze-player');
-      var controls = document.getElementById('analyze-controls');
-      var button = document.getElementById('analyze-control');
-      if (!player || !controls || !button || !('IntersectionObserver' in window)) return;
-      var preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-      var frames = player.querySelectorAll('img');
-      var cap = document.getElementById('analyze-caption');
-      var steps = [
-        { hold: 6000, say: 'Ava · A playful coffee reply, ready to make your own.' },
-        { hold: 6000, say: 'Jade · A second perspective on how your opener lands.' },
-        { hold: 6000, say: 'Connections · The details and coaching history, together.' }
-      ];
-      var step = -1, timer = null, playing = false, visible = false;
-      var finishedLabel = 'Ava suggests a playful Sunday coffee reply, with Copy reply, Save and next-move options.';
-      player.setAttribute('aria-label', finishedLabel);
-      function setPlaying(active) {
-        playing = active;
-        button.setAttribute('aria-pressed', String(active));
-        button.textContent = active ? 'Pause walkthrough' : 'Play walkthrough';
-      }
-      function pause(finish) {
-        window.clearTimeout(timer);
-        timer = null;
-        setPlaying(false);
-        if (finish) {
-          step = -1;
-          player.classList.remove('playing');
-          frames.forEach(function (frame) { frame.classList.remove('on'); });
-          player.setAttribute('aria-label', finishedLabel);
-          if (cap) cap.textContent = 'Ava · A reply you can make your own';
-        }
-      }
-      function advance() {
-        if (!playing || document.hidden || !visible || preference.matches) { pause(false); return; }
-        if (step + 1 >= steps.length) { pause(true); return; }
-        var following = frames[step + 1];
-        // On a slow connection, stay on this screen until the next one is here.
-        if (!(following.complete && following.naturalWidth)) { timer = window.setTimeout(advance, 250); return; }
-        step += 1;
-        player.classList.add('playing');
-        frames.forEach(function (frame, index) { frame.classList.toggle('on', index === step); });
-        player.setAttribute('aria-label', steps[step].say);
-        if (cap) cap.textContent = steps[step].say;
-        timer = window.setTimeout(advance, steps[step].hold);
-      }
-      button.addEventListener('click', function () {
-        if (playing) { pause(false); return; }
-        if (preference.matches || document.hidden || !visible) return;
-        if (step >= steps.length - 1) step = -1;
-        setPlaying(true);
-        advance();
-      });
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          visible = entry.isIntersecting;
-          if (!visible) pause(false);
-        });
-      }, { threshold: 0.3 }).observe(player);
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) pause(false);
-      });
-      function updatePreference() {
-        controls.hidden = preference.matches;
-        if (preference.matches) pause(true);
-      }
-      if (preference.addEventListener) preference.addEventListener('change', updatePreference);
-      else preference.addListener(updatePreference);
-      updatePreference();
     })();
   </script>
 

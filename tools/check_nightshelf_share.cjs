@@ -182,7 +182,7 @@ for (const name of ['index.html', 'support.html', 'terms.html', 'privacy.html'])
     name + ' must not advertise the retired catalog counts');
   assert.doesNotMatch(page, /(?:93 classic|ninety-three|nineteen of|other seventy-four|complete text|complete selections|About this edition)/i, name + ' must not overstate catalog counts or editions');
   for (const image of page.matchAll(/nightshelf\/og-image\.png\?v=([^"\s]+)/g)) {
-    assert.equal(image[1], '20261007-redesign', name + ' must show the current generated OG card');
+    assert.equal(image[1], '20261212a-redesign', name + ' must show the current generated OG card');
   }
 }
 console.log(`PASS: ${books.length} shared books + ${selections.length} tales + ${originals.length} Originals, ${rejected.length} rejected queries, live catalog routes,46 version-qualified cards and version-qualified free/Pro landing copy`);

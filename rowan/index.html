@@ -360,7 +360,6 @@
     .theme-toggle button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
     .theme-toggle .thumb { position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--primary); box-shadow: 0 6px 16px rgba(111,91,197,0.35); z-index: 0; transition: transform .3s cubic-bezier(.34,1.06,.42,1); }
     .theme-toggle.is-dark .thumb { transform: translateX(100%); }
-    .shot-img { transition: opacity .25s ease; }
     #screens.theme-dark { background: #191327 !important; }
     #screens.theme-dark .section-eyebrow { color: #A78BFA; }
     #screens.theme-dark h2 { color: #F4EFFC; }
@@ -373,7 +372,7 @@
     #screens.theme-dark .theme-toggle button { color: #B4A8C8; }
     #screens.theme-dark .theme-toggle button[aria-pressed="true"] { color: #fff; }
     #screens.theme-dark .theme-toggle .thumb { background: #7A63D6; box-shadow: 0 6px 16px rgba(0,0,0,0.45); }
-    @media (prefers-reduced-motion: reduce) { .theme-toggle .thumb, #screens, .shot-img { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .theme-toggle .thumb, #screens { transition: none; } }
 
     /* ===== SPOTLIGHT ===== */
     .spotlight-grid { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 52px; align-items: center; }
@@ -594,19 +593,49 @@
     .screen-label { margin-top: 18px; font-size: .87rem; }
     .screen-label strong { font-family: ui-serif, Georgia, serif; font-size: 1.2rem; font-weight: 600; color: var(--fg); margin-bottom: 5px; }
     .screen-zoom { display: block; padding: 0; width: 100%; border: 0; background: transparent; cursor: zoom-in; border-radius: 22px; }
-    .screen-zoom:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: 7px; }
+    .screen-zoom:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: -4px; }
     [hidden] { display: none !important; }
     .theme-toggle { margin-bottom: 36px; }
     #screens.theme-dark .screens-help { color: #c6b7d5; }
     #screens.theme-dark .screen-frame { outline-color: #68527b; }
-    .gallery-viewer { margin: auto; padding: 18px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); width: min(490px, calc(100vw - 24px)); border: 1px solid #c9b9d5; border-radius: 24px; background: #fbf4ef; color: var(--fg); box-shadow: 0 30px 100px #19132770; overflow: auto; }
+    .gallery-viewer {
+      margin: auto; padding: 0 14px 14px; width: min(490px, calc(100vw - 24px));
+      max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px);
+      border: 1px solid #c9b9d5; border-radius: 24px; background: #fbf4ef;
+      color: var(--fg); box-shadow: 0 30px 100px #19132770; overflow: auto;
+      overscroll-behavior: contain; container: viewer / inline-size;
+    }
     .gallery-viewer::backdrop { background: #251c35cc; backdrop-filter: blur(5px); }
-    .viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 12px; }
-    .viewer-bar h2 { font-size: 1.4rem; font-weight: 500; }
-    .viewer-close { font: inherit; color: var(--primary-dark); border: 1px solid var(--border-strong); background: #fff; min-width: 72px; min-height: 44px; border-radius: 999px; cursor: pointer; }
-    .viewer-close:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: 2px; }
-    .gallery-viewer img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 160px); margin: auto; border-radius: 16px; }
-    .gallery-viewer figcaption { font-size: .78rem; color: var(--muted-fg); text-align: center; margin-top: 10px; }
+    .viewer-bar {
+      position: sticky; top: 0; z-index: 1; display: flex; align-items: center;
+      gap: 7px; padding: 12px 0; background: #fbf4ef;
+    }
+    .viewer-info { display: flex; flex-direction: column; justify-content: center; flex: 1; min-width: 0; line-height: 1.25; }
+    .viewer-info h2 { font-size: 1.2rem; font-weight: 600; line-height: 1.2; text-wrap: wrap; overflow-wrap: anywhere; }
+    .viewer-position { color: var(--muted-fg); font-size: .8rem; font-variant-numeric: tabular-nums; }
+    .viewer-bar button {
+      display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+      color: var(--primary-dark); background: #fff; border: 1px solid var(--border-strong);
+      border-radius: 50%; cursor: pointer;
+    }
+    .viewer-bar svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .viewer-bar .viewer-close { background: var(--card-soft); margin-left: 5px; }
+    .viewer-bar button:hover { color: #fff; background: var(--primary-dark); }
+    .viewer-bar button:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: 2px; }
+    .viewer-image, .screen-zoom, .screens-grid .screen-frame { position: relative; }
+    .outgoing { position: absolute; inset: 0; pointer-events: none; }
+    .viewer-image { touch-action: pan-y pinch-zoom; }
+    .viewer-image img { display: block; width: auto; height: auto; max-width: 100%; max-height: max(660px, calc(100dvh - 160px)); margin: auto; border-radius: 16px; }
+    .gallery-viewer figcaption, .viewer-notice { font-size: .8rem; color: var(--muted-fg); text-align: center; margin-top: 10px; }
+    .viewer-notice:empty { display: none; }
+    .viewer-notice:not(:empty) { position: sticky; bottom: 0; padding: 6px; background: #fbf4ef; }
+    @container viewer (max-width: 21rem) { .viewer-info h2 { font-size: 1rem; } }
+    @container viewer (max-width: 18rem) { .viewer-info { min-height: 3.4rem; } }
+    @container viewer (max-width: 14rem) {
+      .viewer-info { min-height: 2.9rem; }
+      .viewer-info h2 { font-size: .78rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .outgoing { display: none !important; } }
     .cta-strip { background: url('art/dawn-garden.svg?v=20261030a') center 65% / cover no-repeat, #eee4f2; padding: 88px 24px; }
     @media (min-width: 360px) and (max-width: 440px) { .cta-strip { background-position: 0 65%; } }
     .cta-strip h2 { max-width: 660px; margin: 0 auto 18px; font-weight: 500; line-height: 1.2; text-wrap: balance; }
@@ -676,9 +705,11 @@
     @media (prefers-reduced-motion: reduce) { .hero-phone:hover { transform: rotate(5deg); } }
     /* Phones and short windows: the picture fills the viewer and scrolls; the top bar stays in reach. */
     @media (max-width: 600px), (max-height: 520px) {
-      .gallery-viewer { padding: 0 14px 14px; overscroll-behavior: contain; }
-      .viewer-bar { position: sticky; top: 0; z-index: 1; margin: 0; padding: 14px 0 12px; background: #fbf4ef; }
-      .gallery-viewer img { width: min(100%, 360px); max-height: none; }
+      .viewer-image img { max-width: min(100%, 360px); }
+    }
+    @media (max-height: 420px) {
+      .viewer-info { min-height: 0; }
+      .viewer-bar { padding-block: 7px; }
     }
 
     /* Switch to the menu when larger type leaves too little room for the links. */
@@ -907,7 +938,7 @@
         <div>
           <div class="section-eyebrow">How it works</div>
           <h2><span class="sentence">You talk.</span> <span class="sentence">Rowan keeps <em>the record.</em></span></h2>
-          <p class="lede">No forms to fill in. Rowan turns what you say into an entry you can look back on and bring to your next appointment.</p>
+          <p class="lede">Rowan uses AI to turn your own words into a symptom log. You can look back at each entry or add it to your visit brief.</p>
           
           <ol class="how-steps" role="list">
             <li>
@@ -920,7 +951,7 @@
             </li>
             <li>
               <h3>Walk into your appointment prepared</h3>
-              <p>Before a visit, Rowan pulls your last thirty days into one brief for your doctor.</p>
+              <p>Rowan builds a brief on your phone from the past thirty days of entries, your medications and the questions you choose.</p>
             </li>
           </ol>
         </div>
@@ -1015,7 +1046,7 @@
         </button>
       </div>
 
-      <p class="screens-help">Example screens with sample data.</p>
+      <p class="screens-help" role="status">Example screens with sample data.</p>
       <div class="screens-grid" tabindex="0" role="region" aria-label="Rowan app screenshots, scroll horizontally on small screens">
         <div class="screen-card">
           <div class="screen-frame"><img class="shot-img" data-allow-duplicate="true" src="shots/home.webp?v=20261212b" data-light="shots/home.webp?v=20261212b" data-dark="shots/home-dark.webp?v=20261212b" alt="Rowan's Today screen — a morning greeting, a How are you feeling today? check-in, today's record with one entry, the next appointment, and the Meds today heading" width="780" height="1688" loading="lazy"></div>
@@ -1060,7 +1091,7 @@
           <ul class="spotlight-points" role="list">
             <li><strong>Your symptom summary.</strong> How often each symptom came up and how rough it was, counted from your own entries.</li>
             <li><strong>Your medication list.</strong> Exactly as you entered it, with your own notes.</li>
-            <li><strong>Questions to ask.</strong> Phrased so they're easy to say out loud.</li>
+            <li><strong>Questions to ask.</strong> Tap “Discuss with Rowan” to review a draft. Edit it before sending, or keep it on your phone.</li>
             <li><strong>Yours to share.</strong> Export it, or just hold up your phone.</li>
           </ul>
         </div>
@@ -1245,77 +1276,211 @@
     <div class="copyright">© 2026 <a href="https://hypersage.ai/" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">HyperSage AI Labs LLC</a>. Rowan — your story, kept straight.</div>
   </footer>
 
-  <script>
-    (function () {
-      var section = document.getElementById('screens');
-      if (!section) return;
-      var toggle = section.querySelector('.theme-toggle');
-      var imgs = section.querySelectorAll('.shot-img');
-      if (!toggle) return;
-      toggle.hidden = false;
-      function setTheme(mode) {
-        var dark = mode === 'dark';
-        section.classList.toggle('theme-dark', dark);
-        toggle.classList.toggle('is-dark', dark);
-        toggle.querySelectorAll('button').forEach(function (b) {
-          b.setAttribute('aria-pressed', b.getAttribute('data-theme') === mode ? 'true' : 'false');
-        });
-        imgs.forEach(function (img) {
-          var next = img.getAttribute(dark ? 'data-dark' : 'data-light');
-          if (next && img.getAttribute('src') !== next) img.setAttribute('src', next);
-        });
-      }
-      toggle.addEventListener('click', function (e) {
-        var btn = e.target.closest('button');
-        if (btn) setTheme(btn.getAttribute('data-theme'));
-      });
-    })();
-  </script>
-
   <dialog class="gallery-viewer" aria-labelledby="viewer-title">
-    <div class="viewer-bar"><h2 id="viewer-title">Inside Rowan</h2><button class="viewer-close" type="button" autofocus>Close <span aria-hidden="true">×</span></button></div>
-    <figure><figcaption>Example screen with sample data</figcaption></figure>
+    <div class="viewer-bar">
+      <div class="viewer-info" aria-live="polite" aria-atomic="true">
+        <h2 id="viewer-title">Inside Rowan</h2>
+        <span class="viewer-position"></span>
+      </div>
+      <button type="button" class="viewer-prev" aria-label="Previous screenshot">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="viewer-next" aria-label="Next screenshot">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <button type="button" class="viewer-close" aria-label="Close" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg>
+      </button>
+    </div>
+    <figure>
+      <div class="viewer-image"></div>
+      <figcaption>Example screen with sample data</figcaption>
+    </figure>
+    <p class="viewer-notice" role="status"></p>
   </dialog>
   <script>
     (function () {
+      var section = document.getElementById('screens');
+      var toggle = section.querySelector('.theme-toggle');
+      var help = section.querySelector('.screens-help');
+      var cards = Array.from(section.querySelectorAll('.screen-card'));
+      var motion = matchMedia('(prefers-reduced-motion: reduce)');
+      // A gallery action supersedes any in-flight theme or screenshot request.
+      var request = 0, delay;
+      var hint = help.textContent;
+
+      function loadShot(src, original) {
+        return new Promise(function (resolve, reject) {
+          var image = new Image(+original.getAttribute('width'), +original.getAttribute('height'));
+          image.alt = original.alt;
+          var timeout = setTimeout(reject, 12000);
+          function failed() { clearTimeout(timeout); reject(); }
+          function ready() { clearTimeout(timeout); resolve(image); }
+          image.onerror = failed;
+          image.onload = function () {
+            if (image.decode) image.decode().then(ready, failed);
+            else ready();
+          };
+          image.src = src;
+        });
+      }
+
+      // Only the outgoing image fades. A fully decoded image always sits beneath it.
+      function replaceShot(frame, next) {
+        var old = frame.querySelector('img');
+        frame.replaceChildren(next);
+        if (!old || !old.naturalWidth || motion.matches || document.hidden || !old.animate) return;
+        old.className = 'outgoing';
+        old.setAttribute('aria-hidden', 'true');
+        frame.appendChild(old);
+        var fade = old.animate([{opacity: 1}, {opacity: 0}], {duration: 210, easing: 'ease-in-out', fill: 'both'});
+        function finish() { old.remove(); }
+        fade.finished.then(finish, finish);
+      }
+
+      function resetLoading() {
+        request++;
+        clearTimeout(delay);
+        toggle.removeAttribute('aria-busy');
+        if (help.textContent !== hint) help.textContent = hint;
+      }
+      async function setTheme(mode) {
+        resetLoading();
+        var ticket = request;
+        var dark = mode === 'dark';
+        if (section.classList.contains('theme-dark') === dark) return;
+        toggle.setAttribute('aria-busy', 'true');
+        delay = setTimeout(function () { help.textContent = 'Loading ' + mode + ' screens…'; }, 300);
+        try {
+          var images = await Promise.all(cards.map(function (card) {
+            var img = card.querySelector('.shot-img');
+            return loadShot(img.dataset[mode], img);
+          }));
+        } catch (error) {
+          if (ticket !== request) return;
+          resetLoading();
+          help.textContent = 'Couldn’t load the ' + mode + ' screens. Please try again.';
+          return;
+        }
+        if (ticket !== request) return;
+        images.forEach(function (image, i) {
+          var img = cards[i].querySelector('.shot-img');
+          image.className = 'shot-img';
+          image.dataset.light = img.dataset.light;
+          image.dataset.dark = img.dataset.dark;
+          replaceShot(img.parentNode, image);
+        });
+        section.classList.toggle('theme-dark', dark);
+        toggle.classList.toggle('is-dark', dark);
+        toggle.querySelectorAll('button').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.dataset.theme === mode));
+        });
+        resetLoading();
+      }
+      toggle.hidden = false;
+      toggle.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (btn) setTheme(btn.dataset.theme);
+      });
+
       var viewer = document.querySelector('.gallery-viewer');
       if (!viewer || typeof viewer.showModal !== 'function') return;
+      var frame = viewer.querySelector('.viewer-image');
+      var close = viewer.querySelector('.viewer-close');
+      var position = viewer.querySelector('.viewer-position');
+      var notice = viewer.querySelector('.viewer-notice');
+      var requested = 0, current = 0, swipe;
       var lastTrigger, savedOverflow, tapped = false;
       // iPhone Safari rings whatever a script focuses. After a tap that ring is left out; after a key press it stays.
       function focusOn(element) { if (tapped && element.matches(':focus-visible')) element.blur(); element.focus({ preventScroll: true, focusVisible: !tapped }); }
-      viewer.addEventListener('keydown', function () { tapped = false; });
-      var enlarged = document.createElement('img');
-      enlarged.width = 780; enlarged.height = 1688; enlarged.alt = '';
-      viewer.querySelector('figure').prepend(enlarged);
-      document.querySelector('.screens-help').textContent += ' Tap any screen to take a closer look.';
-      document.querySelectorAll('.screen-card').forEach(function (card) {
+
+      async function display(index) {
+        var target = (index + cards.length) % cards.length;
+        var card = cards[target];
+        var image = card.querySelector('.shot-img');
+        var ticket = ++request;
+        requested = target;
+        clearTimeout(delay);
+        var status = viewer.open ? notice : help;
+        notice.textContent = '';
+        delay = setTimeout(function () { status.textContent = 'Loading screenshot…'; }, 300);
+        try {
+          var loaded = await loadShot(image.src, image);
+        } catch (error) {
+          if (ticket !== request) return;
+          clearTimeout(delay);
+          requested = current;
+          status.textContent = 'Couldn’t load that screen. Please try again.';
+          return;
+        }
+        if (ticket !== request) return;
+        clearTimeout(delay);
+        status.textContent = viewer.open ? '' : hint;
+        current = target;
+        document.getElementById('viewer-title').textContent = card.querySelector('.screen-label strong').textContent;
+        position.textContent = (current + 1) + ' of ' + cards.length;
+        replaceShot(frame, loaded);
+        if (!viewer.open) {
+          savedOverflow = document.body.style.overflow;
+          document.body.style.overflow = 'hidden';
+          viewer.showModal();
+          focusOn(close);
+        }
+        viewer.scrollTop = 0;
+      }
+
+      hint += ' Select a screen to enlarge it.';
+      help.textContent = hint;
+      cards.forEach(function (card, i) {
         var img = card.querySelector('.shot-img');
         var title = card.querySelector('.screen-label strong').textContent;
         var button = document.createElement('button');
         button.className = 'screen-zoom'; button.type = 'button';
         button.setAttribute('aria-label', 'Enlarge ' + title + ' screenshot');
+        button.setAttribute('aria-haspopup', 'dialog');
         img.parentNode.insertBefore(button, img); button.appendChild(img);
         button.addEventListener('click', function (event) {
+          resetLoading();
           lastTrigger = button;
-          viewer.querySelector('img').src = img.src;
-          viewer.querySelector('img').alt = img.alt;
-          document.getElementById('viewer-title').textContent = title;
-          savedOverflow = document.body.style.overflow;
-          document.body.style.overflow = 'hidden';
-          viewer.showModal();
-          viewer.scrollTop = 0;
-          tapped = event.detail > 0; focusOn(viewer.querySelector('.viewer-close'));
+          tapped = event.detail > 0;
+          display(i);
         });
       });
-      viewer.querySelector('button').addEventListener('click', function () { viewer.close(); });
+      viewer.querySelector('.viewer-prev').addEventListener('click', function () { display(requested - 1); });
+      viewer.querySelector('.viewer-next').addEventListener('click', function () { display(requested + 1); });
+      viewer.addEventListener('keydown', function (e) {
+        tapped = false;
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        display(requested + (e.key === 'ArrowRight' ? 1 : -1));
+      });
+      frame.addEventListener('touchstart', function (e) {
+        swipe = e.touches.length === 1 ? e.touches[0] : null;
+      }, {passive: true});
+      frame.addEventListener('touchcancel', function () { swipe = null; });
+      frame.addEventListener('touchend', function (e) {
+        if (!swipe) return;
+        var dx = e.changedTouches[0].clientX - swipe.clientX;
+        var dy = e.changedTouches[0].clientY - swipe.clientY;
+        swipe = null;
+        if (Math.abs(dx) > Math.max(44, 1.5 * Math.abs(dy))) display(requested + (dx < 0 ? 1 : -1));
+      }, {passive: true});
+      close.addEventListener('click', function () { viewer.close(); });
       viewer.addEventListener('click', function (e) { if (e.target === viewer) {
         var rect = viewer.getBoundingClientRect();
         if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) viewer.close();
       } });
       viewer.addEventListener('close', function () {
+        swipe = null;
+        request++;
+        clearTimeout(delay);
+        frame.replaceChildren();
         document.body.style.overflow = savedOverflow || '';
         if (lastTrigger) focusOn(lastTrigger);
       });
+    })();
+    (function () {
       var menu = document.querySelector('.mobile-menu');
       menu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { menu.open = false; }); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });

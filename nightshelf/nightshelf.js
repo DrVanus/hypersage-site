@@ -153,40 +153,129 @@ update();
  const dialog = document.querySelector('.screen-dialog');
  if (!dialog || typeof dialog.showModal !== 'function') return;
  const links = [...document.querySelectorAll('.screen-open')];
- const picture = dialog.querySelector('img');
+ const pane = dialog.querySelector('.screen-dialog-image');
  const title = dialog.querySelector('#screen-dialog-title');
  const count = dialog.querySelector('.screen-dialog-count');
- let current = 0, opener = null, tapped = false;
+ const status = dialog.querySelector('.screen-dialog-status');
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+ let requested = 0, version = 0, opener = null, tapped = false;
+ let picture = null, leaving = null, swipe = null;
  // iPhone Safari rings whatever a script focuses. After a tap that ring is left out; after a key press it stays.
  const focusOn = element => {if(tapped&&element.matches(':focus-visible'))element.blur();element.focus({preventScroll:true,focusVisible:!tapped});};
- function show(index) {
-  current = (index + links.length) % links.length;
-  const link = links[current], source = link.querySelector('img');
-  picture.src = link.href; picture.alt = source.alt;
-  title.textContent = link.closest('figure').querySelector('h3').textContent;
-  count.textContent = (current + 1) + ' / ' + links.length;
-  picture.parentNode.scrollTop = 0;
+ const settle = () => { leaving?.remove(); leaving = null; };
+ reduce.addEventListener?.('change', () => { if (reduce.matches) settle(); });
+
+ async function load(src, source) {
+  const image = new Image(840, 1825);
+  image.alt = source.alt;
+  image.src = src;
+  let timer;
+  try {
+   const timeout = new Promise((_,reject) => { timer = setTimeout(reject, 8000); });
+   await Promise.race([image.decode(), timeout]);
+   return image;
+  } finally { clearTimeout(timer); }
  }
- links.forEach((link,index) => link.addEventListener('click',event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault(); opener=link;show(index);dialog.showModal();picture.parentNode.scrollTop=0;
-  tapped=event.detail>0;focusOn(dialog.querySelector('.screen-dialog-close'));
-  document.body.classList.add('screenshot-open');
- }));
+ async function show(index) {
+  requested = (index + links.length) % links.length;
+  const ticket = ++version;
+  const link = links[requested], source = link.querySelector('img');
+  const first = !picture;
+  status.textContent = first ? 'Opening screenshot…' : '';
+  pane.setAttribute('aria-busy', 'true');
+  // Open on the gallery’s cached WebP while the larger file arrives.
+  // On later turns, keep the previous page in place until the next can paint.
+  let preview;
+  if (first && source.complete && source.naturalWidth && source.currentSrc !== link.href) {
+   preview = load(source.currentSrc, source).catch(() => null);
+   preview.then(image => {
+    if (!image || picture || ticket !== version || !dialog.open) return;
+    status.textContent = '';
+    picture = image;
+    pane.prepend(image);
+   });
+  }
+  let next;
+  try {
+   next = await load(link.href, source);
+  } catch {
+   if (ticket !== version || !dialog.open) return;
+   if (source.currentSrc && source.currentSrc !== link.href) {
+    next = await (preview || load(source.currentSrc, source).catch(() => null));
+   }
+  }
+  if (ticket !== version || !dialog.open) return;
+  pane.removeAttribute('aria-busy');
+  if (!next) {
+   status.textContent = 'This screenshot couldn’t load. Try another one.';
+   return;
+  }
+  status.textContent = '';
+  settle();
+  const previous = picture;
+  picture = next;
+  pane.prepend(next);
+  if (!first) pane.scrollTop = 0;
+  title.textContent = link.closest('figure').querySelector('h3').textContent;
+  count.textContent = (requested + 1) + ' / ' + links.length;
+  if (!previous || previous === next) return;
+  if (first || reduce.matches || !previous.animate || previous.src === next.src) { previous.remove(); return; }
+  leaving = previous;
+  previous.setAttribute('aria-hidden','true');
+  const fade = previous.animate([{opacity:1},{opacity:0}], {duration:210,easing:'ease-in-out',fill:'both'});
+  fade.onfinish = fade.oncancel = () => { if (leaving === previous) settle(); };
+ }
+ links.forEach((link,index) => {
+  link.setAttribute('aria-haspopup','dialog');
+  link.addEventListener('click',event => {
+   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+   event.preventDefault();
+   opener = link;
+   title.textContent = link.closest('figure').querySelector('h3').textContent;
+   dialog.showModal();
+   pane.scrollTop = 0;
+   show(index);
+   tapped=event.detail>0;focusOn(dialog.querySelector('.screen-dialog-close'));
+   document.body.classList.add('screenshot-open');
+  });
+ });
  dialog.querySelector('.screen-dialog-close').addEventListener('click',()=>dialog.close());
- dialog.querySelector('.screen-dialog-prev').addEventListener('click',()=>show(current-1));
- dialog.querySelector('.screen-dialog-next').addEventListener('click',()=>show(current+1));
+ dialog.querySelector('.screen-dialog-prev').addEventListener('click',()=>show(requested-1));
+ dialog.querySelector('.screen-dialog-next').addEventListener('click',()=>show(requested+1));
  dialog.addEventListener('keydown',event=>{
   tapped=false;
-  if(event.key==='ArrowRight'){event.preventDefault();show(current+1);}
-  if(event.key==='ArrowLeft'){event.preventDefault();show(current-1);}
+  if(event.metaKey || event.ctrlKey || event.altKey) return;
+  if(event.key==='ArrowRight'){event.preventDefault();show(requested+1);}
+  if(event.key==='ArrowLeft'){event.preventDefault();show(requested-1);}
+ });
+ // Native vertical panning and pinch zoom cancel the pointer stream.
+ pane.addEventListener('pointerdown',event=>{
+  swipe = event.pointerType==='touch' && event.isPrimary ? event : null;
+ });
+ pane.addEventListener('pointercancel',()=>{swipe=null;});
+ pane.addEventListener('pointerup',event=>{
+  const start = swipe;
+  swipe = null;
+  if (!start || event.pointerId !== start.pointerId) return;
+  const dx = event.clientX - start.clientX, dy = event.clientY - start.clientY;
+  if (Math.abs(dx) >= 48 && Math.abs(dx) > 2*Math.abs(dy)) show(requested + (dx < 0 ? 1 : -1));
  });
  dialog.addEventListener('click',event=>{
   if(event.target!==dialog)return;
   const r=dialog.getBoundingClientRect();
   if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
  });
- dialog.addEventListener('close',()=>{document.body.classList.remove('screenshot-open');if(opener)focusOn(opener);});
+ dialog.addEventListener('close',()=>{
+  if (dialog.open) return;
+  version++;
+  settle();
+  swipe = picture = null;
+  pane.replaceChildren();
+  pane.removeAttribute('aria-busy');
+  status.textContent = count.textContent = '';
+  document.body.classList.remove('screenshot-open');
+  if (opener) focusOn(opener);
+ });
  const menu=document.querySelector('.mobile-nav');
  menu?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.open=false;}));
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.open){menu.open=false;menu.querySelector('summary').focus();}});

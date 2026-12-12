@@ -215,7 +215,7 @@ section{padding:3.1rem 0}
 .badges li{font-size:.78rem;color:var(--dim);border:1px solid var(--border);
   border-radius:var(--r-pill);padding:.32rem .75rem;background:var(--surface)}
 
-.lit{margin:0}
+.lit{margin:0;container:portrait / inline-size}
 .lit-frame{position:relative;border-radius:var(--r-l);overflow:hidden;
   aspect-ratio:1;box-shadow:var(--shadow-lift);background:var(--surface2)}
 
@@ -223,8 +223,13 @@ section{padding:3.1rem 0}
    first one carries `.on` from the builder, so a reader with no JS gets exactly
    the page that shipped before — one face, fully composed — and hero.js only
    ever adds the rotation on top. */
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 900ms ease}
-.slide.on{opacity:1}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none}
+.slide.on{opacity:1;z-index:1;pointer-events:auto}
+.slide:not(.on) :is(.quote,.room-chip){visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .slide.on :is(.quote,.room-chip){animation:portrait-text .25s ease-out}
+  @keyframes portrait-text{from{opacity:0;transform:translateY(3px)}}
+}
 .slide>img{width:100%;height:100%;object-fit:cover;display:block}
 /* The scrim moved off .lit-frame and onto the slide. On the frame it painted
    ABOVE the absolutely-positioned slides — including the caption inside them —
@@ -247,6 +252,18 @@ section{padding:3.1rem 0}
   background:rgba(23,15,12,.74);color:#F7EBE3;
   border:1px solid rgba(247,235,227,.28);padding:.28rem .6rem;
   border-radius:var(--r-pill);backdrop-filter:blur(6px)}
+
+/* When a long quote would cover the portrait or clip, give it its own
+   space. All ten slides share a grid cell so the frame stays still. */
+@container portrait (max-width:16.5rem){
+  .lit-frame{display:grid;aspect-ratio:auto;background:#211712}
+  .slide{position:relative;grid-area:1/1;min-width:0;background:#211712}
+  .slide>img{height:auto;aspect-ratio:1}
+  .slide::after{display:none}
+  .quote{position:static;padding:.85rem 1rem 1rem}
+  .room-chip{top:12px;right:12px}
+  .lit-pause{left:12px;top:12px}
+}
 
 /* WCAG 2.2.2 — anything that moves by itself for more than five seconds needs
    a stop. Hidden in the markup and unhidden by hero.js, so it never appears as
