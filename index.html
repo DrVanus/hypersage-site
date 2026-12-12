@@ -17,7 +17,7 @@
   <meta property="og:description" content="Apps that help with cooking, conversations, notes, health records and bedtime stories, plus original games, from an independent studio.">
   <meta property="og:url" content="https://hypersage.ai/">
   <meta property="og:site_name" content="HyperSage AI Labs">
-  <meta property="og:image" content="https://hypersage.ai/og-image.png?v=20261212a">
+  <meta property="og:image" content="https://hypersage.ai/og-image.png?v=20261212b">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="HyperSage AI Labs — Independent App &amp; Game Studio">
   <meta name="twitter:description" content="Apps that help with cooking, conversations, notes, health records and bedtime stories, plus original games, from an independent studio.">
-  <meta name="twitter:image" content="https://hypersage.ai/og-image.png?v=20261212a">
+  <meta name="twitter:image" content="https://hypersage.ai/og-image.png?v=20261212b">
   <meta name="twitter:image:alt" content="HyperSage AI Labs — an independent product studio">
 
   <link rel="icon" type="image/png" href="favicon.png">
@@ -42,7 +42,7 @@
         "legalName": "HyperSage AI Labs LLC",
         "url": "https://hypersage.ai/",
         "logo": "https://hypersage.ai/apple-touch-icon.png",
-        "image": "https://hypersage.ai/og-image.png?v=20261212a",
+        "image": "https://hypersage.ai/og-image.png?v=20261212b",
         "description": "An independent studio making apps and original games.",
         "email": "support@hypersage.ai",
         "address": { "@type": "PostalAddress", "addressRegion": "DE", "addressCountry": "US" }
@@ -224,7 +224,10 @@
       .mobile-menu { display: block; }
     }
 
-    @container site-nav (max-width: 40rem) {
+    @container site-nav (max-width: 54rem) {
+      nav .links { gap: 16px; }
+    }
+    @container site-nav (max-width: 50rem) {
       nav .links { display: none; }
       .mobile-menu { display: block; }
     }
@@ -254,7 +257,7 @@
     .hero .lede { font-size: clamp(1.05rem, 2.2vw, 1.28rem); color: var(--muted); max-width: 660px; margin-bottom: 34px; }
     .hero .lede strong { color: var(--fg); font-weight: 600; }
     .hero-cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    /* A direct route into the interactive AI walkthrough. */
+    /* A direct route into the cast and listening room. */
     .hero-try {
       display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
       color: var(--muted); font-weight: 500; font-size: 0.94rem; transition: color .2s;
@@ -1050,8 +1053,6 @@
     /* Shared, readable app journeys; one timer owns the whole composition. */
     .showcase-select { min-width: 0; max-width: 140px; width: 140px; min-height: 44px; height: 44px; padding: 0 8px; border: 0; border-radius: 6px; color: var(--fg); background: #101625; font: 500 .8rem/1.3 'Inter',sans-serif; cursor: pointer; }
     .showcase-select:focus-visible { outline: 2px solid var(--brand-a); outline-offset: 1px; }
-    .showcase-summary { text-align: center; min-height: 68px; margin: 0 0 8px; }
-    .showcase-tagline { font-size: .85rem; line-height: 1.5; margin: 0; color: var(--muted); text-wrap: balance; }
     .showcase-explore { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; font-size: .85rem; color: var(--fg); }
     .showcase-explore:hover { color: var(--brand-a); }
     .showcase-explore:focus-visible { outline: 2px solid var(--brand-a); outline-offset: 3px; }
@@ -1062,7 +1063,6 @@
     @media (max-width: 760px) {
       .showcase-stage { height: auto; aspect-ratio: .94; }
       .journey .phone-name { display: inline-block; max-width: 76%; vertical-align: top; }
-      .showcase-summary { min-height: 68px; margin-bottom: 4px; }
       .showcase-tagline { font-size: .8rem; }
       .showcase-select { width: 126px; }
       .showcase-note { font-size: .68rem; }
@@ -1079,7 +1079,7 @@
       display: grid;
       grid-template-columns: repeat(100, minmax(0, 1fr));
       height: auto;
-      min-height: 550px;
+      min-height: 0;
       aspect-ratio: auto;
       padding-bottom: 3%;
     }
@@ -1110,7 +1110,7 @@
     .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-glass { padding: 20px 4px 4px; border-radius: 13px; }
     .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-glass::before { content: ''; position: absolute; top: 7px; left: 10px; width: 6px; height: 6px; border-radius: 50%; background: #A1B7CE70; box-shadow: 10px 0 #A1B7CE4D, 20px 0 #A1B7CE4D; }
     .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-screen { border-radius: 4px 4px 9px 9px; }
-    .journey .showcase-stage[data-layout="duo"] .phone-caption small { display: block; }
+    .journey .showcase-stage[data-layout="duo"] .showcase-phone:not(.phone-left) .phone-caption small { display: block; }
     .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-caption { padding-right: 22%; }
     .journey .phone-name { max-width: 100%; overflow-wrap: anywhere; }
     .showcase-explore { flex-wrap: wrap; justify-content: center; max-width: 100%; }
@@ -1150,7 +1150,6 @@
     @media (max-width: 400px) {
       .showcase-controls { gap: 0; padding: 4px; }
       .showcase-select { width: 10.4em; }
-      .showcase-summary { min-height: 84px; }
       .journey .showcase-stage[data-layout="duo"] .phone-featured { margin-top: 18px; }
       .journey .showcase-stage[data-layout="duo"] .phone-right { margin-top: 44px; }
     }
@@ -1214,8 +1213,160 @@
       .product li::before { background: CanvasText; }
       #products .filter-chip[aria-pressed="true"] { background: Highlight; color: HighlightText; }
     }
+    /* The portrait and its caption share the empty space below the introduction.
+       On narrow screens this becomes the heading immediately above the phones. */
+    .hero-copy { container: introduction / inline-size; min-width: 0; }
+    .showcase-summary {
+      --tint: #efca89;
+      --diameter: 116px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      text-align: left;
+      margin: 42px 0 0;
+      min-height: max(132px, 8.5rem);
+      position: relative;
+      isolation: isolate;
+      max-width: 542px;
+      padding-inline-end: 18px;
+    }
+    .showcase-summary:has(.spotlight-portrait:not([hidden]))::before {
+      content: ""; position: absolute; inset: 3px 0; z-index: -1;
+      border-radius: 80px 24px 24px 80px;
+      background: linear-gradient(92deg, transparent 6%, color-mix(in srgb, var(--tint) 7%, #0b101de8) 42%, color-mix(in srgb, var(--tint) 3%, #0b101d80));
+      mask: linear-gradient(to right, transparent, #000 22%);
+      border: 1px solid color-mix(in srgb, var(--tint) 18%, transparent);
+    }
+    .showcase-summary [hidden] { display: none; }
+    .spotlight-portrait {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: var(--diameter);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      position: relative;
+      margin-left: 6px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--tint) 27%, #111626), #101320);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--tint) 35%, transparent), 0 0 58px color-mix(in srgb, var(--tint) 16%, transparent);
+    }
+    .spotlight-portrait::before, .spotlight-portrait::after {
+      content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+    }
+    .spotlight-portrait::before {
+      inset: -6px; border: 1px solid color-mix(in srgb, var(--tint) 35%, transparent);
+      border-bottom-color: transparent; border-left-color: transparent; transform: rotate(-18deg);
+    }
+    .spotlight-portrait::after {
+      right: 1%; top: 18%; width: 5px; height: 5px; background: var(--tint); box-shadow: 0 0 10px var(--tint);
+    }
+    .spotlight-portrait img { width: 100%; height: 100%; position: absolute; object-fit: contain; border-radius: 50%; }
+    .spotlight-portrait[data-cutout] img {
+      width: 109%; max-width: none; height: 109%; bottom: -1%; border-radius: 0;
+      filter: drop-shadow(0 6px 8px #0004);
+    }
+    .spotlight-copy {
+      flex: 1; min-width: 0; display: flex; flex-direction: column;
+      justify-content: end; align-items: start; min-height: calc(3.6rem + 44px);
+    }
+    .spotlight-title { display: flex; gap: 3px 12px; align-items: baseline; flex-wrap: wrap; line-height: 1.3; }
+    .spotlight-name { font-size: 1.5rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; }
+    .spotlight-role { color: var(--tint); font-size: .83rem; font-weight: 500; }
+    .showcase-tagline { font-size: .85rem; color: var(--muted); line-height: 1.5; margin: 6px 0 0; text-wrap: pretty; }
+    .showcase-explore { justify-content: start; font-weight: 550; }
+    .spotlight-title[hidden] + .showcase-tagline { font-size: 1.12rem; font-weight: 550; color: var(--fg); }
+    .spotlight-title[hidden] ~ .showcase-explore { color: var(--brand-a); }
+    .spotlight-sample {
+      flex: none; width: 48px; height: 48px; border: 1px solid color-mix(in srgb, var(--tint) 54%, transparent);
+      border-radius: 50%; background: color-mix(in srgb, var(--tint) 12%, #0e1421);
+      color: var(--tint); cursor: pointer; display: grid; place-items: center; touch-action: manipulation;
+    }
+    .spotlight-sample svg { width: 21px; height: 21px; fill: currentColor; }
+    @container introduction (min-width: 20rem) {
+      .spotlight-sample {
+        display: flex; justify-content: center; align-items: center; gap: 6px;
+        width: 88px; height: 44px; border-radius: 30px; padding: 0;
+      }
+      .spotlight-sample::after {
+        content: ""; display: block; width: 36px; height: 24px; background: currentColor;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M2 10v4M6 7v10M10 3v18M14 9v6M18 6v12M22 2v20M26 6v12M30 8v8M34 10v4' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+      }
+    }
+    .spotlight-sample[data-state="playing"], .spotlight-sample:hover { background: var(--tint); color: #10141d; }
+    .spotlight-sample:focus-visible { outline: 3px solid var(--brand-a); outline-offset: 4px; }
+    .spotlight-sample[data-state="loading"] svg { fill: none; stroke: currentColor; stroke-width: 2; }
+    @container introduction (max-width: 34rem) {
+      .showcase-summary:has(.spotlight-portrait:not([hidden]))::before { inset: 0 0 0 -12px; }
+      .showcase-summary { --diameter: 76px; gap: 16px; margin-top: 30px; min-height: 110px; width: calc(100% + 12px); max-width: none; padding-inline-end: 12px; }
+      .spotlight-title { flex-direction: column; }
+      .spotlight-name { font-size: 1.19rem; }
+      .spotlight-role { font-size: .79rem; }
+      .spotlight-copy { min-height: calc(2.65rem + 44px); }
+      .spotlight-title[hidden] + .showcase-tagline { font-size: .95rem; line-height: 1.35; margin-top: 0; }
+      .showcase-summary:has(.spotlight-title:not([hidden])) .showcase-tagline { display: none; }
+    }
+    @container introduction (max-width: 24rem) {
+      .showcase-summary { --diameter: 68px; gap: 12px; }
+      .spotlight-sample { width: 72px; height: 44px; gap: 3px; }
+      .spotlight-sample::after { width: 30px; }
+      .showcase-explore { font-size: .8rem; }
+    }
+    @container introduction (max-width: 20rem) {
+      .spotlight-sample { width: 44px; height: 44px; }
+      .spotlight-sample::after { display: none; }
+    }
+    @container introduction (max-width: 18rem) {
+      .showcase-explore { font-size: .75rem; gap: .22em; }
+      .showcase-summary { gap: 10px; --diameter: 56px; }
+      .showcase-explore-name { white-space: normal; }
+    }
+    /* With large text, give the name and the link their own full line. */
+    @container introduction (max-width: 11rem) {
+      .showcase-summary { display: grid; grid-template-columns: minmax(0,1fr) auto; padding-block: 12px; }
+      .spotlight-portrait { grid-area: 1 / 1; }
+      .spotlight-sample { grid-area: 1 / 2; }
+      .spotlight-copy { grid-area: 2 / 1 / 3 / -1; overflow-wrap: anywhere; }
+    }
+    @media (max-width: 760px) {
+      section.hero { padding-top: 30px; }
+      .hero .eyebrow { margin-bottom: 14px; }
+      .hero h1 { margin-bottom: 12px; }
+      .showcase-summary { margin: 20px auto 0; min-height: max(104px, var(--diameter) + 18px, 6rem); }
+      .product-universe { margin-top: 16px; }
+      .hero .lede { margin-bottom: 22px; line-height: 1.6; }
+    }
+    @media (min-width: 761px) {
+      section.hero { padding-top: clamp(40px, 4.55vw, 76px); padding-bottom: 50px; }
+    }
+    .cast-faces { display: flex; align-items: center; margin-right: 4px; }
+    .cast-faces img {
+      width: 36px; height: 36px; object-fit: contain; background: #234043;
+      border: 1.5px solid #080b14; border-radius: 50%; margin-right: -9px;
+    }
+    .cast-faces img:nth-child(2) { background: #462638; }
+    .cast-faces img:last-child { background: #473137; margin-right: 0; }
+    @container introduction (max-width: 28rem) {
+      .hero-cta { column-gap: 14px; }
+      .hero-cta .btn { padding-inline: 14px; gap: 6px; font-size: .87rem; }
+      .hero-try { gap: 4px; font-size: .8rem; }
+      .cast-faces img { width: 30px; height: 30px; }
+    }
+    @container introduction (max-width: 22.5rem) {
+      .cast-faces img:nth-child(2) { display: none; }
+      .hero-cta { column-gap: 12px; }
+      .hero-cta .btn { padding-inline: 12px; font-size: .85rem; }
+      .hero-try { font-size: .78rem; }
+    }
+    @container introduction (max-width: 20.25rem) {
+      .cast-faces { display: none; }
+    }
+    @container introduction (max-width: 18.5rem) {
+      .hero-cta { column-gap: 12px; }
+      .hero-cta .btn { padding-inline: 12px; gap: 6px; font-size: .82rem; }
+      .hero-try { gap: 3px; font-size: .77rem; }
+    }
   </style>
-  <link rel="stylesheet" href="assets/voice-sampler.css?v=20261212a">
+  <link rel="stylesheet" href="assets/voice-sampler.css?v=20261212b">
   <script>
     /* Enable reveal only when motion is welcome and the API exists — otherwise
        everything stays visible. Runs in <head> so the class is set before paint. */
@@ -1243,7 +1394,7 @@
       <div class="links">
         <a href="#products">Products</a>
         <a href="#ai">AI features</a>
-          <a href="#voices">Voices</a>
+          <a href="#voices">Cast &amp; voices</a>
         <a href="#about">Studio</a>
         <a href="support.html">Support</a>
         <a href="#contact" class="btn btn-ghost">Get in touch</a>
@@ -1253,7 +1404,7 @@
         <div class="mobile-links">
           <a href="#products">Products</a>
           <a href="#ai">AI features</a>
-          <a href="#voices">Voices</a>
+          <a href="#voices">Cast &amp; voices</a>
           <a href="#about">Studio</a>
           <a href="support.html">Support</a>
           <a href="#contact">Get in touch</a>
@@ -1282,7 +1433,23 @@
           <p class="lede">Dinner from what’s in your pantry. A useful record for your next appointment. A story to fall asleep to. Apps built around the things you actually do.</p>
           <div class="hero-cta">
             <a href="#products" class="btn btn-primary"><span>Explore the apps</span><span aria-hidden="true">→</span></a>
-            <a class="hero-try" href="#ai"><span class="u">See AI in action</span> <span aria-hidden="true">↓</span></a>
+            <a class="hero-try" href="#voices">
+              <span class="cast-faces" aria-hidden="true">
+                <img src="assets/companions/willow-20261212.webp" alt="" width="36" height="36" loading="lazy" fetchpriority="low">
+                <img src="assets/companions/wick-20261212.webp" alt="" width="221" height="248" loading="lazy" fetchpriority="low">
+                <img src="assets/companions/loam-20261212.webp" alt="" width="192" height="248" loading="lazy" fetchpriority="low">
+              </span>
+              <span class="u">Meet the cast</span> <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <div class="showcase-summary" id="showcase-profile">
+            <span class="spotlight-portrait"><img src="assets/companions/mira-20261212.webp" width="248" height="248" alt="" decoding="async" fetchpriority="low"></span>
+            <div class="spotlight-copy">
+              <div class="spotlight-title"><strong class="spotlight-name">Mira</strong><span class="spotlight-role">AI narrator · Pro</span></div>
+              <p class="showcase-tagline">A story for tonight</p>
+              <a class="showcase-explore" href="nightshelf/">Explore <span class="showcase-explore-name">Nightshelf</span> <span class="showcase-explore-arrow" aria-hidden="true">→</span></a>
+            </div>
+            <button class="spotlight-sample" type="button" hidden data-sample="mira" aria-label="Play Mira sample" aria-controls="voice-audio"></button>
           </div>
         </div>
 
@@ -1291,7 +1458,7 @@
           <div class="showcase-phone phone-left"><span class="phone-glass"><span class="phone-screen"><img src="assets/showcase/nightshelf-familiar-20261212.webp" alt="Nightshelf: the illustrated Familiar Tales shelf, with Cinderella, Snow White, Sleeping Beauty and Beauty and the Beast" width="420" height="913"></span></span><span class="phone-caption"><span class="phone-name">Find a story</span><small></small></span></div>
           <div class="showcase-phone phone-featured"><span class="phone-glass"><span class="phone-screen"><img src="assets/showcase/nightshelf-reader-pro-20261212.webp" alt="Nightshelf Pro: The Wind in the Willows reader paused with Mira chosen, a 30-minute sleep timer set and every timer preset unlocked" width="420" height="913" fetchpriority="high"></span></span><span class="phone-caption"><span class="phone-name">Listen with Pro</span><small></small></span></div>
           <div class="showcase-phone phone-right"><span class="phone-glass"><span class="phone-screen"><img src="assets/showcase/nightshelf-story-20261212.webp" alt="Nightshelf with Pro: the bedtime-story creator with an idea, a Pastoral mood and a 30-minute length" width="420" height="913"></span></span><span class="phone-caption"><span class="phone-name">Create with Pro</span><small></small></span></div>
-          </div><div class="showcase-summary"><p class="showcase-tagline">A story for tonight</p><a class="showcase-explore" href="nightshelf/">Explore <span class="showcase-explore-name">Nightshelf</span> <span class="showcase-explore-arrow" aria-hidden="true">→</span></a></div>
+          </div>
           <div class="showcase-controls" hidden role="group" aria-label="Product showcase controls"><button class="showcase-control" type="button" id="showcase-prev" aria-label="Previous app"><span aria-hidden="true">←</span></button><label class="sr-only" for="showcase-app">Choose an app to explore</label><select class="showcase-select" id="showcase-app">
             <option value="0">Nightshelf</option>
             <option value="1">Wingmate</option>
@@ -1860,27 +2027,27 @@
   <!-- Listening room: genuine app voice previews. -->
 <section class="room" id="voices" aria-labelledby="voices-title">
 <div class="container">
-<div class="section-intro"><div><p class="eyebrow">Voices from our apps</p><h2 id="voices-title">A voice for<br><span>the moment.</span></h2><p class="intro-copy">Bedtime stories, cooking guidance and a little encouragement.<br>Find a voice that feels right.</p></div><div class="intro-aside"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="2" y="12" width="4" height="8" rx="2"/><rect x="18" y="12" width="4" height="8" rx="2"/></svg>Made to be heard.<br>Choose a voice. Press play.</div></div>
+<div class="section-intro"><div><p class="eyebrow">Companions &amp; voices</p><h2 id="voices-title">Meet <span>the cast.</span></h2><p class="intro-copy">Hear Willow guide a quiet moment, cook along with Saffra or find a voice for tonight’s story.</p></div><div class="intro-aside"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="2" y="12" width="4" height="8" rx="2"/><rect x="18" y="12" width="4" height="8" rx="2"/></svg>Choose an app, then a voice. Press play to listen.</div></div>
 <div class="js-only">
 <div class="app-tabs" role="group" aria-label="Choose an app">
-<button class="app-tab" type="button" data-group="nightshelf" aria-pressed="true"><img class="app-tab-icon" src="assets/voices/icons/nightshelf-20261031.webp" alt="" width="128" height="128" loading="lazy" decoding="async" ><span><strong>Nightshelf</strong><small>10 narrators</small></span></button>
-<button class="app-tab" type="button" data-group="quietoak" aria-pressed="false"><img class="app-tab-icon" src="assets/voices/icons/quietoak-20261031.webp" alt="" width="128" height="128" loading="lazy" decoding="async" ><span><strong>Quietoak</strong><small>6 companions</small></span></button>
-<button class="app-tab" type="button" data-group="saffra" aria-pressed="false"><img class="app-tab-icon" src="assets/voices/icons/saffra-20261031.webp" alt="" width="128" height="128" loading="lazy" decoding="async" ><span><strong>Saffra</strong><small>Cooking companion</small></span></button>
-<button class="app-tab" type="button" data-group="storyvault" aria-pressed="false"><img class="app-tab-icon" src="assets/voices/icons/storyvault-20261031.webp" alt="" width="128" height="128" loading="lazy" decoding="async" ><span><strong>StoryVault</strong><small>3 narrators</small></span></button>
-<button class="app-tab" type="button" data-group="wingmate" aria-pressed="false"><img class="app-tab-icon" src="assets/voices/icons/wingmate-20261031.webp" alt="" width="128" height="128" loading="lazy" decoding="async" ><span><strong>Wingmate</strong><small>4 coaches</small></span></button>
+<button class="app-tab" type="button" data-group="quietoak" aria-pressed="true"><img class="app-tab-icon" src="assets/voices/icons/quietoak-20261031.webp" alt="" width="128" height="128" loading="lazy" decoding="async" ><span><strong>Quietoak</strong><small>6 AI companions</small></span></button>
+<button class="app-tab" type="button" data-group="wingmate" aria-pressed="false"><img class="app-tab-icon" src="assets/voices/icons/wingmate-20261031.webp" alt="" width="128" height="128" loading="lazy" decoding="async" ><span><strong>Wingmate</strong><small>4 AI coaches</small></span></button>
+<button class="app-tab" type="button" data-group="saffra" aria-pressed="false"><img class="app-tab-icon" src="assets/voices/icons/saffra-20261031.webp" alt="" width="128" height="128" loading="lazy" decoding="async" ><span><strong>Saffra</strong><small>AI chef</small></span></button>
+<button class="app-tab" type="button" data-group="nightshelf" aria-pressed="false"><img class="app-tab-icon" src="assets/voices/icons/nightshelf-20261031.webp" alt="" width="128" height="128" loading="lazy" decoding="async" ><span><strong>Nightshelf</strong><small>10 AI narrators</small></span></button>
+<button class="app-tab" type="button" data-group="storyvault" aria-pressed="false"><img class="app-tab-icon" src="assets/voices/icons/storyvault-20261031.webp" alt="" width="128" height="128" loading="lazy" decoding="async" ><span><strong>StoryVault AI</strong><small>3 AI narrators</small></span></button>
 </div>
-<section class="listening-room" data-selected-app data-app="nightshelf" aria-label="Voice listening room">
-<div class="art-stage"><span class="stage-eyebrow" id="stage-label">Nightshelf / Narrators</span>
-<img class="hero-portrait" src="nightshelf/audio-art/20261031/mira.webp" alt="Mira, Nightshelf narrator illustration" width="512" height="512" loading="lazy" decoding="async" data-current-art>
+<section class="listening-room" data-selected-app data-app="quietoak" aria-label="Voice listening room">
+<div class="art-stage"><span class="stage-eyebrow" id="stage-label">Quietoak / AI companions</span>
+<img class="hero-portrait" src="quietoak/motion/art/willow-dimensional.webp" alt="Willow, Quietoak companion illustration" width="640" height="640" loading="lazy" decoding="async" data-current-art>
 <div class="coach-preview" id="voice-coaches" hidden><figure><img class="" src="wingmate/assets/coaches/coach-marcus.webp" alt="Marcus, Wingmate coach illustration" width="240" height="240" loading="lazy" decoding="async" ><figcaption>Marcus</figcaption></figure>
 <figure><img class="" src="wingmate/assets/coaches/coach-jade.webp" alt="Jade, Wingmate coach illustration" width="240" height="240" loading="lazy" decoding="async" ><figcaption>Jade</figcaption></figure>
 <figure><img class="" src="wingmate/assets/coaches/coach-eli.webp" alt="Eli, Wingmate coach illustration" width="240" height="240" loading="lazy" decoding="async" ><figcaption>Eli</figcaption></figure>
 <figure><img class="" src="wingmate/assets/coaches/coach-ava.webp" alt="Ava, Wingmate coach illustration" width="240" height="240" loading="lazy" decoding="async" ><figcaption>Ava</figcaption></figure></div>
-<span class="stage-foot" id="stage-foot">Stories for winding down.</span></div>
-<div class="room-details"><span class="availability" data-current-status>Available with Pro</span>
-<div class="voice-heading"><h3 data-current-name>Mira</h3><p data-current-role>American · Soft</p></div>
+<span class="stage-foot" id="stage-foot">A little space to be yourself.</span></div>
+<div class="room-details"><span class="availability coming" data-current-status>iOS · Coming soon</span>
+<div class="voice-heading"><h3 data-current-name>Willow</h3><p data-current-role>Grounding companion</p></div>
 <div class="voice-options" id="voice-options" role="group" aria-label="Choose a voice">
-<button type="button" class="voice-option" data-voice="mira" aria-pressed="true" aria-label="Choose Mira, Nightshelf"><img class="" src="nightshelf/audio-art/20261031/mira.webp" alt="" width="512" height="512" loading="lazy" decoding="async" ><span>Mira</span></button>
+<button type="button" class="voice-option" data-voice="mira" aria-pressed="false" aria-label="Choose Mira, Nightshelf"><img class="" src="nightshelf/audio-art/20261031/mira.webp" alt="" width="512" height="512" loading="lazy" decoding="async" ><span>Mira</span></button>
 <button type="button" class="voice-option" data-voice="rowan" aria-pressed="false" aria-label="Choose Rowan, Nightshelf"><img class="" src="nightshelf/audio-art/20261031/rowan.webp" alt="" width="512" height="512" loading="lazy" decoding="async" ><span>Rowan</span></button>
 <button type="button" class="voice-option" data-voice="alden" aria-pressed="false" aria-label="Choose Alden, Nightshelf"><img class="" src="nightshelf/audio-art/20261031/alden.webp" alt="" width="512" height="512" loading="lazy" decoding="async" ><span>Alden</span></button>
 <button type="button" class="voice-option" data-voice="clara" aria-pressed="false" aria-label="Choose Clara, Nightshelf"><img class="" src="nightshelf/audio-art/20261031/clara.webp" alt="" width="512" height="512" loading="lazy" decoding="async" ><span>Clara</span></button>
@@ -1890,7 +2057,7 @@
 <button type="button" class="voice-option" data-voice="nora" aria-pressed="false" aria-label="Choose Nora, Nightshelf"><img class="" src="nightshelf/audio-art/20261031/nora.webp" alt="" width="512" height="512" loading="lazy" decoding="async" ><span>Nora</span></button>
 <button type="button" class="voice-option" data-voice="iris" aria-pressed="false" aria-label="Choose Iris, Nightshelf"><img class="" src="nightshelf/audio-art/20261031/iris.webp" alt="" width="512" height="512" loading="lazy" decoding="async" ><span>Iris</span></button>
 <button type="button" class="voice-option" data-voice="lucia" aria-pressed="false" aria-label="Choose Lucia, Nightshelf"><img class="" src="nightshelf/audio-art/20261031/lucia.webp" alt="" width="512" height="512" loading="lazy" decoding="async" ><span>Lucia</span></button>
-<button type="button" class="voice-option" data-voice="willow" aria-pressed="false" aria-label="Choose Willow, Quietoak"><img class="" src="quietoak/motion/art/willow-dimensional.webp" alt="" width="640" height="640" loading="lazy" decoding="async" ><span>Willow</span></button>
+<button type="button" class="voice-option" data-voice="willow" aria-pressed="true" aria-label="Choose Willow, Quietoak"><img class="" src="quietoak/motion/art/willow-dimensional.webp" alt="" width="640" height="640" loading="lazy" decoding="async" ><span>Willow</span></button>
 <button type="button" class="voice-option" data-voice="sage" aria-pressed="false" aria-label="Choose Sage, Quietoak"><img class="" src="quietoak/motion/art/sage-dimensional.webp" alt="" width="640" height="640" loading="lazy" decoding="async" ><span>Sage</span></button>
 <button type="button" class="voice-option" data-voice="river" aria-pressed="false" aria-label="Choose River, Quietoak"><img class="" src="quietoak/motion/art/river-dimensional.webp" alt="" width="616" height="640" loading="lazy" decoding="async" ><span>River</span></button>
 <button type="button" class="voice-option" data-voice="sol" aria-pressed="false" aria-label="Choose Sol, Quietoak"><img class="" src="quietoak/motion/art/sol-dimensional.webp" alt="" width="610" height="640" loading="lazy" decoding="async" ><span>Sol</span></button>
@@ -1906,25 +2073,45 @@
 <button type="button" class="voice-option" data-voice="wm-ava" aria-pressed="false" aria-label="Choose Ava, Wingmate"><img class="" src="wingmate/assets/coaches/coach-ava.webp?v=20260919a" alt="" width="240" height="240" loading="lazy" decoding="async" ><span>Ava</span></button>
 </div>
 <div id="voice-playback">
-<div class="transport"><button type="button" class="play-toggle" id="play-toggle" aria-label="Play Mira sample"></button><div class="transport-copy"><p class="play-action" id="play-action">Listen to Mira</p><span class="play-state" id="play-state" role="status" aria-live="polite">Ready when you are</span></div></div>
+<div class="transport"><button type="button" class="play-toggle" id="play-toggle" aria-label="Play Willow sample"></button><div class="transport-copy"><p class="play-action" id="play-action">Listen to Willow</p><span class="play-state" id="play-state" role="status" aria-live="polite">Ready when you are</span></div></div>
 <div class="timeline"><progress id="progress" max="1" value="0" aria-label="Sample playback progress"></progress><span class="time" id="time">Short preview</span></div>
-<p class="transcript-label">Sample transcript</p><blockquote class="transcript" id="transcript">“The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.”</blockquote>
-<p class="voice-detail" id="voice-detail">English narrator preview, at Nightshelf’s default bedtime pace.</p>
+<p class="transcript-label">Sample transcript</p><blockquote class="transcript" id="transcript">“Hi, I'm Willow. Whatever you're carrying right now, we can set it down together for a moment and just breathe.”</blockquote>
+<p class="voice-detail" id="voice-detail">A preview of the companions coming to Quietoak for iOS.</p>
 </div>
 <div class="voice-upcoming" id="voice-upcoming" hidden><p></p></div>
-<div class="room-footer"><a class="app-link" id="app-link" href="/nightshelf/#sound">Explore Nightshelf →</a><span class="sample-note" id="sample-note">A real voice sample</span></div>
+<div class="room-footer"><a class="app-link" id="app-link" href="/quietoak/#companions">Explore Quietoak →</a><span class="sample-note" id="sample-note">A real voice sample</span></div>
 </div>
 </section>
 </div>
-<div class="voice-fallback"><p>Listen to a voice sample directly:</p><div><h3>Nightshelf</h3><ul><li><a href="nightshelf/audio/20261030/mira-bedtime.mp3">Mira · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261030/rowan-bedtime.mp3">Rowan · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/alden-v3.mp3">Alden · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/clara-v1.mp3">Clara · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/ellis-v1.mp3">Ellis · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/finn-v2.mp3">Finn · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/arun-v1.mp3">Arun · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/nora-v1.mp3">Nora · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/iris-v1.mp3">Iris · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/lucia-v1.mp3">Lucia · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li></ul></div><div><h3>Quietoak</h3><ul><li><a href="quietoak/audio/voices-20261030/sample-willow.m4a">Willow · Quietoak audio sample</a> — Coming to iOS<p>Hi, I&#x27;m Willow. Whatever you&#x27;re carrying right now, we can set it down together for a moment and just breathe.</p></li><li><a href="quietoak/audio/voices-20261030/sample-sage.m4a">Sage · Quietoak audio sample</a> — Coming to iOS<p>I&#x27;m Sage. When things feel like too much, we&#x27;ll find one small, doable next step — and take it together.</p></li><li><a href="quietoak/audio/voices-20261030/sample-river.m4a">River · Quietoak audio sample</a> — Coming to iOS<p>Hey, I&#x27;m River. There&#x27;s no wrong way to start — just tell me how today&#x27;s going, and we&#x27;ll take it from there.</p></li><li><a href="quietoak/audio/voices-20261030/sample-sol.m4a">Sol · Quietoak audio sample</a> — Coming to iOS<p>I&#x27;m Sol. Even on the heaviest days, we can find one warm thing to stand on. I&#x27;m glad you&#x27;re here.</p></li><li><a href="quietoak/audio/voices-20261030/sample-stone.m4a">Stone · Quietoak audio sample</a> — Coming to iOS<p>I&#x27;m Stone. We&#x27;ve got time. Nothing here has to be fixed right now — let&#x27;s just take one breath, and then the next.</p></li><li><a href="quietoak/audio/voices-20261030/sample-fern.m4a">Fern · Quietoak audio sample</a> — Coming to iOS<p>I&#x27;m Fern. You don&#x27;t have to be okay right now, or fix anything. Let&#x27;s just be gentle with whatever this is.</p></li></ul></div><div><h3>Saffra</h3><ul><li><a href="saffra/audio/20261031/saffra.mp3">Saffra · Saffra audio sample</a> — Available on iOS<p>Hi, I&#x27;m Saffra. Warm two tablespoons of olive oil over medium heat. Add the shallots and a pinch of salt, then stir for three minutes. You&#x27;re looking for a gentle sizzle. Ready for the next step?</p></li></ul></div><div><h3>StoryVault</h3><ul><li><a href="storyvault/audio/20261031/storyteller.mp3">Storyteller · StoryVault audio sample</a> — Available with Pro<p>Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. &quot;We have until sunrise,&quot; she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. &quot;Welcome home,&quot; whispered a voice neither of them knew.</p></li><li><a href="storyvault/audio/20261031/adventurer.mp3">Adventurer · StoryVault audio sample</a> — Available with Pro<p>Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. &quot;We have until sunrise,&quot; she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. &quot;Welcome home,&quot; whispered a voice neither of them knew.</p></li><li><a href="storyvault/audio/20261031/mystery.mp3">Mystery · StoryVault audio sample</a> — Available with Pro<p>Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. &quot;We have until sunrise,&quot; she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. &quot;Welcome home,&quot; whispered a voice neither of them knew.</p></li></ul></div><div><h3>Wingmate</h3><ul><li><a href="wingmate/audio/20261114/marcus.mp3">Marcus · Wingmate audio sample</a> — Available on iOS<p>Hey, good to see you. Let&#x27;s make some moves today.</p></li><li><a href="wingmate/audio/20261114/jade.mp3">Jade · Wingmate audio sample</a> — Available on iOS<p>Hi! Great to see you — I&#x27;ve got your back.</p></li><li><a href="wingmate/audio/20261114/eli.mp3">Eli · Wingmate audio sample</a> — Available on iOS<p>Yo! What&#x27;s good? Let&#x27;s have some fun with this.</p></li><li><a href="wingmate/audio/20261114/ava.mp3">Ava · Wingmate audio sample</a> — Available on iOS<p>Hello again. Ready to break things down whenever you are.</p></li></ul></div></div>
-<footer class="section-footer"><p>AI voice samples powered by ElevenLabs.</p><p>Availability is shown for each app. Quietoak is coming to iOS.</p></footer>
+<div class="voice-fallback"><p>Listen to a voice sample</p><div><h3>Nightshelf</h3><ul><li><a href="nightshelf/audio/20261030/mira-bedtime.mp3">Mira · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261030/rowan-bedtime.mp3">Rowan · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/alden-v3.mp3">Alden · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/clara-v1.mp3">Clara · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/ellis-v1.mp3">Ellis · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/finn-v2.mp3">Finn · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/arun-v1.mp3">Arun · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/nora-v1.mp3">Nora · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/iris-v1.mp3">Iris · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li><li><a href="nightshelf/audio/20261031/lucia-v1.mp3">Lucia · Nightshelf audio sample</a> — Available with Pro<p>The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.</p></li></ul></div><div><h3>Quietoak</h3><ul><li><a href="quietoak/audio/voices-20261030/sample-willow.m4a">Willow · Quietoak audio sample</a> — iOS · Coming soon<p>Hi, I&#x27;m Willow. Whatever you&#x27;re carrying right now, we can set it down together for a moment and just breathe.</p></li><li><a href="quietoak/audio/voices-20261030/sample-sage.m4a">Sage · Quietoak audio sample</a> — iOS · Coming soon<p>I&#x27;m Sage. When things feel like too much, we&#x27;ll find one small, doable next step — and take it together.</p></li><li><a href="quietoak/audio/voices-20261030/sample-river.m4a">River · Quietoak audio sample</a> — iOS · Coming soon<p>Hey, I&#x27;m River. There&#x27;s no wrong way to start — just tell me how today&#x27;s going, and we&#x27;ll take it from there.</p></li><li><a href="quietoak/audio/voices-20261030/sample-sol.m4a">Sol · Quietoak audio sample</a> — iOS · Coming soon<p>I&#x27;m Sol. Even on the heaviest days, we can find one warm thing to stand on. I&#x27;m glad you&#x27;re here.</p></li><li><a href="quietoak/audio/voices-20261030/sample-stone.m4a">Stone · Quietoak audio sample</a> — iOS · Coming soon<p>I&#x27;m Stone. We&#x27;ve got time. Nothing here has to be fixed right now — let&#x27;s just take one breath, and then the next.</p></li><li><a href="quietoak/audio/voices-20261030/sample-fern.m4a">Fern · Quietoak audio sample</a> — iOS · Coming soon<p>I&#x27;m Fern. You don&#x27;t have to be okay right now, or fix anything. Let&#x27;s just be gentle with whatever this is.</p></li></ul></div><div><h3>Saffra</h3><ul><li><a href="saffra/audio/20261031/saffra.mp3">Saffra · Saffra audio sample</a> — iOS · Available<p>Hi, I&#x27;m Saffra. Warm two tablespoons of olive oil over medium heat. Add the shallots and a pinch of salt, then stir for three minutes. You&#x27;re looking for a gentle sizzle. Ready for the next step?</p></li></ul></div><div><h3>StoryVault AI</h3><ul><li><a href="storyvault/audio/20261031/storyteller.mp3">Storyteller · StoryVault AI audio sample</a> — Available with Pro<p>Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. &quot;We have until sunrise,&quot; she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. &quot;Welcome home,&quot; whispered a voice neither of them knew.</p></li><li><a href="storyvault/audio/20261031/adventurer.mp3">Adventurer · StoryVault AI audio sample</a> — Available with Pro<p>Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. &quot;We have until sunrise,&quot; she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. &quot;Welcome home,&quot; whispered a voice neither of them knew.</p></li><li><a href="storyvault/audio/20261031/mystery.mp3">Mystery · StoryVault AI audio sample</a> — Available with Pro<p>Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. &quot;We have until sunrise,&quot; she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. &quot;Welcome home,&quot; whispered a voice neither of them knew.</p></li></ul></div><div><h3>Wingmate</h3><ul><li><a href="wingmate/audio/20261114/marcus.mp3">Marcus · Wingmate audio sample</a> — iOS · Available<p>Hey, good to see you. Let&#x27;s make some moves today.</p></li><li><a href="wingmate/audio/20261114/jade.mp3">Jade · Wingmate audio sample</a> — iOS · Available<p>Hi! Great to see you — I&#x27;ve got your back.</p></li><li><a href="wingmate/audio/20261114/eli.mp3">Eli · Wingmate audio sample</a> — iOS · Available<p>Yo! What&#x27;s good? Let&#x27;s have some fun with this.</p></li><li><a href="wingmate/audio/20261114/ava.mp3">Ava · Wingmate audio sample</a> — iOS · Available<p>Hello again. Ready to break things down whenever you are.</p></li></ul></div></div>
+<footer class="section-footer"><p>AI voice samples powered by ElevenLabs.</p><p>Nightshelf and StoryVault AI narration require Pro.</p></footer>
 <audio id="voice-audio" preload="none"></audio>
+<div class="cast-gallery" hidden>
+  <section aria-labelledby="cast-apps-title">
+    <h3 id="cast-apps-title">More companions</h3>
+    <div class="cast-list" data-cast="apps"></div>
+  </section>
+  <section aria-labelledby="cast-games-title">
+    <h3 id="cast-games-title">From our games</h3>
+    <div class="cast-list" data-cast="games"></div>
+  </section>
+  <template id="cast-member">
+    <a class="cast-member">
+      <span class="spotlight-portrait"></span>
+      <strong class="cast-name"></strong>
+      <span class="cast-role"></span>
+      <span class="cast-product"></span>
+      <span class="cast-status"></span>
+    </a>
+  </template>
+</div>
 </div></section>
 <!-- End listening room. -->
 <!-- BEGIN HYPERSAGE VOICE DATA AND CONTROLLER -->
-<script id="voice-data" type="application/json">[{"id": "mira", "name": "Mira", "app": "Nightshelf", "group": "nightshelf", "role": "American · Soft", "status": "Available with Pro", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.977237221, "href": "/nightshelf/#sound", "alt": "Mira, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261030/mira-bedtime.mp3", "portrait": "nightshelf/audio-art/20261031/mira.webp", "width": 512, "height": 512}, {"id": "rowan", "name": "Rowan", "app": "Nightshelf", "group": "nightshelf", "role": "American · Warm", "status": "Available with Pro", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.851138038, "href": "/nightshelf/#sound", "alt": "Rowan, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261030/rowan-bedtime.mp3", "portrait": "nightshelf/audio-art/20261031/rowan.webp", "width": 512, "height": 512}, {"id": "alden", "name": "Alden", "app": "Nightshelf", "group": "nightshelf", "role": "American · Relaxed", "status": "Available with Pro", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.426579519, "href": "/nightshelf/#sound", "alt": "Alden, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/alden-v3.mp3", "portrait": "nightshelf/audio-art/20261031/alden.webp", "width": 512, "height": 512}, {"id": "clara", "name": "Clara", "app": "Nightshelf", "group": "nightshelf", "role": "British · Calm", "status": "Available with Pro", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.602559586, "href": "/nightshelf/#sound", "alt": "Clara, Nightshelf narrator illustration", "note": "Clara also reads the one-time free English welcome. Choosing her for ongoing narration requires Pro.", "src": "nightshelf/audio/20261031/clara-v1.mp3", "portrait": "nightshelf/audio-art/20261031/clara.webp", "width": 512, "height": 512}, {"id": "ellis", "name": "Ellis", "app": "Nightshelf", "group": "nightshelf", "role": "British · Rich", "status": "Available with Pro", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.72443596, "href": "/nightshelf/#sound", "alt": "Ellis, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/ellis-v1.mp3", "portrait": "nightshelf/audio-art/20261031/ellis.webp", "width": 512, "height": 512}, {"id": "finn", "name": "Finn", "app": "Nightshelf", "group": "nightshelf", "role": "Scottish · Clear", "status": "Available with Pro", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.609536897, "href": "/nightshelf/#sound", "alt": "Finn, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/finn-v2.mp3", "portrait": "nightshelf/audio-art/20261031/finn.webp", "width": 512, "height": 512}, {"id": "arun", "name": "Arun", "app": "Nightshelf", "group": "nightshelf", "role": "Indian · Unhurried", "status": "Available with Pro", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.82224265, "href": "/nightshelf/#sound", "alt": "Arun, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/arun-v1.mp3", "portrait": "nightshelf/audio-art/20261031/arun.webp", "width": 512, "height": 512}, {"id": "nora", "name": "Nora", "app": "Nightshelf", "group": "nightshelf", "role": "Irish · Melodic", "status": "Available with Pro", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.785235635, "href": "/nightshelf/#sound", "alt": "Nora, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/nora-v1.mp3", "portrait": "nightshelf/audio-art/20261031/nora.webp", "width": 512, "height": 512}, {"id": "iris", "name": "Iris", "app": "Nightshelf", "group": "nightshelf", "role": "Australian · Gentle", "status": "Available with Pro", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.841395142, "href": "/nightshelf/#sound", "alt": "Iris, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/iris-v1.mp3", "portrait": "nightshelf/audio-art/20261031/iris.webp", "width": 512, "height": 512}, {"id": "lucia", "name": "Lucia", "app": "Nightshelf", "group": "nightshelf", "role": "Warm · Expressive", "status": "Available with Pro", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.691830971, "href": "/nightshelf/#sound", "alt": "Lucia, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/lucia-v1.mp3", "portrait": "nightshelf/audio-art/20261031/lucia.webp", "width": 512, "height": 512}, {"id": "willow", "name": "Willow", "app": "Quietoak", "group": "quietoak", "role": "Grounding companion", "status": "Coming to iOS", "src": "quietoak/audio/voices-20261030/sample-willow.m4a", "portrait": "quietoak/motion/art/willow-dimensional.webp", "transcript": "Hi, I'm Willow. Whatever you're carrying right now, we can set it down together for a moment and just breathe.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 640, "height": 640, "alt": "Willow, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "sage", "name": "Sage", "app": "Quietoak", "group": "quietoak", "role": "Clear, thoughtful companion", "status": "Coming to iOS", "src": "quietoak/audio/voices-20261030/sample-sage.m4a", "portrait": "quietoak/motion/art/sage-dimensional.webp", "transcript": "I'm Sage. When things feel like too much, we'll find one small, doable next step — and take it together.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 640, "height": 640, "alt": "Sage, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "river", "name": "River", "app": "Quietoak", "group": "quietoak", "role": "Curious companion", "status": "Coming to iOS", "src": "quietoak/audio/voices-20261030/sample-river.m4a", "portrait": "quietoak/motion/art/river-dimensional.webp", "transcript": "Hey, I'm River. There's no wrong way to start — just tell me how today's going, and we'll take it from there.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 616, "height": 640, "alt": "River, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "sol", "name": "Sol", "app": "Quietoak", "group": "quietoak", "role": "Encouraging companion", "status": "Coming to iOS", "src": "quietoak/audio/voices-20261030/sample-sol.m4a", "portrait": "quietoak/motion/art/sol-dimensional.webp", "transcript": "I'm Sol. Even on the heaviest days, we can find one warm thing to stand on. I'm glad you're here.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 610, "height": 640, "alt": "Sol, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "stone", "name": "Stone", "app": "Quietoak", "group": "quietoak", "role": "Steady companion", "status": "Coming to iOS", "src": "quietoak/audio/voices-20261030/sample-stone.m4a", "portrait": "quietoak/motion/art/stone-dimensional.webp", "transcript": "I'm Stone. We've got time. Nothing here has to be fixed right now — let's just take one breath, and then the next.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 640, "height": 640, "alt": "Stone, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "fern", "name": "Fern", "app": "Quietoak", "group": "quietoak", "role": "Gentle companion", "status": "Coming to iOS", "src": "quietoak/audio/voices-20261030/sample-fern.m4a", "portrait": "quietoak/motion/art/fern-dimensional.webp", "transcript": "I'm Fern. You don't have to be okay right now, or fix anything. Let's just be gentle with whatever this is.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 640, "height": 640, "alt": "Fern, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "saffra", "name": "Saffra", "app": "Saffra", "group": "saffra", "role": "Cooking companion", "status": "Available on iOS", "href": "/saffra/", "transcript": "Hi, I'm Saffra. Warm two tablespoons of olive oil over medium heat. Add the shallots and a pinch of salt, then stir for three minutes. You're looking for a gentle sizzle. Ready for the next step?", "rate": 1, "volume": 1, "alt": "Saffra, illustrated cooking companion wearing a chef hat and sage-green jacket", "src": "saffra/audio/20261031/saffra.mp3", "portrait": "saffra/audio-art/saffra-20261031.webp", "note": "Voice cooking includes one free session. Saffra Pro gives you more.", "width": 512, "height": 512}, {"id": "sv-storyteller", "name": "Storyteller", "app": "StoryVault", "group": "storyvault", "role": "Warm storytelling", "status": "Available with Pro", "src": "storyvault/audio/20261031/storyteller.mp3", "portrait": "storyvault/audio-art/storyteller.webp", "transcript": "Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. \"We have until sunrise,\" she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. \"Welcome home,\" whispered a voice neither of them knew.", "rate": 1, "volume": 1, "href": "/storyvault/", "color": "#D4B67C", "width": 512, "height": 512, "alt": "Storyteller, StoryVault narrator illustration", "note": "An English story excerpt, narrated with StoryVault Pro."}, {"id": "sv-adventurer", "name": "Adventurer", "app": "StoryVault", "group": "storyvault", "role": "Lively adventure", "status": "Available with Pro", "src": "storyvault/audio/20261031/adventurer.mp3", "portrait": "storyvault/audio-art/adventurer.webp", "transcript": "Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. \"We have until sunrise,\" she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. \"Welcome home,\" whispered a voice neither of them knew.", "rate": 1, "volume": 1, "href": "/storyvault/", "color": "#D4B67C", "width": 512, "height": 512, "alt": "Adventurer, StoryVault narrator illustration", "note": "An English story excerpt, narrated with StoryVault Pro."}, {"id": "sv-mystery", "name": "Mystery", "app": "StoryVault", "group": "storyvault", "role": "Atmospheric suspense", "status": "Available with Pro", "src": "storyvault/audio/20261031/mystery.mp3", "portrait": "storyvault/audio-art/mystery.webp", "transcript": "Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. \"We have until sunrise,\" she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. \"Welcome home,\" whispered a voice neither of them knew.", "rate": 1, "volume": 1, "href": "/storyvault/", "color": "#D4B67C", "width": 512, "height": 512, "alt": "Mystery, StoryVault narrator illustration", "note": "An English story excerpt, narrated with StoryVault Pro."}, {"id": "wm-marcus", "name": "Marcus", "app": "Wingmate", "group": "wingmate", "role": "Confident & Direct", "status": "Available on iOS", "transcript": "Hey, good to see you. Let's make some moves today.", "rate": 1, "volume": 1.0, "href": "/wingmate/#coaches", "alt": "Marcus, Wingmate coach illustration", "note": "Marcus’s hello in the app, in the same ElevenLabs voice that reads replies aloud.", "src": "wingmate/audio/20261114/marcus.mp3", "portrait": "wingmate/assets/coaches/coach-marcus.webp?v=20260919a", "width": 240, "height": 240}, {"id": "wm-jade", "name": "Jade", "app": "Wingmate", "group": "wingmate", "role": "The Female Perspective", "status": "Available on iOS", "transcript": "Hi! Great to see you — I've got your back.", "rate": 1, "volume": 0.72, "href": "/wingmate/#coaches", "alt": "Jade, Wingmate coach illustration", "note": "Jade’s hello in the app, in the same ElevenLabs voice that reads replies aloud.", "src": "wingmate/audio/20261114/jade.mp3", "portrait": "wingmate/assets/coaches/coach-jade.webp?v=20260919a", "width": 240, "height": 240}, {"id": "wm-eli", "name": "Eli", "app": "Wingmate", "group": "wingmate", "role": "Chill & Funny", "status": "Available on iOS", "transcript": "Yo! What's good? Let's have some fun with this.", "rate": 1, "volume": 1.0, "href": "/wingmate/#coaches", "alt": "Eli, Wingmate coach illustration", "note": "Eli’s hello in the app, in the same ElevenLabs voice that reads replies aloud.", "src": "wingmate/audio/20261114/eli.mp3", "portrait": "wingmate/assets/coaches/coach-eli.webp?v=20260919a", "width": 240, "height": 240}, {"id": "wm-ava", "name": "Ava", "app": "Wingmate", "group": "wingmate", "role": "Strategic & Analytical", "status": "Available on iOS", "transcript": "Hello again. Ready to break things down whenever you are.", "rate": 1, "volume": 1.0, "href": "/wingmate/#coaches", "alt": "Ava, Wingmate coach illustration", "note": "Ava’s hello in the app, in the same ElevenLabs voice that reads replies aloud.", "src": "wingmate/audio/20261114/ava.mp3", "portrait": "wingmate/assets/coaches/coach-ava.webp?v=20260919a", "width": 240, "height": 240}]</script>
-<script id="voice-app-data" type="application/json">[{"id": "nightshelf", "name": "Nightshelf", "caption": "10 narrators", "label": "Nightshelf / Narrators", "foot": "Stories for winding down.", "href": "/nightshelf/#sound", "defaultVoice": "mira", "accent": "#d9be83", "coming": false, "icon": "assets/voices/icons/nightshelf-20261031.webp"}, {"id": "quietoak", "name": "Quietoak", "caption": "6 companions", "label": "Quietoak / Companions", "foot": "A little space to be yourself.", "href": "/quietoak/#companions", "defaultVoice": "willow", "accent": "#a8d9bf", "coming": true, "icon": "assets/voices/icons/quietoak-20261031.webp"}, {"id": "saffra", "name": "Saffra", "caption": "Cooking companion", "label": "Saffra / Cooking companion", "foot": "Good company in the kitchen.", "href": "/saffra/", "defaultVoice": "saffra", "accent": "#efb186", "coming": false, "icon": "assets/voices/icons/saffra-20261031.webp"}, {"id": "storyvault", "name": "StoryVault", "caption": "3 narrators", "label": "StoryVault / Narrators", "foot": "Every story has a voice.", "href": "/storyvault/", "defaultVoice": "sv-storyteller", "accent": "#c6b4f0", "coming": false, "icon": "assets/voices/icons/storyvault-20261031.webp"}, {"id": "wingmate", "name": "Wingmate", "caption": "4 coaches", "label": "Wingmate / Coaches", "foot": "Four perspectives. One next move.", "href": "/wingmate/#coaches", "defaultVoice": "wm-marcus", "accent": "#e7aec8", "coming": false, "icon": "assets/voices/icons/wingmate-20261031.webp"}]</script>
-<script src="assets/voice-sampler.js?v=20261031b" defer></script>
+<script id="voice-data" type="application/json">[{"id": "mira", "name": "Mira", "app": "Nightshelf", "group": "nightshelf", "role": "American · Soft", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.977237221, "href": "/nightshelf/#sound", "alt": "Mira, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261030/mira-bedtime.mp3", "portrait": "nightshelf/audio-art/20261031/mira.webp", "width": 512, "height": 512}, {"id": "rowan", "name": "Rowan", "app": "Nightshelf", "group": "nightshelf", "role": "American · Warm", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.851138038, "href": "/nightshelf/#sound", "alt": "Rowan, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261030/rowan-bedtime.mp3", "portrait": "nightshelf/audio-art/20261031/rowan.webp", "width": 512, "height": 512}, {"id": "alden", "name": "Alden", "app": "Nightshelf", "group": "nightshelf", "role": "American · Relaxed", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.426579519, "href": "/nightshelf/#sound", "alt": "Alden, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/alden-v3.mp3", "portrait": "nightshelf/audio-art/20261031/alden.webp", "width": 512, "height": 512}, {"id": "clara", "name": "Clara", "app": "Nightshelf", "group": "nightshelf", "role": "British · Calm", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.602559586, "href": "/nightshelf/#sound", "alt": "Clara, Nightshelf narrator illustration", "note": "Clara also reads the one-time free English welcome. Choosing her for ongoing narration requires Pro.", "src": "nightshelf/audio/20261031/clara-v1.mp3", "portrait": "nightshelf/audio-art/20261031/clara.webp", "width": 512, "height": 512}, {"id": "ellis", "name": "Ellis", "app": "Nightshelf", "group": "nightshelf", "role": "British · Rich", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.72443596, "href": "/nightshelf/#sound", "alt": "Ellis, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/ellis-v1.mp3", "portrait": "nightshelf/audio-art/20261031/ellis.webp", "width": 512, "height": 512}, {"id": "finn", "name": "Finn", "app": "Nightshelf", "group": "nightshelf", "role": "Scottish · Clear", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.609536897, "href": "/nightshelf/#sound", "alt": "Finn, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/finn-v2.mp3", "portrait": "nightshelf/audio-art/20261031/finn.webp", "width": 512, "height": 512}, {"id": "arun", "name": "Arun", "app": "Nightshelf", "group": "nightshelf", "role": "Indian · Unhurried", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.82224265, "href": "/nightshelf/#sound", "alt": "Arun, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/arun-v1.mp3", "portrait": "nightshelf/audio-art/20261031/arun.webp", "width": 512, "height": 512}, {"id": "nora", "name": "Nora", "app": "Nightshelf", "group": "nightshelf", "role": "Irish · Melodic", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.785235635, "href": "/nightshelf/#sound", "alt": "Nora, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/nora-v1.mp3", "portrait": "nightshelf/audio-art/20261031/nora.webp", "width": 512, "height": 512}, {"id": "iris", "name": "Iris", "app": "Nightshelf", "group": "nightshelf", "role": "Australian · Gentle", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.841395142, "href": "/nightshelf/#sound", "alt": "Iris, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/iris-v1.mp3", "portrait": "nightshelf/audio-art/20261031/iris.webp", "width": 512, "height": 512}, {"id": "lucia", "name": "Lucia", "app": "Nightshelf", "group": "nightshelf", "role": "Warm · Expressive", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.691830971, "href": "/nightshelf/#sound", "alt": "Lucia, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/lucia-v1.mp3", "portrait": "nightshelf/audio-art/20261031/lucia.webp", "width": 512, "height": 512}, {"id": "willow", "name": "Willow", "app": "Quietoak", "group": "quietoak", "role": "Grounding companion", "status": "iOS · Coming soon", "src": "quietoak/audio/voices-20261030/sample-willow.m4a", "portrait": "quietoak/motion/art/willow-dimensional.webp", "transcript": "Hi, I'm Willow. Whatever you're carrying right now, we can set it down together for a moment and just breathe.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 640, "height": 640, "alt": "Willow, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "sage", "name": "Sage", "app": "Quietoak", "group": "quietoak", "role": "Clear, thoughtful companion", "status": "iOS · Coming soon", "src": "quietoak/audio/voices-20261030/sample-sage.m4a", "portrait": "quietoak/motion/art/sage-dimensional.webp", "transcript": "I'm Sage. When things feel like too much, we'll find one small, doable next step — and take it together.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 640, "height": 640, "alt": "Sage, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "river", "name": "River", "app": "Quietoak", "group": "quietoak", "role": "Curious companion", "status": "iOS · Coming soon", "src": "quietoak/audio/voices-20261030/sample-river.m4a", "portrait": "quietoak/motion/art/river-dimensional.webp", "transcript": "Hey, I'm River. There's no wrong way to start — just tell me how today's going, and we'll take it from there.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 616, "height": 640, "alt": "River, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "sol", "name": "Sol", "app": "Quietoak", "group": "quietoak", "role": "Encouraging companion", "status": "iOS · Coming soon", "src": "quietoak/audio/voices-20261030/sample-sol.m4a", "portrait": "quietoak/motion/art/sol-dimensional.webp", "transcript": "I'm Sol. Even on the heaviest days, we can find one warm thing to stand on. I'm glad you're here.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 610, "height": 640, "alt": "Sol, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "stone", "name": "Stone", "app": "Quietoak", "group": "quietoak", "role": "Steady companion", "status": "iOS · Coming soon", "src": "quietoak/audio/voices-20261030/sample-stone.m4a", "portrait": "quietoak/motion/art/stone-dimensional.webp", "transcript": "I'm Stone. We've got time. Nothing here has to be fixed right now — let's just take one breath, and then the next.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 640, "height": 640, "alt": "Stone, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "fern", "name": "Fern", "app": "Quietoak", "group": "quietoak", "role": "Gentle companion", "status": "iOS · Coming soon", "src": "quietoak/audio/voices-20261030/sample-fern.m4a", "portrait": "quietoak/motion/art/fern-dimensional.webp", "transcript": "I'm Fern. You don't have to be okay right now, or fix anything. Let's just be gentle with whatever this is.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 640, "height": 640, "alt": "Fern, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "saffra", "name": "Saffra", "app": "Saffra", "group": "saffra", "role": "AI chef", "status": "iOS · Available", "href": "/saffra/", "transcript": "Hi, I'm Saffra. Warm two tablespoons of olive oil over medium heat. Add the shallots and a pinch of salt, then stir for three minutes. You're looking for a gentle sizzle. Ready for the next step?", "rate": 1, "volume": 1, "alt": "Saffra, illustrated cooking companion wearing a chef hat and sage-green jacket", "src": "saffra/audio/20261031/saffra.mp3", "portrait": "saffra/audio-art/saffra-20261031.webp", "note": "Voice cooking includes one free session. Saffra Pro gives you more.", "width": 512, "height": 512}, {"id": "sv-storyteller", "name": "Storyteller", "app": "StoryVault AI", "group": "storyvault", "role": "Warm storytelling", "status": "iOS · Available", "src": "storyvault/audio/20261031/storyteller.mp3", "portrait": "storyvault/audio-art/storyteller.webp", "transcript": "Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. \"We have until sunrise,\" she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. \"Welcome home,\" whispered a voice neither of them knew.", "rate": 1, "volume": 1, "href": "/storyvault/", "color": "#D4B67C", "width": 512, "height": 512, "alt": "Storyteller, StoryVault narrator illustration", "note": "An English story excerpt, narrated with StoryVault Pro."}, {"id": "sv-adventurer", "name": "Adventurer", "app": "StoryVault AI", "group": "storyvault", "role": "Lively adventure", "status": "iOS · Available", "src": "storyvault/audio/20261031/adventurer.mp3", "portrait": "storyvault/audio-art/adventurer.webp", "transcript": "Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. \"We have until sunrise,\" she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. \"Welcome home,\" whispered a voice neither of them knew.", "rate": 1, "volume": 1, "href": "/storyvault/", "color": "#D4B67C", "width": 512, "height": 512, "alt": "Adventurer, StoryVault narrator illustration", "note": "An English story excerpt, narrated with StoryVault Pro."}, {"id": "sv-mystery", "name": "Mystery", "app": "StoryVault AI", "group": "storyvault", "role": "Atmospheric suspense", "status": "iOS · Available", "src": "storyvault/audio/20261031/mystery.mp3", "portrait": "storyvault/audio-art/mystery.webp", "transcript": "Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. \"We have until sunrise,\" she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. \"Welcome home,\" whispered a voice neither of them knew.", "rate": 1, "volume": 1, "href": "/storyvault/", "color": "#D4B67C", "width": 512, "height": 512, "alt": "Mystery, StoryVault narrator illustration", "note": "An English story excerpt, narrated with StoryVault Pro."}, {"id": "wm-marcus", "name": "Marcus", "app": "Wingmate", "group": "wingmate", "role": "Confident & Direct", "status": "iOS · Available", "transcript": "Hey, good to see you. Let's make some moves today.", "rate": 1, "volume": 1.0, "href": "/wingmate/#coaches", "alt": "Marcus, Wingmate coach illustration", "note": "Marcus’s hello in the app, in the same ElevenLabs voice that reads replies aloud.", "src": "wingmate/audio/20261114/marcus.mp3", "portrait": "wingmate/assets/coaches/coach-marcus.webp?v=20260919a", "width": 240, "height": 240}, {"id": "wm-jade", "name": "Jade", "app": "Wingmate", "group": "wingmate", "role": "The Female Perspective", "status": "iOS · Available", "transcript": "Hi! Great to see you — I've got your back.", "rate": 1, "volume": 0.72, "href": "/wingmate/#coaches", "alt": "Jade, Wingmate coach illustration", "note": "Jade’s hello in the app, in the same ElevenLabs voice that reads replies aloud.", "src": "wingmate/audio/20261114/jade.mp3", "portrait": "wingmate/assets/coaches/coach-jade.webp?v=20260919a", "width": 240, "height": 240}, {"id": "wm-eli", "name": "Eli", "app": "Wingmate", "group": "wingmate", "role": "Chill & Funny", "status": "iOS · Available", "transcript": "Yo! What's good? Let's have some fun with this.", "rate": 1, "volume": 1.0, "href": "/wingmate/#coaches", "alt": "Eli, Wingmate coach illustration", "note": "Eli’s hello in the app, in the same ElevenLabs voice that reads replies aloud.", "src": "wingmate/audio/20261114/eli.mp3", "portrait": "wingmate/assets/coaches/coach-eli.webp?v=20260919a", "width": 240, "height": 240}, {"id": "wm-ava", "name": "Ava", "app": "Wingmate", "group": "wingmate", "role": "Strategic & Analytical", "status": "iOS · Available", "transcript": "Hello again. Ready to break things down whenever you are.", "rate": 1, "volume": 1.0, "href": "/wingmate/#coaches", "alt": "Ava, Wingmate coach illustration", "note": "Ava’s hello in the app, in the same ElevenLabs voice that reads replies aloud.", "src": "wingmate/audio/20261114/ava.mp3", "portrait": "wingmate/assets/coaches/coach-ava.webp?v=20260919a", "width": 240, "height": 240}]</script>
+<script id="voice-app-data" type="application/json">[{"id": "nightshelf", "name": "Nightshelf", "caption": "10 AI narrators", "label": "Nightshelf / AI narrators · Pro", "foot": "Stories for winding down.", "href": "/nightshelf/#sound", "defaultVoice": "mira", "accent": "#d9be83", "coming": false, "icon": "assets/voices/icons/nightshelf-20261031.webp"}, {"id": "quietoak", "name": "Quietoak", "caption": "6 AI companions", "label": "Quietoak / AI companions", "foot": "A little space to be yourself.", "href": "/quietoak/#companions", "defaultVoice": "willow", "accent": "#a8d9bf", "coming": true, "icon": "assets/voices/icons/quietoak-20261031.webp"}, {"id": "saffra", "name": "Saffra", "caption": "AI chef", "label": "Saffra / AI chef", "foot": "Good company in the kitchen.", "href": "/saffra/", "defaultVoice": "saffra", "accent": "#efb186", "coming": false, "icon": "assets/voices/icons/saffra-20261031.webp"}, {"id": "storyvault", "name": "StoryVault AI", "caption": "3 AI narrators", "label": "StoryVault AI / AI narrators · Pro", "foot": "Every story has a voice.", "href": "/storyvault/", "defaultVoice": "sv-storyteller", "accent": "#c6b4f0", "coming": false, "icon": "assets/voices/icons/storyvault-20261031.webp"}, {"id": "wingmate", "name": "Wingmate", "caption": "4 AI coaches", "label": "Wingmate / AI dating coaches", "foot": "Four perspectives. One next move.", "href": "/wingmate/#coaches", "defaultVoice": "wm-marcus", "accent": "#e7aec8", "coming": false, "icon": "assets/voices/icons/wingmate-20261031.webp"}]</script>
+<script src="assets/companion-presence.js?v=20261212a" defer></script>
+<script src="assets/voice-sampler.js?v=20261212a" defer></script>
 <!-- END HYPERSAGE VOICE DATA AND CONTROLLER -->
 
   <section class="block" id="about">
@@ -1992,7 +2179,7 @@
           <h3>Explore</h3>
           <a href="#products">Products</a>
           <a href="#ai">AI features</a>
-          <a href="#voices">Voices</a>
+          <a href="#voices">Cast &amp; voices</a>
           <a href="#about">Studio</a>
         </div>
         <div class="f-col">
@@ -2495,15 +2682,65 @@
     (function () {
       var figure = document.querySelector('.product-universe');
       if (!figure || !('IntersectionObserver' in window)) return;
-      var apps = [{"name": "Nightshelf", "href": "nightshelf/", "tagline": "A story for tonight"}, {"name": "Wingmate", "href": "wingmate/", "tagline": "Find the words that feel like you"}, {"name": "Hexhunter", "href": "hexhunter/", "tagline": "Survive the horde. Draft your doom."}, {"name": "Loam", "href": "loam/", "tagline": "Your notes, tidied with your OK"}, {"name": "Quietoak", "href": "quietoak/", "tagline": "A little room to breathe"}, {"name": "Fleet", "href": "fleet-app/", "tagline": "Every app you ship, in one Mac workspace"}, {"name": "Saffra", "href": "saffra/", "tagline": "From what’s in the fridge to dinner"}, {"name": "Gemburrow", "href": "gemburrow/", "tagline": "Dig gems, fill orders, feed the dragon"}, {"name": "Rowan", "href": "rowan/", "tagline": "Your day, ready for your next visit"}, {"name": "Holohound", "href": "holohound/", "tagline": "From a card to a collection"}, {"name": "Hoardling", "href": "hoardling/", "tagline": "Tower defense from the dragon’s side of the cave"}, {"name": "CryptoSage AI", "href": "https://cryptosageai.io/", "tagline": "See why your portfolio moved"}, {"name": "Alder", "href": "alder/", "tagline": "Steady support for recovery"}, {"name": "Waddleton", "href": "waddleton/", "tagline": "A snowy island, right in your browser"}, {"name": "Mythkin", "href": "mythkin/", "tagline": "Conversations across history and imagination"}, {"name": "StoryVault AI", "href": "storyvault/", "tagline": "Stories shaped by your choices"}];
+      var apps = [
+        {"name": "Nightshelf", "href": "nightshelf/", "tagline": "A story for tonight", "companion": {"name": "Mira", "role": "AI narrator · Pro", "src": "assets/companions/mira-20261212.webp", "tint": "#efca89", "voice": "mira"}},
+        {"name": "Wingmate", "href": "wingmate/", "tagline": "Find the words that feel like you", "companion": {"name": "Ava", "role": "AI dating coach", "src": "assets/companions/ava-20261212.webp", "tint": "#ffbfc5", "voice": "wm-ava"}},
+        {"name": "Hexhunter", "href": "hexhunter/", "tagline": "Survive the horde. Draft your doom.", "companion": {"name": "Vess", "role": "The Huntress", "src": "assets/companions/vess-20261212.webp", "tint": "#ecbc81", "cutout": true}},
+        {"name": "Loam", "href": "loam/", "tagline": "Your notes, tidied with your OK", "companion": {"name": "Loam", "role": "Notes companion", "src": "assets/companions/loam-20261212.webp", "tint": "#efc08d", "cutout": true}},
+        {"name": "Quietoak", "href": "quietoak/", "tagline": "A little room to breathe", "companion": {"name": "Willow", "role": "AI companion", "src": "assets/companions/willow-20261212.webp", "tint": "#a8e1be", "voice": "willow", "cutout": true}},
+        {"name": "Fleet", "href": "fleet-app/", "tagline": "Every app you ship, in one Mac workspace"},
+        {"name": "Saffra", "href": "saffra/", "tagline": "From what’s in the fridge to dinner", "companion": {"name": "Saffra", "role": "AI chef", "src": "assets/companions/saffra-20261212.webp", "tint": "#ffc296", "voice": "saffra", "cutout": true}},
+        {"name": "Gemburrow", "href": "gemburrow/", "tagline": "Dig gems, fill orders, feed the dragon", "companion": {"name": "Flint", "role": "Little dragon", "src": "assets/companions/flint-20261212.webp", "tint": "#ceb3ff", "cutout": true}},
+        {"name": "Rowan", "href": "rowan/", "tagline": "Your day, ready for your next visit", "companion": {"name": "Rowan", "role": "AI companion", "src": "assets/companions/rowan-20261212.webp", "tint": "#ffc6b5", "cutout": true}},
+        {"name": "Holohound", "href": "holohound/", "tagline": "From a card to a collection", "companion": {"name": "Hound", "role": "AI card companion", "src": "assets/companions/hound-20261212.webp", "tint": "#83d5ff", "cutout": true}},
+        {"name": "Hoardling", "href": "hoardling/", "tagline": "Tower defense from the dragon’s side of the cave", "companion": {"name": "Wick", "role": "Young dragon", "src": "assets/companions/wick-20261212.webp", "tint": "#ffad80", "cutout": true}},
+        {"name": "CryptoSage AI", "href": "https://cryptosageai.io/", "tagline": "See why your portfolio moved"},
+        {"name": "Alder", "href": "alder/", "tagline": "Steady support for recovery", "companion": {"name": "Alder", "role": "AI recovery companion", "src": "assets/companions/alder-20261212.webp", "tint": "#f1c893", "cutout": true}},
+        {"name": "Waddleton", "href": "waddleton/", "tagline": "A snowy island, right in your browser"},
+        {"name": "Mythkin", "href": "mythkin/", "tagline": "Conversations across history and imagination", "companion": {"name": "Sherlock Holmes", "role": "18+ · AI-generated portrait", "src": "assets/companions/sherlock-20261212.webp", "tint": "#c8b8ff"}},
+        {"name": "StoryVault AI", "href": "storyvault/", "tagline": "Stories shaped by your choices", "companion": {"name": "Storyteller", "role": "AI narrator · Pro", "src": "assets/companions/storyteller-20261212.webp", "tint": "#dfbdff", "voice": "sv-storyteller"}}
+      ];
       var scenes = [[{"name": "Find a story", "href": "nightshelf/", "src": "assets/showcase/nightshelf-familiar-20261212.webp", "alt": "Nightshelf: the illustrated Familiar Tales shelf, with Cinderella, Snow White, Sleeping Beauty and Beauty and the Beast", "caption": "", "width": 420, "height": 913, "app": "Nightshelf"}, {"name": "Listen with Pro", "href": "nightshelf/", "src": "assets/showcase/nightshelf-reader-pro-20261212.webp", "alt": "Nightshelf Pro: The Wind in the Willows reader paused with Mira chosen, a 30-minute sleep timer set and every timer preset unlocked", "caption": "", "width": 420, "height": 913, "app": "Nightshelf"}, {"name": "Create with Pro", "href": "nightshelf/", "src": "assets/showcase/nightshelf-story-20261212.webp", "alt": "Nightshelf with Pro: the bedtime-story creator with an idea, a Pastoral mood and a 30-minute length", "caption": "", "width": 420, "height": 913, "app": "Nightshelf"}], [{"name": "Keep the context", "href": "wingmate/", "src": "assets/showcase/wingmate-journey-1.webp", "alt": "Wingmate: Connections with example conversations for Olivia, Sophia, Emma, and Chloe", "caption": "", "width": 420, "height": 913, "app": "Wingmate"}, {"name": "Ask your coach", "href": "wingmate/", "src": "assets/showcase/wingmate-journey-20261212-2.webp", "alt": "Wingmate: Ava suggests a playful Sunday walk and coffee reply in an example conversation", "caption": "", "width": 420, "height": 913, "app": "Wingmate"}, {"name": "Save your favorites", "href": "wingmate/", "src": "assets/showcase/wingmate-journey-20261212-3.webp", "alt": "Wingmate: six saved openers with individual Copy controls", "caption": "", "width": 420, "height": 913, "app": "Wingmate"}], [{"name": "Pick a hunter", "href": "hexhunter/", "src": "assets/showcase/hexhunter-journey-20261209-1.webp", "alt": "Hexhunter: choosing Silas the Pilgrim and the Ossuary arena before a hunt", "caption": "", "width": 420, "height": 912, "app": "Hexhunter"}, {"name": "Survive the horde", "href": "hexhunter/", "src": "assets/showcase/hexhunter-journey-20261209-2.webp", "alt": "Hexhunter: a level 13 hunt in the Ossuary, Vess surrounded by enemies, hexes and glowing enemy shots as a MASSACRE streak lands", "caption": "", "width": 420, "height": 912, "app": "Hexhunter"}, {"name": "Draft an upgrade", "href": "hexhunter/", "src": "assets/showcase/hexhunter-journey-20261209-3.webp", "alt": "Hexhunter: the level-up draft offers Quickened, Garlic Ring, Plague Rats and Runic Might, with Reroll and Banish controls", "caption": "", "width": 420, "height": 912, "app": "Hexhunter"}], [{"name": "Keep your notes", "href": "loam/", "src": "assets/showcase/loam-journey-20261212-1.webp", "alt": "Loam Notes with pinned notes, collection filters, a digest of tended notes and a New note button.", "caption": "", "width": 420, "height": 913, "app": "Loam"}, {"name": "Review a tidy", "href": "loam/", "src": "assets/showcase/loam-journey-20261212-2.webp", "alt": "A Kitchen reno note with a Tidied by Loam banner, View original and Undo tidy controls, and commitment marks offering Remind me or Dismiss.", "caption": "", "width": 420, "height": 913, "app": "Loam"}, {"name": "Ask your notes", "href": "loam/", "src": "assets/showcase/loam-journey-20261212-3.webp", "alt": "Loam answering What did I promise Tom from the sample Kitchen reno note, with a source-note link, Copy, Ask again and Report controls.", "caption": "", "width": 420, "height": 913, "app": "Loam"}], [{"name": "Talk it through", "href": "quietoak/", "src": "assets/showcase/quietoak-journey-1-20261212.webp", "alt": "Quietoak: a conversation with Willow, labeled as an AI companion, and a STOP skill card", "caption": "", "width": 420, "height": 913, "app": "Quietoak"}, {"name": "Make a plan", "href": "quietoak/", "src": "assets/showcase/quietoak-journey-2-20261210.webp", "alt": "Quietoak: a saved practice plan with a cue, response, and rehearsal controls", "caption": "", "width": 420, "height": 913, "app": "Quietoak"}, {"name": "Try one small step", "href": "quietoak/", "src": "assets/showcase/quietoak-journey-3-20261210.webp", "alt": "Quietoak: guided STOP practice with Willow, with Next and Back controls", "caption": "", "width": 420, "height": 913, "app": "Quietoak"}], [{"name": "Your App Store portfolio", "href": "fleet-app/", "src": "assets/showcase/fleet-journey-20261211-mac.webp", "alt": "Fleet’s Portfolio overview on Mac with its Sample data banner: 280 first-time downloads, $39.20 proceeds, 5 active trials and 2 of 2 apps live for Oct 28 to Nov 24, 2026, with 1d, 7d, 28d and Dates controls, a Needs you item and $83.44 of Apple Ads spend. Demo workspace.", "caption": "On your Mac · Demo workspace", "width": 1200, "height": 750, "app": "Fleet"}, {"name": "On your iPhone", "href": "fleet-app/", "src": "assets/showcase/fleet-journey-20261212-phone.webp", "alt": "Fleet for iPhone: Reports with 280 first-time downloads, up 24%, and $39.20 proceeds, up 14%, over a daily chart with its 7-day average and release changes switched on. Demo workspace.", "caption": "Coming soon", "width": 420, "height": 912, "app": "Fleet"}], [{"name": "Find a recipe", "href": "saffra/", "src": "assets/showcase/saffra-journey-20261212-1.webp", "alt": "Saffra: Aglio e Olio and a row of quick dinner recipes", "caption": "", "width": 420, "height": 913, "app": "Saffra"}, {"name": "Ask your cook", "href": "saffra/", "src": "assets/showcase/saffra-journey-20261212-2.webp", "alt": "Saffra checks a sample pantry and suggests Aglio e Olio for a thirty-minute dinner", "caption": "", "width": 420, "height": 913, "app": "Saffra"}, {"name": "Cook step by step", "href": "saffra/", "src": "assets/showcase/saffra-journey-20261212-3.webp", "alt": "Saffra: Cooking Mode for Aglio e Olio, with voice controls and a suggested fifteen-minute timer", "caption": "", "width": 420, "height": 913, "app": "Saffra"}], [{"name": "Start a dig", "href": "gemburrow/", "src": "assets/showcase/gemburrow-journey-20261211-1.webp", "alt": "Gemburrow’s lantern-lit workshop and main menu, with Career, Daily Dig and Free Dig", "caption": "", "width": 420, "height": 913, "app": "Gemburrow"}, {"name": "Fill the orders", "href": "gemburrow/", "src": "assets/showcase/gemburrow-journey-20261211-2.webp", "alt": "A Free Dig in Gemburrow: customer orders, a seven-slot satchel, and a giant heartstone in a glass jar of gems and rocks", "caption": "", "width": 420, "height": 913, "app": "Gemburrow"}, {"name": "Keep a great gem", "href": "gemburrow/", "src": "assets/showcase/gemburrow-journey-20261211-3.webp", "alt": "A great amber offers Lift intact for two swings, Split for one swing, or Leave it for now", "caption": "", "width": 420, "height": 913, "app": "Gemburrow"}], [{"name": "Check in today", "href": "rowan/", "src": "assets/showcase/rowan-journey-20261212b-1.webp", "alt": "Rowan Today with sample data: a morning greeting, How are you feeling today? with Doing okay and Rough day, today's record with one Fatigue entry, and a neurology appointment with Dr. Reed", "caption": "", "width": 420, "height": 909, "app": "Rowan"}, {"name": "Log a symptom", "href": "rowan/", "src": "assets/showcase/rowan-journey-20261212b-2.webp", "alt": "Rowan: Quick log with Headache selected and a sample severity rating of five out of ten", "caption": "", "width": 420, "height": 909, "app": "Rowan"}, {"name": "Prepare your visit", "href": "rowan/", "src": "assets/showcase/rowan-journey-20261212b-3.webp", "alt": "Rowan: a sample neurology visit brief with the appointment, a patient question, and two entries chosen to discuss, knee pain and headache", "caption": "", "width": 420, "height": 909, "app": "Rowan"}], [{"name": "Scan your cards", "href": "holohound/", "src": "assets/showcase/holohound-journey-20261211-1.webp", "alt": "Holohound’s demo viewfinder recognizing an Umbreon VMAX card, with search, capture and batch controls", "caption": "", "width": 420, "height": 913, "app": "Holohound"}, {"name": "Read the report", "href": "holohound/", "src": "assets/showcase/holohound-journey-20261211-2.webp", "alt": "Holohound’s Umbreon VMAX report, with card details, a cached quote with its source date, and separate US and European prices", "caption": "", "width": 420, "height": 913, "app": "Holohound"}, {"name": "Track your binder", "href": "holohound/", "src": "assets/showcase/holohound-journey-20261211-3.webp", "alt": "Holohound’s Home with sample cards, the Scan a card and Ask Hound buttons, and the binder’s value and biggest movers", "caption": "", "width": 420, "height": 913, "app": "Holohound"}], [{"name": "Meet Wick", "href": "hoardling/", "src": "assets/showcase/hoardling-journey-20261209-1.webp", "alt": "The Hoardling title screen: Wick, a small red dragon in goggles holding a wrench, on a heap of gold above the four campaign keeps", "caption": "", "width": 420, "height": 909, "app": "Hoardling"}, {"name": "Stop the getaway", "href": "hoardling/", "src": "assets/showcase/hoardling-journey-20261209-2.webp", "alt": "Hoardling, wave 10 of 20: a crowned raider carries 25 coins away from the castle’s pile while Wick crews a crossbow", "caption": "", "width": 420, "height": 909, "app": "Hoardling"}, {"name": "Duel a rival", "href": "hoardling/", "src": "assets/showcase/hoardling-journey-20261209-3.webp", "alt": "A Hoardling duel: two castles side by side, with raiders marching up both roads past rival machines", "caption": "", "width": 420, "height": 909, "app": "Hoardling"}], [{"name": "Follow the market", "href": "https://cryptosageai.io/", "src": "assets/showcase/cryptosage-journey-1.webp", "alt": "CryptoSage AI: demo Home with a portfolio chart, watchlist, and market movers", "caption": "", "width": 420, "height": 913, "app": "CryptoSage AI"}, {"name": "See your holdings", "href": "https://cryptosageai.io/", "src": "assets/showcase/cryptosage-journey-2.webp", "alt": "CryptoSage AI: portfolio allocation and holdings using demo data", "caption": "", "width": 420, "height": 913, "app": "CryptoSage AI"}, {"name": "Draft a trade to review", "href": "https://cryptosageai.io/", "src": "assets/showcase/cryptosage-journey-20261211-3.webp", "alt": "CryptoSage AI chat: asked how limit orders work, the assistant explains them; asked to prepare a limit sell draft for 0.25 SOL at $95.25, it says it cannot execute trades and shows a Sell SOL/USD limit card with a Set Up Trade button for review in the Trading tab", "caption": "", "width": 420, "height": 913, "app": "CryptoSage AI"}], [{"name": "Track recovery", "href": "alder/", "src": "assets/showcase/alder-journey-20261211-1.webp", "alt": "Alder Today with a painted night tree, example counts of 90 days for Alcohol and 12 for Vaping, a daily check-in, and Ride out a craving and Talk to Alder buttons.", "caption": "", "width": 420, "height": 909, "app": "Alder"}, {"name": "Daily check-in", "href": "alder/", "src": "assets/showcase/alder-journey-20261211-2.webp", "alt": "Alder Check in with a selected daily mood, separate Alcohol and Vaping craving ratings, a Tired factor, a sample note and Save check-in.", "caption": "", "width": 420, "height": 909, "app": "Alder"}, {"name": "Try a tool", "href": "alder/", "src": "assets/showcase/alder-journey-20261211-3.webp", "alt": "Alder Toolbox listing Urge surfing, Play the tape forward, DEADS and SOBER breathing with duration labels, then HALT check, If-then plans and Your reasons.", "caption": "", "width": 420, "height": 909, "app": "Alder"}], [{"name": "Waddle around Town Square", "href": "waddleton/", "src": "assets/showcase/waddleton-journey-20261211-1.webp", "alt": "Waddleton’s Town Square in play: four penguins on the oval ice rink under a green-and-violet aurora, with the Cozy Beak, the shop and signposts to the Slopes, the Shore and Snow Forts", "caption": "In your browser", "width": 1100, "height": 733, "app": "Waddleton"}, {"name": "On your iPhone", "href": "waddleton/", "src": "assets/showcase/waddleton-journey-20261212-phone.webp", "alt": "Waddleton on iPhone: a penguin named Pebble on the Town Square ice beside two resident penguins and the ice penguin statue, under a green-and-violet aurora, with the Island Guide and chat bar below", "caption": "Coming soon", "width": 420, "height": 913, "app": "Waddleton"}], [{"name": "Meet the cast", "href": "mythkin/", "src": "assets/showcase/mythkin-journey-1.webp", "alt": "Mythkin Discover with Find a kin, Read a story and Create a kin actions, a Start a Hearth control, featured Oedipus and painted character collections.", "caption": "", "width": 420, "height": 911, "app": "Mythkin"}, {"name": "Talk with a kin", "href": "mythkin/", "src": "assets/showcase/mythkin-journey-2.webp", "alt": "A Mythkin conversation with Sherlock Holmes about a torn ticket found in a coat pocket; the header identifies an AI character, not a person.", "caption": "", "width": 420, "height": 911, "app": "Mythkin"}, {"name": "Create your kin", "href": "mythkin/", "src": "assets/showcase/mythkin-journey-3.webp", "alt": "Mythkin New kin form partially filled for Maeve, a cottage witch, with a silhouette preview, personality, name, description and story fields.", "caption": "", "width": 420, "height": 911, "app": "Mythkin"}], [{"name": "Find a world", "href": "storyvault/", "src": "assets/showcase/storyvault-journey-20261212-1.webp", "alt": "StoryVault Original Worlds with painted covers for Beowulf at Heorot, The Scribes of the Veiled Mere, The Same Day at Vialdi and Veilkeep Manor.", "caption": "", "width": 420, "height": 912, "app": "StoryVault AI"}, {"name": "Choose your path", "href": "storyvault/", "src": "assets/showcase/storyvault-journey-20261212-2.webp", "alt": "An illustrated Dracula adventure with a castle scene, story passage, Listen control, three choices and a field for a custom response.", "caption": "", "width": 420, "height": 912, "app": "StoryVault AI"}, {"name": "Write your story", "href": "storyvault/", "src": "assets/showcase/storyvault-journey-20261212-3.webp", "alt": "StoryVault Write Your Own Story with an idea field, quick-start inspirations including Heist Caper and Haunted Mystery, Help build my brief and Begin Story controls.", "caption": "", "width": 420, "height": 912, "app": "StoryVault AI"}]];
+      // Voiced characters already have a listening room. The remaining cast
+      // uses the same art and names as the showcase and the catalog's live status.
+      var gallery = document.querySelector('.cast-gallery');
+      var member = document.querySelector('#cast-member');
+      apps.forEach(function (app) {
+        var person = app.companion;
+        if (!person || person.voice) return;
+        var card = document.getElementById('product-' + app.href.split('/')[0]);
+        if (!card) return;
+        var link = member.content.firstElementChild.cloneNode(true);
+        link.href = app.href;
+        link.style.setProperty('--tint', person.tint);
+        var frame = link.querySelector('.spotlight-portrait');
+        frame.toggleAttribute('data-cutout', !!person.cutout);
+        var photo = new Image();
+        photo.alt = '';
+        photo.loading = 'lazy';
+        photo.decoding = 'async';
+        frame.appendChild(photo);
+        photo.src = person.src;
+        link.querySelector('.cast-name').textContent = person.name;
+        link.querySelector('.cast-role').textContent = person.role;
+        link.querySelector('.cast-product').textContent = app.name + ' →';
+        link.querySelector('.cast-status').textContent = card.querySelector('.status').textContent;
+        gallery.querySelector('[data-cast="' + card.dataset.category + '"]').appendChild(link);
+      });
+      gallery.hidden = false;
+
       var sides = ['.phone-left','.phone-featured','.phone-right'].map(function (selector) { return figure.querySelector(selector); });
       var controls = figure.querySelector('.showcase-controls');
       var count = figure.querySelector('.showcase-count');
       var play = figure.querySelector('#showcase-play');
       var menu = figure.querySelector('#showcase-app');
-      var explore = figure.querySelector('.showcase-explore');
-      var tagline = figure.querySelector('.showcase-tagline');
+      var summary = document.querySelector('#showcase-profile');
+      var explore = summary.querySelector('.showcase-explore');
+      var tagline = summary.querySelector('.showcase-tagline');
+      var portrait = summary.querySelector('.spotlight-portrait');
+      var title = summary.querySelector('.spotlight-title');
+      var sample = summary.querySelector('.spotlight-sample');
+      portrait.querySelector('img').addEventListener('error', function () { if (this.parentNode) portrait.hidden = true; });
       var announcement = figure.querySelector('.showcase-announcement');
       var note = figure.querySelector('.showcase-note');
       var restingNote = note.textContent;
@@ -2520,7 +2757,8 @@
         // Entering another control or inspecting a screen still suspends it.
         var focusHeld = focused && !(explicitPlay && document.activeElement === play);
         var hoverHeld = hovered && !(explicitPlay && pointerOnPlay);
-        return !paused && !restricted() && visible && !hoverHeld && !focusHeld && !document.hidden;
+        var reading = summary.contains(document.activeElement) || (matchMedia('(hover:hover)').matches && summary.matches(':hover'));
+        return !paused && !restricted() && visible && !hoverHeld && !focusHeld && !reading && !document.hidden;
       }
       function stopAutomatic() {
         clearTimeout(timer);
@@ -2551,7 +2789,6 @@
         });
       }
       var stage = figure.querySelector('.showcase-stage');
-      var summary = figure.querySelector('.showcase-summary');
       var STAGGER = 100, GLIDE = 'cubic-bezier(.5,0,.15,1)';
       var swaps = [], fetched = {}, slow = null, failed = -1;
       // The next scene in a direction, stepping once over a scene that just failed to load.
@@ -2571,7 +2808,23 @@
         slot.querySelector('.phone-name').textContent = item.name;
         slot.querySelector('small').textContent = item.caption;
       }
-      function describe(index) {
+      function describe(index, image) {
+        var person = apps[index].companion;
+        portrait.hidden = !image;
+        portrait.textContent = '';
+        title.hidden = !person;
+        if (person) {
+          summary.style.setProperty('--tint', person.tint);
+          portrait.toggleAttribute('data-cutout', !!person.cutout);
+          title.querySelector('.spotlight-name').textContent = person.name;
+          title.querySelector('.spotlight-role').textContent = person.role;
+          if (image) {
+            image.alt = ''; // The visible name and role label the portrait.
+            portrait.appendChild(image);
+          }
+        }
+        sample.dataset.sample = person && person.voice || '';
+        sample.dispatchEvent(new Event('samplechange'));
         tagline.textContent = apps[index].tagline;
         explore.href = apps[index].href;
         explore.querySelector('.showcase-explore-name').textContent = apps[index].name;
@@ -2666,7 +2919,9 @@
       function prefetch(index) {
         if (fetched[index] || (connection && connection.saveData)) return;
         fetched[index] = true;
-        scenes[index].forEach(function (item) { var image = new Image(); image.decoding = 'async'; image.src = item.src; });
+        var items = scenes[index].slice();
+        if (apps[index].companion) items.push(apps[index].companion);
+        items.forEach(function (item) { var image = new Image(); image.decoding = 'async'; image.src = item.src; });
       }
       function settle(index, manual) {
         current = requested = index;
@@ -2677,7 +2932,11 @@
         menu.value = String(index);
         count.textContent = (index + 1) + ' / ' + scenes.length;
         count.setAttribute('aria-label', 'App ' + (index + 1) + ' of ' + scenes.length);
-        if (manual) announcement.textContent = apps[index].name + '. App ' + (index + 1) + ' of ' + scenes.length + '.';
+        if (manual) {
+          var person = apps[index].companion;
+          announcement.textContent = apps[index].name + '. App ' + (index + 1) + ' of ' + scenes.length + '.' +
+            (person ? ' ' + person.name + ', ' + person.role + '.' : '');
+        }
         prefetch((index + 1) % scenes.length);
         schedule();
       }
@@ -2693,18 +2952,22 @@
           // Only a slow connection ever sees this; a warm scene changes at once.
           slow = setTimeout(function () { if (token === version) note.textContent = 'Loading the next view…'; }, 400);
         }
-        Promise.all(scenes[index].map(loadScreen)).then(function (images) {
+        // A missing portrait must never prevent the product screens from loading.
+        var person = apps[index].companion;
+        var art = person ? loadScreen(person).catch(function () { return null; }) : null;
+        Promise.all([Promise.all(scenes[index].map(loadScreen)), art]).then(function (loaded) {
+          var images = loaded[0], image = loaded[1];
           if (token !== version || (!manual && !canRotate())) return;
           clearTimeout(slow);
           // The old scene stays fully usable while the new one decodes, or if a
           // screen cannot load.
           finalize();
-          var moving = !restricted() && !!figure.animate;
-          if (!moving) { place(index, images); describe(index); }
+          var moving = !restricted() && !document.hidden && !!figure.animate;
+          if (!moving) { place(index, images); describe(index, image); }
           else {
             if (layoutOf(index) === 'trio' && layoutOf(current) === 'trio') advance(index, images, dir < 0 ? -1 : 1);
             else exchange(index, images);
-            retext(summary, 260, function () { describe(index); });
+            retext(summary, 260, function () { describe(index, image); });
           }
           settle(index, manual);
           tidy(token);
@@ -2754,12 +3017,33 @@
       figure.addEventListener('pointerleave', function () { hovered = false; pointerOnPlay = false; schedule(); });
       figure.addEventListener('focusin', function (event) {
         focused = true; explicitPlay = false; stopAutomatic();
-        if (event.target.closest('.showcase-phone, .showcase-explore')) { version++; pendingManual = false; requested = current; note.textContent = restingNote; menu.value = String(current); }
+        if (event.target.closest('.showcase-phone')) { version++; pendingManual = false; requested = current; note.textContent = restingNote; menu.value = String(current); }
       });
       figure.addEventListener('focusout', function () {
         setTimeout(function () { focused = figure.contains(document.activeElement); schedule(); }, 0);
       });
-      document.addEventListener('visibilitychange', function () { stopAutomatic(); schedule(); });
+      // The profile shares the carousel's pause behavior, including keyboard focus.
+      function holdProfile() {
+        explicitPlay = false;
+        stopAutomatic();
+      }
+      summary.addEventListener('focusin', function () {
+        holdProfile();
+        finalize();
+      });
+      summary.addEventListener('focusout', function () { setTimeout(schedule, 0); });
+      summary.addEventListener('pointerenter', function (event) { if (event.pointerType !== 'touch') holdProfile(); });
+      summary.addEventListener('pointerleave', schedule);
+      sample.addEventListener('click', function () {
+        paused = true;
+        holdProfile();
+        finalize();
+        updatePlay();
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) finalize();
+        stopAutomatic(); schedule();
+      });
       new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting && entries[0].intersectionRatio >= .35;
         stopAutomatic(); schedule();

@@ -6,6 +6,8 @@ const section = document.querySelector("#voices");
 const apps = JSON.parse(document.querySelector("#voice-app-data").textContent);
 const appById = new Map(apps.map(app => [app.id, app]));
 const byId = new Map(voices.map(v => [v.id,v]));
+const sample = document.querySelector(".spotlight-sample");
+let playingFromHero = false;
 const audio = section.querySelector("#voice-audio");
 const play = section.querySelector("#play-toggle");
 const stateEl = section.querySelector("#play-state");
@@ -25,6 +27,19 @@ function updateTime() {
  progress.value = duration ? Math.min(1, audio.currentTime / duration) : 0;
  section.querySelector("#time").textContent = duration ? fmt(audio.currentTime || 0) + " / " + fmt(duration) : "Short preview";
 }
+// Both play controls use the same element, time position and request guards.
+function renderSample() {
+ const featured = byId.get(sample.dataset.sample);
+ sample.hidden = !featured;
+ if (!featured) return;
+ const mode = voice === featured ? state : "ready";
+ const active = mode === "playing" || mode === "loading";
+ const label = (active ? "Pause " : mode === "error" ? "Retry " : "Play ") + featured.name + " sample";
+ sample.dataset.state = mode;
+ sample.setAttribute("aria-label", label);
+ sample.title = label;
+ sample.innerHTML = symbols[mode === "loading" ? "loading" : active ? "pause" : "play"];
+}
 function setState(next, detail) {
  state = next;
  play.disabled = false;
@@ -35,6 +50,7 @@ function setState(next, detail) {
  section.querySelector("#play-action").textContent = next === "loading" ? "Loading " + voice.name + "…" : next === "playing" ? "Listening to " + voice.name : next === "ended" ? "Listen again" : next === "paused" ? "Continue listening" : "Listen to " + voice.name;
  const labels = { ready:"Ready when you are", loading:"Loading audio…", playing:"Playing", paused:"Paused", ended:"Sample finished", error:"Audio unavailable. Try again." };
  stateEl.textContent = detail || labels[next];
+ renderSample();
 }
 function stop(reason) {
  const wasActive = state === "playing" || state === "loading";
@@ -43,6 +59,7 @@ function stop(reason) {
  if (wasActive) setState("paused", reason || "Paused");
 }
 function resetAudio() {
+ playingFromHero = false;
  generation++; wantsPlay = false; playRequest++;
  audio.pause(); audio.removeAttribute("src"); audio.load();
  progress.value = 0; section.querySelector("#time").textContent = "Short preview";
@@ -76,6 +93,7 @@ function select(id) {
  section.querySelector("[data-current-role]").textContent = voice.role;
  const portrait = section.querySelector("[data-current-art]");
  portrait.src = voice.portrait; portrait.width = voice.width; portrait.height = voice.height; portrait.alt = voice.alt;
+ window.updateCompanionPresence?.(voice);
  section.querySelector("[data-current-status]").textContent = voice.status;
  section.querySelector("#transcript").textContent = "“" + voice.transcript + "”";
  section.querySelector("#voice-detail").textContent = voice.note;
@@ -85,6 +103,8 @@ function selectApp(id) {
  const app = appById.get(id); if (!app) return;
  if (app.defaultVoice) { select(lastByApp[id] || app.defaultVoice); return; }
  resetAudio(); voice = null; state = "upcoming"; renderApp(app);
+ window.updateCompanionPresence?.(null);
+ renderSample();
  play.disabled = true; play.dataset.state = "upcoming"; play.setAttribute("aria-label", "Voice previews coming soon");
  play.innerHTML = symbols.play; stateEl.textContent = "Voice previews coming soon";
  section.querySelector("[data-current-name]").textContent = app.pendingTitle;
@@ -116,7 +136,20 @@ async function toggle() {
 }
 for (const node of section.querySelectorAll("[data-voice]")) node.addEventListener("click",() => select(node.dataset.voice));
 for (const node of section.querySelectorAll("[data-group]")) node.addEventListener("click",() => selectApp(node.dataset.group));
-play.addEventListener("click",toggle);
+play.addEventListener("click", () => { playingFromHero = false; toggle(); });
+sample.addEventListener("samplechange", () => {
+ if (playingFromHero && voice?.id !== sample.dataset.sample) {
+  stop();
+  playingFromHero = false;
+ }
+ renderSample();
+});
+sample.addEventListener("click", () => {
+ if (!byId.has(sample.dataset.sample)) return;
+ if (voice?.id !== sample.dataset.sample) select(sample.dataset.sample);
+ playingFromHero = true;
+ toggle();
+});
 audio.addEventListener("playing",() => { if (currentSource() && wantsPlay && !audio.paused) setState("playing"); });
 for (const event of ["waiting","stalled"]) audio.addEventListener(event,() => { if (currentSource() && wantsPlay) setState("loading"); });
 audio.addEventListener("pause",() => { if (currentSource() && audio.paused && !audio.ended && (state === "playing" || state === "loading")) { wantsPlay = false; setState("paused"); } });
@@ -125,7 +158,7 @@ audio.addEventListener("error",() => { if (currentSource() && audio.error) {want
 for (const event of ["timeupdate","durationchange","loadedmetadata"]) audio.addEventListener(event,() => { if (currentSource()) updateTime(); });
 document.addEventListener("visibilitychange",() => { if (document.hidden) stop("Paused while you were away"); });
 window.addEventListener("pagehide",() => stop("Paused"));
-select(voices[0].id);
+selectApp(section.querySelector("[data-group]").dataset.group);
 section.classList.add("voice-ready");
 })();
 /* END HYPERSAGE VOICE SAMPLER CONTROLLER */

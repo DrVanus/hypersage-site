@@ -242,3 +242,38 @@
 
 #voices .voice-heading :is(h2,h3){min-width:0;max-width:100%;overflow-wrap:anywhere}
 @media(max-width:700px){#voices .voice-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#voices .voice-option{min-width:0}#voices .voice-option span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* Companion portraits continue the listening room without another player. */
+#voices .cast-gallery { display:grid; grid-template-columns:5fr 3fr; gap:36px; margin-top:46px; }
+#voices .cast-gallery[hidden] { display:none; }
+#voices .cast-gallery section { min-width:0; }
+#voices .cast-gallery h3 { margin:0 0 24px; font-size:1.3rem; letter-spacing:-.03em; font-weight:550; }
+#voices .cast-list { display:grid; gap:12px; grid-template-columns:repeat(5,minmax(0,1fr)); }
+#voices [data-cast=games] { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#voices .cast-member {
+  --diameter:90px; display:flex; flex-direction:column; align-items:center; min-width:0;
+  text-align:center; padding:14px 0; border-radius:18px; overflow-wrap:anywhere;
+}
+#voices .cast-member:hover { background:color-mix(in srgb,var(--tint) 6%,transparent); }
+#voices .cast-member .spotlight-portrait { margin:0 0 17px; }
+#voices .cast-name { font-size:1rem; letter-spacing:-.025em; font-weight:600; }
+#voices .cast-role { color:var(--muted); font-size:.78rem; margin-bottom:12px; text-wrap:balance; }
+#voices .cast-product { margin-top:auto; color:var(--tint); font-size:.82rem; font-weight:550; }
+#voices .cast-status { font-size:.69rem; color:var(--muted); margin-top:3px; }
+@media(max-width:1280px) {
+  #voices .cast-gallery { grid-template-columns:1fr; }
+  #voices .cast-member { --diameter:106px; }
+  #voices [data-cast=games] { grid-template-columns:repeat(5,minmax(0,1fr)); }
+}
+@media(max-width:860px) {
+  #voices .cast-list,#voices [data-cast=games] { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:570px) {
+  #voices .cast-gallery { gap:32px; margin-top:36px; }
+  #voices .cast-gallery h3 { margin:0 0 12px; }
+  #voices .cast-list,#voices [data-cast=games] { grid-template-columns:1fr; gap:0; }
+  #voices .cast-member { --diameter:62px; display:grid; grid-template-columns:auto 1fr; gap:0 18px; text-align:left; justify-items:start; padding:18px 6px; }
+  #voices .cast-member .spotlight-portrait { grid-row:1/5; margin:0; }
+  #voices .cast-role { margin:0 0 4px; }
+  #voices .cast-status { margin:0; }
+}
