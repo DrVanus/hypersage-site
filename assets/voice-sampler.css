@@ -8,13 +8,11 @@
 #voices button:focus-visible,#voices a:focus-visible,#voices summary:focus-visible{outline:3px solid #83e8d7;outline-offset:5px}
 #voices button{touch-action:manipulation}
 #voices img{display:block;max-width:100%}
-#voices .section-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:28px}
+#voices .section-intro{margin-bottom:28px}
 #voices .eyebrow{text-transform:uppercase;letter-spacing:.19em;font-size:11px;font-weight:600;color:var(--teal);margin:0 0 12px}
-#voices #voices-title{font-size:clamp(38px,4.2vw,58px);line-height:1.1;letter-spacing:-.055em;font-weight:550;margin:0 0 16px}
+#voices #voices-title{text-wrap:balance;font-size:clamp(38px,4.2vw,58px);line-height:1.1;letter-spacing:-.055em;font-weight:550;margin:0 0 16px}
 #voices #voices-title span{color:#b4a0f4}
-#voices .intro-copy{margin:0;color:var(--muted);font-size:16px;max-width:650px;line-height:1.65}
-#voices .intro-aside{font-size:12px;max-width:145px;color:var(--muted);text-align:right;flex-shrink:0;padding-bottom:4px}
-#voices .intro-aside svg{display:block;margin:0 0 10px auto;width:28px;height:28px;color:#9ebbbd}
+#voices .intro-copy{margin:0;text-wrap:pretty;color:var(--muted);font-size:16px;max-width:650px;line-height:1.65}
 #voices .app-tabs{display:flex;gap:8px;margin:26px 0 18px}
 #voices .app-tab{display:flex;align-items:center;gap:12px;padding:12px 22px;border-radius:100px;border:1px solid var(--line);background:#ffffff03;text-align:left;min-height:58px}
 #voices .app-tab[aria-pressed=true]{background:#e8edf50e;border-color:#e8edf538}
@@ -62,8 +60,7 @@
 #voices .transcript-label{font-size:9px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}
 #voices .transcript{margin:0;font-size:14px;line-height:1.7;color:#d6dce5;min-height:71px}
 #voices .room-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:21px;padding-top:18px;border-top:1px solid #ffffff0c}
-#voices .app-link{font-size:12px;font-weight:600;display:inline-flex;gap:8px;align-items:center;color:var(--accent);min-height:36px}
-#voices .sample-note{font-size:10px;color:var(--muted)}
+#voices .app-link{font-size:12px;font-weight:600;display:inline-flex;gap:8px;align-items:center;color:var(--accent);min-height:44px}
 #voices .section-footer{display:flex;justify-content:space-between;gap:18px;margin-top:18px;color:#8f9daf;font-size:11px}
 #voices .section-footer p{margin:0}
 #voices .section-footer a{color:#b4c3d1;text-decoration:underline;text-underline-offset:3px}
@@ -123,10 +120,9 @@
 #voices .library-current img{width:60px;height:80px}
 #voices .library-transcript{padding-left:24px}}
 @media(max-width:700px){#voices .section-intro{display:block;margin-bottom:22px}
-#voices .intro-aside{display:none}
 #voices .eyebrow{font-size:10px;margin-bottom:13px}
 #voices #voices-title{font-size:42px;max-width:340px;margin-bottom:15px}
-#voices .intro-copy{font-size:13px;line-height:1.7}
+#voices .intro-copy{font-size:14px;line-height:1.6}
 #voices .app-tabs{gap:8px;margin-top:23px}
 #voices .app-tab{flex:1;padding:10px 13px;gap:9px;border-radius:15px}
 #voices .app-tab strong{font-size:12px}
@@ -152,7 +148,6 @@
 #voices .transcript{font-size:13px;min-height:0}
 #voices .room-footer{margin-top:19px;padding-top:14px}
 #voices .app-link{font-size:11px}
-#voices .sample-note{font-size:9px}
 #voices .section-footer{flex-direction:column;gap:6px;font-size:10px;margin-top:15px}
 #voices .library-groups{display:block;margin-top:23px}
 #voices .app-group{margin-bottom:23px}
@@ -196,11 +191,9 @@
 #voices .art-stage{flex-direction:column;gap:20px;height:auto;padding:60px 24px 24px}
 #voices .hero-portrait{flex-shrink:0}
 #voices .stage-foot{position:static;display:block}
-#voices .intro-aside{max-width:210px;min-width:185px}
 @media(max-width:700px){#voices .art-stage{min-height:0;padding:48px 24px 19px;gap:14px}
 #voices .hero-portrait{width:225px;height:225px}
-#voices .stage-foot{font-size:10px}
-#voices .intro-aside{min-width:0}}
+#voices .stage-foot{font-size:10px}}
 @media(max-width:700px){#voices{padding:50px 0}}
 /* END HYPERSAGE VOICE SECTION */
 

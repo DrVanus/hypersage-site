@@ -80,7 +80,6 @@ function renderApp(app) {
  section.querySelector("#voice-playback").hidden = pending;
  section.querySelector("#voice-upcoming").hidden = !pending;
  section.querySelector("#voice-options").hidden = pending || voices.filter(v => v.group === app.id).length < 2;
- section.querySelector("#sample-note").textContent = pending ? "New voices in preparation" : "A real voice sample";
  section.querySelector("[data-current-status]").classList.toggle("coming", app.coming);
 }
 function select(id) {
