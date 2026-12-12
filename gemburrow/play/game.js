@@ -3965,6 +3965,13 @@ function makeExcavationJar(site) {
     for (var i = 0; i < PICK_SKINS.length; i++) if (PICK_SKINS[i].id === id) return PICK_SKINS[i];
     return PICK_SKINS[0];
   }
+  function careerProgress() {
+    var total = starTotal(), next = null;
+    for (var i = 1; i < PICK_SKINS.length; i++) {
+      if (total < PICK_SKINS[i].stars) { next = PICK_SKINS[i]; break; }
+    }
+    return { total: total, next: next, remaining: next ? next.stars - total : 0 };
+  }
   function pickUnlocked(sk) { return starTotal() >= sk.stars; }
   function equippedPickId() {
     var id = (Meta.data.equipped && Meta.data.equipped.pick) || 'iron';
@@ -5282,12 +5289,20 @@ function makeExcavationJar(site) {
     document.documentElement.style.setProperty('--guide-top', Math.max(12, inset) + 'px');
     document.documentElement.style.setProperty('--guide-bottom', Math.max(12, insetBot) + 'px');
     var uiTop = Math.max(0, inset) / scale;
+    var C = window.Capacitor;
+    var iphone = /iPhone/.test(typeof navigator === 'undefined' ? '' : navigator.userAgent) ||
+      !!(C && typeof C.getPlatform === 'function' && C.getPlatform() === 'ios');
+    var headerProfile = [
+      [375,812], [390,844], [393,852], [402,874], [414,896],
+      [420,912], [428,926], [430,932], [440,956]
+    ].some(function (p) { return Math.abs(cw - p[0]) < 0.5 && Math.abs(ch - p[1]) < 0.5; });
     this.view = {
       cw: cw, ch: ch, dpr: dpr, scale: scale,
       w: cw / scale, h: ch / scale,
       ox: (cw / scale - VIEW_MIN_W) / 2,
       oy: 0,
       uiTop: uiTop,
+      headerCorners: iphone && headerProfile && inset >= 44 && inset <= 72,
       floorY: ch / scale - uiTop - insetBot / scale,
     };
   };
@@ -5910,9 +5925,11 @@ function makeExcavationJar(site) {
     if (this.ordersDone >= this.goalOrders) ReviewAsk.shiftWon(this);
     if (this.career) {
       var won = this.ordersDone >= this.goalOrders;
-      this.careerResult = { won: won, stars: 0 };
+      this.careerResult = { won: won, stars: 0,
+        previousStars: (Meta.data.careerStars || {})[this.career.level] || 0 };
       if (won) {
         var left = this.swingsAtGoal - (this.pickBonus || 0);
+        this.careerResult.scoredSwings = left;
         this.careerResult.stars = left >= 11 ? 3 : left >= 5 ? 2 : 1;
         this.careerResult.assisted = (this.pickBonus || 0) > 0;
         var lv = this.career.level;
@@ -5921,6 +5938,7 @@ function makeExcavationJar(site) {
         if (this.careerResult.stars > (Meta.data.careerStars[lv] || 0)) {
           Meta.data.careerStars[lv] = this.careerResult.stars;
         }
+        this.careerResult.bestStars = Meta.data.careerStars[lv];
         if (firstClear) {
           this.banked = this.coins;
           Meta.data.coins = (Meta.data.coins || 0) + this.coins;
@@ -6039,9 +6057,9 @@ function makeExcavationJar(site) {
       var bq = this.bursts.shift();
       var bx = bq.x, by = bq.y;
       if (bq.spot === 'ledge') {
-        var lq = this._counter;
-        bx = lq ? lq.l + 46 : 60;
-        by = lq ? lq.y + lq.h - 44 : VIEW_H - 70;
+        var lq = this._dragonRect;
+        bx = lq ? lq.x + lq.w / 2 : 60;
+        by = lq ? lq.y + lq.h * 0.65 : VIEW_H - 70;
       }
       for (var qi = 0; qi < bq.n; qi++) {
         this.sparks.push({
@@ -6051,10 +6069,10 @@ function makeExcavationJar(site) {
         });
       }
     }
-    var ledge = this._counter;
+    var ledge = this._dragonRect;
     for (i = this.fliers.length - 1; i >= 0; i--) {
       f = this.fliers[i];
-      if (f.toFloor && ledge) { f.tx = ledge.l + 44; f.ty = ledge.y + ledge.h - 34; }
+      if (f.toFloor && ledge) { f.tx = ledge.x + ledge.w / 2; f.ty = ledge.y + ledge.h * 0.78; }
       f.t += dtRaw / f.dur;
       if (f.t >= 1) {
         this.fliers.splice(i, 1);
@@ -6285,6 +6303,11 @@ function makeExcavationJar(site) {
       if (this.swings <= 0) this._excavationFinish();
     }
   };
+  Game.prototype.excavationFinishRect = function () {
+    var c = this._layoutCounter();
+    return { x: c.pace.x, y: c.content.y + (c.content.h - 58) / 2, w: c.pace.w, h: 58 };
+  };
+
   Game.prototype._excavationControls = function () {
     var e = this.excavation, out = [];
     function add(id, label, x, y, w, h, disabled) {
@@ -6309,7 +6332,10 @@ function makeExcavationJar(site) {
       add('excavation:finish', 'Finish now and record ' + (e.site.budget - this.swings) + ' swings used', 54, 378, 312, 58);
       add('excavation:continue', excavationCanCollect(this) ? 'Keep digging for intact specimens. Uses remaining swings.' : excavationCollectionBlock(this), 54, 448, 312, 58, !excavationCanCollect(this));
     } else {
-      if (e.delivered) add('excavation:finish', 'Finish excavation and save specimens', 214, 654, 180, 54);
+      if (e.delivered) {
+        var finish = this.excavationFinishRect();
+        add('excavation:finish', 'Finish excavation and save specimens', finish.x, finish.y, finish.w, finish.h);
+      }
       this.bag.forEach(function (key, i) {
         add('bag:' + i, 'Discard ' + key + ' from satchel slot ' + (i + 1), bagSlotX(i), BAG_HIT_TOP, BAG_SLOT + BAG_GAP, BAG_HIT_BOT - BAG_HIT_TOP);
       });
@@ -6320,7 +6346,8 @@ function makeExcavationJar(site) {
           b.x - sz / 2, b.y - sz / 2, sz, sz);
       }, this);
     }
-    add('settings', 'Settings', MENU.gear.x, MENU.gear.y, MENU.gear.w, MENU.gear.h);
+    var settings = this.state === 'playing' || this.state === 'paused' ? this.gearRect() : MENU.gear;
+    add('settings', 'Settings', settings.x, settings.y, settings.w, settings.h);
     return out;
   };
   Game.prototype._excavationTap = function (w) {
@@ -6406,13 +6433,16 @@ function makeExcavationJar(site) {
       c.strokeStyle = '#c0ac8a'; c.lineWidth = 1.5; rr(c, x, y, w, h, 9); c.stroke();
       if (label) text(label, x + w / 2, y + 5, 10, '#6b5d49');
     }
-    text(site.title, 16, 0, 15, '#fff1d5', fD, 'left');
-    text('SITE ' + (e.index + 1) + ' / ' + EXCAVATIONS.length, 335, 5, 9, '#d6ba8b', fT, 'right');
-    text('\u26cf', 16, 19, 13, '#e8dcc8', fT, 'left');
-    c.fillStyle = 'rgba(20,12,6,0.6)'; rr(c, 34, 22, 102, 8, 4); c.fill();
-    c.fillStyle = this.swings > 2 ? '#ffd75e' : '#e8a53c';
-    rr(c, 34, 22, Math.max(4, 102 * this.swings / site.budget), 8, 4); c.fill();
-    text(this.swings + ' / ' + site.budget + ' swings', 145, 18, 11, '#e8dcc8', fT, 'left');
+    this._drawPlayHeader();
+    var header = this._playHeaderLayout();
+    if (header.expanded) {
+      c.textAlign = 'center'; c.textBaseline = 'top'; c.fillStyle = '#fff1d5';
+      fitT(c, site.title, 210, 1, header.title.w, 15, 'bold');
+    } else {
+      text(site.title, 16, 0, 15, '#fff1d5', fD, 'left');
+      text('SITE ' + (e.index + 1) + ' / ' + EXCAVATIONS.length, 335, 5, 9, '#d6ba8b', fT, 'right');
+    }
+    this._drawSwingMeter(site.budget);
     c.strokeStyle = '#6b4a2f'; c.lineWidth = 3; c.beginPath();
     c.moveTo(-8, 36); c.quadraticCurveTo(210, 44, 428, 36); c.stroke();
     c.strokeStyle = 'rgba(255,235,200,0.25)'; c.lineWidth = 1; c.beginPath();
@@ -6470,7 +6500,6 @@ function makeExcavationJar(site) {
       }, this);
       text(e.specimens.length + ' / ' + targets.length + ' intact', 270, 118, 12, '#755842', fD);
     }
-    this._drawGearAt(MENU.gear);
     var bx = bagSlotX(0) - 10, bw = 7 * (BAG_SLOT + BAG_GAP) - BAG_GAP + 20;
     c.fillStyle = 'rgba(0,0,0,0.30)'; rr(c, bx+2, BAG_Y-1, bw, BAG_SLOT+8,10); c.fill();
     c.fillStyle = '#5c4128'; rr(c,bx,BAG_Y-4,bw,BAG_SLOT+8,10); c.fill();
@@ -6502,24 +6531,30 @@ function makeExcavationJar(site) {
     rr(c,JAR.l-10,JAR.top-16,JAR.r-JAR.l+20,JAR.bot-JAR.top+26,18); c.stroke();
     c.strokeStyle='rgba(255,255,255,0.07)';c.lineWidth=7;c.beginPath();
     c.moveTo(JAR.l+10,JAR.top+16);c.lineTo(JAR.l+10,JAR.top+150);c.stroke();
-    var ledge = this._layoutCounter(), base = ledge.y + ledge.h - 10;
-    var shade = c.createLinearGradient(0,ledge.y,0,ledge.y+ledge.h);
-    shade.addColorStop(0,'rgba(96,64,38,0.96)');shade.addColorStop(0.10,'rgba(74,48,29,0.96)');shade.addColorStop(1,'rgba(34,22,14,0.98)');
-    c.fillStyle=shade;c.fillRect(ledge.l,ledge.y,ledge.r-ledge.l,ledge.h);
-    c.fillStyle='rgba(214,168,104,0.55)';c.fillRect(ledge.l,ledge.y,ledge.r-ledge.l,3);
-    c.fillStyle='rgba(0,0,0,0.30)';c.fillRect(ledge.l,ledge.y+3,ledge.r-ledge.l,4);
-    var ds=Math.min(86,ledge.h-14), dragon=dragonImage();
-    if(dragon)c.drawImage(dragon,ledge.l+12,base-ds,ds,ds);
-    text('FLINT\u2019S SPECIMENS',e.delivered?110:120,base-54,10,'#d6ba8b',fT,'left');
+    var ledge = this._layoutCounter(), mid = ledge.content.y + ledge.content.h / 2;
+    this._drawCounterSurface(ledge);
+    var ds=Math.max(0,Math.min(ledge.compact?48:76,ledge.content.h-8)), dragon=dragonImage();
+    if(dragon)c.drawImage(dragon,ledge.l+16,mid-ds/2,ds,ds);
+    this._dragonRect={x:ledge.l+16,y:mid-ds/2,w:ds,h:ds};
+    var tallyX=ledge.hoard.x+(ledge.compact?58:92), tallyW=ledge.hoard.x+ledge.hoard.w-tallyX-4;
+    text('FLINT',tallyX,mid-24,11,'#d6bc92',fT,'left');
     c.textAlign='left'; c.textBaseline='top'; c.fillStyle=e.specimens.length?'#b9dda0':'#f6e4bf';
-    fitT(c,e.delivered ? e.specimens.length + ' / ' + targets.length + ' kept' : e.specimens.length ? fieldCount(e.specimens.length,'specimen') + ' kept' : intactLeft ? 'Still in the jar' : 'Split this time',
-      e.delivered?110:120,base-35,e.delivered?95:260,e.delivered?14:17,'bold');
+    fitT(c,e.specimens.length+' / '+targets.length+' kept',tallyX,mid-7,tallyW,15,'bold');
+    c.fillStyle='#c8b89d';fitT(c,'Specimens',tallyX,mid+13,tallyW,11);
     var note=this.toast&&this.toast.until>this.worldT?this.toast.text:'A quick commission, or one more gem for Flint?';
     if(e.delivered) {
-      choicePlate(c,{x:214,y:654,w:180,h:54},'FINISH DIG','Record this route','career',false);
-    } else if (ledge.h >= 92) {
-      c.textAlign='center';c.textBaseline='top';c.fillStyle='#f3dfb8';fitT(c,note,210,ledge.y+12,380,11);
+      choicePlate(c,this.excavationFinishRect(),'FINISH DIG','Record this route','career',false);
+    } else {
+      c.textAlign='center';c.textBaseline='middle';
+      var statusX=ledge.pace.x+ledge.pace.w/2;
+      c.fillStyle='#ead5af';fitT(c,e.specimens.length?'Safe with Flint':'One more find?',statusX,mid-10,ledge.pace.w-4,16,'bold');
+      c.fillStyle='#d9c9ae';fitT(c,intactLeft?'Lift great gems · 2 swings':'Fill the commission above',statusX,mid+12,ledge.pace.w-4,12);
     }
+    if (!ledge.short) {
+      c.textAlign='center';c.textBaseline='middle';c.fillStyle='#e4d1af';
+      fitT(c,e.delivered?'Commission filled. Finish when you are ready.':note,210,ledge.notice.y+ledge.notice.h/2,ledge.notice.w-12,13);
+    }
+    if(this.state==='paused')this._drawGear(ledge);
     if((e.cut||e.prompt||this.state==='results'||this.state==='paused') && !(this.state==='paused'&&this.showSettings)) {
       c.fillStyle='rgba(12,9,6,0.55)';c.fillRect(-v.ox,-v.uiTop,v.w,v.h+v.uiTop);
       paper(30,230,360,398,'');
@@ -6554,6 +6589,8 @@ function makeExcavationJar(site) {
         if(dragon)c.drawImage(dragon,177,533,66,66);
       }
     }
+    if(this.state==='playing')this._drawGear(ledge);
+    else if(this.state==='results')this._drawGearAt(MENU.gear);
     c.restore();
   };
 
@@ -7114,76 +7151,137 @@ function makeExcavationJar(site) {
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   };
 
+  Game.prototype._playHeaderLayout = function () {
+    var v = this.view;
+    var expanded = v.headerCorners === true;
+    return { expanded: expanded, top: -v.uiTop,
+      left: { x: 22, y: -v.uiTop + 22, w: 60, h: Math.max(0, v.uiTop - 13) },
+      right: { x: 338, y: -v.uiTop + 22, w: 60, h: Math.max(0, v.uiTop - 13) },
+      numberSize: Math.min(24, Math.max(16, v.uiTop - 28)),
+      camera: { x: 86, y: -v.uiTop, w: 248, h: v.uiTop },
+      title: { x: 112, y: 1, w: 196, h: 19 },
+      meter: { x: 33, y: expanded ? 21 : 18, w: expanded ? 272 : 104, h: expanded ? 6 : 9 }
+    };
+  };
+
+  Game.prototype._drawPlayHeader = function () {
+    var ctx = this.ctx, v = this.view, h = this._playHeaderLayout(), top = h.top;
+    var g = ctx.createLinearGradient(0, top, 0, 30);
+    g.addColorStop(0, 'rgba(49,34,23,0.78)');
+    g.addColorStop(0.65, 'rgba(45,29,18,0.82)');
+    g.addColorStop(1, 'rgba(21,15,11,0.92)');
+    ctx.fillStyle = g; ctx.fillRect(-v.ox, top, v.w, 30 - top);
+    ctx.strokeStyle = 'rgba(190,150,91,0.5)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(-v.ox, 29); ctx.lineTo(v.w - v.ox, 29); ctx.stroke();
+    if (!h.expanded) return;
+    [h.left, h.right].forEach(function (r) {
+      ctx.fillStyle = 'rgba(18,13,10,0.62)'; rr(ctx, r.x - 6, r.y - 7, r.w + 12, r.h + 9, 9); ctx.fill();
+      ctx.strokeStyle = 'rgba(200,157,88,0.42)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = 'rgba(255,215,130,0.10)'; ctx.fillRect(r.x + 7, r.y - 6, r.w - 14, 1);
+    });
+    var e = this.mode === 'excavation' ? this.excavation : null;
+    var leftValue = e ? (e.index + 1) + '/' + EXCAVATIONS.length : this.ordersDone + '/' + this.goalOrders;
+    var rightValue = e ? e.specimens.length + '/' + e.site.specimens.length : String(Math.round(this.displayCoins));
+    ctx.textBaseline = 'top'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#d6bc91';
+    fitT(ctx, e ? 'SITE' : 'ORDERS', h.left.x + h.left.w / 2, h.left.y, h.left.w, 9, 'bold');
+    fitT(ctx, e ? 'KEPT' : 'DIG COINS', h.right.x + h.right.w / 2, h.right.y, h.right.w, 9, 'bold');
+    ctx.fillStyle = '#fff0ce';
+    fitT(ctx, leftValue, h.left.x + h.left.w / 2, h.left.y + 12, h.left.w, h.numberSize, 'bold');
+    ctx.fillStyle = e ? '#dbc6ed' : '#ffda75';
+    fitT(ctx, rightValue, h.right.x + h.right.w / 2, h.right.y + 12, h.right.w, h.numberSize, 'bold');
+  };
+
+  Game.prototype._drawSwingMeter = function (budget) {
+    var ctx = this.ctx, h = this._playHeaderLayout(), r = h.meter;
+    var fraction = Math.min(1, Math.max(0, this.swings) / Math.max(1, budget));
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.font = fT(13); ctx.fillStyle = 'rgba(232,220,200,0.9)';
+    ctx.fillText('\u26cf', 15, 15);
+    ctx.fillStyle = 'rgba(12,9,6,0.7)'; rr(ctx, r.x, r.y, r.w, r.h, r.h / 2); ctx.fill();
+    ctx.fillStyle = fraction > 0.35 ? '#ffd75e' : fraction > 0.15 ? '#e8a53c' : '#e24b4a';
+    if (fraction > 0) { rr(ctx, r.x, r.y, Math.max(r.h, r.w * fraction), r.h, r.h / 2); ctx.fill(); }
+    ctx.strokeStyle = 'rgba(201,168,106,0.5)'; ctx.lineWidth = 1;
+    rr(ctx, r.x, r.y, r.w, r.h, r.h / 2); ctx.stroke();
+    ctx.fillStyle = this.swings <= 5 ? '#f0a090' : '#e8dcc8';
+    ctx.textBaseline = 'middle';
+    if (h.expanded) {
+      ctx.textAlign = 'right';
+      fitT(ctx, Math.max(0, this.swings) + (this.swings === 1 ? ' swing' : ' swings'), 402, 22.5, 87, 12, 'bold');
+    } else {
+      ctx.font = fT(12, 'bold'); ctx.fillText(String(Math.max(0, this.swings)), 143, 22.5);
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  };
+
   Game.prototype._hud = function () {
     var ctx = this.ctx;
+    this._drawPlayHeader();
     ctx.textBaseline = 'top';
-    ctx.textAlign = 'right';
-    ctx.fillStyle = '#ffd75e'; ctx.font = fD(20);
-    ctx.fillText(String(Math.round(this.displayCoins)), VIEW_MIN_W - 40, 4);
-    drawCoin(ctx, VIEW_MIN_W - 25, 15, 10);
-    ctx.fillStyle = '#e8dcc8'; ctx.font = fT(13, 'bold');
-    ctx.textAlign = 'left';
-    ctx.fillText((this.career ? 'LV ' + this.career.level + ' · ' : '') +
-                 'orders ' + this.ordersDone + '/' + this.goalOrders, 15, 1, 150);
-    if (this.isDaily) {
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#ffd75e'; ctx.font = fT(11, 'bold');
-      ctx.fillText('DAILY DIG', VIEW_MIN_W / 2, 6);
-      ctx.textAlign = 'left';
+    var header = this._playHeaderLayout();
+    if (header.expanded) {
+      ctx.textAlign = 'center'; ctx.fillStyle = '#f7dfb0';
+      fitT(ctx, this.archiveDay ? 'Daily Archive' : this.isDaily ? 'Daily Dig'
+        : this.career ? 'Level ' + this.career.level + ' · Career' : 'Free Dig',
+        VIEW_MIN_W / 2, 1, header.title.w, 15, 'bold');
+    } else {
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#ffd75e'; ctx.font = fN(20);
+      ctx.fillText(String(Math.round(this.displayCoins)), VIEW_MIN_W - 40, 4);
+      drawCoin(ctx, VIEW_MIN_W - 25, 15, 10);
+      ctx.fillStyle = '#e8dcc8'; ctx.font = fT(13, 'bold'); ctx.textAlign = 'left';
+      ctx.fillText((this.career ? 'LV ' + this.career.level + ' · ' : '') +
+        'orders ' + this.ordersDone + '/' + this.goalOrders, 15, 3, 138);
+      ctx.textAlign = 'center'; ctx.fillStyle = '#efd29a';
+      fitT(ctx, this.archiveDay ? 'DAILY ARCHIVE' : this.isDaily ? 'DAILY DIG'
+        : this.career ? 'CAREER DIG' : 'FREE DIG', VIEW_MIN_W / 2, 5, 94, 12, 'bold');
     }
-    var bandY = this._counter ? this._counter.y + 42 : VIEW_H - 130;
+    ctx.textAlign = 'left';
+    var notice = (this._counter || this._layoutCounter()).notice;
     var toastLive = !!(this.toast && this.worldT < this.toast.until);
     var coachOn = !Meta.data.tutorialDone && this.tutStep < 3 && !toastLive;
-    if (toastLive) {
-      ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(20,14,10,0.72)';
-      rr(ctx, VIEW_MIN_W / 2 - 172, bandY - 34, 344, 28, 8); ctx.fill();
-      ctx.fillStyle = '#ffd75e'; ctx.font = fD(16);
-      ctx.textBaseline = 'middle';
-      ctx.fillText(this.toast.text, VIEW_MIN_W / 2, bandY - 20, 330);
-      ctx.textBaseline = 'top';
-    }
+    var msg = toastLive ? this.toast.text : null;
     if (coachOn) {
-      ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(20,14,10,0.82)';
-      rr(ctx, VIEW_MIN_W / 2 - 168, bandY - 34, 336, 28, 8); ctx.fill();
-      ctx.fillStyle = '#ffe9a8'; ctx.font = fT(12, 'bold');
-      ctx.textBaseline = 'middle';
-      var msg = this.tutStep === 0 ? 'Dig from the top. Crack sparkly rocks for gems.'
-              : this.tutStep === 1 ? 'Tap an order to plan. Fill its full set to earn coins.'
-              : 'Need space? Tap a bagged gem to toss it away.';
-      ctx.fillText(msg, VIEW_MIN_W / 2, bandY - 20);
-      ctx.textBaseline = 'top';
+      msg = this.tutStep === 0 ? 'Dig from the top. Crack sparkly rocks for gems.'
+              : this.tutStep === 1 ? 'Plan an order. Dig its missing gems.'
+              : 'Need space? Tap a bagged gem to toss it.';
     }
-    var sfrac = Math.min(1, Math.max(0, this.swings) / this.shiftSwings);
-    ctx.font = fT(13);
-    ctx.fillStyle = 'rgba(232,220,200,0.9)';
-    ctx.fillText('\u26cf', 15, 15);
-    ctx.fillStyle = 'rgba(20,12,6,0.6)';
-    rr(ctx, 33, 18, 104, 9, 4.5); ctx.fill();
-    ctx.fillStyle = sfrac > 0.35 ? '#ffd75e' : sfrac > 0.15 ? '#e8a53c' : '#e24b4a';
-    if (sfrac > 0) { rr(ctx, 33, 18, Math.max(6, 104 * sfrac), 9, 4.5); ctx.fill(); }
-    ctx.strokeStyle = 'rgba(201,168,106,0.5)'; ctx.lineWidth = 1;
-    rr(ctx, 33, 18, 104, 9, 4.5); ctx.stroke();
-    ctx.fillStyle = this.swings <= 5 ? '#f0a090' : 'rgba(232,220,200,0.85)';
-    ctx.font = fT(12, 'bold');
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(String(Math.max(0, this.swings)), 143, 22.5);
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'alphabetic';
+    if (!msg) msg = this.choice ? 'Choose where this gem goes.'
+      : this.epilogue ? 'Turning spare swings into coins.'
+      : this._focusedOrder() ? 'Dig the marked gems for your planned order.'
+      : 'Tap an order to plan your next gem.';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = toastLive ? '#ffe3a1' : '#dac9aa';
+    fitT(ctx, msg, notice.x + notice.w / 2, notice.y + notice.h / 2,
+      notice.w - 12, this._counter.short ? 10 : 14, toastLive || coachOn ? 'bold' : undefined);
+    ctx.textBaseline = 'top';
+    this._drawSwingMeter(this.shiftSwings);
   };
 
   Game.prototype._layoutCounter = function () {
     var v = this.view;
     var y = JAR.bot + 10;
     var h = Math.max(0, (v.floorY || VIEW_H) - y);
-    this._counter = { y: y, h: h, compact: h < 84, l: -v.ox, r: v.w - v.ox };
-    return this._counter;
+    var c = { y: y, h: h, compact: h < 116, short: h < 92, l: -v.ox, r: v.w - v.ox };
+    var pad = c.compact ? 4 : 10, width = c.r - c.l;
+    var available = Math.max(0, h - pad * 2 - 27), rowH = Math.min(104, available);
+    c.notice = { x: c.l + 16, y: y + pad, w: width - 32, h: 22 };
+    c.content = { x: c.l + 10, y: y + pad + 27 + (available - rowH) / 2, w: width - 20, h: rowH };
+    if (c.short) c.content = { x: c.l + 10, y: y + 3, w: width - 20, h: Math.max(0, h - 6) };
+    c.hoard = { x: c.l + 12, y: c.content.y, w: 152, h: c.content.h };
+    c.gear = { x: c.r - 68, y: c.content.y + (c.content.h - 58) / 2, w: 58, h: 58 };
+    c.pace = { x: c.l + 174, y: c.content.y, w: Math.max(0, c.gear.x - 12 - (c.l + 174)), h: c.content.h };
+    if (c.short) {
+      c.notice = { x: c.pace.x, y: y + 3, w: c.pace.w, h: 22 };
+      c.pace.y = y + 29; c.pace.h = Math.max(0, h - 32);
+    }
+    this._counter = c;
+    return c;
   };
 
-  Game.prototype._drawCounter = function () {
-    var ctx = this.ctx, c = this._layoutCounter();
+  Game.prototype._drawCounterSurface = function (c, options) {
+    var ctx = this.ctx;
+    options = options || {};
     if (c.h <= 8) return;
     var w = c.r - c.l;
 
@@ -7197,12 +7295,25 @@ function makeExcavationJar(site) {
     ctx.fillRect(c.l, c.y, w, 3);
     ctx.fillStyle = 'rgba(0,0,0,0.30)';
     ctx.fillRect(c.l, c.y + 3, w, 4);
-    ctx.strokeStyle = 'rgba(20,12,6,0.35)'; ctx.lineWidth = 1;
-    for (var pk = 1; pk < 4; pk++) {
-      var px = c.l + (w / 4) * pk;
-      ctx.beginPath(); ctx.moveTo(px, c.y + 7); ctx.lineTo(px, c.y + c.h); ctx.stroke();
+    ctx.fillStyle = 'rgba(24,17,13,0.54)';
+    rr(ctx, c.l + 7, c.y + 5, w - 14, Math.max(0, c.h - 10), 12); ctx.fill();
+    ctx.strokeStyle = 'rgba(185,147,95,0.28)'; ctx.lineWidth = 1;
+    rr(ctx, c.l + 7, c.y + 5, w - 14, Math.max(0, c.h - 10), 12); ctx.stroke();
+    ctx.strokeStyle = 'rgba(185,147,95,0.19)';
+    ctx.beginPath();
+    var dividerX = options.dividerX === undefined ? c.pace.x - 7 : options.dividerX;
+    ctx.moveTo(dividerX, c.content.y + 8);
+    ctx.lineTo(dividerX, c.content.y + c.content.h - 8);
+    ctx.stroke();
+    if (!c.short && options.notice !== false) {
+      ctx.beginPath(); ctx.moveTo(c.notice.x + 6, c.notice.y + c.notice.h + 2);
+      ctx.lineTo(c.notice.x + c.notice.w - 6, c.notice.y + c.notice.h + 2); ctx.stroke();
     }
+  };
 
+  Game.prototype._drawCounter = function () {
+    var c = this._layoutCounter();
+    this._drawCounterSurface(c);
     this._drawHoardLedge(c);
     this._drawPace(c);
     if (this.state !== 'results') this._drawGear(c);
@@ -7211,11 +7322,13 @@ function makeExcavationJar(site) {
   Game.prototype._drawHoardLedge = function (c) {
     var ctx = this.ctx;
     var total = Meta.data.hoardTotal;
-    var ds = (c.compact ? 54 : 74) + Math.sqrt(total) * (c.compact ? 1.6 : 3.2);
+    var box = c.hoard;
+    ctx.save(); ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip();
+    var ds = (c.compact ? 38 : 56) + Math.sqrt(Math.max(0, total)) * (c.compact ? 1.5 : 2.2);
     if (!Motion.reduced && this.dragonPulse) ds *= 1 + this.dragonPulse * 0.12;
-    ds = Math.min(ds, c.h - 6);
-    var base = c.y + c.h - (c.compact ? 4 : 10);
-    var dx = c.l + 10;
+    ds = Math.max(0, Math.min(ds, box.h - 8, c.compact ? 50 : 82));
+    var base = box.y + box.h / 2 + ds / 2;
+    var dx = box.x + 4;
     if (total >= 20) {
       var arank = hoardRank(total);
       var aa = Math.min(0.30, 0.14 + (arank ? arank.idx : 0) * 0.028);
@@ -7232,7 +7345,7 @@ function makeExcavationJar(site) {
       var hk = hi % 2 === 0 ? 'gem_prism' : ['gem_ruby', 'gem_sapphire', 'gem_amber'][hi % 3];
       var hspr = SPR[hk];
       if (!hspr) continue;
-      var gx = dx + 4 + noise01(hi * 3 + 1, 99) * (ds * 0.92);
+      var gx = dx + 2 + noise01(hi * 3 + 1, 99) * Math.max(0, ds - 18);
       var gy = base - 13 - noise01(hi * 3 + 2, 99) * 13;
       ctx.drawImage(hspr, gx, gy, 14, 14);
     }
@@ -7241,17 +7354,16 @@ function makeExcavationJar(site) {
       ctx.drawImage(dimg, dx, base - ds, ds, ds);
     }
     this._dragonRect = { x: dx, y: base - ds, w: ds, h: ds };
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var tw = c.compact ? 12 : 14;
-    ctx.fillStyle = 'rgba(20,12,6,0.55)';
-    rr(ctx, dx + ds - 6, base - ds * 0.30 - 11, 46, 22, 8); ctx.fill();
-    ctx.fillStyle = '#e8c9ff';
-    ctx.font = fD(tw);
-    ctx.fillText('×' + total, dx + ds + 17, base - ds * 0.30);
-    if (this.hoard) {
-      ctx.fillStyle = '#8fd08a'; ctx.font = fT(11, 'bold');
-      ctx.fillText('+' + this.hoard, dx + ds + 17, base - ds * 0.30 + 18);
-    }
+    var tx = dx + (c.compact ? 54 : 88), tw = box.x + box.w - tx - 4;
+    var mid = box.y + box.h / 2;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#d6bc92'; ctx.font = fT(11, 'bold');
+    ctx.fillText('FLINT', tx, mid - 17);
+    ctx.fillStyle = '#eddbff';
+    fitT(ctx, total + ' kept', tx, mid, tw, 14, 'bold');
+    ctx.fillStyle = this.hoard ? '#a8d49b' : '#c8b89d';
+    fitT(ctx, this.hoard ? '+' + this.hoard + ' this dig' : 'Your hoard', tx, mid + 16, tw, 11);
+    ctx.restore();
   };
 
   Game.prototype._gemsOwed = function () {
@@ -7285,37 +7397,36 @@ function makeExcavationJar(site) {
     var tight = have >= owed * 0.9;
     var col = left === 0 ? '#ffd75e' : dead ? '#b8867a'
             : ok ? '#8fd08a' : tight ? '#e8c45e' : '#e2705a';
-    var cx = c.l + (c.r - c.l) / 2 + (c.compact ? 30 : 18);
-    var cy = c.y + (c.compact ? c.h / 2 : c.h * 0.42);
+    var rect = c.pace, cx = rect.x + rect.w / 2, cy = rect.y + rect.h / 2;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(232,220,200,0.45)';
-    ctx.font = fT(9, 'bold');
-    ctx.fillText('PACE', cx, cy - (c.compact ? 11 : 15));
     ctx.fillStyle = col;
-    ctx.font = fD((c.compact ? 15 : 19));
-    fitD(ctx, left === 0 ? 'ALL FILLED'
-               : dead ? "can't fill " + left + ' more'
-               : this.swings + ' swings · ' + left + (left === 1 ? ' order' : ' orders'),
-               cx, cy + 2, c.compact ? 210 : 220, c.compact ? 15 : 19);
-    if (!c.compact || dead) {
-      ctx.fillStyle = 'rgba(232,220,200,0.5)';
-      ctx.font = fT(11);
-      ctx.fillText(left === 0 ? 'cash out the leftovers'
-                 : dead ? this.swings + ' swings left · dig rock for coins'
-                 : ok ? 'comfortably ahead' : tight ? 'on the line' : 'behind: pick your gems',
-                 cx, cy + (c.compact ? 13 : 20));
-    }
+    fitT(ctx, left === 0 ? 'All orders filled' : dead ? 'Orders out of reach'
+      : ok ? 'Comfortably ahead' : tight ? 'On the line' : 'Pick gems carefully',
+      cx, cy - 10, rect.w - 4, c.compact ? 16 : 18, 'bold');
+    ctx.fillStyle = '#d9c9ae';
+    var swings = this.swings + (this.swings === 1 ? ' swing' : ' swings');
+    fitT(ctx, left === 0 ? 'Counting spare swings'
+      : dead ? swings + ' · rock still pays'
+      : swings + ' · ' + left + (left === 1 ? ' order left' : ' orders left'),
+      cx, cy + 12, rect.w - 4, 13);
   };
 
   Game.prototype._drawGear = function (c) {
-    this._drawGearAt(this.gearRect());
+    var b = this.gearRect(), ctx = this.ctx;
+    ctx.fillStyle = 'rgba(87,65,43,0.46)';
+    rr(ctx, b.x, b.y, b.w, b.h, 10); ctx.fill();
+    ctx.strokeStyle = 'rgba(204,171,116,0.40)'; ctx.lineWidth = 1;
+    rr(ctx, b.x, b.y, b.w, b.h, 10); ctx.stroke();
+    this._drawGearAt({ x: b.x + 13, y: b.y + 4, w: 32, h: 32 }, false, true);
+    ctx.fillStyle = '#e1cda9'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = fT(12, 'bold'); ctx.fillText('Settings', b.x + b.w / 2, b.y + 46);
   };
 
-  Game.prototype._drawGearAt = function (b, menuChrome) {
+  Game.prototype._drawGearAt = function (b, menuChrome, bare) {
     var ctx = this.ctx;
     var ta = ctx.textAlign, tb = ctx.textBaseline;
     if (menuChrome) menuChromePlate(ctx, b);
-    else {
+    else if (!bare) {
     ctx.fillStyle = 'rgba(20,12,6,0.45)';
     rr(ctx, b.x, b.y, b.w, b.h, 10); ctx.fill();
     ctx.strokeStyle = 'rgba(201,168,106,0.35)'; ctx.lineWidth = 1;
@@ -7681,9 +7792,8 @@ function makeExcavationJar(site) {
   };
 
   Game.prototype.gearRect = function () {
-    var c = this._counter || this._layoutCounter();
-    var s = 50;
-    return { x: c.r - s - 10, y: c.y + Math.max(6, (c.h - s) / 2), w: s, h: s };
+    var c = this._layoutCounter();
+    return c.gear;
   };
 
   Game.prototype.choiceRects = function () {
@@ -7734,7 +7844,7 @@ function makeExcavationJar(site) {
     }
     var dr = this._dragonRect;
     var lgx = dr ? dr.x + dr.w / 2 : 50, lgy = dr ? dr.y + dr.h / 2 : VIEW_H - 70;
-    var lgr = dr ? Math.max(46, dr.w * 0.54) : 46;
+    var lgr = dr ? Math.max(24, dr.w * 0.54) : 46;
     ctx.strokeStyle = 'rgba(232,201,255,0.8)'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(lgx, lgy, lgr + (Motion.reduced ? 0 : Math.sin(this.worldT * 5) * 4), 0, 6.283); ctx.stroke();
     var heart = c.key === 'heartstone';
@@ -8749,11 +8859,13 @@ function makeExcavationJar(site) {
     var total = 0, key;
     for (key in stars) total += stars[key];
     ctx.fillStyle = 'rgba(232,220,200,0.75)'; ctx.font = fT(13);
-    ctx.fillText('replay any level for a better score · stars keep the best', cx, 124, VIEW_MIN_W - 40);
-    drawStar(ctx, cx - 30, 150, 8, '#ffd75e');
-    ctx.fillStyle = '#ffd75e'; ctx.font = fT(15, 'bold');
-    ctx.textAlign = 'left';
-    ctx.fillText(total + ' / ' + (CAREER_MAX * 3), cx - 18, 142);
+    ctx.fillText('2 stars: 5 spare swings · 3 stars: 11', cx, 124, VIEW_MIN_W - 40);
+    var progress = careerProgress();
+    ctx.fillStyle = '#ffd75e'; ctx.font = fT(12, 'bold');
+    ctx.fillText(total + ' / ' + (CAREER_MAX * 3) + ' stars · ' +
+      (progress.next ? progress.next.name + ' look in ' + progress.remaining +
+        (progress.remaining === 1 ? ' star' : ' stars') : 'Every pickaxe look unlocked'),
+      cx, 145, VIEW_MIN_W - 40);
     ctx.textAlign = 'center';
 
     var reached = Math.min(careerCap(), Meta.data.careerLevel || 1);
@@ -8862,8 +8974,8 @@ function makeExcavationJar(site) {
 
   function resultsRects(g) {
     var careerWin = !!(g.career && g.careerResult && g.careerResult.won);
-    return careerWin ? { again: 470, menu: 546, pick: -1 }
-                     : { again: 560, menu: 636, pick: 490 };
+    return careerWin ? { again: 470, replay: 546, menu: 622, pick: -1 }
+                     : { again: 560, replay: -1, menu: 636, pick: 490 };
   }
 
   var PAY_RECTS = {
@@ -9020,6 +9132,26 @@ function makeExcavationJar(site) {
               this.career.level >= CAREER_MAX);
   };
 
+  Game.prototype.careerMastery = function () {
+    var cr = this.careerResult;
+    if (!this.career || !cr || !cr.won) return null;
+    var previous = cr.previousStars || 0;
+    var best = cr.bestStars || Math.max(previous, cr.stars);
+    var left = Number.isFinite(cr.scoredSwings) ? cr.scoredSwings
+      : this.swingsAtGoal - (this.pickBonus || 0);
+    var score = left < 0 ? (-left) + ' swings beyond the standard budget'
+      : left + (left === 1 ? ' swing' : ' swings') + ' left for stars';
+    if (left >= 0 && this.pickBonus) score += ' · assist excluded';
+    var record = !previous ? 'First clear · best ' + best + '/3 stars'
+      : cr.stars > previous ? 'New best · ' + previous + ' → ' + best + ' stars'
+      : cr.stars === previous ? 'Best matched · ' + best + '/3 stars'
+      : 'Best kept · ' + best + '/3 stars';
+    var target = cr.stars < 2 ? 5 : 11;
+    return { score: score, record: record,
+      next: cr.stars >= 3 ? 'All three stars earned. Your best is safe.'
+        : (cr.stars + 1) + ' stars: ' + target + ' left · save ' + (target - left) + ' swings' };
+  };
+
   Game.prototype._drawResults = function () {
     var ctx = this.ctx, v = this.view;
     ctx.fillStyle = 'rgba(20,14,10,0.90)';
@@ -9033,6 +9165,7 @@ function makeExcavationJar(site) {
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     if (this.career) {
       var cr = this.careerResult || { won: false, stars: 0 };
+      var mastery = this.careerMastery(), last = this.careerFinale();
       ctx.fillStyle = cr.won ? '#ffd75e' : '#f0a090';
       fitD(ctx, cr.won ? 'LEVEL ' + this.career.level + ' CLEARED!'
                        : 'THE PICK GAVE OUT', VIEW_MIN_W / 2, 180, 304, 32);
@@ -9041,12 +9174,11 @@ function makeExcavationJar(site) {
         drawStar(ctx, sx, 258, 22, st < cr.stars ? '#ffd75e' : 'rgba(255,255,255,0.18)');
       }
       ctx.fillStyle = '#fff'; ctx.font = fD(22);
-      ctx.fillText(cr.won ? (cr.stars === 3 ? 'A FLAWLESS SHIFT' : 'THE ORDERS ARE FILLED')
+      ctx.fillText(cr.won ? (last ? 'END OF THE SHAFT' : cr.stars === 3 ? 'A FLAWLESS SHIFT' : 'THE ORDERS ARE FILLED')
                           : this.ordersDone + '/' + this.goalOrders + ' orders filled',
                    VIEW_MIN_W / 2, 300);
       ctx.fillStyle = 'rgba(232,220,200,0.75)'; ctx.font = fT(14);
-      ctx.fillText(cr.won ? 'swings left at the bell: ' + Math.max(0, this.swingsAtGoal)
-                          : 'plan the dig: every swing counts', VIEW_MIN_W / 2, 334);
+      fitT(ctx, mastery ? mastery.score : 'plan the dig: every swing counts', VIEW_MIN_W / 2, 334, 300, 14);
       if (cr.banked > 0) {
         ctx.fillStyle = '#ffd75e'; ctx.font = fT(15, 'bold');
         ctx.fillText('+' + cr.banked + 'c banked  ·  first clear', VIEW_MIN_W / 2, 356);
@@ -9055,12 +9187,11 @@ function makeExcavationJar(site) {
         ctx.fillStyle = '#e8c9ff'; ctx.font = fT(14, 'bold');
         ctx.fillText('+' + this.hoard + ' to the hoard (kept)', VIEW_MIN_W / 2, cr.banked > 0 ? 378 : 358);
       }
-      var last = this.careerFinale();
-      if (last) {
+      if (mastery) {
         ctx.fillStyle = '#ffd75e'; ctx.font = fT(15, 'bold');
-        ctx.fillText('END OF THE SHAFT, for now.', VIEW_MIN_W / 2, 392);
-        ctx.fillStyle = 'rgba(232,220,200,0.7)'; ctx.font = fT(13);
-        ctx.fillText('The daily dig is where the diggers are.', VIEW_MIN_W / 2, 414);
+        fitT(ctx, mastery.record, VIEW_MIN_W / 2, 400, 300, 15);
+        ctx.fillStyle = 'rgba(232,220,200,0.85)';
+        fitT(ctx, mastery.next, VIEW_MIN_W / 2, 424, 300, 13);
       }
       if (!cr.won) {
         var canAfford = (Meta.data.coins || 0) >= DEEPER_PICK_COST;
@@ -9081,7 +9212,8 @@ function makeExcavationJar(site) {
       this._menuBtn(last ? 'DAILY DIG'
                   : atWall ? 'UNLOCK TO CONTINUE'
                   : cr.won ? 'NEXT LEVEL' : 'RETRY', RB.again);
-      this._menuBtn('MENU', RB.menu);
+      if (cr.won) this._menuBtn('REPLAY LEVEL ' + this.career.level, RB.replay, { quiet: true });
+      this._menuBtn('MENU', RB.menu, { quiet: !!cr.won });
       ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
       return;
     }
@@ -9321,7 +9453,9 @@ function makeExcavationJar(site) {
     if (g.state === 'levels') {
       var cap = careerCap(), reached = Math.min(cap, Meta.data.careerLevel || 1);
       for (var i = 0; i < CAREER_MAX; i++) {
-        add('level:' + (i + 1), 'Level ' + (i + 1) + (i + 1 > cap ? '. Unlock full burrow' : i + 1 > reached ? '. Not reached yet' : ''),
+        var earned = (Meta.data.careerStars || {})[i + 1] || 0;
+        add('level:' + (i + 1), 'Level ' + (i + 1) + '. ' + earned + ' of 3 stars' +
+          (i + 1 > cap ? '. Unlock full burrow' : i + 1 > reached ? '. Not reached yet' : earned === 3 ? '. Replay level' : earned ? '. Replay to earn more stars' : '. Ready to dig'),
           levelRect(i), i + 1 <= cap && i + 1 > reached);
       }
       btn('back', 'Back', LEVELS_BACK_Y);
@@ -9329,6 +9463,7 @@ function makeExcavationJar(site) {
       var rr = resultsRects(g), won = g.careerResult && g.careerResult.won;
       if (rr.pick > 0 && g.career && !won) btn('deeper-pick', 'Deeper pick. ' + DEEPER_PICK_COST + ' coins for ' + DEEPER_PICK_SWINGS + ' extra swings', rr.pick, (Meta.data.coins || 0) < DEEPER_PICK_COST);
       btn('again', g.careerFinale() ? 'Daily Dig' : g.career ? won ? g.career.level + 1 > careerCap() ? 'Unlock to continue' : 'Next level' : 'Retry' : 'Again', rr.again);
+      if (rr.replay > 0) btn('replay', 'Replay level ' + g.career.level + '. Your best stars are kept. No repeat coin payout.', rr.replay);
       btn('back', 'Menu', rr.menu);
     } else if (g.state === 'paywall') {
       var pr = g.paywallRects();
@@ -9420,6 +9555,8 @@ function makeExcavationJar(site) {
         (g.ordersDone >= g.goalOrders ? 'Orders complete.' : 'The pick gave out.') + ' ' + g.ordersDone + ' of ' + g.goalOrders + ' orders filled.');
       if (g.career && cr) lines.push(cr.stars + ' of 3 stars. ' + (cr.banked || 0) + ' coins banked. Career pays on the first clear only.');
       else lines.push((g.banked || 0) + ' coins banked. ' + (g.archiveDay ? 'Archive coins are not banked or submitted to the leaderboard.' : g.isDaily ? 'Only your first finished Daily shift today pays coins.' : 'Free digs bank every shift.'));
+      var mastery = g.careerMastery();
+      if (mastery) lines.push(mastery.score + '. ' + mastery.record + '. ' + mastery.next.replace(/\.$/, '') + '. Two stars require 5 swings left; three stars require 11. Extra swings from a deeper pick do not count.');
       lines.push(g.hoard + ' added to the hoard. Purse: ' + (m.coins || 0) + ' coins.');
       (g.contractsWon || []).forEach(function (c) { lines.push('Contract completed: ' + c.name + '. ' + c.h + ' hoard.'); });
     } else if (g.state === 'records') {
@@ -9468,7 +9605,14 @@ function makeExcavationJar(site) {
       ? 'Web access: all 40 Career levels, today’s Daily, Free Dig and all five Excavations are included. Archive shows score history only. On iPhone, The Full Burrow is a one-time purchase for Career levels 11–40 and replay of the last 14 Daily jars.'
       : Ent.owned() ? 'The Full Burrow is unlocked. Career levels 11–40 and the 14-day Daily archive are included. Restore purchases is available.'
       : 'The Full Burrow is a one-time purchase for Career levels 11–40 and replay of the last 14 Daily jars. Today’s Daily, Free Dig and all five Excavations remain available without purchase.');
-    else if (g.state === 'levels') lines.push('Choose a reached level to replay it. Stars can improve; coins bank on the first clear only.');
+    else if (g.state === 'levels') {
+      var progress = careerProgress();
+      lines.push('Clear a level for one star. Finish with at least 5 spare swings for two stars, or 11 for three. Bought bonus swings do not count toward stars.');
+      lines.push('Choose a reached level to replay it. Your best stars are kept; coins bank on the first clear only.');
+      lines.push(progress.total + ' of ' + (CAREER_MAX * 3) + ' career stars. ' +
+        (progress.next ? progress.remaining + ' more ' + (progress.remaining === 1 ? 'star unlocks ' : 'stars unlock ') + progress.next.name + ' in Shop, Pickaxes.' : 'All pickaxe looks unlocked in Shop, Pickaxes.') +
+        ' Pickaxe looks are cosmetic. Stars are not spent.');
+    }
     else if (g.state === 'shop') lines.push('Select an item to preview it. Only the Buy or Equip button changes your appearance. Walls cost saved coins. Dragon colors unlock with your hoard. Pickaxes unlock with career stars. Hoard and stars are not spent. These appearances do not change your dig.');
     else if (g.state === 'menu' && !m.tutorialDone) lines.push('Daily Dig unlocks when you finish the introductory Career lesson.');
     return lines;
@@ -9802,7 +9946,13 @@ function makeExcavationJar(site) {
     if (game.state === 'results') {
       if (inRect(w, MENU.gear)) { uiTick(); game.openSettings(); return; }
       var RB = resultsRects(game);
+      if (RB.replay > 0 && hitBtn(w, RB.replay)) {
+        uiTick();
+        if (game.career.level > careerCap()) { game.openPaywall(); return; }
+        game.start(0, 'career', game.career.level); return;
+      }
       if (RB.pick > 0 && game.career && game.careerResult && !game.careerResult.won && hitBtn(w, RB.pick)) {
+        if (game.career.level > careerCap()) { uiTick(); game.openPaywall(); return; }
         if ((Meta.data.coins || 0) < DEEPER_PICK_COST) { Snd.thunk(); return; }
         Meta.data.coins -= DEEPER_PICK_COST;
         Meta.save();
@@ -9818,7 +9968,7 @@ function makeExcavationJar(site) {
         } else if (game.career) {
           var wonIt = !!(game.careerResult && game.careerResult.won);
           var nextLv = game.career.level + (wonIt ? 1 : 0);
-          if (wonIt && nextLv > careerCap()) { game.openPaywall(); return; }
+          if (nextLv > careerCap()) { game.openPaywall(); return; }
           game.start(0, 'career', nextLv);
         } else if (game.archiveDay) {
           game.start(0, 'daily', 0, game.archiveDay);
