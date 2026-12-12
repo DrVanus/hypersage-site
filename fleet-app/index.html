@@ -899,7 +899,6 @@ html:has(.shot-view[open]) { overflow: hidden; }
 
 <dialog class="shot-view" aria-label="Fleet screenshots">
   <p aria-live="polite" aria-atomic="true"><strong></strong><span></span></p>
-  <img alt="">
   <div class="shot-controls">
     <button type="button" data-step="-1" aria-label="Previous screenshot">←</button>
     <button type="button" data-close autofocus>Close</button>
@@ -911,7 +910,9 @@ html:has(.shot-view[open]) { overflow: hidden; }
   const dialog = document.querySelector('.shot-view');
   if (!dialog || !dialog.showModal) return;
   const links = Array.from(document.querySelectorAll('.shot-link'));
-  const image = dialog.querySelector('img');
+  const image = new Image();
+  image.alt = '';
+  dialog.insertBefore(image, dialog.querySelector('.shot-controls'));
   let index = 0;
   function show(i) {
     index = (i + links.length) % links.length;
