@@ -190,7 +190,7 @@
       -webkit-backdrop-filter: saturate(150%) blur(16px);
       border-bottom: 1px solid var(--line);
     }
-    nav.site .container { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
+    nav.site .container { container: site-nav / inline-size; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
     .brand { display: flex; align-items: center; gap: 11px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1.08rem; letter-spacing: -0.01em; }
     /* 36x24 matches the 2026-08-25 re-derived logo.png (342x228, trimmed +
        centered — the old 333x372 canvas held the mark at half size). Keep these
@@ -220,6 +220,11 @@
     .mobile-links a { color: var(--fg); font-weight: 500; padding: 11px 12px; border-radius: 9px; }
     .mobile-links a:hover { background: rgba(255,255,255,0.05); }
     @media (max-width: 860px) {
+      nav .links { display: none; }
+      .mobile-menu { display: block; }
+    }
+
+    @container site-nav (max-width: 40rem) {
       nav .links { display: none; }
       .mobile-menu { display: block; }
     }
@@ -498,125 +503,172 @@
     }
     .grid-label::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--line); }
     .products-grid + .grid-label { margin-top: 48px; }
-    .products-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    /* minmax(0,1fr), not 1fr: a 1fr track's automatic minimum is min-content, and
-       four of the cards min-content at 289-299px. At a 320px viewport (272px of
-       container) that stretched the track past the container and pushed 3px of
-       document overflow — invisible only because body{overflow-x:hidden} ate it.
-       Binds at 320 alone; the track is unchanged at 360 and above. */
-    @media (max-width: 700px) { .products-grid { grid-template-columns: minmax(0, 1fr); } }
-    /* One continuous grid for apps and games. The contact card fills the last
-       empty cell after an odd product count, or spans the row after an even one. */
-    @media (min-width: 701px) {
-      .products-grid > aside { grid-column: auto; }
-      .products-grid > article:last-of-type:nth-of-type(even) ~ aside { grid-column: 1 / -1; }
-
-    }
-    /* Close the portfolio with an invitation using the same card treatment. */
-    .aside-card { justify-content: center; align-items: center; text-align: center; }
-    .aside-card .inner {
-      display: flex; flex-direction: column; align-items: center; gap: 13px;
-      padding: 12px 0; max-width: 46ch; margin: 0 auto;
-    }
-    .aside-card .cat { margin-top: 0; }
-    .aside-card h3 { font-size: 1.42rem; font-weight: 700; line-height: 1.25; padding-bottom: 0.08em; }
-    .aside-card .desc { margin-bottom: 4px; }
-    .aside-card::after { opacity: 0.35; }
-    .aside-card:hover::after { opacity: 0.7; }
-
+    /* The contact card takes whatever space is left, including after filtering.
+       Flex wrapping also covers browsers without subgrid or filtered :nth-child. */
+    #products .container { container: product-wall / inline-size; }
+    .products-grid { display: flex; flex-wrap: wrap; gap: 20px; }
     .product {
       --accent: var(--brand-a);
-      /* Text tone for links. Cards whose accent is too dark to read on --panel override
-         it with a lighter tone of the same hue. */
       --accent-text: var(--accent);
-      --card-padding: 28px;
-      position: relative; padding: var(--card-padding); border: 1px solid var(--line); border-radius: var(--radius);
-      background: var(--panel); overflow: clip;
-      transition: transform .2s, border-color .2s, box-shadow .2s;
-      display: flex; flex-direction: column; scroll-margin-top: max(88px, 5.5rem);
+      --card-padding: 24px;
+      flex: 1 1 317px; min-width: 0;
+      position: relative; display: flex; flex-direction: column;
+      padding: var(--card-padding); border: 1px solid #93AFC12E; border-radius: var(--radius);
+      scroll-margin-top: max(88px, 5.5rem);
+      background: linear-gradient(145deg, #15202A, #101521 70%);
+      background: radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+                  linear-gradient(145deg, #141D29, #101521 70%);
+      transition: border-color .2s;
     }
-    .products-grid > article { container: portfolio-card / inline-size; }
     .product::before {
-      content: ''; position: absolute; inset: 0 0 auto 0; height: 3px;
-      background: linear-gradient(90deg, var(--accent), transparent 80%);
-      opacity: 0.9;
+      content: ''; position: absolute; inset: -1px -1px auto; height: var(--radius);
+      border-radius: var(--radius) var(--radius) 0 0; border-top: 2px solid var(--accent);
+      mask-image: linear-gradient(90deg, black, transparent 80%);
+      opacity: .72;
     }
-    .product::after {
-      content: ''; position: absolute; top: -40px; right: -40px; width: 160px; height: 160px; border-radius: 50%;
-      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
-      opacity: 0; transition: opacity .3s; pointer-events: none;
+    .product:focus-within { border-color: var(--accent-text); }
+    /* Keep size containment on the contents. A container on the card itself
+       would prevent it from sharing its row heights with the other cards. */
+    .product .top, .product .foot { container: portfolio-card / inline-size; }
+    @media (max-width: 740px) { .product { --card-padding: 20px; } }
+
+    /* Within a row, line up the identity, summary, features and actions.
+       Each row sizes itself to its own content, including at large text sizes. */
+    @supports (grid-template-rows: subgrid) and selector(:nth-child(1 of :not([hidden]))) {
+      @container product-wall (min-width: 653px) {
+        .products-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .product { grid-row: span 5; }
+        article.product {
+          display: grid; grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: subgrid; row-gap: 0;
+        }
+        article.product ul { grid-row: span 2; grid-template-rows: subgrid; }
+        .products-grid > aside:nth-child(odd of :not([hidden])) { grid-column: 1 / -1; }
+      }
+      @container product-wall (min-width: 1132px) {
+        .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .products-grid > aside:nth-child(3n+1 of :not([hidden])) { grid-column: 1 / -1; }
+        .products-grid > aside:nth-child(3n+2 of :not([hidden])) { grid-column: 2 / -1; }
+        .products-grid > aside:nth-child(3n of :not([hidden])) { grid-column: 3; }
+      }
     }
-    .product:hover { transform: translateY(-5px); border-color: var(--line-strong); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
-    .product:hover::after { opacity: 0.7; }
-    .product .top { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: start; gap: 8px 15px; margin-bottom: 18px; }
-    /* Real iOS app icons, framed as rounded-square tiles. */
+
+    .product .top {
+      display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 10px 14px;
+      align-items: start; margin-bottom: 20px;
+    }
     .product .app-icon {
-      width: 58px; height: 58px; grid-row: 1 / 3; border-radius: 14px;
-      object-fit: cover; display: block; background: rgba(255,255,255,0.04);
-      border: 1px solid var(--line-strong);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      display: block; width: 64px; height: 64px; grid-row: 1 / 3;
+      border-radius: 16px; object-fit: cover; background: #FFFFFF0A;
+      border: 1px solid var(--line-strong); box-shadow: 0 6px 18px #0005;
     }
     .product .titleblock { min-width: 0; overflow-wrap: anywhere; }
-    .product .titleblock h3 { font-size: 1.28rem; font-weight: 600; line-height: 1.22; padding-bottom: 0.08em; }
-    .product .cat { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin-top: 4px; }
-    /* Availability belongs to the product identity, with the same position at every width. */
+    .product h3 { font-size: 1.35rem; font-weight: 650; line-height: 1.25; }
+    .product-title { border-radius: 4px; }
+    .product-title:hover { color: var(--accent-text); }
+    .product .cat { font-size: .82rem; line-height: 1.45; color: var(--muted); margin-top: 4px; text-wrap: balance; }
     .product .status {
-      grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: 7px;
+      grid-column: 2; align-self: end; justify-self: start;
+      display: inline-flex; align-items: center; gap: 7px;
       max-width: 100%; overflow-wrap: anywhere; font-size: .75rem; font-weight: 500; line-height: 1.4;
-      color: #ADB7C8; padding: 3px 8px; border: 1px solid var(--line-strong); border-radius: 6px;
+      color: #B8C1D0; padding: 3px 8px; border: 1px solid var(--line-strong); border-radius: 6px;
       background: rgba(255,255,255,.025);
     }
     .product .status::before {
-      content: ''; width: 5px; height: 5px; flex: 0 0 auto; border-radius: 50%;
+      content: ''; width: 6px; height: 6px; flex: none; border-radius: 50%;
       border: 1px solid currentColor;
     }
     .product .status.live { color: #75DCC4; background: rgba(45,212,191,.07); border-color: rgba(45,212,191,.18); }
     .product .status.live::before { background: currentColor; border-color: transparent; }
-    .product > p.desc { color: var(--muted); font-size: 0.98rem; margin-bottom: 16px; text-wrap: pretty; }
-    .product ul { list-style: none; margin-bottom: 18px; }
-    .product ul li { position: relative; padding: 5px 0 5px 20px; font-size: 0.9rem; color: var(--muted); text-wrap: pretty; }
-    .product ul li::before { content: ''; position: absolute; left: 2px; top: 0.95em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-    /* The action band is part of the card frame, with downloading and visiting separated. */
-    .product .foot {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px;
-      margin: auto calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding));
-      padding: 16px var(--card-padding); border-top: 1px solid var(--line);
-      background: #0B1018;
-      background: linear-gradient(110deg, color-mix(in srgb, var(--accent) 6%, #0B1018), #0B1018 80%);
-    }
-    /* Preserve Apple's original artwork and proportions inside a 44px tap target. */
-    .product .app-store { display: inline-flex; align-items: center; min-height: 44px; flex: 0 0 auto; border-radius: 7px; }
-    .product .app-store img { display: block; width: auto; height: 44px; }
-    .product .btn-store {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
-      padding: 0 18px; border: 1px solid transparent; border-radius: 8px;
-      color: #0B0E13; background: var(--accent-text); font-weight: 600; font-size: .9rem; line-height: 1.4;
-      transition: background .18s ease;
-    }
-    .product .btn-store:hover { background: color-mix(in srgb, var(--accent-text) 85%, white); }
-    .product .link {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px;
-      color: var(--fg); font-weight: 600; font-size: .9rem; line-height: 1.4; border-radius: 5px;
-    }
-    .product .link > span { color: var(--accent-text); transition: transform .18s ease; }
-    .product .link:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--accent-text); }
-    .product .link:hover > span { transform: translateX(2px); }
-    .product .link:only-child { width: 100%; justify-content: space-between; }
-    .product .foot a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
-    @container portfolio-card (min-width: 26.875rem) {
-      .product .top { grid-template-columns: 58px minmax(0, 1fr) auto; column-gap: 15px; }
+    @container portfolio-card (min-width: 27rem) {
+      .product .titleblock { align-self: center; }
       .product .app-icon { grid-row: 1; }
-      .product .status { grid-column: 3; grid-row: 1; margin-top: 2px; }
+      .product .status { grid-area: 1 / 3; align-self: center; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .product .btn-store, .product .link > span { transition: none; }
-      .product .link:hover > span { transform: none; }
+    @container portfolio-card (max-width: 18.5rem) {
+      .product .app-icon { width: 54px; height: 54px; border-radius: 14px; }
+      .product h3 { font-size: 1.25rem; }
     }
-    @media (max-width: 560px) {
-      .product { --card-padding: 20px; }
-      .product .top { column-gap: 12px; }
-      .product .foot { column-gap: 12px; }
+    @container portfolio-card (max-width: 13.5rem) {
+      .product .app-icon, .product .titleblock, .product .status { grid-area: auto / 1 / auto / -1; }
     }
+
+    .product .desc { color: #CDD5E1; font-size: 1rem; line-height: 1.55; text-wrap: balance; overflow-wrap: anywhere; }
+    .product ul {
+      list-style: none; display: grid; align-content: start; gap: 9px; margin-top: 16px;
+      font-size: .92rem; line-height: 1.5; color: var(--muted);
+    }
+    .product li { position: relative; padding-left: 17px; text-wrap: balance; overflow-wrap: anywhere; }
+    .product li::before {
+      content: ''; position: absolute; left: 1px; top: calc(.75em - 3px);
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    }
+
+    /* One action group per card. The badge retains its native proportions.
+       When the actions wrap, the website link always ends the final line. */
+    .product .foot {
+      display: flex; justify-content: center; align-items: stretch; flex-wrap: wrap; gap: 12px;
+      align-self: end; width: 100%; margin-top: auto; padding-top: 28px;
+    }
+    .foot a {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      min-height: 44px; max-width: 100%; border-radius: 8px;
+      font-size: .875rem; font-weight: 600; line-height: 1.3; text-align: center;
+    }
+    .foot .app-store { flex: none; }
+    .foot .app-store img { display: block; width: auto; height: 44px; max-width: 100%; object-fit: contain; }
+    .foot .btn-store, .foot .link {
+      flex: 1 0 7.5rem; padding: 8px 6px; border: 1px solid #596679;
+      background: #FFFFFF06; transition: background-color .18s, border-color .18s;
+    }
+    .foot .btn-store {
+      color: #0D1520; background: var(--accent-text); border-color: transparent;
+      font-weight: 650;
+    }
+    .foot svg { flex: none; width: 1.15em; height: 1.15em; }
+    .foot .link svg { color: var(--accent-text); }
+    .foot .btn-store:first-child { flex: 0 1 max(132px, 8.25rem); }
+    .foot .link:nth-child(3) { flex-basis: 100%; }
+    .foot .btn-store svg { width: 1.3em; height: 1.3em; }
+    @container portfolio-card (width < calc(15.75rem + 12px)) {
+      .foot .app-store, .foot .btn-store:first-child { flex-basis: 100%; }
+    }
+    @container portfolio-card (width < 16.5rem) {
+      .foot .btn-store, .foot .link { gap: 6px; }
+    }
+    @container portfolio-card (max-width: 14rem) {
+      .foot a { overflow-wrap: anywhere; }
+    }
+    @media (hover: hover) {
+      .product:hover { border-color: #96ABC552; }
+      .foot .link:hover { background: #FFFFFF10; border-color: var(--accent-text); }
+      .foot .btn-store:hover { background: color-mix(in srgb, var(--accent-text) 82%, white); }
+    }
+    .product a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
+
+    .aside-card {
+      text-align: center; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse at 12% 10%, #214E5355, transparent 65%),
+                  radial-gradient(ellipse at 95% 95%, #50378255, transparent 65%), #111927;
+    }
+    .aside-card::before { mask-image: linear-gradient(90deg, transparent, black, transparent); }
+    .studio-mark {
+      position: relative; display: grid; place-items: center; flex: 1 0 auto;
+      width: calc(100% + 2 * var(--card-padding)); min-height: 80px;
+    }
+    .studio-mark svg { position: absolute; width: 100%; height: 100%; max-height: 200px; }
+    .studio-mark img {
+      position: relative; width: clamp(78px, 15%, 128px); height: auto;
+      filter: drop-shadow(0 6px 24px #717BED38);
+    }
+    .aside-card .inner { margin: 18px auto 0; max-width: 36ch; }
+    .aside-card .foot { margin-top: 0; }
+    .aside-card h3 { font-size: 1.55rem; margin-bottom: 10px; text-wrap: balance; }
+    .aside-card .link {
+      flex: 0 1 auto; padding-inline: 20px; color: var(--fg); border-color: #A894E1A3;
+      background: #9780E11A;
+    }
+
     /* ===== AI SECTION (#ai) ===== */
     .systems { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -787,7 +839,6 @@
       .cta-routes a { min-height: 44px; display: inline-flex; align-items: center; }
       .cta-routes span[aria-hidden="true"] { display: none; }
       .cta p.cta-routes { gap: 4px 22px; }
-      .product .cat, .product .status { font-size: .74rem; }
     }
 
     /* ===== A11Y ===== */
@@ -845,7 +896,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .product:hover, .btn:hover { transform: none !important; }
+      .btn:hover { transform: none !important; }
       .approach-row:hover::after { width: 0 !important; }
     }
     @media (prefers-contrast: more) {
@@ -924,15 +975,6 @@
     .filter-chip { min-height: 44px; padding: 10px 20px; font: 500 .88rem/1.4 'Inter', sans-serif; color: var(--muted); background: transparent; border: 1px solid var(--line-strong); border-radius: 999px; cursor: pointer; }
     .filter-chip[aria-pressed="true"] { background: #A8E8DE; color: #0A2423; border-color: #A8E8DE; }
     .filter-chip:focus-visible { outline: 2px solid var(--brand-a); outline-offset: 3px; }
-    .product { background: linear-gradient(145deg,#15202A,#101522 65%); border-color: #93AFC120; }
-    .product::before { height: 2px; opacity: .65; }
-    .product .top { margin-bottom: 20px; }
-    .product .foot { background: #0C121ECC; }
-    .product > p.desc { font-size: 1rem; }
-    .product ul li { font-size: .92rem; }
-    .product:hover { transform: translateY(-3px); box-shadow: 0 16px 48px #0004; }
-    .aside-card { background: radial-gradient(ellipse at 20% 50%, #24433B55, transparent 70%), linear-gradient(125deg,#111C2A,#211B34); }
-    .aside-card .inner { max-width: 70ch; }
     .ai-intro { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 60px; align-items: center; margin: 8px 0 50px; padding: 40px; border: 1px solid #9BA9D324; border-radius: 28px; background: radial-gradient(ellipse at 8% 20%,#234A4738,transparent 70%), #10162499; }
     .ai-intro .context-engine { grid-area: auto; margin: 0; max-width: 560px; }
     .ai-intro-copy h3 { font-size: clamp(1.6rem,2.7vw,2.5rem); line-height: 1.2; letter-spacing: -.035em; margin: 0 0 18px; font-weight: 550; }
@@ -950,7 +992,6 @@
     .approach-row h3 { font-size: 1.17rem; }
     .cta { margin: 0 max(24px, calc(50% - 626px)) 60px; padding: 64px 0; border: 1px solid #A7B7F333; border-radius: 30px; background: radial-gradient(ellipse at 15% 100%,#25736B55,transparent 65%),radial-gradient(ellipse at 90% 0%,#6753A54D,transparent 65%),#101725; }
     footer.site { background: #080B14; }
-    @media (min-width: 1180px) { .products-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } .products-grid > aside { grid-column: auto !important; } .products-grid[data-filter="all"] > article:last-of-type:nth-of-type(3n+1) ~ aside { grid-column: 2 / -1 !important; } .products-grid[data-filter="all"] > article:last-of-type:nth-of-type(3n) ~ aside { grid-column: 1 / -1 !important; } .product { --card-padding: 25px; } }
     @media (min-width: 1700px) { .hero h1 { font-size: 4.6rem; } }
     @media (max-width: 1099px) and (min-width: 761px) {
       .hero-stage { grid-template-areas: 'eyebrow engine' 'title engine' 'copy engine'; gap: 0 28px; grid-template-columns: 1fr 1fr; }
@@ -996,9 +1037,6 @@
     @media print { .aurora-scene, .product-filters { display: none; } .product[hidden] { display: flex !important; } }
 
 
-    @media (min-width: 701px) {
-      .products-grid:not([data-filter="all"]) > aside { grid-column: auto !important; }
-    }
     @media (prefers-contrast: more) {
       :root { --muted: #C5CEDB; --faint: #B5C0D0; --line: #FFFFFF44; --line-strong: #FFFFFF66; }
       .product { border-color: var(--line-strong); }
@@ -1154,145 +1192,11 @@
     }
     #products .filter-total { font: .72rem/1 'JetBrains Mono', monospace; opacity: .75; }
     #products .filter-chip[aria-pressed="true"] { box-shadow: 0 2px 10px #0002; }
-    #products article.product {
-      background: radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--accent) 9%, transparent), transparent 60%),
-                  linear-gradient(145deg, #141D29, #101521 70%);
-    }
-    #products .product .top { grid-template-columns: 64px minmax(0, 1fr); gap: 9px 16px; margin-bottom: 22px; }
-    #products .product .app-icon { width: 64px; height: 64px; border-radius: 16px; }
-    #products .product .titleblock h3 { font-size: 1.35rem; line-height: 1.25; }
-    #products .product-title { border-radius: 4px; }
-    #products .product-title:hover { color: var(--accent-text); }
-    #products .product-title:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
-    #products .product .cat {
-      font: 400 .8rem/1.45 'Inter', sans-serif;
-      text-transform: none; letter-spacing: .01em; color: var(--muted); margin-top: 5px;
-    }
-    #products article.product:focus-within { border-color: var(--accent-text); }
-    /* ===== Get it, then Explore =====
-       What a visitor can get today (Apple's badge, the studio's own button, or
-       both) is one left-aligned row that closes the card body, 28px above the
-       band. In a single column that is straight after the feature list. Where
-       cards share a grid row, the spare height opens above the row instead of
-       under it, so the badges and buttons of neighbouring cards stand on one
-       line, as their bands do. Every control has the badge's footprint: Apple's
-       height and corner, as wide as its words, never stretched. Each link is at
-       least a 44px tap target, and focus rings trace what is drawn.
-       The band at the foot of every card holds only Explore, drawn one way on
-       all sixteen cards. A card with nothing to get has no actions row. */
-    #products .product {
-      /* The footprint scales with the reader's text like a zoom (40px at 16px
-         text, 50px at 125%, 60px at 150%), so the label, glyph and padding keep
-         their proportions and the badge keeps pace with the words beside it. On
-         the narrowest phones at 175% and up it stops at 30% of the card's width
-         (cqi resolves against the card, where the value is used). */
-      --act-h: max(40px, min(2.5rem, 30cqi));
-      --act-r: calc(var(--act-h) * .175);
-      /* Apple's clear space around the badge: a quarter of its height. */
-      --act-clear: calc(var(--act-h) / 4);
-      /* How far each 44px tap target reaches past its drawn shape (2px at 40). */
-      --act-over: max(0px, calc((44px - var(--act-h)) / 2));
-    }
-    #products .product .actions {
-      display: flex; flex-wrap: wrap; align-items: center;
-      /* Between drawn shapes, side by side or stacked: 12px, just past the clear space. */
-      gap: calc(var(--act-clear) + 2px);
-      margin: auto 0 28px;
-    }
-    #products .product .actions + .foot { margin-top: 0; }
-    #products .product .actions > a {
-      position: relative; flex: 0 0 auto; max-width: 100%;
-      min-height: max(44px, var(--act-h)); border-radius: var(--act-r);
-      /* The row's own box is the drawn shapes; the tap targets reach past it. */
-      margin-block: calc(-1 * var(--act-over));
-    }
-    /* Apple's artwork, unmodified, at its native 119.66 x 40 (or larger). */
-    #products .product .app-store { display: flex; align-items: center; }
-    #products .product .app-store img { width: auto; height: var(--act-h); }
-    /* The studio's buttons: the badge's height and corner, as wide as their words.
-       Play free comes out at the badge's own width, so a stacked pair squares up;
-       the badge's width is also the minimum, for fonts that set the words a few
-       pixels narrower. The shape is drawn on ::before so the link stays the target. */
-    #products .product .btn-store {
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: .3125rem; isolation: isolate; min-width: calc(var(--act-h) * 119.66 / 40);
-      padding: 0 .5rem; border: 0; background: none;
-      color: #10121A; font-size: .875rem; font-weight: 650; line-height: 1.25;
-      transition: none;
-    }
-    #products .product .btn-store::before {
-      content: ''; position: absolute; inset: var(--act-over) 0; z-index: -1;
-      border-radius: var(--act-r); border: 1px solid color-mix(in srgb, var(--accent-text) 65%, white);
-      background: linear-gradient(125deg, color-mix(in srgb, var(--accent-text) 75%, white), var(--accent-text));
-      box-shadow: inset 0 1px 0 #FFFFFF60, 0 3px 10px #0003;
-      transition: box-shadow .18s ease, filter .18s ease;
-    }
-    /* The glyph's disc sits inside the shape like the badge's Apple logo:
-       24px in a 40px button, with the same 8px inset above, below and before. */
-    #products .play-symbol {
-      display: grid; place-items: center; flex: none;
-      width: calc(var(--act-h) * .6); height: calc(var(--act-h) * .6);
-      border: 1px solid #10121A20; border-radius: 50%; background: #FFFFFF38;
-    }
-    #products .play-symbol svg { width: 62.5%; height: 62.5%; fill: currentColor; }
-    #products .play-arrow { flex-shrink: 0; margin-inline-start: -.0625rem; }
-    /* Very large text in a narrow card (175% and up on a phone; never at 150% or
-       below): the decorative disc gives way and the padding tightens, so the
-       words stay on one line at the badge's height. The disc's meaning stays in
-       the words and in the link's accessible name. 9.25rem is the widest button,
-       Free for Mac, with its disc. */
-    @container portfolio-card (width < 9.25rem) {
-      #products .play-symbol { display: none; }
-      #products .product .btn-store { gap: 5px; min-width: 0; padding: 0 8px 0 12px; }
-      #products .play-arrow { margin-inline-start: -1px; }
-    }
-    /* Explore: one full-width row on every card, the word at the start and its
-       arrow at the end. */
-    #products .product .foot {
-      display: flex; align-items: center; padding-block: 12px;
-      background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 5%, #0C121D), #0C121D);
-    }
-    #products .product .foot > .link {
-      position: relative; flex: 1 1 auto; justify-content: space-between;
-      /* 44px, growing with large text so the word keeps 8px above and below. */
-      min-height: max(44px, calc(1.4em + 16px)); padding-inline-end: 1.6em; font-size: .88rem;
-    }
-    /* The arrow sits out of the text flow, so the hover underline marks the
-       word alone instead of also striking a short line under the arrow. */
-    #products .product .foot > .link > span {
-      position: absolute; inset-block: 0; inset-inline-end: 0; display: flex; align-items: center;
-    }
-    /* States. Hover: the studio's button brightens and Explore underlines its
-       word. Apple's artwork is never filtered, framed or moved, so the badge has
-       no hover of its own, as before. Keyboard focus: a solid ring around each
-       drawn shape, and around the Explore row inside the band. */
-    #products .product .app-store::after {
-      content: ''; position: absolute; inset: var(--act-over) 0; border-radius: var(--act-r); pointer-events: none;
-    }
-    /* Explore's ring is its row (44px, more with large text), reaching 10px past
-       the word and the arrow: 12px from the band's separator and the card's foot,
-       10px or more from its sides. */
-    #products .product .foot > .link::after {
-      content: ''; position: absolute; inset: 0 -10px; border-radius: 10px; pointer-events: none;
-    }
-    /* Only where hovering exists, so a tap on a phone leaves nothing lit behind. */
-    @media (hover: hover) {
-      #products .product .btn-store:hover::before { filter: brightness(1.08); box-shadow: inset 0 1px 0 #FFFFFF80, 0 5px 14px #0004; }
-    }
-    #products .product .actions > a:focus-visible,
-    #products .product .foot > .link:focus-visible { outline: none; }
-    #products .product .app-store:focus-visible::after,
-    #products .product .btn-store:focus-visible::before { outline: 2px solid var(--accent-text); outline-offset: 3px; }
-    #products .product .foot > .link:focus-visible::after { outline: 2px solid var(--accent-text); outline-offset: -2px; }
-    @container portfolio-card (min-width: 26.875rem) {
-      #products .product .top { grid-template-columns: 64px minmax(0, 1fr) auto; }
-    }
     @media (max-width: 560px) {
       #products .catalog-heading { gap: 24px; }
       #products .catalog-heading { container: catalog / inline-size; }
       #products .product-filters { width: 100%; flex-wrap: nowrap; }
       #products .filter-chip { flex: 1 1 auto; justify-content: center; gap: 6px; padding-inline: 8px; white-space: nowrap; }
-      #products .product .top { gap: 9px 13px; }
     }
     @container catalog (max-width: 21em) {
       #products .filter-chip { gap: 5px; padding-inline: 6px; font-size: .8rem; }
@@ -1300,18 +1204,14 @@
     @container catalog (max-width: 19.75em) {
       #products .product-filters { display: grid; grid-template-columns: 1fr 1fr; border-radius: 22px; }
     }
-    #products .aside-card .inner { width: 100%; min-width: 0; }
-    #products .aside-card .btn { max-width: 100%; white-space: normal; }
-    @media (prefers-reduced-motion: reduce) { #products .product .btn-store::before { transition: none; } }
+    @container catalog (max-width: 10em) {
+      #products .product-filters { grid-template-columns: minmax(0, 1fr); }
+    }
     @media (forced-colors: active) {
-      #products article.product, #products .product .foot, #products .product-filters { background: Canvas; }
-      #products .product .btn-store { color: ButtonText; }
-      #products .product .btn-store::before { background: ButtonFace; border-color: ButtonText; box-shadow: none; filter: none; }
-      #products .product .btn-store:hover::before { border: 2px solid Highlight; filter: none; }
-      #products .play-symbol { border-color: ButtonText; background: ButtonFace; }
-      #products .product .app-store:focus-visible::after,
-      #products .product .btn-store:focus-visible::before,
-      #products .product .foot > .link:focus-visible::after { outline-color: Highlight; }
+      #products .product, #products .product-filters { background: Canvas; }
+      .product .foot a { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+      .product a:focus-visible { outline-color: Highlight; }
+      .product li::before { background: CanvasText; }
       #products .filter-chip[aria-pressed="true"] { background: Highlight; color: HighlightText; }
     }
   </style>
@@ -1458,363 +1358,347 @@
 
         <article class="product" id="product-holohound" data-category="apps" style="--accent: var(--c-holohound);">
           <div class="top">
-            <img class="app-icon" src="icons/holohound.webp" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/holohound.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="holohound/">Holohound</a></h3>
               <div class="cat">Trading Card Scanner</div>
             </div>
             <span class="status">iOS · Coming soon</span>
           </div>
-          <p class="desc">One binder for Pokémon, Magic: The Gathering, Yu-Gi-Oh!, Lorcana and Gundam. The scanner recognizes 131,507 Pokémon and Magic cards right on your phone; add the other games by search, with prices that name their source.</p>
+          <p class="desc">Organize Pokémon, Magic: The Gathering, Yu-Gi-Oh!, Lorcana and Gundam cards in one digital binder.</p>
           <ul role="list">
-            <li>Hound, an AI that knows your binder and the market</li>
-            <li>Set completion, pre-grade triage and flip P&amp;L</li>
+            <li>Scan 131,507 Pokémon and Magic cards on your phone. Add the others by search.</li>
+            <li>Ask Hound about your collection or check prices and their sources.</li>
           </ul>
           <div class="foot">
-            <a class="link" aria-label="Explore Holohound" href="holohound/">Explore <span aria-hidden="true">→</span></a>
+            <a class="link" aria-label="Learn more about Holohound" href="holohound/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
 
         <article class="product" id="product-wingmate" data-category="apps" style="--accent: var(--c-wingmate);">
           <div class="top">
-            <img class="app-icon" src="icons/wingmate.webp" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/wingmate.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="wingmate/">Wingmate</a></h3>
               <div class="cat">AI Dating Coach</div>
             </div>
             <span class="status live">iOS · Available</span>
           </div>
-          <p class="desc">Screenshot a conversation and get replies you can actually send. Four coaches, four points of view, and one shared memory of everyone you&rsquo;re talking to.</p>
+          <p class="desc">Share a screenshot of a chat. Four AI dating coaches offer different takes on what to say next.</p>
           <ul role="list">
-            <li>Openers written for the person, from their profile</li>
-            <li>Coaching that adapts to Tinder, Hinge, Bumble, Instagram, Snapchat, Messages or any app</li>
+            <li>Get an opening line based on something in their profile.</li>
+            <li>Switch coaches without retelling the story of each match.</li>
           </ul>
-          <div class="actions">
-            <a class="app-store" aria-label="Download on the App Store: Wingmate" href="https://apps.apple.com/app/id6792772729" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
-          </div>
           <div class="foot">
-            <a class="link" aria-label="Explore Wingmate" href="wingmate/">Explore <span aria-hidden="true">→</span></a>
+            <a class="app-store" aria-label="Download on the App Store: Wingmate (opens in a new tab)" href="https://apps.apple.com/app/id6792772729" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
+            <a class="link" aria-label="Learn more about Wingmate" href="wingmate/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
 
-        
         <article class="product" id="product-loam" data-category="apps" style="--accent: var(--c-loam); --accent-text: var(--c-loam-text);">
           <div class="top">
-            <img class="app-icon" src="icons/loam.webp" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/loam.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="loam/">Loam</a></h3>
               <div class="cat">AI Notes Companion</div>
             </div>
             <span class="status">iOS · Coming soon</span>
           </div>
-          <p class="desc">Notes, tended. Loam fixes your slips, shapes rambly jots into clean lines, and files and flags what matters, without ever rephrasing you.</p>
+          <p class="desc">Jot down a thought or record it. Loam suggests edits, links and reminders for you to review.</p>
           <ul role="list">
-            <li>Six powers, each dialed Off, Ask first, or Auto</li>
-            <li>A Ledger of changes, with undo and redo where supported</li>
+            <li>Choose Off, Ask first or Auto for each of six tools.</li>
+            <li>Check the Ledger to see what changed and undo edits where supported.</li>
           </ul>
           <div class="foot">
-            <a class="link" aria-label="Explore Loam" href="loam/">Explore <span aria-hidden="true">→</span></a>
+            <a class="link" aria-label="Learn more about Loam" href="loam/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
 
         <article class="product" id="product-quietoak" data-category="apps" style="--accent: var(--c-quietoak);">
           <div class="top">
-            <img class="app-icon" src="icons/quietoak.webp?v=20260908a" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/quietoak.webp?v=20260908a" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="quietoak/">Quietoak</a></h3>
               <div class="cat">AI Companions, Skills &amp; Diary</div>
             </div>
             <span class="status">iOS · Coming soon</span>
           </div>
-          <p class="desc">Talk through everyday moments with an AI companion. Practice reflection skills, keep a daily diary, and make a written plan for what to try next.</p>
+          <p class="desc">Talk through an everyday moment with an AI companion, then write down what you’d like to try next.</p>
           <ul role="list">
-            <li>Six companions, each with its own temperament</li>
-            <li>Rehearse a response, record what you tried, and return to your plan</li>
+            <li>Choose from six companions, each with a different temperament.</li>
+            <li>Practice reflection skills and keep a daily diary of what you tried.</li>
           </ul>
           <div class="foot">
-            <a class="link" aria-label="Explore Quietoak" href="quietoak/">Explore <span aria-hidden="true">→</span></a>
+            <a class="link" aria-label="Learn more about Quietoak" href="quietoak/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
 
         <article class="product" id="product-cryptosage" data-category="apps" style="--accent: var(--c-crypto);">
           <div class="top">
-            <img class="app-icon" src="icons/cryptosage.webp" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/cryptosage.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
-              <h3><a class="product-title" href="https://cryptosageai.io/" target="_blank" rel="noopener">CryptoSage AI</a></h3>
+              <h3><a class="product-title" aria-label="CryptoSage AI (opens in a new tab)" href="https://cryptosageai.io/" target="_blank" rel="noopener">CryptoSage AI</a></h3>
               <div class="cat">Crypto Portfolio Tracker</div>
             </div>
             <span class="status live">iOS · Available</span>
           </div>
-          
-          <p class="desc">Your crypto portfolio, explained. Turn on portfolio sharing and ask about your coins; the answers are built on what you hold and what you paid.</p>
+
+          <p class="desc">Turn on portfolio sharing to ask how your coins are performing and what you paid for them.</p>
           <ul role="list">
-            <li>Price alerts prepared in plain language, ready to review</li>
-            <li>Live prices, watchlists, sentiment and market heat maps</li>
+            <li>Describe a price alert in your own words and review it before it’s set.</li>
+            <li>Follow live prices, watchlists and market heat maps.</li>
           </ul>
-          <div class="actions">
-            <a class="app-store" aria-label="Download on the App Store: CryptoSage AI" href="https://apps.apple.com/app/id6792761331" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
-          </div>
           <div class="foot">
-            <a class="link" aria-label="Explore CryptoSage AI" href="https://cryptosageai.io/" target="_blank" rel="noopener">Explore <span aria-hidden="true">↗</span></a>
+            <a class="app-store" aria-label="Download on the App Store: CryptoSage AI (opens in a new tab)" href="https://apps.apple.com/app/id6792761331" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
+            <a class="link" aria-label="Learn more about CryptoSage AI (opens in a new tab)" href="https://cryptosageai.io/" target="_blank" rel="noopener">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
           </div>
         </article>
 
         <article class="product" id="product-saffra" data-category="apps" style="--accent: var(--c-saffra);">
           <div class="top">
-            <img class="app-icon" src="icons/saffra.webp?v=20261211c" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/saffra.webp?v=20261211c" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="saffra/">Saffra</a></h3>
               <div class="cat">AI Cooking Assistant</div>
             </div>
             <span class="status live">iOS · Available</span>
           </div>
-          
-          <p class="desc">Tell Saffra what&rsquo;s in your kitchen and she adapts a complete recipe to it, with measured amounts, prep notes and the equipment you&rsquo;ll need. Your allergies come first.</p>
+
+          <p class="desc">Tell Saffra what’s in your kitchen. She builds a recipe around your ingredients, allergies and equipment.</p>
           <ul role="list">
-            <li>Recipes rewritten for your equipment, time and skill level</li>
-            <li>Hands-free Cooking Mode, with timers you set by voice</li>
+            <li>Get exact amounts and prep notes tailored to the time you have.</li>
+            <li>Set timers by voice while you cook.</li>
           </ul>
-          <div class="actions">
-            <a class="app-store" aria-label="Download on the App Store: Saffra" href="https://apps.apple.com/app/id6792760857" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
-          </div>
           <div class="foot">
-            <a class="link" aria-label="Explore Saffra" href="saffra/">Explore <span aria-hidden="true">→</span></a>
+            <a class="app-store" aria-label="Download on the App Store: Saffra (opens in a new tab)" href="https://apps.apple.com/app/id6792760857" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
+            <a class="link" aria-label="Learn more about Saffra" href="saffra/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
 
         <article class="product" id="product-storyvault" data-category="apps" style="--accent: var(--c-story);">
           <div class="top">
-            <img class="app-icon" src="icons/storyvault.webp" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/storyvault.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
-              
+
               <h3><a class="product-title" href="storyvault/">StoryVault AI</a></h3>
               <div class="cat">Interactive Fiction</div>
             </div>
             <span class="status live">iOS · Available</span>
           </div>
-          <p class="desc">Step inside a classic and take it somewhere the author never did, or start a world from a single line. Pick a branch or type your own move, and the story follows.</p>
+          <p class="desc">Take a classic in a new direction or start a world from a single line. Every choice changes the story.</p>
           <ul role="list">
-            <li>84 complete classics you can read offline</li>
-            
-            <li>A hand-curated AI scenario for every classic</li>
+            <li>Read 84 complete classics offline.</li>
+            <li>Step into a custom scenario for each classic and type your own next move.</li>
           </ul>
-          <div class="actions">
-            <a class="app-store" aria-label="Download on the App Store: StoryVault AI" href="https://apps.apple.com/app/id6792759454" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
-          </div>
           <div class="foot">
-            <a class="link" aria-label="Explore StoryVault AI" href="storyvault/">Explore <span aria-hidden="true">→</span></a>
+            <a class="app-store" aria-label="Download on the App Store: StoryVault AI (opens in a new tab)" href="https://apps.apple.com/app/id6792759454" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
+            <a class="link" aria-label="Learn more about StoryVault AI" href="storyvault/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
 
         <article class="product" id="product-nightshelf" data-category="apps" style="--accent: var(--c-night);">
           <div class="top">
-            <img class="app-icon" src="icons/nightshelf.webp?v=20261211c" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/nightshelf.webp?v=20261211c" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="nightshelf/">Nightshelf</a></h3>
               <div class="cat">Sleep Stories</div>
             </div>
             <span class="status live">iOS · Available</span>
           </div>
-          <p class="desc">Unabridged classics read aloud in a soft, sleepy voice, with ambient sound underneath and a sleep timer that fades the story out. Pro adds AI-written bedtime stories and ten narrators with a range of accents.</p>
+          <p class="desc">Listen to a classic with rain or a crackling fire in the background. A sleep timer fades the story out.</p>
           <ul role="list">
-            <li>A shelf built for airplane mode</li>
-            <li>Your place in every story, synced through your own iCloud</li>
+            <li>Listen offline with an installed iPhone voice.</li>
+            <li>With Pro, create bedtime stories and choose from ten English AI narrators.</li>
           </ul>
-          <div class="actions">
-            <a class="app-store" aria-label="Download on the App Store: Nightshelf" href="https://apps.apple.com/app/id6792761643" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
-          </div>
           <div class="foot">
-            <a class="link" aria-label="Explore Nightshelf" href="nightshelf/">Explore <span aria-hidden="true">→</span></a>
+            <a class="app-store" aria-label="Download on the App Store: Nightshelf (opens in a new tab)" href="https://apps.apple.com/app/id6792761643" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
+            <a class="link" aria-label="Learn more about Nightshelf" href="nightshelf/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
 
         <article class="product" id="product-rowan" data-category="apps" style="--accent: var(--c-rowan); --accent-text: var(--c-rowan-text);">
           <div class="top">
-            <img class="app-icon" src="icons/rowan.webp" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/rowan.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="rowan/">Rowan</a></h3>
               <div class="cat">Chronic Illness Diary</div>
             </div>
             <span class="status live">iOS · Available</span>
           </div>
-          <p class="desc">Say how the day went in ordinary words and Rowan keeps the record. Before an appointment, it hands you a brief with your last thirty days, your medications and the questions worth asking.</p>
+          <p class="desc">Describe your day in your own words. Rowan turns the last 30 days of your diary into a visit brief.</p>
           <ul role="list">
-            <li>Medication reminders on the schedule you set</li>
-            <li>No account, no ads, no trackers</li>
+            <li>Set medication reminders and bring your questions to your appointment.</li>
+            <li>Keep your diary without an account, ads or trackers.</li>
           </ul>
-          <div class="actions">
-            <a class="app-store" aria-label="Download on the App Store: Rowan" href="https://apps.apple.com/app/id6797693737" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
-          </div>
           <div class="foot">
-            <a class="link" aria-label="Explore Rowan" href="rowan/">Explore <span aria-hidden="true">→</span></a>
+            <a class="app-store" aria-label="Download on the App Store: Rowan (opens in a new tab)" href="https://apps.apple.com/app/id6797693737" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
+            <a class="link" aria-label="Learn more about Rowan" href="rowan/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
 
         <article class="product" id="product-alder" data-category="apps" style="--accent: var(--c-alder);">
           <div class="top">
-            <img class="app-icon" src="icons/alder.webp" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/alder.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="alder/">Alder</a></h3>
               <div class="cat">Sobriety &amp; Recovery</div>
             </div>
             <span class="status">iOS · Coming soon</span>
           </div>
-          <p class="desc">For 11pm on day nine. Alder counts your sober time, walks you through a slip without wiping out what you&rsquo;ve built, and keeps your reasons in view.</p>
+          <p class="desc">For 11 p.m. on day nine. Keep your reasons close, count your sober days and plan for a craving.</p>
           <ul role="list">
-            <li>A clock for each thing you&rsquo;re stepping away from</li>
-            <li>The SOS screen and crisis lines are never metered or paywalled</li>
+            <li>Track each habit on its own clock.</li>
+            <li>Open SOS to find your plan, trusted contacts and free crisis resources.</li>
           </ul>
           <div class="foot">
-            <a class="link" aria-label="Explore Alder" href="alder/">Explore <span aria-hidden="true">→</span></a>
+            <a class="link" aria-label="Learn more about Alder" href="alder/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
 
         <article class="product" id="product-mythkin" data-category="apps" style="--accent: var(--c-mythkin);">
           <div class="top">
-            <img class="app-icon" src="icons/mythkin.webp" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/mythkin.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="mythkin/">Mythkin</a></h3>
               <div class="cat">AI Characters &amp; Legends</div>
             </div>
             <span class="status">iOS · Coming soon</span>
           </div>
-          <p class="desc">Talk with 470 painted characters from history, myth, literature and scripture, or write one of your own.</p>
+          <p class="desc">Talk with 470 characters from history, myth, literature and scripture, or create your own.</p>
           <ul role="list">
-            <li>Start a Hearth, where two or three characters answer you and each other</li>
-            <li>44 stories to step into, each cast from the roster</li>
+            <li>Bring two or three characters together in a shared conversation.</li>
+            <li>Step into 44 stories with the cast.</li>
           </ul>
           <div class="foot">
-            <a class="link" aria-label="Explore Mythkin" href="mythkin/">Explore <span aria-hidden="true">→</span></a>
+            <a class="link" aria-label="Learn more about Mythkin" href="mythkin/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
 
         <article class="product" id="product-fleet" data-category="tools" style="--accent: var(--c-fleet);">
           <div class="top">
-            <img class="app-icon" src="icons/fleet.webp" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/fleet.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="fleet-app/">Fleet</a></h3>
               <div class="cat">App Store Portfolio for Mac</div>
             </div>
             <span class="status live">Mac · Available</span>
           </div>
-          <p class="desc">Every app you ship on the App Store in one Mac workspace: release status, downloads and estimated proceeds, read directly from Apple with your own API key.</p>
+          <p class="desc">See every app you ship in one Mac workspace. Fleet reads App Store Connect with your own API key.</p>
           <ul role="list">
-            <li>Daily charts that label estimates and keep a missing day distinct from zero</li>
-            <li>Reads your numbers, never publishes, and keeps your key in your Mac&rsquo;s Keychain</li>
+            <li>Follow releases and chart daily downloads and estimated proceeds.</li>
+            <li>Your key stays in your Mac’s Keychain. Fleet never publishes changes.</li>
           </ul>
-          <div class="actions">
-            <a class="btn-store" aria-label="Free for Mac: download Fleet" href="fleet-app/#download"><span class="play-symbol" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M9 3h2v8.2l3.3-3.3 1.4 1.4L10 15 4.3 9.3l1.4-1.4L9 11.2V3zM4 16.4h12v1.8H4z"/></svg></span><span>Free for Mac</span><span class="play-arrow" aria-hidden="true">→</span></a>
-          </div>
           <div class="foot">
-            <a class="link" aria-label="Explore Fleet" href="fleet-app/">Explore <span aria-hidden="true">→</span></a>
+            <a class="btn-store" aria-label="Free for Mac, download Fleet" href="fleet-app/#download"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"><path d="M9 3h2v8.2l3.3-3.3 1.4 1.4L10 15 4.3 9.3l1.4-1.4L9 11.2V3zM4 16.4h12v1.8H4z"/></svg>Free for Mac</a>
+            <a class="link" aria-label="Learn more about Fleet" href="fleet-app/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
 
-        
         <article class="product" id="product-hexhunter" data-category="games" style="--accent: var(--c-hex); --accent-text: var(--c-hex-text);">
           <div class="top">
-            <img class="app-icon" src="icons/hexhunter.webp" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/hexhunter.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="hexhunter/">Hexhunter</a></h3>
               <div class="cat">Gothic Horde-Survivor</div>
             </div>
             <span class="status live">iOS · Available</span>
           </div>
-          <p class="desc">Survive the horde. Draft your doom. Pick a hunter, grab an upgrade every level, and evolve your weapons into ascended forms.</p>
+          <p class="desc">Survive the horde. Pick a hunter, draft an upgrade at each level and evolve your weapons.</p>
           <ul role="list">
-            
-            <li>9 hunters, 18 weapons and 3 dark arenas</li>
-            <li>A Daily Challenge where everyone gets the same hunter and arena</li>
-            
+            <li>Mix 9 hunters and 18 weapons across 3 dark arenas.</li>
+            <li>Try the Daily Challenge with the same hunter and arena as everyone else.</li>
           </ul>
-          <div class="actions">
-            <a class="app-store" aria-label="Download on the App Store: Hexhunter" href="https://apps.apple.com/app/id6792798732" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
-          </div>
           <div class="foot">
-            <a class="link" aria-label="Explore Hexhunter" href="hexhunter/">Explore <span aria-hidden="true">→</span></a>
+            <a class="app-store" aria-label="Download on the App Store: Hexhunter (opens in a new tab)" href="https://apps.apple.com/app/id6792798732" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
+            <a class="link" aria-label="Learn more about Hexhunter" href="hexhunter/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
 
-
         <article class="product" id="product-waddleton" data-category="games" style="--accent: var(--c-waddle);">
           <div class="top">
-            <img class="app-icon" src="icons/waddleton.webp" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/waddleton.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="waddleton/">Waddleton</a></h3>
               <div class="cat">Social World · Arcade</div>
             </div>
             <span class="status live">Web · Available</span>
           </div>
-          
-          <p class="desc">A snowy island to waddle around, right in your browser. Make a penguin, start a snowball fight and duck into seventeen arcade games.</p>
+
+          <p class="desc">Make a penguin, start a snowball fight and explore a snowy island with friends in your browser.</p>
           <ul role="list">
-            <li>Friends, parties and chat, with ready-made phrases for players under 13</li>
-            <li>Free to play, with no ads and nothing you have to buy</li>
+            <li>Play 17 arcade games for free, from mountain climbs to river rides.</li>
+            <li>Join parties and chat. Players under 13 use preset phrases.</li>
           </ul>
-          <div class="actions">
-            <a class="btn-store" aria-label="Play free: Waddleton (opens in a new tab)" href="https://waddleton.pages.dev/" target="_blank" rel="noopener"><span class="play-symbol" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4.5 15 10l-8 5.5z"/></svg></span><span>Play free<span class="sr-only"> Waddleton</span></span><span class="play-arrow" aria-hidden="true">↗</span></a>
-          </div>
           <div class="foot">
-            <a class="link" aria-label="Explore Waddleton" href="waddleton/">Explore <span aria-hidden="true">→</span></a>
+            <a class="btn-store" aria-label="Play free: Waddleton (opens in a new tab)" href="https://waddleton.pages.dev/" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"><path d="M5 3 17 10 5 17Z"/></svg>Play free</a>
+            <a class="link" aria-label="Learn more about Waddleton" href="waddleton/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
 
         <article class="product" id="product-hoardling" data-category="games" style="--accent: var(--c-hoard);">
           <div class="top">
-            <img class="app-icon" src="icons/hoardling.webp" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/hoardling.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="hoardling/">Hoardling</a></h3>
               <div class="cat">Hoard Defense</div>
             </div>
             <span class="status live">Web · Available</span>
           </div>
-          
-          <p class="desc">Wick is too young for dragonfire, so he built his own. Raiders grab the hoard and run. Kill a carrier before it escapes, and its coins fly home.</p>
+
+          <p class="desc">Wick is too young for dragonfire, so he built his own. Stop fleeing raiders to win back his gold.</p>
           <ul role="list">
-            <li>Four keeps to hold, plus a Daily Siege with no last wave</li>
-            <li>Duels against four computer rivals, with the same raiders down both roads</li>
+            <li>Defend four keeps or see how long you can last in the endless Daily Siege.</li>
+            <li>Face one of four computer rivals in a duel.</li>
           </ul>
-          <div class="actions">
-            <a class="btn-store" aria-label="Play free: Hoardling (opens in a new tab)" href="hoardling/play/" target="_blank" rel="noopener"><span class="play-symbol" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4.5 15 10l-8 5.5z"/></svg></span><span>Play free<span class="sr-only"> Hoardling</span></span><span class="play-arrow" aria-hidden="true">↗</span></a>
-          </div>
           <div class="foot">
-            <a class="link" aria-label="Explore Hoardling" href="hoardling/">Explore <span aria-hidden="true">→</span></a>
+            <a class="btn-store" aria-label="Play free: Hoardling (opens in a new tab)" href="hoardling/play/" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"><path d="M5 3 17 10 5 17Z"/></svg>Play free</a>
+            <a class="link" aria-label="Learn more about Hoardling" href="hoardling/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
 
         <article class="product" id="product-gemburrow" data-category="games" style="--accent: var(--c-gem);">
           <div class="top">
-            <img class="app-icon" src="icons/gemburrow.webp" alt="" width="58" height="58" loading="lazy">
+            <img class="app-icon" src="icons/gemburrow.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="gemburrow/">Gemburrow</a></h3>
               <div class="cat">Cozy Gem-Digging Puzzle</div>
             </div>
             <span class="status live">iOS &amp; Web · Available</span>
           </div>
-          <p class="desc">Dig through a jar of gems and rocks, fill customer orders, and make room in your seven-slot satchel.</p>
+          <p class="desc">Dig through a jar of gems to fill orders. With only seven slots in your satchel, every pick counts.</p>
           <ul role="list">
-            <li>40 Career levels, a shared Daily Dig and Free Dig</li>
-            
-            <li>Optional Excavations: split a find or preserve it for Flint</li>
-            
+            <li>Play 40 Career levels, the Daily Dig and Free Dig in your browser.</li>
+            <li>Split a find or save it for Flint on an optional excavation.</li>
           </ul>
-          <div class="actions">
-            <a class="app-store" aria-label="Download on the App Store: Gemburrow" href="https://apps.apple.com/app/id6811351944" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
-            <a class="btn-store" aria-label="Play free: Gemburrow (opens in a new tab)" href="gemburrow/play/" target="_blank" rel="noopener"><span class="play-symbol" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4.5 15 10l-8 5.5z"/></svg></span><span>Play free<span class="sr-only"> Gemburrow</span></span><span class="play-arrow" aria-hidden="true">↗</span></a>
-          </div>
           <div class="foot">
-            <a class="link" aria-label="Explore Gemburrow" href="gemburrow/">Explore <span aria-hidden="true">→</span></a>
+            <a class="app-store" aria-label="Download on the App Store: Gemburrow (opens in a new tab)" href="https://apps.apple.com/app/id6811351944" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
+            <a class="btn-store" aria-label="Play free: Gemburrow (opens in a new tab)" href="gemburrow/play/" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"><path d="M5 3 17 10 5 17Z"/></svg>Play free</a>
+            <a class="link" aria-label="Learn more about Gemburrow" href="gemburrow/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
 
-        
-        
         <aside class="product aside-card" aria-label="Studio contact" style="--accent: var(--brand-b);">
+          <div class="studio-mark">
+            <svg aria-hidden="true" viewBox="0 0 800 180" preserveAspectRatio="none" fill="none">
+              <defs>
+                <linearGradient id="studio-ribbon">
+                  <stop stop-color="#2DD4BF"/><stop offset=".5" stop-color="#77A4F9"/><stop offset="1" stop-color="#B690F8"/>
+                </linearGradient>
+              </defs>
+              <g stroke="url(#studio-ribbon)">
+                <path opacity=".36" d="M0 124 C145 -10 250 48 400 90 S644 186 800 48"/>
+                <path opacity=".2" d="M0 138 C142 0 254 56 400 94 S652 192 800 63"/>
+                <path opacity=".1" d="M0 158 C138 14 260 68 400 99 S664 200 800 84"/>
+              </g>
+            </svg>
+            <img src="logo.png" width="78" height="52" loading="lazy" alt="HyperSage">
+          </div>
           <div class="inner">
-            <div class="cat">The studio</div>
             <h3>Want to talk?</h3>
-            <p class="desc">We&rsquo;d like to hear from investors, partners, press and early users.</p>
-            <a class="btn btn-primary" href="#contact">Contact the studio</a>
+            <p class="desc">We’d love to hear from early users, investors, partners and the press.</p>
+          </div>
+          <div class="foot">
+            <a class="link" href="#contact">Contact the studio <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </aside>
 
