@@ -908,10 +908,10 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hypersage.ai/mythkin/og-image.png?v=20260919b">
-<link rel="icon" type="image/png" href="mythkin-icon.png">
-<link rel="apple-touch-icon" href="mythkin-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
+<link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
-<link rel="stylesheet" href="style.css?v=20260919-screens">
+<link rel="stylesheet" href="style.css?v=20261212a">
 <script type="application/ld+json">
 {app_ld}
 </script>
@@ -924,7 +924,7 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
 
 <header class="site"><div class="wrap">
   <a class="brand" href="index.html">
-    <img src="mythkin-icon.png" width="256" height="256" alt=""><span>Mythkin</span></a>
+    <img src="app-icon-192.png?v=20261211b" width="256" height="256" alt=""><span>Mythkin</span></a>
   <nav aria-label="Sections">
     <a href="#rooms">The rooms</a>
     <a href="#make">What you can do</a>

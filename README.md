@@ -67,6 +67,7 @@ here.
   (teal→violet infinity). Source art in `brand/`.
 - `icons/` — one 256px app icon per product: `.png` for the press-kit downloads,
   `.webp` for what `index.html` displays.
+- Product pages load `app-icon-192.png` / `app-icon-180.png` (or a sized `.webp`), not their full-size icon file. Fleet is the exception: its `app-icon.png` is already small.
 - `og-image.png` — the 1200×630 social card, referenced with a `?v=` cache-buster on
   every studio page and in `index.html`'s JSON-LD. Bump the suffix whenever the bytes
   change, everywhere at once — and **only** when they change: a new `?v=` on identical

@@ -49,7 +49,7 @@ a:hover { color: var(--primary); }
   border-radius: 10px;
   overflow: hidden;
 }
-.legal-nav .logo-mark img { width: 28px; height: 28px; object-fit: contain; }
+.legal-nav .logo-mark img { width: 100%; height: 100%; object-fit: cover; }
 .legal-nav .nav-back { font-size: 0.85rem; color: var(--muted-fg); font-weight: 500; }
 .legal-nav .nav-back:hover { color: var(--fg); }
 
