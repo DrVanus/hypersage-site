@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy — Hoardling</title>
-<meta name="description" content="What Hoardling stores, what leaves your device, and what we never collect.">
+<meta name="description" content="What Hoardling stores on your iPhone or in your browser, what leaves your device, and what we never collect.">
 <link rel="canonical" href="https://hypersage.ai/hoardling/privacy.html">
 <meta property="og:title" content="Privacy — Hoardling">
-<meta property="og:description" content="What Hoardling stores, what leaves your device, and what we never collect.">
+<meta property="og:description" content="What Hoardling stores on your iPhone or in your browser, what leaves your device, and what we never collect.">
 <meta property="og:url" content="https://hypersage.ai/hoardling/privacy.html">
 <meta property="og:type" content="article">
 
@@ -48,99 +48,96 @@
 </script>
 <main class="wrap">
 <h1>Privacy</h1>
-<p class="updated">Last updated 19 September 2026</p>
+<p class="updated">Last updated 12 December 2026</p>
 
 <div class="card">
 <h2 style="margin-top:0">The short version</h2>
-<p>You can play Hoardling in a web browser at hypersage.ai. This page covers that browser game,
-which is the only way Hoardling ships today. Hoardling has <strong>no accounts, no sign-up form, and no
-name or email to give us</strong>.
-Your campaign progress is stored on your device, not on our servers. We run
-<strong>no analytics, no advertising, and no third-party trackers</strong>. <strong>Posting Daily
-Siege scores to the public leaderboard is off until you say yes.</strong> The first time you start a
-Daily Siege, the game asks whether to post your waves. Until you say yes, it doesn't connect to the
-leaderboard at all. If you do, the only things that leave your device are an anonymous leaderboard
-identity and the wave numbers your Daily Siege runs reach — never anything that identifies you.
-The details are below.</p>
+<p>Hoardling works on iPhone and in a browser at hypersage.ai. You can play either version
+without an account. Both save your progress on your device. We use no advertising, analytics
+or third-party tracking tools in the game.</p>
+<p><strong>The iPhone app collects no data.</strong> It plays entirely offline, including
+Daily Siege. The optional online leaderboard is available only in a browser.</p>
 </div>
 
-<h2>What stays on your device</h2>
-<p>Everything about your run of the game — campaign stars and any campaign checkpoint, your best
-Daily Siege wave, which Forge upgrades you've bought, which trial badges you've earned, your Duel
-wins, your Hoard Marks and the looks you've unlocked or equipped, which raiders you've met, and
-your sound preference — is saved on your device. It is written to that
-<strong>browser's local storage</strong>, and deleting the site's data (or removing it if you added
-it to your Home Screen) deletes it. Each browser keeps its own save. There is no server copy and no
-backup, so <strong>we cannot restore your progress</strong> if you clear your browser or switch
-devices.</p>
-
-<h2>The leaderboard identity</h2>
-<p>Hoardling has a public Daily Siege leaderboard, and <strong>posting to it is off until you turn
-it on</strong>. The first time you tap Daily Siege, before the run starts, the game asks whether to
-post your waves to the board, with two choices of the same size: <em>Post my waves</em> or
-<em>Don't post</em>. Tapping outside the question goes back to the title without answering, and you
-will be asked again next time. <strong>Until you choose <em>Post my waves</em>, the game makes no
-connection to the leaderboard at all</strong>: no session is created and no score is sent.</p>
-<p>If you choose <em>Post my waves</em>, then the first time the game needs the board your browser
-is issued an <strong>anonymous session</strong> by our database provider,
-Supabase (no email, password or personal detail is asked for or collected). That is when a Daily
-Siege run calls its first wave, when the server also issues a one-run token, or straight away if you
-said yes from a results screen, so the board can load there. When the run ends, the wave you reached is submitted to the board and the board's top
-rows are loaded for the results screen. If you choose <em>Don't post</em>, nothing about your Daily
-Siege runs leaves your device, and your best wave is still kept on it.</p>
-<p>Your answer is remembered on your device, and the results screen at the end of every Daily Siege
-run lets you change it. <em>"posting as WICK-XXXX — tap to stop"</em> turns posting off straight away.
-<em>"not posting — tap to join the ladder"</em> shows the same question again. Joining from a
-results screen starts with your next Daily Siege run: the run you just finished can't be posted,
-because the server only accepts a run it timed from the start. Turning posting off, or choosing
-<em>Don't post</em>, also discards any score still waiting to be sent, but it cannot remove a score
-already on the board (see below). If you turn posting off after it was on, the anonymous session
-stays stored, unused, on your device, so turning posting back on keeps the same name. Clearing the
-site's data removes it. Campaign and Duel runs are never posted; only Daily Siege
-is.</p>
-<p>If you played a Daily Siege before 13 September 2026, when posting was on by default, the game
-asks you the same question the next time you start one and sends nothing until you say yes. If you
-had already switched posting off, that choice is kept and you are not asked again.</p>
-<p>Scores are posted under a name we generate for you, in the fixed shape <code>WICK-XXXX</code>
-(four characters derived from the anonymous session itself). You never type a name, and the game
-never asks you for one. Each submission carries that name, the board, the wave number, and a
-one-run token the server issued when the run began — nothing else about you or your device.</p>
-<p><strong>Hoardling 3D:</strong> hypersage.ai also hosts an experimental 3D build of the game,
-Hoardling 3D. It has <strong>no leaderboard</strong> and makes no leaderboard connection. A browser
-treats every page on hypersage.ai as one site for storage purposes, so if you play both in the same
-browser they share your sound setting. Before 13 September 2026 Hoardling 3D had a leaderboard of its
-own, and if you played it then it may have left an anonymous session in that shared storage. This
-game uses that session only if you choose <em>Post my waves</em>, and never posts anything because it
-is there. Campaign progress is kept separate.</p>
-<p>If the leaderboard can't be reached — offline, or a slow connection — your pending score is held
-in local storage and tried again while the game is open, for example when your connection comes
-back. There is no background timer. It is dropped after seven failed attempts, or when an attempt
-fails more than an hour after the run ended. The queue never grows beyond your ten most recent
-runs.</p>
-
-<h2>What we never collect</h2>
+<h2>The iPhone app</h2>
+<p>The app contains the entire game. It never sends us your progress, scores or gameplay.</p>
 <ul>
-  <li>No name, email address, or phone number — there is no sign-up anywhere in the game.</li>
-  <li>No advertising identifiers, no ad SDK, no cross-app or cross-site tracking.</li>
-  <li>No analytics or crash-reporting service is loaded by this build.</li>
-  <li>No camera, microphone, contacts, or location access is requested — Hoardling is a
-  canvas game played with taps, clicks or the keyboard.</li>
+  <li><strong>Your save.</strong> The app stores campaign stars and checkpoints, Daily Siege
+  records, Forge upgrades, trial badges, Duel wins, Hoard Marks, looks, raider encounters,
+  sound and screen-shake settings on your iPhone. Deleting the app removes its local save.
+  Device backups may include app data. We have no backup to restore.</li>
+  <li><strong>Web pages.</strong> Tapping Privacy or Terms opens a Safari view inside the app.
+  These pages need an internet connection. The section below on web requests explains what
+  our host receives.</li>
+  <li><strong>Ratings.</strong> After several wins, Hoardling may ask Apple to show its standard
+  rating prompt. The counters that control how often we ask stay on your iPhone. Apple decides
+  whether the prompt appears and handles your rating.</li>
+  <li><strong>Apple reports.</strong> If you choose to share diagnostics and usage data with
+  developers, Apple may share statistics and crash reports with us. You can review your choice in
+  <a href="https://support.apple.com/en-us/108971" rel="noopener">Analytics &amp; Improvements</a>
+  under Privacy &amp; Security in Settings.</li>
 </ul>
 
-<h2>Who sees your requests</h2>
-<p>The Hoardling pages and the browser game are static files on hypersage.ai, which is hosted by
-<strong>GitHub Pages</strong>. Like any web host, GitHub's servers handle each request and see your IP
-address and browser details (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub privacy statement</a>).
-The pages set no cookies and load no web fonts, and until you say yes to the leaderboard neither the
-pages nor the game contact any other site. After a yes, leaderboard requests go to Supabase, as
-described above.</p>
+<h2>Playing in a browser</h2>
+<p>The browser game keeps its own save in local storage. It includes your campaign progress,
+checkpoint, Daily Siege records, unlocks, equipment, raider encounters and preferences.
+Clearing site data erases this save. Switching browsers or devices can give you a different
+save. Neither the website nor a leaderboard account can restore your game.</p>
+<p><strong>Hoardling 3D</strong> is a separate experimental browser version. It has its own
+campaign save and no active leaderboard. On hypersage.ai, both games can share the sound setting
+in the same browser. A session left by the former 3D leaderboard can be reused by the 2D game
+only after you agree to post scores.</p>
 
-<h2>What we can't remove</h2>
-<p>A posted Daily Siege score is a row on a public leaderboard, tagged only with your generated
-<code>WICK-XXXX</code> name and a wave number — not your device, browser, or IP address by design.
-Because the tag carries nothing that identifies you, there is currently no way for us to find and
-delete one score out of the board on request; the whole board can be reset. That is why the game
-asks before it posts anything. If that changes, this page will say so on the day it ships.</p>
+<h2>The optional browser leaderboard</h2>
+<p><strong>Posting is off until you choose <em>Post my waves</em>.</strong> The browser asks
+before your first Daily Siege. Choose <em>Don't post</em> to keep playing offline, or tap outside
+the question to return to the title without answering. The browser remembers your choice.
+Campaign, trial and Duel scores stay on your device.</p>
+<p>If you agree, the game contacts Supabase, our leaderboard provider, when you call the first
+wave. If you join from the results screen, it can contact Supabase immediately to load the board.
+Posting then starts with your next run. If you played before 13 September 2026, the game asks
+for permission under the current system unless you had already opted out.</p>
+<ul>
+  <li><strong>Account.</strong> Supabase creates or resumes an anonymous account without an email
+  address or password. The browser stores your account ID, session tokens and generated name,
+  such as <code>WICK-1234</code>. Session tokens allow the game to resume your account.</li>
+  <li><strong>Scores.</strong> The server issues a token at the start of an eligible run to
+  check its timing. The game sends the token, board name, generated name and number of waves
+  you survived with your authenticated request. The service associates the best score and
+  update time with the account ID and board. The public all-time leaderboard displays generated
+  names and best scores. Other players can see these even after you stop posting.</li>
+  <li><strong>Pending runs.</strong> A run that never obtained a token cannot be posted. If a
+  submission fails, the game can hold up to ten pending runs in local storage, including their
+  tokens, wave and kill counts, challenge seeds, times and retry counts. The game can retry
+  when the connection returns or you tap <em>Retry score</em>. It drops rejected scores and
+  stops retrying a submission after seven failed attempts or a failed attempt more than an hour
+  after the run ended.</li>
+</ul>
+
+<h2>Stopping posts and removing data</h2>
+<p>On the browser Daily Siege results screen, use <em>Tap to stop</em> to stop posting and
+discard queued scores. Use <em>Tap to join the ladder</em> to reconsider. Turning posting off
+leaves the local session in place. Clearing your site data removes the session and your local
+save, and you may lose access to the account.</p>
+<p>Neither action deletes the account or previously posted scores from the service.
+There is currently no account deletion control in the browser game. For requests about your
+account or score, email <a href="mailto:support@hypersage.ai">support@hypersage.ai</a>
+before clearing your site data if possible. A generated name alone may be insufficient to verify
+ownership. Never send us your session tokens.</p>
+
+<h2>Who sees web requests</h2>
+<p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" rel="noopener">GitHub Pages</a>
+hosts the browser game and these pages, including when you open them from the iPhone app.
+GitHub receives normal web request details and logs IP addresses for security.
+These pages and the game set no cookies. If you enable the browser leaderboard,
+<a href="https://supabase.com/privacy" rel="noopener">Supabase</a> also receives request
+details such as your IP address and browser information. These details can appear in service logs.</p>
+<p>If you contact support, we receive your email address and the information you choose to
+include so we can respond. Please leave personal details out of screenshots.</p>
+
+<h2>Device access</h2>
+<p>Hoardling does not request access to your camera, microphone, photos, contacts or location.
+It uses no advertising identifiers and does not track you across apps or websites.</p>
 
 <h2>Purchases and ads</h2>
 <p>Hoardling has no in-app purchases, no subscriptions, and no advertising in this build. If that
@@ -149,13 +146,11 @@ change ships.</p>
 
 <h2>Children</h2>
 <p>Hoardling is a fantasy strategy game with cartoon combat, and it is not directed at children
-under 13. It collects no personal information from anyone, of any
-age — no name, email address or contact detail — and has no chat, no messaging, and no way for
-one player to contact another; the leaderboard is read-only score rows, nothing else.</p>
+under 13. There is no chat, messaging or other way for players to contact one another.
+The optional browser leaderboard displays only generated names and scores.</p>
 
 <h2>Changes</h2>
-<p>If what the game does changes, this page changes on the same day. The date at the top is the
-honest one.</p>
+<p>We update this page when our privacy practices change. The date above shows the latest revision.</p>
 
 <h2>Contact</h2>
 <p><a href="mailto:support@hypersage.ai">support@hypersage.ai</a></p>
