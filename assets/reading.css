@@ -1,0 +1,39 @@
+/* Shared by product support, privacy and terms pages. */
+body { overflow-wrap: anywhere; }
+main { scroll-margin-top: 6rem; }
+main .email-link { max-width: 100%; }
+nav.site .brand { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; }
+.legal-nav .container, .legal-nav .links { flex-wrap: wrap; }
+.legal-nav .links { row-gap: 0; }
+.legal-nav :is(.brand, .links a, .nav-logo, .nav-back), .crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+a.reading-skip {
+  position: fixed;
+  z-index: 999;
+  top: 10px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  padding: 12px 18px;
+  background: Canvas;
+  color: CanvasText;
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  font: 600 1rem/1.4 system-ui, sans-serif;
+  transform: translateY(calc(-100% - 20px));
+}
+a.reading-skip:focus { transform: none; }
+
+/* A second row of enlarged links should scroll away with the document. */
+@media (max-width: 36rem), (max-height: 30rem) {
+  nav.legal-nav, nav.site, header.site { position: static; }
+  .legal-nav .container { row-gap: 2px; padding-block: 6px; }
+  .legal-nav .links { justify-content: space-between; }
+  main { scroll-margin-top: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

@@ -89,7 +89,7 @@
     h1, h2, h3, .display { font-family: ui-serif, 'New York', Charter, Georgia, 'Times New Roman', serif; }
     h1, h2, h3 { text-wrap: balance; }
     @media (min-width: 341px) { .sentence { display: inline-block; } }
-    .keep { white-space: nowrap; }
+    .keep { display: inline-block; max-width: 100%; }
     .section-block > .container > .lede, .safety-band p, .sf-desc, .sf-exit, .disclaimer p, footer.site .copyright { text-wrap: balance; }
     @media (max-width: 1100px) { .hero-text .lede, .hero-flow p { text-wrap: balance; } }
 
@@ -163,7 +163,8 @@
     .mobile-menu[open] > summary { background: var(--card-soft); }
     .mobile-links {
       position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
-      display: flex; flex-direction: column; gap: 2px; width: max-content; min-width: 200px; max-width: calc(100vw - 32px);
+      display: flex; flex-direction: column; gap: 2px; width: max-content; min-width: 200px; max-width: calc(100vw - 44px);
+      max-width: 100cqi; overflow-wrap: anywhere;
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 8px; box-shadow: 0 16px 40px rgba(59,45,79,0.14);
       max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
@@ -510,15 +511,15 @@
     /* Skip link: off-screen until focused, then a real, visible target above
        the sticky nav so a keyboard user can jump the whole nav block. */
     .skip-link {
-      position: absolute; left: 12px; top: -100px; z-index: 100;
+      position: absolute; left: 12px; top: 0; transform: translateY(calc(-100% - 44px)); z-index: 100;
       display: inline-flex; align-items: center; min-height: 44px;
       padding: 10px 18px; border-radius: var(--radius);
       background: var(--surface); color: var(--primary-dark);
       border: 1px solid var(--border-strong); font-weight: 700;
       box-shadow: 0 10px 30px rgba(59,45,79,0.16);
-      transition: top .15s ease;
+      transition: transform .15s ease;
     }
-    .skip-link:focus { top: 12px; }
+    .skip-link:focus { transform: translateY(12px); }
     a:focus-visible, summary:focus-visible, .btn-warm:focus-visible, .btn-outline:focus-visible {
       outline: 3px solid var(--primary-dark); outline-offset: 3px; border-radius: 6px;
     }
@@ -680,6 +681,26 @@
       .gallery-viewer img { width: min(100%, 360px); max-height: none; }
     }
 
+    /* Switch to the menu when larger type leaves too little room for the links. */
+    nav.site .container { container: site-header / inline-size; }
+    @container site-header (max-width: 50rem) {
+      nav.site .links { display: none; }
+      nav.site .btn-nav { margin-left: auto; }
+      .mobile-menu { display: block; }
+    }
+    main, footer.site { overflow-wrap: anywhere; }
+    @container site-header (max-width: 18rem) {
+      nav.site .btn-nav { display: none; }
+    }
+    .safety-band > div, .spotlight-grid > div { min-width: 0; max-width: 100%; }
+    .safety-flow { container: checks / inline-size; }
+    @container checks (max-width: 36rem) {
+      .sf-lane { grid-template-columns: 1fr; gap: max(26px, 1.3rem); max-width: 340px; margin-inline: auto; }
+      .sf-node + .sf-node::before { left: 50%; top: calc(-1 * max(22px, 1.25rem)); transform: translateX(-50%) rotate(90deg); animation: none; }
+      .sf-exit { grid-column: auto; }
+      .sf-exit::before { display: none; }
+    }
+    @container site-header (max-width: 12rem) { .mobile-menu > summary { font-size: 1rem; } }
   </style>
 
 <script type="application/ld+json">

@@ -122,7 +122,7 @@
       display: inline-flex; align-items: center; gap: 10px;
       font-weight: 600; font-size: 0.96rem; border-radius: 999px;
       padding: 15px 28px; transition: transform .18s ease, box-shadow .18s ease, background .2s;
-      cursor: pointer; white-space: nowrap; border: none;
+      cursor: pointer; max-width: 100%; text-align: center; border: none;
     }
     .btn-primary {
       color: #13151A;
@@ -141,6 +141,12 @@
       border: 1px solid var(--line-strong);
     }
     .btn-ghost:hover { background: rgba(255,255,255,0.09); border-color: rgba(232,168,56,0.5); transform: translateY(-2px); }
+
+    /* Allow larger type to wrap without widening the device frame or the page. */
+    main, footer { overflow-wrap: anywhere; }
+    .hero-layout > *, #analyze-live .container > * { min-width: 0; }
+    .btn svg { flex: none; }
+    .mobile-menu { flex: none; }
 
     /* ===== NAV ===== */
     nav.site {
@@ -175,9 +181,16 @@
     }
     .mobile-links a { color: var(--fg); font-weight: 500; padding: 12px 14px; border-radius: 10px; font-size: 0.94rem; }
     .mobile-links a:hover { background: rgba(255,255,255,0.06); }
-    @media (max-width: 900px) {
+    nav.site .container { container: header / inline-size; }
+    @container header (max-width: 54rem) {
       nav .links { display: none; }
       .mobile-menu { display: block; }
+    }
+
+    @container header (max-width: 12rem) {
+      .brand { font-size: 1rem; gap: 6px; }
+      .brand img { width: 30px; height: 30px; }
+      .mobile-menu > summary { padding-inline: 6px; }
     }
 
     /* ===== DEVICE FRAME (shared) ===== */
@@ -840,7 +853,7 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <nav class="site">
+  <nav class="site" aria-label="Main navigation">
     <div class="container">
       <a class="brand" href="#top" aria-label="Wingmate home">
         <img src="app-icon-180.png" alt="" width="38" height="38">

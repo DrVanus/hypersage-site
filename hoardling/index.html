@@ -149,7 +149,13 @@
     /* THE HEADER ALWAYS OFFERS PLAY. Below 53.75em the links fold into the menu, and "Play free" went with them,
        so a 320-wide phone or a phone on its side showed no Play control on the first screen. The header is sticky,
        so this also stays in reach the whole way down the page. */
-    nav.site .nav-play-m { display: none; }
+    nav.site .nav-play-m {
+      display: none; align-items: center; gap: 0.3em; min-height: 44px; margin-left: auto; padding: 0 17px;
+      border-radius: 999px; font-weight: 700; font-size: 0.95rem; color: var(--cta-ink); white-space: nowrap;
+      background: linear-gradient(180deg, var(--red-hi), var(--red) 32%, var(--red-lo));
+      box-shadow: inset 0 0 0 1px rgba(255, 215, 94, 0.55);
+    }
+    nav.site .nav-play-m:hover { color: #fff; }
     .mobile-menu { display: none; position: relative; }
     .mobile-menu summary {
       list-style: none; cursor: pointer; color: var(--muted);
@@ -208,7 +214,7 @@
        the long line; at the page-wide h1 size it wrapped to a fourth line and
        pushed "Play Hoardling free" below the fold at 360x640 and 1280x720.
        8.6vw lets it fit its column on phones; 3.35rem does on desktop. */
-    .hero h1 { font-size: clamp(2rem, 8.6vw, 3.35rem); }
+    .hero h1 { font-size: min(14vw, clamp(2rem, 8.6vw, 3.35rem)); }
     .hero h1 .hl {
       background: linear-gradient(100deg, #ffd75e, #ffb43c 60%, #ff9a3c);
       -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -296,7 +302,7 @@
     /* ===== THE GETAWAY ===== */
     .getaway { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: center; }
     .steps { list-style: none; margin-top: 34px; display: flex; flex-direction: column; gap: 16px; counter-reset: step; }
-    .step { display: grid; grid-template-columns: 92px 1fr; gap: 20px; align-items: center; padding: 18px 22px 18px 18px; }
+    .step { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 20px; align-items: center; padding: 18px 22px 18px 18px; }
     .step .art {
       width: 92px; height: 92px; border-radius: 16px; display: grid; place-items: center;
       background: radial-gradient(circle at 50% 42%, rgba(255, 180, 60, 0.18), transparent 70%), rgba(12, 7, 5, 0.55);
@@ -324,7 +330,7 @@
 
     /* ===== MACHINES (the field guide) ===== */
     .machines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 42px; }
-    .machine { display: flex; flex-direction: column; padding: 16px 18px 20px; }
+    .machine { container: machine / inline-size; display: flex; flex-direction: column; padding: 16px 18px 20px; }
     .machine .art {
       height: 150px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 14px;
       background: radial-gradient(ellipse 70% 62% at 50% 58%, rgba(255, 180, 60, 0.16), transparent 72%), rgba(12, 7, 5, 0.45);
@@ -345,7 +351,7 @@
     .chip.support { color: var(--success); border-color: rgba(158, 245, 143, 0.32); }
     .machine .quote { margin-bottom: 12px; color: var(--muted); font-size: 0.93rem; font-style: italic; font-family: var(--display); }
     .machine .forms { margin-top: auto; padding-top: 12px; font-size: 0.86rem; color: var(--tertiary); border-top: 1px dashed rgba(212, 168, 64, 0.18); }
-    .machine .forms b { color: var(--brass-soft); font-weight: 600; white-space: nowrap; }
+    .machine .forms b { color: var(--brass-soft); font-weight: 600; }
     .machine .unlock { font-size: 0.8rem; color: var(--tertiary); margin-top: 6px; }
 
     /* ===== RAIDERS ===== */
@@ -461,13 +467,7 @@
     @media (max-width: 53.75em) {
       nav.site .links { display: none; }
       .mobile-menu { display: block; }
-      nav.site .nav-play-m {
-        display: inline-flex; align-items: center; gap: 0.3em; min-height: 44px; margin-left: auto; padding: 0 17px;
-        border-radius: 999px; font-weight: 700; font-size: 0.95rem; color: var(--cta-ink); white-space: nowrap;
-        background: linear-gradient(180deg, var(--red-hi), var(--red) 32%, var(--red-lo));
-        box-shadow: inset 0 0 0 1px rgba(255, 215, 94, 0.55);
-      }
-      nav.site .nav-play-m:hover { color: #fff; }
+      nav.site .nav-play-m { display: inline-flex; }
     }
     @media (max-width: 400px) { nav.site .nav-play-m .free { display: none; } }
     @media (max-width: 344px) { nav.site .container { padding-left: 16px; padding-right: 16px; gap: 10px; } }
@@ -493,7 +493,7 @@
       .raiders { --cols: 2; --gap: 12px; }
       .raider .art { height: 104px; }
       .raider .art img { max-height: 100px; }
-      .step { grid-template-columns: 72px 1fr; gap: 16px; padding: 16px; }
+      .step { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 16px; }
       .step .art { width: 72px; height: 72px; }
       .step .art img { max-width: 60px; max-height: 62px; }
       .about-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
@@ -506,6 +506,29 @@
       .container { padding: 0 18px; }
       .hero-stage .phone { max-width: 214px; }
       .hero-stage .phone .hero-wick { width: 108px; right: calc(100% - 20px); }
+      .machine { grid-template-columns: minmax(0, 1fr); }
+      .machine .art { grid-row: auto; margin-bottom: 12px; }
+      .machine .forms { grid-column: auto; }
+    }
+    /* Keep Play, the menu and card prices reachable with enlarged type. */
+    nav.site .container { container: game-nav / inline-size; }
+    @media (max-width: 400px) { nav.site .container { gap: 10px; } }
+    @container game-nav (max-width: 51rem) {
+      nav.site .links { display: none; }
+      .mobile-menu { display: block; }
+      nav.site .nav-play-m { display: inline-flex; }
+    }
+    @container game-nav (max-width: 22rem) {
+      nav.site .nav-play-m .free { display: none; }
+      nav.site .nav-play-m { font-size: min(.95rem, 5.7cqi); padding-inline: 14px; }
+      nav.site .brand { font-size: min(1.3rem, 7.3cqi); }
+    }
+    .mobile-links { width: min(14rem, 100vw - 48px); overflow-wrap: anywhere; }
+    .machines { container: machines / inline-size; }
+    @container machine (max-width: 12rem) {
+      .machine .head { flex-wrap: wrap; gap: 4px 10px; }
+    }
+    @container machines (max-width: 21rem) {
       .machine { grid-template-columns: minmax(0, 1fr); }
       .machine .art { grid-row: auto; margin-bottom: 12px; }
       .machine .forms { grid-column: auto; }

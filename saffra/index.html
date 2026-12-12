@@ -42,6 +42,7 @@
 
     :root {
       --bg: #0E0C0A;
+      --action: linear-gradient(135deg, #F09848, #CF7726);
       --fg: #F5EFE5;
       --card: #1A1612;
       --card-fg: #F5EFE5;
@@ -61,7 +62,7 @@
       --radius: 0.625rem;
     }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 14px; overflow-x: hidden; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; overflow-x: hidden; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -115,7 +116,7 @@
     .btn-warm {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 12px 24px;
-      background: linear-gradient(135deg, #E08230, #B8651C);
+      background: var(--action);
       color: #0E0C0A;
       font-weight: 700; font-size: 0.9rem; font-family: inherit;
       border-radius: 12px; border: none; cursor: pointer;
@@ -236,6 +237,7 @@
 
     /* Pricing toggle */
     .pricing-toggle {
+      max-width: 100%; flex-wrap: wrap;
       display: inline-flex; gap: 4px; justify-content: center; margin-top: 20px;
       background: var(--card); border: 1px solid var(--border);
       border-radius: 10px; padding: 4px;
@@ -247,11 +249,20 @@
       font-size: 0.85rem; font-weight: 600; font-family: inherit;
       cursor: pointer; transition: all 0.2s;
     }
-    .toggle-btn { position: relative; }
-    .toggle-btn::before { content: ''; position: absolute; inset: -7px 0; }
-    .toggle-btn.active { background: linear-gradient(135deg, #E08230, #B8651C); color: #fff; }
+    .toggle-btn { min-height: 44px; }
+    .toggle-btn.active { background: var(--action); color: var(--bg); }
+    .toggle-btn.active .toggle-save { color: inherit; opacity: 1; }
     .toggle-save { font-size: 0.7rem; color: #F5C088; font-weight: 600; opacity: 0.85; }
 
+    .skip-link {
+      position: fixed; top: 8px; left: 8px; z-index: 101;
+      padding: 10px 16px; background: var(--card); border-radius: 8px;
+      transform: translateY(-180%);
+    }
+    .skip-link:focus { transform: none; }
+    :is(a, button):focus-visible { outline: 2px solid #F5C088; outline-offset: 3px; }
+    main:focus { outline: none; }
+    main, footer { overflow-wrap: anywhere; }
     /* Navbar */
     .navbar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -260,7 +271,7 @@
       -webkit-backdrop-filter: saturate(180%) blur(16px);
       border-bottom: 1px solid var(--border);
     }
-    .navbar .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .navbar .container { container: navbar / inline-size; display: flex; align-items: center; justify-content: space-between; height: 64px; }
     .nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; }
     .nav-logo .logo-mark {
       width: 36px; height: 36px;
@@ -276,8 +287,8 @@
     .nav-links a { font-size: 0.85rem; color: var(--muted-fg); transition: color 0.2s; font-weight: 500; }
     .nav-links a:hover { color: var(--fg); }
     .nav-links a.nav-cta {
-      padding: 8px 18px; background: linear-gradient(135deg, #E08230, #B8651C);
-      color: #ffffff; font-weight: 700; font-size: 0.8rem;
+      padding: 8px 18px; background: var(--action);
+      color: var(--bg); font-weight: 700; font-size: 0.8rem;
       border-radius: 8px; transition: all 0.2s;
       box-shadow: 0 2px 8px rgba(224,130,48,0.3);
     }
@@ -649,8 +660,8 @@
     .step { text-align: center; }
     .step-num {
       width: 44px; height: 44px; margin: 0 auto 16px;
-      background: linear-gradient(135deg, #E08230, #B8651C);
-      color: #ffffff; font-weight: 800; font-size: 1rem;
+      background: var(--action);
+      color: var(--bg); font-weight: 800; font-size: 1rem;
       border-radius: 50%; display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 16px rgba(224,130,48,0.30);
     }
@@ -666,6 +677,7 @@
       align-items: stretch; max-width: 760px; margin-left: auto; margin-right: auto;
     }
     .price-card {
+      min-width: 0;
       background: rgba(255,255,255,0.02); border: 1px solid var(--border);
       border-radius: 16px; padding: 32px 24px; position: relative;
       backdrop-filter: blur(12px);
@@ -686,14 +698,15 @@
     }
     .price-card.featured:hover { transform: scale(1.02) translateY(-4px); box-shadow: 0 0 60px rgba(224,130,48,0.15), 0 12px 40px rgba(0,0,0,0.3); }
     .price-badge {
+      width: max-content; max-width: 94%; text-align: center;
       position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
-      padding: 4px 14px; background: linear-gradient(135deg, #E08230, #B8651C);
-      color: #ffffff; font-size: 0.65rem; font-weight: 700;
+      padding: 4px 14px; background: var(--action);
+      color: var(--bg); font-size: 0.65rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.1em; border-radius: 20px;
     }
     .price-card h3 { font-size: 1.15rem; font-weight: 700; }
     .price-card .price-sub { font-size: 0.8rem; color: var(--muted-fg); margin-top: 4px; }
-    .price-amount { font-size: 2.5rem; font-weight: 800; margin: 20px 0 2px; letter-spacing: -0.02em; }
+    .price-amount { font-size: min(2.5rem, 16vw); font-weight: 800; margin: 20px 0 2px; letter-spacing: -0.02em; }
     .price-period { font-size: 0.8rem; color: var(--muted-fg); }
     .price-features {
       list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 10px;
@@ -725,13 +738,10 @@
     }
     .faq-q .faq-icon { flex-shrink: 0; margin-left: 16px; color: var(--primary); font-size: 1.2rem; transition: transform 0.2s; }
     .faq-item.open .faq-icon { transform: rotate(45deg); }
-    /* A closed answer is also hidden from the keyboard and screen readers. */
-    .faq-a { max-height: 0; overflow: hidden; visibility: hidden; transition: max-height 0.45s ease, visibility 0.45s; }
-    /* Bumped from 400px — some answers now run longer (the AI / accuracy /
-       allergens entries) and were getting clipped at the bottom. 800px is
-       enough headroom for any current answer; the transition still feels
-       crisp because most answers stop well short of the cap. */
-    .faq-item.open .faq-a { max-height: 800px; visibility: visible; }
+    /* Size answers to their text so larger type never clips a paragraph. */
+    .js .faq-item:not(.open) .faq-a { display: none; }
+    html:not(.js) :is(.faq-icon, .pricing-toggle-wrap, .nav-toggle) { display: none; }
+    html:not(.js) .faq-q { cursor: auto; }
     .faq-a p { padding: 0 0 20px; font-size: 0.88rem; color: var(--muted-fg); line-height: 1.65; }
 
     /* CTA */
@@ -931,10 +941,11 @@
       .nav-links a { font-size: 0.8rem; }
     }
 
-    @media (max-width: 900px) {
+    @container navbar (max-width: 53rem) {
       .nav-links { display: none; }
       /* The same solid panel as the other product pages, so the page never reads through the links. */
       .nav-links.open {
+        max-width: calc(100vw - 48px); overflow-wrap: anywhere;
         display: flex; flex-direction: column; align-items: stretch; gap: 2px;
         position: absolute; top: calc(100% + 8px); right: 24px; min-width: 210px;
         max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
@@ -943,8 +954,10 @@
       }
       .nav-links.open a { flex-shrink: 0; padding: 12px 14px; border-radius: 10px; font-size: 0.94rem; line-height: 1.4; color: var(--fg); }
       .nav-links.open a:hover { background: rgba(224,130,48,0.12); }
-      .nav-links.open a.nav-cta { margin-top: 6px; font-size: 0.94rem; text-align: center; color: #fff; background: linear-gradient(135deg, #E08230, #B8651C); }
+      .nav-links.open a.nav-cta { margin-top: 6px; font-size: 0.94rem; text-align: center; color: var(--bg); background: var(--action); }
       .nav-toggle { display: grid; place-items: center; }
+    }
+    @media (max-width: 900px) {
       .hero h1 { font-size: 2.5rem; }
       .hero .subtitle { font-size: 1rem; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -990,6 +1003,15 @@
       .btn-warm, .btn-outline, .hero-rotator-controls button {
         color: ButtonText; background: ButtonFace; border: 1px solid ButtonText; box-shadow: none;
       }
+    }
+
+    .stats .container { container: stats / inline-size; }
+    @container stats (max-width: 17rem) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; padding: 22px 12px; }
+    }
+    @media (forced-colors: active) {
+      .toggle-btn.active { outline: 2px solid Highlight; }
     }
 
     /* Sibling-product strip. Carries .footer-col so the heading, link size,
@@ -1131,15 +1153,18 @@
   <script src="/v.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
-<nav class="navbar">
+<nav class="navbar" aria-label="Main navigation">
   <div class="container">
     <a href="#" class="nav-logo">
-      <div class="logo-mark"><img src="app-icon-192.png?v=20261211c" width="576" height="576" alt="Saffra"></div>
+      <div class="logo-mark"><img src="app-icon-192.png?v=20261211c" width="576" height="576" alt=""></div>
       <span>Saffra</span>
     </a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+    </button>
     <div class="nav-links" id="navLinks">
-      
       <a href="#concept">Inside</a>
       <a href="#time-aware">Time-Aware</a>
       <a href="#intelligence">The AI</a>
@@ -1149,12 +1174,10 @@
       <a href="#faq">FAQ</a>
       <a href="https://apps.apple.com/app/id6792760857" class="nav-cta" target="_blank" rel="noopener">Download</a>
     </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
-    </button>
   </div>
 </nav>
 
+<main id="main-content" tabindex="-1">
 <section class="hero">
   <div class="container">
     <div class="hero-layout">
@@ -1771,9 +1794,9 @@
       <h2 class="section-title">Simple <span class="gradient-text-warm">pricing.</span></h2>
       <p class="section-desc" style="margin:14px auto 0">Start free. Upgrade when you're ready to cook with her every day.</p>
       <div class="pricing-toggle-wrap">
-        <div class="pricing-toggle">
-          <button class="toggle-btn" id="toggleMonthly" onclick="setPricing('monthly')">Monthly</button>
-          <button class="toggle-btn active" id="toggleYearly" onclick="setPricing('yearly')">Yearly <span class="toggle-save">Save 50%</span></button>
+        <div class="pricing-toggle" role="group" aria-label="Billing period">
+          <button class="toggle-btn" id="toggleMonthly" aria-pressed="false" onclick="setPricing('monthly')">Monthly</button>
+          <button class="toggle-btn active" id="toggleYearly" aria-pressed="true" onclick="setPricing('yearly')">Yearly <span class="toggle-save">Save 50%</span></button>
         </div>
       </div>
     </div>
@@ -1868,6 +1891,7 @@
   <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
 </button>
 
+</main>
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -1899,6 +1923,9 @@
     links.addEventListener('click', function(e) { if (e.target.closest('a')) show(false); });
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape' && links.classList.contains('open')) { show(false); button.focus(); }
+    });
+    document.addEventListener('focusin', function(e) {
+      if (links.classList.contains('open') && !links.contains(e.target) && !button.contains(e.target)) show(false);
     });
     document.addEventListener('pointerdown', function(e) {
       if (links.classList.contains('open') && !links.contains(e.target) && !button.contains(e.target)) show(false);
@@ -2029,8 +2056,12 @@
     var trialLine = document.getElementById('proTrialLine');
     if (trialBadge) trialBadge.style.display = mode === 'yearly' ? '' : 'none';
     if (trialLine) trialLine.textContent = mode === 'yearly' ? '7-day free trial · cancel anytime' : 'Cancel anytime';
-    document.getElementById('toggleMonthly').classList.toggle('active', mode === 'monthly');
-    document.getElementById('toggleYearly').classList.toggle('active', mode === 'yearly');
+    ['Monthly', 'Yearly'].forEach(function (label) {
+      var button = document.getElementById('toggle' + label);
+      var active = mode === label.toLowerCase();
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
   }
 
   /* The cook player paces five real frames of one Cooking Mode session.

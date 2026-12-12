@@ -97,7 +97,7 @@ a{color:var(--tintText)}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;
   clip-path:inset(50%);white-space:nowrap}
 
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.5rem}
+.wrap{--gutter:min(1.5rem,7.5vw);max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
 
 /* ---- theme picker ---------------------------------------------------------
    Three segments, not a switch — a binary cannot express "follow my system",
@@ -170,9 +170,8 @@ p,li{color:var(--text)}
   font-weight:800;letter-spacing:.15em;text-transform:uppercase;
   color:var(--goldText);margin-bottom:1rem}
 .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
-/* One unbreakable clause. The eyebrow broke at the hyphen on desktop and read
-   "PORTRAITS AI-" / "GENERATED"; the line may still wrap, but only before it. */
-.nw{white-space:nowrap}
+/* Keep the disclosure together unless it exceeds the available width at large text sizes. */
+.nw{display:inline-block;max-width:100%}
 
 section{padding:3.1rem 0}
 @media(max-width:820px){section{padding:2.4rem 0}}
@@ -208,7 +207,7 @@ section{padding:3.1rem 0}
    badges above the fold. The em is display:block because the sentence is a
    setup and a payoff — running them together loses the beat, and letting them
    wrap arbitrarily put "Holmes." alone on line two. */
-.hero-copy h1{font-size:clamp(2.05rem,3.7vw,2.85rem);line-height:1.08;
+.hero-copy h1{font-size:clamp(min(2.05rem,14vw),3.7vw,2.85rem);line-height:1.08;
   letter-spacing:-.028em;margin-bottom:1rem}
 .hero-copy h1 em{display:block;font-style:italic;color:var(--tintText)}
 .badges{display:flex;flex-wrap:wrap;gap:.42rem;margin:1.6rem 0 0;padding:0;
@@ -349,8 +348,8 @@ section{padding:3.1rem 0}
 .band-strip{display:flex;gap:.7rem;overflow-x:auto;padding-bottom:.7rem;
   scroll-snap-type:x proximity;scrollbar-width:thin;
   overscroll-behavior-x:contain}
-@media(max-width:760px){.band-strip{margin-inline:-1.5rem;padding-inline:1.5rem;
-  scroll-padding-inline:1.5rem}}
+@media(max-width:760px){.band-strip{margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);
+  scroll-padding-inline:var(--gutter)}}
 /* EVERY CARD THE SAME HEIGHT. The name and the tagline are both free text off
    the roster — "Winifred Pemberton" wraps to two lines where "Moses" does not,
    and a three-line tagline sits beside a one-line one — so without a clamp the
@@ -448,7 +447,7 @@ section{padding:3.1rem 0}
 .card-mark svg{width:20px;height:20px;fill:none;stroke:var(--onTint);
   stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-.setlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+.setlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
   gap:1.4rem 2rem}
 /* THE OTHER 25 ARE NAMES, NOT PARAGRAPHS. All 31 at full length is honest and
    unreadable — a wall of grey prose at the exact point in the page where the
@@ -536,6 +535,23 @@ section{padding:3.1rem 0}
   .cta{flex-direction:column;align-items:stretch}
   .cta .btn{width:100%}
 }
+
+/* Preserve the theme choices and section headings as text size increases. */
+header.site{container:site-header / inline-size}
+header.site .wrap{flex-wrap:wrap;row-gap:.35rem}
+@container site-header (max-width:43rem){
+  header.site nav{display:none}
+  header.site .themepick{margin-left:auto}
+}
+@container site-header (max-width:18rem){
+  header.site .wrap{justify-content:center;padding-block:.35rem}
+  header.site .themepick{margin-inline:auto;max-width:100%;flex-wrap:wrap;justify-content:center}
+  header.site .themepick button{padding-inline:.32rem}
+}
+.hero-copy .eyebrow{letter-spacing:min(.15em,.7vw)}
+main,footer.site{overflow-wrap:anywhere}
+.hero-copy,.feat .card{min-width:0}
+.setall summary{flex-wrap:wrap}
 
 /* =============================== DOCUMENTS ================================
    The legal pages keep a plain reading column, deliberately: a privacy policy
