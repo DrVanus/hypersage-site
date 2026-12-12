@@ -533,12 +533,12 @@
     }
     /* Off-screen until a keyboard reaches it, then the first thing on the page. */
     .skip-link {
-      position: absolute; left: 14px; top: -80px; z-index: 100;
+      position: absolute; left: 14px; top: 0; transform: translateY(calc(-100% - 24px)); z-index: 100;
       padding: 12px 20px; border-radius: 0 0 12px 12px;
       background: var(--beak); color: #221304; font-weight: 800; font-size: 0.95rem;
-      transition: top .15s;
+      transition: transform .15s;
     }
-    .skip-link:focus { top: 0; color: #221304; }
+    .skip-link:focus { transform: none; color: #221304; }
     .skip-link:hover { color: #221304; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -590,7 +590,7 @@
     </div>
   </nav>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
   <section class="hero">
     <div class="snowfall" aria-hidden="true"></div>

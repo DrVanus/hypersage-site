@@ -2,29 +2,28 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#080B11">
   <title>Page not found — HyperSage AI Labs</title>
   <meta name="description" content="This page doesn't exist or has moved. Head back to the HyperSage AI Labs studio site.">
   <meta name="robots" content="noindex">
-  <link rel="icon" type="image/png" href="https://hypersage.ai/favicon.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="https://hypersage.ai/apple-touch-icon.png">
-  <link rel="stylesheet" href="https://hypersage.ai/fonts/fonts.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20260907f">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root { --bg: #080B11; --fg: #EAEEF5; --muted: #98A6BB; --line: rgba(255,255,255,0.14); --a: #2DD4BF; --b: #A78BFA; }
-    html, body { height: 100%; }
     body {
+      min-height: 100vh; min-height: 100svh;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
       background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased;
-      display: flex; align-items: center; justify-content: center; text-align: center; padding: 32px;
+      display: flex; align-items: center; justify-content: center; text-align: center; padding: clamp(16px, 5vw, 32px);
       background-image:
         radial-gradient(ellipse 60% 45% at 15% -5%, rgba(45,212,191,0.16), transparent 60%),
         radial-gradient(ellipse 55% 45% at 88% 8%, rgba(167,139,250,0.16), transparent 62%);
     }
-    .wrap { max-width: 460px; }
+    .wrap { width: 100%; max-width: 460px; min-width: 0; overflow-wrap: anywhere; }
     img.mark { width: 72px; height: auto; margin: 0 auto 26px; display: block; }
     .code { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase;
       color: var(--a); margin-bottom: 16px; }
@@ -33,22 +32,43 @@
       background: linear-gradient(120deg, var(--a), var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent;
       padding-bottom: 0.2em; margin-bottom: calc(14px - 0.2em); }
     p { color: var(--muted); font-size: 1.04rem; line-height: 1.6; margin-bottom: 30px; }
-    a.home { display: inline-flex; text-decoration: none; align-items: center; gap: 9px; font-weight: 600; font-size: 0.98rem; color: #06110F;
-      background: linear-gradient(120deg, var(--a), #7fe9d6 60%, var(--b)); border-radius: 999px; padding: 13px 24px;
-      box-shadow: 0 10px 30px rgba(45,212,191,0.28); transition: transform .16s ease, box-shadow .16s ease; }
-    a.home:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(45,212,191,0.38); }
-    a:focus-visible { outline: 2px solid var(--a); outline-offset: 3px; border-radius: 999px; }
-    @media (prefers-reduced-motion: reduce) { a.home:hover { transform: none; } }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .actions a {
+      display: flex; align-items: center; justify-content: center; min-height: 46px; min-width: 0;
+      padding: 12px 20px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--fg); text-decoration: none; font-weight: 600; font-size: 0.98rem; line-height: 1.35;
+    }
+    .actions a.home {
+      background: linear-gradient(120deg, var(--a), #7fe9d6 60%, var(--b));
+      color: #06110F; border-color: transparent; box-shadow: 0 8px 26px rgba(45,212,191,0.2);
+    }
+    .actions a:hover { border-color: var(--a); text-decoration: underline; text-underline-offset: 3px; }
+    .actions a:focus-visible { outline: 3px solid var(--a); outline-offset: 3px; }
+    @media (max-width: 24rem) {
+      .actions a { width: 100%; }
+    }
+    @media (max-height: 430px) {
+      body { padding-block: 14px; }
+      img.mark { width: 48px; margin-bottom: 10px; }
+      .code, h1 { margin-bottom: 6px; }
+      p { margin-bottom: 16px; }
+    }
+    @media (forced-colors: active) {
+      h1 { color: CanvasText; }
+    }
   </style>
   <script src="/v.js" defer></script>
 </head>
 <body>
   <main class="wrap">
-    <img class="mark" src="https://hypersage.ai/logo.png" alt="HyperSage AI Labs">
+    <img class="mark" src="/logo.png" width="72" height="48" alt="HyperSage AI Labs">
     <div class="code">Error 404</div>
     <h1>This page wandered off.</h1>
-    <p>The page you're looking for doesn't exist or has moved. Let's get you back to the studio.</p>
-    <a class="home" href="https://hypersage.ai/"><span>Back to HyperSage</span><span aria-hidden="true">→</span></a>
+    <p>The page you're looking for doesn't exist or has moved. Explore the studio or get help with a product.</p>
+    <div class="actions">
+      <a class="home" href="/">Back to HyperSage</a>
+      <a href="/support.html">Get support</a>
+    </div>
   </main>
 </body>
 </html>

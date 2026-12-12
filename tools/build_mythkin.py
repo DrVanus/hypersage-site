@@ -631,16 +631,8 @@ def build_html(kin: list[dict], collections_: list[tuple[str, str]],
             continue
         # Doubled so the -50% drift loops seamlessly; `loading="lazy"` means the
         # copies cost nothing until the row has actually drifted that far.
-        # THE FIRST SCREENFUL CANNOT BE LAZY. Measured on the built page at
-        # 1280x900: of the ~36 tiles inside the viewport, 1-3 were still blank
-        # at +2s, +10s, +25s AND +45s — native lazy-loading does not keep up
-        # with content that arrives by `transform` rather than by scrolling, so
-        # the strip ran with a rolling hole in it. Not visible in a capture,
-        # either: the screenshot rig forced every image eager before shooting,
-        # which is a rig that cannot photograph this bug.
-        # 16 covers a 1280px row (1280/117 ≈ 11) with buffer; eager, but without
-        # fetchpriority, so they queue behind the hero portrait rather than
-        # racing the largest element on the page.
+        # The marquee observer primes both edges of the moving strip for
+        # the actual viewport, including the duplicate half of the reverse row.
         # NAME THE FACE UNDER THE CURSOR.
         # Reported: "not interactable if i move my mouse on it to show who it is
         # etc?" — and that was the whole flaw in the strip. A wall of 314
@@ -656,13 +648,12 @@ def build_html(kin: list[dict], collections_: list[tuple[str, str]],
         # 628 announced labels would make the page WORSE for the people
         # aria-hidden exists to protect. The name is a pointer affordance on top
         # of decoration, not the only place the information lives.
-        EAGER = 16
         imgs = "".join(
             f'<span class="mtile">'
             f'<img src="kin/{k["id"]}.jpg" width="256" height="256" '
-            f'loading="{"eager" if n < EAGER else "lazy"}" decoding="async" alt="">'
+            f'loading="lazy" decoding="async" alt="">'
             f'<b>{e(k["name"])}</b></span>'
-            for n, k in enumerate(chunk * 2))
+            for k in chunk * 2)
         # THE DURATION HAS TO FOLLOW THE LENGTH. `drift` translates the row by
         # -50%, so a fixed 78s means SPEED is whatever the row happens to be:
         # tripling the roster tripled the pace to ~127px/s, which is a blur, not
@@ -911,7 +902,7 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
 <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
 <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
-<link rel="stylesheet" href="style.css?v=20261212c">
+<link rel="stylesheet" href="style.css?v=20261212d">
 <script type="application/ld+json">
 {app_ld}
 </script>
@@ -938,7 +929,7 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
   </div>
 </div></header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
@@ -1005,6 +996,40 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
   </figure>
 </div></section>
 
+<script>
+/* Keep every real image URL in the markup. Without this enhancement the
+   browser handles all portraits with ordinary lazy loading. */
+(function(){{
+  if(!('IntersectionObserver' in window)||!('loading' in HTMLImageElement.prototype))return;
+  document.addEventListener('DOMContentLoaded',function(){{
+    var m=document.querySelector('.marquee');
+    // The rows move by transform, including one in reverse. Warm both
+    // edges of the strip about five seconds ahead at full desktop speed.
+    var tiles=new IntersectionObserver(function(entries){{
+      entries.forEach(function(entry){{
+        if(!entry.isIntersecting)return;
+        entry.target.querySelector('img').loading='eager';
+        tiles.unobserve(entry.target);
+      }});
+    }},{{root:m,rootMargin:'0px 200px'}});
+    m.querySelectorAll('.mtile').forEach(function(tile){{tiles.observe(tile);}});
+    new IntersectionObserver(function(entries){{
+      m.classList.toggle('idle',!entries[entries.length-1].isIntersecting);
+    }},{{rootMargin:'120px'}}).observe(m);
+
+    // Only wake nearby rooms. Native lazy loading handles horizontal scroll.
+    var rooms=new IntersectionObserver(function(entries){{
+      entries.forEach(function(entry){{
+        if(!entry.isIntersecting)return;
+        entry.target.classList.add('nearby');
+        rooms.unobserve(entry.target);
+      }});
+    }},{{rootMargin:'360px 0px'}});
+    document.querySelectorAll('.band-strip').forEach(function(strip){{rooms.observe(strip);}});
+  }});
+  document.documentElement.classList.add('defer-portraits');
+}})();
+</script>
 <div class="marquee" aria-hidden="true">{''.join(rows)}</div>
 
 <section id="rooms" class="band-sec"><div class="wrap">
@@ -1189,20 +1214,6 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
       try{{localStorage.setItem('mythkin.theme',v)}}catch(e){{}}}}
     paint(v);
   }});
-}})();
-</script>
-<script>
-/* THE MARQUEE STANDS DOWN WHEN IT IS OFF SCREEN.
-   CSS can pause it on hover but cannot know whether the strip is in view, and
-   three rows of 628 tiles animating behind four screenfuls of other content is
-   battery for nothing. One observer, no per-frame work, and it degrades to the
-   old always-on behaviour if IntersectionObserver is missing. */
-(function(){{
-  var m=document.querySelector('.marquee');
-  if(!m||!('IntersectionObserver' in window))return;
-  new IntersectionObserver(function(es){{
-    es.forEach(function(en){{ m.classList.toggle('idle', !en.isIntersecting); }});
-  }},{{rootMargin:'120px'}}).observe(m);
 }})();
 </script>
 <script>

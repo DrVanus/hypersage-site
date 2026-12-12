@@ -70,6 +70,8 @@
     function schedule() {
       if (!playing) return;
       if (current === frames.length - 1) { pause(); return; }
+      // Only a running demo needs a head start on its next screen.
+      if (!navigator.connection?.saveData) frames[current + 1].loading = 'eager';
       timer = setTimeout(() => show(current + 1), Number(frames[current].dataset.hold) || 4800);
     }
 
@@ -103,6 +105,8 @@
       // Rapid taps can only leave one outgoing layer, never a stack of dim frames.
       if (fade) fade.cancel();
       const old = frames[current];
+      // Keep the outgoing frame in layout through its last painted pixel.
+      old.loading = 'eager';
       old.removeAttribute('data-current');
       image.setAttribute('data-current', '');
       current = target;
@@ -179,6 +183,16 @@
     preferences();
     label();
     controls.hidden = false;
+
+    // If the very first screenshot fails, find a usable starting point.
+    // A subsequent user gesture supersedes the recovery.
+    const initial = frames[current];
+    function recover() {
+      if (started || current !== frames.indexOf(initial)) return;
+      show(current + 1);
+    }
+    if (initial.complete && !initial.naturalWidth) recover();
+    else initial.addEventListener('error', recover, {once: true});
   }
 
   document.querySelectorAll('[data-walkthrough]').forEach(setup);

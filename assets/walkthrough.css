@@ -2,6 +2,9 @@
    as the caption, screen and play state change. */
 [data-walkthrough] { min-width: 0; max-width: 100%; }
 [data-frames] { touch-action: pan-y pinch-zoom; }
+/* Stacked screens occupy the same viewport. Keep unrequested ones out
+   of layout so native lazy loading waits for a visitor to choose them. */
+[data-frames] img[loading="lazy"]:not([data-current]) { display: none; }
 [data-frames] img { user-select: none; -webkit-user-drag: none; }
 [data-controls] {
   position: relative; display: flex; align-items: center; justify-content: center;

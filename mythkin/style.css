@@ -231,6 +231,9 @@ section{padding:3.1rem 0}
   @keyframes portrait-text{from{opacity:0;transform:translateY(3px)}}
 }
 .slide>img{width:100%;height:100%;object-fit:cover;display:block}
+/* Stacked portraits all intersect the viewport. The rotation promotes only
+   the next image to eager, then waits for it to decode before advancing. */
+.slide:not(.on)>img[loading="lazy"]{display:none}
 /* The scrim moved off .lit-frame and onto the slide. On the frame it painted
    ABOVE the absolutely-positioned slides — including the caption inside them —
    and buried the quote it exists to make readable. */
@@ -258,7 +261,9 @@ section{padding:3.1rem 0}
 @container portrait (max-width:16.5rem){
   .lit-frame{display:grid;aspect-ratio:auto;background:#211712}
   .slide{position:relative;grid-area:1/1;min-width:0;background:#211712}
-  .slide>img{height:auto;aspect-ratio:1}
+  /* Retain the square above every caption, even before its image loads. */
+  .slide::before{content:"";display:block;aspect-ratio:1}
+  .slide>img{position:absolute;top:0;left:0;height:auto;aspect-ratio:1}
   .slide::after{display:none}
   .quote{position:static;padding:.85rem 1rem 1rem}
   .room-chip{top:12px;right:12px}
@@ -289,7 +294,8 @@ section{padding:3.1rem 0}
 .marquee{overflow:hidden;
   mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mrow{display:flex;gap:.8rem;width:max-content;padding:.4rem 0}
-.mtile{position:relative;flex:none;display:block;line-height:0;
+.defer-portraits .mtile img[loading="lazy"]{display:none}
+.mtile{position:relative;flex:none;display:block;line-height:0;width:104px;height:104px;
   border-radius:var(--r-m);overflow:hidden}
 .mrow img{width:104px;height:104px;border-radius:var(--r-m);object-fit:cover;
   border:1px solid var(--border);background:var(--surface2);display:block}
@@ -378,6 +384,8 @@ section{padding:3.1rem 0}
    taglines a couple more words before the ellipsis. */
 .band-strip figure{margin:0;flex:none;width:150px;scroll-snap-align:start;
   display:flex;flex-direction:column}
+.defer-portraits .band-strip:not(.nearby) img{display:none}
+.defer-portraits .band-strip:not(.nearby) figure:not(.band-more)::before{content:"";height:150px}
 .band-strip img{width:150px;height:150px;object-fit:cover;border-radius:var(--r-m);
   border:1px solid var(--border);background:var(--surface2)}
 .band-strip b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;

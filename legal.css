@@ -20,6 +20,7 @@
 html { scroll-behavior: smooth; color-scheme: only dark; background: var(--bg); scroll-padding-top: 96px; }
 
 body {
+  overflow-wrap: anywhere;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   background: var(--bg);
   color: var(--fg);
@@ -34,17 +35,21 @@ a:focus-visible { outline: 3px solid var(--brand-a); outline-offset: 3px; border
 
 /* Skip link — off-screen until focused, then parked clear of the sticky nav. */
 .skip-link {
-  position: absolute; left: 12px; top: -100px; z-index: 100;
+  position: absolute; left: 12px; top: 12px; z-index: 100;
+  max-width: calc(100% - 24px); transform: translateY(calc(-100% - 24px));
   padding: 11px 18px; border-radius: 10px;
   background: var(--panel); color: var(--fg); font-weight: 600; font-size: 0.94rem;
   border: 1px solid var(--brand-a);
-  transition: top 0.15s ease;
+  transition: transform 0.15s ease;
 }
-.skip-link:focus { top: 12px; }
+.skip-link:focus { transform: none; }
 /* The skip target is the <main> element itself; don't ring the whole page. */
 main:focus { outline: none; }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .skip-link { transition: none; }
+}
 
 .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
 
@@ -55,7 +60,7 @@ main:focus { outline: none; }
   -webkit-backdrop-filter: saturate(150%) blur(14px);
   border-bottom: 1px solid var(--line);
 }
-.legal-nav .container { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
+.legal-nav .container { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
 .legal-nav .brand {
   display: flex; align-items: center; gap: 10px;
   font-family: 'Inter', sans-serif;
@@ -63,16 +68,21 @@ main:focus { outline: none; }
 }
 .legal-nav .brand img { width: 30px; height: 34px; object-fit: contain; }
 .legal-nav .brand .co-sub { color: var(--faint); font-weight: 500; }
-.legal-nav .links { display: flex; gap: 22px; font-size: 0.95rem; }
+.legal-nav .links { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 0.95rem; }
 .legal-nav .links a { color: var(--muted); font-weight: 500; }
 .legal-nav .links a:hover { color: var(--fg); }
 .legal-nav .links a.active { color: var(--brand-a); }
 
 @media (max-width: 560px) {
-  .legal-nav .container { gap: 12px; }
+  .legal-nav .container { padding-block: 6px; column-gap: 12px; }
   .legal-nav .brand { font-size: 0.92rem; gap: 8px; }
   .legal-nav .brand .co-sub { display: none; }
-  .legal-nav .links { gap: 14px; font-size: 0.85rem; }
+  .legal-nav .links { gap: 0 14px; font-size: 0.85rem; }
+}
+
+@media (max-width: 760px), (max-height: 500px) {
+  .legal-nav { position: static; }
+  html { scroll-padding-top: 16px; }
 }
 
 main.legal { max-width: 760px; margin: 0 auto; padding: 56px 24px 96px; }
@@ -105,19 +115,37 @@ main.legal code { background: var(--panel); padding: 2px 6px; border-radius: 6px
 }
 .note strong { color: var(--brand-b); }
 
-.product-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; margin-bottom: 20px; padding-left: 0 !important; list-style: none; }
-/* Sixteen products: four even rows of four. */
-@media (min-width: 761px) { .product-links { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.product-links li { margin-bottom: 0; }
-.product-links a {
-  display: block; padding: 12px 14px; border: 1px solid var(--line);
-  border-radius: 10px; background: rgba(255,255,255,0.02); color: var(--fg); font-weight: 500;
+main.legal .support-intro { margin-bottom: 4px; }
+.support-intro a, .support-address { font-weight: 600; }
+.help-topics { display: flex; flex-wrap: wrap; gap: 0 1.2rem; font-size: .91rem; }
+.help-topics a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+.help-topics a:hover, .support-intro a:hover { text-decoration: underline; text-underline-offset: 4px; }
+main.legal .product-links {
+  display: grid; gap: 10px; padding: 0; list-style: none; margin: 18px 0 36px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
 }
-.product-links a:hover { border-color: var(--brand-a); background: rgba(255,255,255,0.05); }
+main.legal .product-links li { margin: 0; min-width: 0; }
+.product-links a {
+  height: 100%; display: flex; align-items: center; gap: 8px;
+  min-height: 64px; padding: 12px 10px; border: 1px solid var(--line-strong);
+  border-radius: 14px; background: linear-gradient(135deg, var(--panel), var(--bg-2));
+  color: var(--fg); font-size: .9rem; line-height: 1.35; font-weight: 550;
+}
+.product-links img { flex: none; border-radius: 23%; }
+.product-links a:hover, .product-links a:focus-visible {
+  border-color: var(--brand-a); background: var(--panel); color: var(--brand-a);
+}
+@media (max-width: 560px) {
+  main.legal { padding: 32px 18px 48px; }
+  main.legal .product-links { gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+  .product-links a { padding-inline: 9px; gap: 7px; font-size: .875rem; }
+  .product-links img { width: 30px; height: 30px; }
+  .help-topics { gap: 0 14px; font-size: .87rem; }
+}
 
 footer.legal-footer {
   border-top: 1px solid var(--line);
-  margin-top: 60px; padding: 28px 24px 36px;
+  padding: 28px 24px 36px;
   text-align: center; color: var(--muted); font-size: 0.9rem;
 }
 footer.legal-footer a { color: var(--muted); margin: 0 12px; font-weight: 500; }
@@ -127,5 +155,5 @@ footer.legal-footer a:hover { color: var(--brand-a); }
    rule; and at <=340px the brand text hides so Privacy/Terms/Support fit the 272px column
    (the logo stays as the home link — each page's brand <a> carries an aria-label). */
 .legal-nav .links a, footer.legal-footer a { display: inline-flex; align-items: center; min-height: 44px; }
-.legal-nav .brand { min-height: 44px; }
+.legal-nav .brand { min-height: 44px; min-width: 44px; justify-content: center; }
 @media (max-width: 340px) { .legal-nav .brand > span { display: none; } }
