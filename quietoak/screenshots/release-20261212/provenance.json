@@ -1,0 +1,120 @@
+{
+  "schema": "quietoak-website-screenshots/v1",
+  "preparedDate": "2026-12-12",
+  "nativeCaptureDate": "2026-12-12",
+  "description": "Full-image optimized copies of native captures that replace the same-named pictures in release-20261210. No app pixels were redrawn, removed, replaced or retouched. The capture tool leaves a 3 x 3 px black dot in the top-left corner of each picture, outside the app; it was filled with the colour beside it.",
+  "conversationSource": "The chat shows the conversation captured on 2026-12-10 (release-20261210, frame 01-companion-chat), including its actual AI reply. The app opened that saved conversation again; no new AI request was made.",
+  "sourceRepository": "anchor-ios",
+  "sourceCommit": "f5a068244986fba2ac44503adaec60cf35d8bb4b",
+  "appVersion": "1.0.0",
+  "appBuild": "31",
+  "configuration": "Debug",
+  "captureDevice": "iPhone 17 Pro Max Simulator, iOS 27.0",
+  "captureMethod": "xcrun simctl io screenshot",
+  "fictionalUserContentOnly": true,
+  "conversion": {
+    "operation": "Corner dot filled as described, then full-image Lanczos downsampling and WebP encoding",
+    "colorMode": "RGB",
+    "quality": 90,
+    "method": 6,
+    "pillowVersion": "11.3.0",
+    "widths": [
+      720,
+      1080
+    ],
+    "showcaseWidth": 420
+  },
+  "frames": [
+    {
+      "id": "01-companion-chat",
+      "alt": "Quietoak conversation with Willow, labelled as an AI companion, with a reply about pausing and a STOP skill card.",
+      "sourceRawFile": "01-companion-chat.png",
+      "sourceRawSHA256": "b3cfeda1f91b854dec1af7a129c3d96de09f5c6663b402f1c521e015200a2d5b",
+      "sourceDimensions": [
+        1320,
+        2868
+      ],
+      "textSize": "extra small, a standard iPhone text size, so the whole conversation fits",
+      "variants": [
+        {
+          "file": "01-companion-chat-720.webp",
+          "width": 720,
+          "height": 1564,
+          "bytes": 99154,
+          "sha256": "33221fddc88e700089778f9a7d0e6165c896cb8fd87afcf1bf6256cbbd2259c8"
+        },
+        {
+          "file": "01-companion-chat.webp",
+          "width": 1080,
+          "height": 2347,
+          "bytes": 164446,
+          "sha256": "f5997f48ceddb9b1fb80babcf7c70ccd29165bde687582bfabfd1b9971382b99"
+        }
+      ]
+    },
+    {
+      "id": "06-diary",
+      "alt": "Quietoak diary with personal mood and emotion ratings and a reminder that these are not health measurements or an assessment.",
+      "sourceRawFile": "06-diary.png",
+      "sourceRawSHA256": "51e5a18f7b109ffd1fe81a087f7b97b4327af470837b268ea6e079caed2dabe0",
+      "sourceDimensions": [
+        1320,
+        2868
+      ],
+      "textSize": "large, the iPhone default",
+      "variants": [
+        {
+          "file": "06-diary-720.webp",
+          "width": 720,
+          "height": 1564,
+          "bytes": 46554,
+          "sha256": "1a718aa177bbceb161baa3f6b1172ab8dc75d8ea75e7a50627acb2b9a3b26490"
+        },
+        {
+          "file": "06-diary.webp",
+          "width": 1080,
+          "height": 2347,
+          "bytes": 73572,
+          "sha256": "93056b18562b314c1562f84c35beff85b8821a92b975be32c9b7d8964e74436c"
+        }
+      ]
+    },
+    {
+      "id": "07-record-attempt",
+      "alt": "A personally recorded practice attempt marked Tried it and Helpful, with the user’s own note.",
+      "sourceRawFile": "07-record-attempt.png",
+      "sourceRawSHA256": "65119ce86c523d5e836b86f30e0e8882e61d1ca719614900f41bae79b7a98f55",
+      "sourceDimensions": [
+        1320,
+        2868
+      ],
+      "textSize": "large, the iPhone default",
+      "variants": [
+        {
+          "file": "07-record-attempt-720.webp",
+          "width": 720,
+          "height": 1564,
+          "bytes": 76018,
+          "sha256": "25804ab4043095df0dfa53ba5a3ca9fb2f27f94df9c63312ad2a124a7caa7ec0"
+        },
+        {
+          "file": "07-record-attempt.webp",
+          "width": 1080,
+          "height": 2347,
+          "bytes": 125872,
+          "sha256": "e779316ca6693113da63b95184cf10cca4967b94c43bfc0d1b33ebf92f5fe60a"
+        }
+      ]
+    }
+  ],
+  "showcaseThumbnails": [
+    {
+      "file": "assets/showcase/quietoak-journey-1-20261212.webp",
+      "width": 420,
+      "height": 913,
+      "sourceRawFile": "01-companion-chat.png",
+      "sourceRawSHA256": "b3cfeda1f91b854dec1af7a129c3d96de09f5c6663b402f1c521e015200a2d5b",
+      "sha256": "4f7f3a86268d26eef9ff0a1a25da9784ff425c5a44c920fc52da056397decfe1"
+    }
+  ]
+}
