@@ -14,6 +14,12 @@ const room = document.getElementById('ambient-audio');
 if (!narr || !room) return;
 const voiceButtons = [...document.querySelectorAll('.voice-option')];
 const soundButtons = [...document.querySelectorAll('.sound-tile')];
+const voiceLabels = voiceButtons.map(button => button.getAttribute('aria-label').replace(/^Play /, ''));
+soundButtons.forEach(button => {
+ const description = button.querySelector('.sound-description');
+ description.id = 'sound-description-' + button.dataset.preset;
+ button.setAttribute('aria-describedby', description.id);
+});
 const status = document.getElementById('audio-status');
 const stop = document.getElementById('stop-preview');
 const toggle = document.getElementById('room-toggle');
@@ -23,7 +29,9 @@ let activeVoice = null, activeSound = null, voiceRequest = 0, soundRequest = 0, 
 let audioContext, roomFade, roomGain, roomSource, narratorGain;
 narr.defaultPlaybackRate = .85; narr.playbackRate = .85;
 narr.preservesPitch = true; narr.webkitPreservesPitch = true;
-const playing = audio => !audio.paused && !audio.ended;
+const failed = new Set();
+const playing = audio => !audio.error && !failed.has(audio) && !audio.paused && !audio.ended;
+const loading = audio => playing(audio) && audio.readyState < audio.HAVE_FUTURE_DATA;
 const format = seconds => {const value = Math.max(0, Math.ceil(seconds)); return Math.floor(value/60)+':'+String(value%60).padStart(2,'0');};
 function announce(message, isError=false) {status.textContent=message;status.dataset.error=String(isError);}
 function setupMix() {
@@ -60,35 +68,50 @@ function openingFade() {
 }
 function update() {
  const voicePlaying=playing(narr), soundPlaying=playing(room);
- voiceButtons.forEach(button=>{
+ voiceButtons.forEach((button,index)=>{
   const on=button===activeVoice && voicePlaying;
   button.classList.toggle('playing',on);button.setAttribute('aria-pressed',String(on));
-  button.setAttribute('aria-label',(on?'Pause ':'Play ')+button.dataset.name+' narrator preview');
-  button.querySelector('.voice-state').textContent=on?'Pause':'Play';
+  const retry=button===activeVoice && failed.has(narr);
+  button.classList.toggle('retry',retry);
+  const action=on?'Pause':retry?'Retry':'Play';
+  button.setAttribute('aria-label',action+' '+voiceLabels[index]);
+  button.querySelector('.voice-state').textContent=on && loading(narr)?'Loading…':action;
  });
+ const roomAction=soundPlaying?'Pause':failed.has(room)?'Retry':'Play';
  soundButtons.forEach(button=>{
   const selected=button===activeSound, on=selected&&soundPlaying;
   button.classList.toggle('selected',selected);button.classList.toggle('playing',on);
   button.setAttribute('aria-pressed',String(selected));
-  button.setAttribute('aria-label',(on?'Pause ':'Play ')+button.dataset.name+' preview');
+  button.setAttribute('aria-label',(selected?roomAction:'Play')+' '+button.dataset.name+' preview');
+  button.querySelector('.sound-check').textContent=selected && failed.has(room)?'!':'✓';
  });
  toggle.disabled=!activeSound;
- toggle.textContent=soundPlaying?'Pause sound':'Play sound';
- toggle.setAttribute('aria-label',(soundPlaying?'Pause ':'Play ')+(activeSound?activeSound.dataset.name:'background sound'));
- roomNow.textContent=activeSound ? activeSound.dataset.name+(soundPlaying?' · Playing':' · Paused') : 'Sound off';
+ toggle.textContent=roomAction+' sound';
+ toggle.setAttribute('aria-label',toggle.textContent+(activeSound?', '+activeSound.dataset.name:''));
+ const roomState=loading(room)?'Loading…':soundPlaying?'Playing':failed.has(room)?'Could not load':'Paused';
+ roomNow.textContent=activeSound ? activeSound.dataset.name+' · '+roomState : 'Sound off';
  stop.disabled=!voicePlaying&&!soundPlaying;
  mixLevel();
 }
 function describe() {
  const voicePlaying=playing(narr), soundPlaying=playing(room);
- if(voicePlaying&&soundPlaying) announce(activeVoice.dataset.name+' with '+activeSound.dataset.name+'.');
+ if(loading(narr) || loading(room)) announce('Loading preview…');
+ else if(voicePlaying&&soundPlaying) announce(activeVoice.dataset.name+' with '+activeSound.dataset.name+'.');
  else if(voicePlaying) announce('Playing '+activeVoice.dataset.name+'.');
  else if(soundPlaying) announce('Playing '+activeSound.dataset.name+'. Add a narrator to hear them together.');
  else announce('Previews paused.');
 }
+function fail(audio) {
+ if(failed.has(audio) || explicitlyStopped)return;
+ failed.add(audio);
+ audio.pause(); // WebKit can leave paused false after a failed request.
+ update();
+ announce('This preview could not play. Please try again.',true);
+}
 function begin(audio) {
  explicitlyStopped=false;
  setupMix();
+ if(failed.delete(audio) || audio.error)audio.load();
  const token=audio===narr?++voiceRequest:++soundRequest;
  if(audio===narr){
   audio.playbackRate=.85;audio.preservesPitch=true;
@@ -100,17 +123,17 @@ function begin(audio) {
  audio.play().catch(error=>{
   if(error.name==='AbortError')return;
   if(token!==(audio===narr?voiceRequest:soundRequest))return;
-  announce('This preview could not play. Please try again.',true);update();
+  fail(audio);
  });
 }
 voiceButtons.forEach(button=>button.addEventListener('click',()=>{
  if(activeVoice===button && playing(narr)){narr.pause();return;}
- if(activeVoice!==button) {narr.pause();activeVoice=button;narr.src=button.dataset.audio;narr.load();document.getElementById('listen-fill').style.width='0%';}
+ if(activeVoice!==button) {narr.pause();failed.delete(narr);activeVoice=button;narr.src=button.dataset.audio;narr.load();document.getElementById('listen-fill').style.width='0%';}
  begin(narr);
 }));
 soundButtons.forEach(button=>button.addEventListener('click',()=>{
  if(activeSound===button && playing(room)){room.pause();return;}
- if(activeSound!==button) {room.pause();activeSound=button;room.src=button.dataset.audio;room.load();document.getElementById('ambient-fill').style.width='0%';}
+ if(activeSound!==button) {room.pause();failed.delete(room);activeSound=button;room.src=button.dataset.audio;room.load();document.getElementById('ambient-fill').style.width='0%';}
  begin(room);
 }));
 toggle.addEventListener('click',()=>{if(!activeSound)return;if(playing(room))room.pause();else begin(room);});
@@ -119,11 +142,18 @@ volume.addEventListener('input',()=>{
  volume.setAttribute('aria-valuetext',volume.value+' percent');mixLevel();
 });
 for(const audio of [narr,room]){
- audio.addEventListener('play',update);
- audio.addEventListener('playing',()=>{if(audio===room)openingFade();update();describe();});
- audio.addEventListener('waiting',()=>{if(!explicitlyStopped)announce('Loading preview…');});
+ // A stalled request may never emit an error. Keep Pause available while waiting.
+ let timeout;
+ const wait=()=>{
+  if(!playing(audio) || timeout)return;
+  timeout=setTimeout(()=>{if(playing(audio))fail(audio);},15000);
+ };
+ const clearWait=()=>{clearTimeout(timeout);timeout=null;};
+ audio.addEventListener('play',()=>{wait();update();});
+ audio.addEventListener('playing',()=>{clearWait();if(audio===room)openingFade();update();describe();});
+ audio.addEventListener('waiting',()=>{if(playing(audio)){wait();update();announce('Loading preview…');}});
  audio.addEventListener('pause',()=>{
-  update();
+  clearWait();update();
   // A failed load can queue pause after error. Keep its recovery message visible.
   if(!explicitlyStopped && !audio.error && status.dataset.error!=='true')describe();
  });
@@ -132,7 +162,7 @@ for(const audio of [narr,room]){
   if(!playing(narr)&&!playing(room)) announce('Preview finished. Choose another voice or sound.');
   else describe();
  });
- audio.addEventListener('error',()=>{update();announce('This preview could not load. Please try another.',true);});
+ audio.addEventListener('error',()=>{clearWait();if(audio.error)fail(audio);});
 }
 narr.addEventListener('loadedmetadata',()=>{narr.playbackRate=.85;});
 narr.addEventListener('timeupdate',()=>{
@@ -283,14 +313,17 @@ update();
 })();
 
 // Living covers: muted loops of real app screens, laid over a still of their first frame.
-// Nothing loads without script, with reduced motion, or with Save-Data; a Play button
+// Reduced motion, Save-Data and slow connections start with stills. A Play button
 // stays available. Loops pause off screen, in hidden tabs, and when the visitor asks.
 (() => {
  const videos = [...document.querySelectorAll('video[data-living]')];
  const toggles = [...document.querySelectorAll('.living-toggle')];
  if (!videos.length) return;
  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
- let motion = !reduce.matches && !navigator.connection?.saveData;
+ const connection = navigator.connection;
+ const saveData = () => connection?.saveData || ['slow-2g','2g','3g'].includes(connection?.effectiveType);
+ let limited = saveData();
+ let motion = !reduce.matches && !limited;
  const near = new Set();
  const render = () => toggles.forEach(button => {
   button.hidden = false;
@@ -299,6 +332,7 @@ update();
  });
  const start = video => {
   if (!video.getAttribute('src')) { video.src = video.dataset.src; video.preload = 'auto'; }
+  else if (video.error) video.load();
   video.play().catch(error => {
    if (error.name === 'AbortError') return;
    // Autoplay refused (Low Power Mode, for one): keep the still and offer Play.
@@ -306,7 +340,7 @@ update();
   });
  };
  const sync = () => videos.forEach(video => {
-  if (motion && !document.hidden && near.has(video)) { if (video.paused) start(video); }
+  if (motion && !document.hidden && near.has(video)) { if (video.paused || video.error) start(video); }
   else if (!video.paused) video.pause();
  });
  videos.forEach(video => {
@@ -322,6 +356,11 @@ update();
   videos.forEach(video => watcher.observe(video));
  } else videos.forEach(video => near.add(video));
  toggles.forEach(button => button.addEventListener('click', () => { motion = !motion; render(); sync(); }));
+ connection?.addEventListener?.('change', () => {
+  const current = saveData();
+  if (current && !limited) { motion = false; render(); sync(); }
+  limited = current;
+ });
  const onReduce = () => { if (reduce.matches) motion = false; render(); sync(); };
  if (reduce.addEventListener) reduce.addEventListener('change', onReduce); else reduce.addListener?.(onReduce);
  document.addEventListener('visibilitychange', sync);

@@ -17,14 +17,14 @@
   <meta property="og:description" content="Write a world from a single line and the AI builds it out. Or step inside one of eighty-four complete classics and change where it goes.">
   <meta property="og:url" content="https://hypersage.ai/storyvault/">
   <meta property="og:site_name" content="StoryVault">
-  <meta property="og:image" content="https://hypersage.ai/storyvault/og-image.png?v=20261030">
+  <meta property="og:image" content="https://hypersage.ai/storyvault/og-image.png?v=20261212b">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="StoryVault — branching tales, written with you, beside a glowing doorway in an enchanted library.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="StoryVault — AI Adventures">
   <meta name="twitter:description" content="Write your own world and the AI builds it out. Or step inside one of eighty-four complete classics.">
-  <meta name="twitter:image" content="https://hypersage.ai/storyvault/og-image.png?v=20261030">
+  <meta name="twitter:image" content="https://hypersage.ai/storyvault/og-image.png?v=20261212b">
   <meta name="twitter:image:alt" content="StoryVault — branching tales, written with you, beside a glowing doorway in an enchanted library.">
 
   <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
@@ -460,17 +460,6 @@
       border-radius: 36px;
       background: var(--bg-deeper);
     }
-    /* The turn player: five real frames of one streamed turn, crossfaded
-       inside the device bezel. The settled page (.rest) stands for no-JS and
-       reduced-motion; .playing is added by JS only when motion is welcome. */
-    .device .turn-player { position: relative; aspect-ratio: 720 / 1564; }
-    .device .turn-player img {
-      position: absolute; inset: 0;
-      opacity: 0; transition: opacity 0.45s ease;
-    }
-    .device .turn-player img.rest { opacity: 1; }
-    .device .turn-player.playing img.rest:not(.on) { opacity: 0; }
-    .device .turn-player.playing img.on { opacity: 1; }
     .turn-player-caption {
       margin-top: 14px; text-align: center; color: var(--muted-fg);
       font-size: 0.9rem; min-height: 2.6em; max-width: 320px;
@@ -504,21 +493,13 @@
     }
 
     /* A stable first frame, with reader-controlled browsing. */
-    .hero-carousel { position: relative; width: 100%; }
-    .hero-carousel img { width: 100%; display: none; animation: none; }
-    .hero-carousel img:first-child { display: block; }
-    .hero-carousel.has-controls img { display: none; }
-    .hero-carousel.has-controls img.is-current { display: block; }
-    .gallery-controls { display: none; }
-    .js .gallery-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 22px; }
-    .gallery-controls button {
-      width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%;
-      border: 1px solid var(--border-strong); background: var(--card);
-      color: var(--accent-light); font: inherit; cursor: pointer;
-    }
-    .gallery-controls button:hover { background: var(--card-2); border-color: var(--accent); }
-    .gallery-controls p { text-align: center; font-size: .8rem; line-height: 1.5; min-width: 125px; color: var(--accent-light); }
-    .gallery-controls small { display: block; color: var(--muted-fg); font-size: .68rem; letter-spacing: .12em; }
+    .hero-image .device-stage { --step-color: var(--accent-light); }
+    .hero-carousel { position: relative; isolation: isolate; width: 100%; aspect-ratio: 720 / 1564; }
+    .hero-carousel img { position: absolute; inset: 0; opacity: 0; }
+    .hero-carousel img[data-current] { opacity: 1; z-index: 1; }
+    .gallery-controls[data-controls] { gap: 10px; margin-top: 22px; }
+    .gallery-controls p { text-align: center; font-size: .8rem; line-height: 1.5; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    #gallery-caption [data-position] { display: block; color: var(--muted-fg); font-size: .72rem; letter-spacing: .1em; margin: 0; }
     /* ===== STATS STRIP ===== */
     .stats-strip {
       display: flex; flex-wrap: wrap; justify-content: center;
@@ -1252,8 +1233,8 @@
       content: ''; pointer-events: none; position: fixed; inset: 0; z-index: 0; opacity: .16;
       background-image: url("art/paper-grain.svg");
     }
-    .skip-link { position: fixed; left: 16px; top: -100px; z-index: 100; padding: 12px 18px; background: var(--accent-light); color: var(--bg-deeper); border-radius: 8px; }
-    .skip-link:focus { top: 12px; color: var(--bg-deeper); }
+    .skip-link { position: fixed; left: 16px; top: 12px; transform: translateY(calc(-100% - 24px)); max-width: calc(100% - 32px); z-index: 100; padding: 12px 18px; background: var(--accent-light); color: var(--bg-deeper); border-radius: 8px; }
+    .skip-link:focus { transform: none; color: var(--bg-deeper); }
     section[id], #main { scroll-margin-top: calc(var(--nav-height, 5rem) + 24px); }
     nav.site { background: rgba(16,10,33,.92); }
     nav.site .links { gap: 20px; font-size: .84rem; }
@@ -1432,6 +1413,8 @@
   ]
 }
 </script>
+  <link rel="stylesheet" href="/assets/walkthrough.css?v=20261212b">
+  <script src="/assets/walkthrough.js?v=20261212b" defer></script>
   <script src="/v.js" defer></script>
 </head>
 <body>
@@ -1494,22 +1477,23 @@
           <span class="hero-spark s2" aria-hidden="true">✦</span>
           <span class="hero-spark s3" aria-hidden="true">✦</span>
           <span class="hero-spark s4" aria-hidden="true">✦</span>
-          <div class="device-stage">
+          <div class="device-stage" data-walkthrough="gallery">
             <div class="device device-hero">
-              <div class="hero-carousel">
-                <img src="screenshots/home.jpg?v=20261212a" width="720" height="1564" fetchpriority="high" alt="StoryVault home in light mode — Continue Reading Alice's Adventures in Wonderland, Write a Story and AI Adventure buttons, and Most Popular classics">
-                <img data-allow-duplicate="true" src="screenshots/release135-adventure.webp?v=20261212a" width="900" height="1955" alt="An illustrated Dracula adventure in StoryVault, with the castle scene, story passage, Listen control, three choices and a field for your own response." loading="lazy">
-                <img data-allow-duplicate="true" src="screenshots/library.jpg?v=20261212a" width="720" height="1564" alt="Your Vault library in light mode — the Prismshard Heist adventure beside Alice, Dracula, and Frankenstein" loading="lazy">
-                <img src="screenshots/reader-dark.jpg?v=20261027a" width="720" height="1564" alt="The reader in dark mode — Alice in Wonderland in a clean night-reading view" loading="lazy">
-                <img data-allow-duplicate="true" src="screenshots/write-story.jpg?v=20261212a" width="720" height="1564" alt="Write Your Own Story composer in light mode — quick-start flavors and Help build my brief" loading="lazy">
-                <img data-allow-duplicate="true" src="screenshots/home-dark.jpg?v=20261212a" width="720" height="1564" alt="StoryVault home in dark mode — the same literary home by night" loading="lazy">
+              <div class="hero-carousel" data-frames id="book-gallery" role="group" aria-roledescription="carousel" aria-label="StoryVault app screenshots">
+                <img data-caption="Your literary home" data-current src="screenshots/home.jpg?v=20261212a" width="720" height="1564" fetchpriority="high" alt="StoryVault home in light mode — Continue Reading Alice's Adventures in Wonderland, Write a Story and AI Adventure buttons, and Most Popular classics">
+                <img data-caption="Inside an adventure" aria-hidden="true" data-allow-duplicate="true" src="screenshots/release135-adventure.webp?v=20261212a" width="900" height="1955" alt="An illustrated Dracula adventure in StoryVault, with the castle scene, story passage, Listen control, three choices and a field for your own response." loading="lazy">
+                <img data-caption="Your personal vault" aria-hidden="true" data-allow-duplicate="true" src="screenshots/library.jpg?v=20261212a" width="720" height="1564" alt="Your Vault library in light mode — the Prismshard Heist adventure beside Alice, Dracula, and Frankenstein" loading="lazy">
+                <img data-caption="A quieter reading view" aria-hidden="true" src="screenshots/reader-dark.jpg?v=20261027a" width="720" height="1564" alt="The reader in dark mode — Alice in Wonderland in a clean night-reading view" loading="lazy">
+                <img data-caption="Write your own story" aria-hidden="true" data-allow-duplicate="true" src="screenshots/write-story.jpg?v=20261212a" width="720" height="1564" alt="Write Your Own Story composer in light mode — quick-start flavors and Help build my brief" loading="lazy">
+                <img data-caption="The vault after dark" aria-hidden="true" data-allow-duplicate="true" src="screenshots/home-dark.jpg?v=20261212a" width="720" height="1564" alt="StoryVault home in dark mode — the same literary home by night" loading="lazy">
               </div>
             </div>
-            <div class="gallery-controls" role="group" aria-label="App screenshot gallery">
-              <button type="button" id="gallery-prev" aria-label="Previous app screenshot">←</button>
-              <p id="gallery-caption" aria-live="polite"><span>Your literary home</span><small>01 / 06</small></p>
-              <button type="button" id="gallery-next" aria-label="Next app screenshot">→</button>
+            <div class="gallery-controls" data-controls hidden role="group" aria-label="App screenshot gallery">
+              <button type="button" id="gallery-prev" data-prev aria-controls="book-gallery" aria-label="Previous app screenshot">←</button>
+              <p id="gallery-caption" aria-live="polite"><span data-legend>Your literary home</span><small data-position>1 / 6</small></p>
+              <button type="button" id="gallery-next" data-next aria-controls="book-gallery" aria-label="Next app screenshot">→</button>
             </div>
+            <div role="status"></div>
           </div>
         </div>
       </div>
@@ -1985,45 +1969,6 @@
       const sizeNav = () => document.documentElement.style.setProperty('--nav-height', `${nav.getBoundingClientRect().height}px`);
       sizeNav();
       if ('ResizeObserver' in window) new ResizeObserver(sizeNav).observe(nav);
-      const gallery = document.querySelector('.hero-carousel');
-      const images = Array.from(gallery.querySelectorAll('img'));
-      const labels = ['Your literary home', 'Inside an adventure', 'Your personal vault', 'A quieter reading view', 'Write your own story', 'The vault after dark'];
-      const caption = document.getElementById('gallery-caption');
-      let current = 0, requested = 0, request = 0;
-      function render(index) {
-        current = index;
-        images.forEach((img, i) => {
-          img.classList.toggle('is-current', i === current);
-          img.setAttribute('aria-hidden', String(i !== current));
-        });
-        caption.querySelector('span').textContent = labels[current];
-        caption.querySelector('small').textContent = String(current + 1).padStart(2, '0') + ' / ' + String(images.length).padStart(2, '0');
-      }
-      async function show(index) {
-        const next = (index + images.length) % images.length;
-        const ticket = ++request;
-        requested = next;
-        gallery.setAttribute('aria-busy', 'true');
-        caption.querySelector('small').textContent = 'Loading…';
-        try {
-          // Keep the current page visible until the requested screenshot can paint.
-          images[next].loading = 'eager';
-          await images[next].decode();
-        } catch {
-          if (ticket !== request) return;
-          requested = current;
-          gallery.removeAttribute('aria-busy');
-          caption.querySelector('small').textContent = 'Could not load — try again';
-          return;
-        }
-        if (ticket !== request) return;
-        render(next);
-        gallery.removeAttribute('aria-busy');
-      }
-      render(0);
-      gallery.classList.add('has-controls');
-      document.getElementById('gallery-prev').addEventListener('click', () => show(requested - 1));
-      document.getElementById('gallery-next').addEventListener('click', () => show(requested + 1));
       document.querySelectorAll('.mobile-links a').forEach(link => {
         link.addEventListener('click', () => { document.querySelector('.mobile-menu').open = false; });
       });
