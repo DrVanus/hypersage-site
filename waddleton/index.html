@@ -134,6 +134,8 @@
   }
   </script>
 
+  <link rel="stylesheet" href="/assets/preview.css?v=20261212a">
+  <script defer src="/assets/preview.js?v=20261212a"></script>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -162,7 +164,7 @@
       --maxw: 1140px;
     }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 12px; color-scheme: only dark; background: var(--bg); }
+    html { scroll-behavior: smooth; scroll-padding-top: max(84px, 3.7rem); color-scheme: only dark; background: var(--bg); }
 
     body {
       overflow-wrap: anywhere;
@@ -205,10 +207,10 @@
       border-bottom: 1px solid var(--border);
     }
     nav.site .container { display: flex; align-items: center; justify-content: space-between; padding-top: 13px; padding-bottom: 13px; }
-    nav.site .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.18rem; color: var(--fg); }
+    nav.site .brand { display: flex; min-height: 44px; align-items: center; gap: 11px; font-weight: 800; font-size: 1.18rem; color: var(--fg); }
     nav.site .brand img { width: 36px; height: 36px; border-radius: 10px; }
     nav.site .links { display: flex; align-items: center; gap: 20px; font-size: 0.94rem; flex-wrap: nowrap; white-space: nowrap; }
-    nav.site .links a { color: var(--muted-fg); font-weight: 600; }
+    nav.site .links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted-fg); font-weight: 600; }
     nav.site .links a:hover { color: var(--fg); }
     /* `nav.site .links a` outranks `.btn-play`, which left the nav CTA's label
        muted-blue on amber. Restate the ink at matching specificity. */
@@ -289,7 +291,7 @@
         radial-gradient(2.4px 2.4px at 79px 156px, rgba(244,249,255,0.6) 50%, transparent 54%),
         radial-gradient(2px 2px at 205px 220px, rgba(244,249,255,0.45) 50%, transparent 54%);
       background-size: 260px 260px;
-      animation: snow-near 15s linear infinite;
+      animation: snow-near 15s linear infinite paused;
     }
     .hero .snowfall::after {
       top: -200px; width: calc(100% + 200px); height: calc(100% + 200px);
@@ -299,8 +301,20 @@
         radial-gradient(1.6px 1.6px at 165px 23px, rgba(168,190,222,0.45) 50%, transparent 56%),
         radial-gradient(1.3px 1.3px at 63px 187px, rgba(168,190,222,0.35) 50%, transparent 56%);
       background-size: 200px 200px;
-      animation: snow-far 26s linear infinite;
+      animation: snow-far 26s linear infinite paused;
     }
+    .hero .snowfall.falling::before, .hero .snowfall.falling::after { animation-play-state: running; }
+    .snow-toggle {
+      position: absolute; z-index: 2; right: max(16px, 50% - 546px); top: 12px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; min-height: 44px;
+      cursor: pointer; color: var(--muted-fg); border: 1px solid var(--border-strong);
+      border-radius: 999px; background: var(--bg); font: 600 .83rem/1.35 system-ui, sans-serif;
+    }
+    .snow-toggle::before { content: ''; width: 9px; height: 11px; border-inline: 3px solid currentColor; }
+    .snow-toggle.resume::before { width: 0; height: 0; border: 6px solid transparent; border-right: none; border-left: 9px solid currentColor; }
+    .snow-toggle:hover { color: var(--ice); border-color: currentColor; }
+    .snow-toggle[hidden] { display: none; }
+    @media (prefers-reduced-motion: reduce) { .snow-toggle { display: none; } }
     @keyframes snow-near { to { transform: translate3d(-260px, 260px, 0); } }
     @keyframes snow-far  { to { transform: translate3d(-200px, 200px, 0); } }
 
@@ -325,7 +339,7 @@
     .hero-phone img { width: 100%; height: auto; display: block; border-radius: 25px; }
     .hero-phone figcaption {
       position: absolute; right: 0; bottom: calc(100% + 10px);
-      white-space: nowrap; padding: 6px 12px; border-radius: 999px;
+      max-width: 66vw; width: max-content; text-wrap: balance; padding: 6px 12px; border-radius: 999px;
       font-size: 0.66rem; font-weight: 800; line-height: 1.35; letter-spacing: 0.14em; text-transform: uppercase;
       color: var(--aurora-teal); background: var(--bg); border: 1px solid var(--border-strong);
       box-shadow: 0 8px 22px rgba(0,0,0,0.45);
@@ -333,9 +347,6 @@
     .hero-phone figcaption span + span::before { content: '\00B7\00A0'; }
     @media (min-width: 1200px) {
       .hero-phone { right: -58px; }
-      /* Centred over the phone, but never past the window edge: 470px is half the
-         980px painting, plus the phone's 58px overhang, minus half its width, plus 17px. */
-      .hero-phone figcaption { right: 50%; transform: translateX(min(50%, 50vw - 470px)); }
     }
     @media print {
       .hero-phone, .hero-phone figcaption { box-shadow: none; }
@@ -343,7 +354,7 @@
     @media (max-width: 760px) {
       .hero-phone { right: -8px; bottom: -16px; width: 24%; padding: 3px; border-radius: 15px; }
       .hero-phone img { border-radius: 12px; }
-      .hero-phone figcaption { padding: 5px 9px; border-radius: 10px; font-size: 0.56rem; letter-spacing: 0.1em; text-align: center; }
+      .hero-phone figcaption { padding: 5px 9px; border-radius: 10px; font-size: 0.66rem; letter-spacing: 0.1em; text-align: center; }
       .hero-phone figcaption span { display: block; }
       .hero-phone figcaption span + span::before { content: none; }
     }
@@ -397,13 +408,13 @@
     .place .cap h3 { font-weight: 800; font-size: 1.1rem; margin-bottom: 4px; }
     .place .cap p { color: var(--muted-fg); font-size: 0.92rem; }
     .place .tag {
-      position: absolute; top: 12px; left: 12px;
+      z-index: 1; pointer-events: none; position: absolute; top: 12px; left: 12px;
       padding: 4px 11px; border-radius: 999px; font-size: 0.7rem; font-weight: 800;
       letter-spacing: 0.06em; text-transform: uppercase;
       background: rgba(11,16,38,0.78); border: 1px solid var(--border-strong); color: var(--aurora-teal);
       backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     }
-    .place .tag.secret { color: var(--aurora-violet); }
+    .place .tag.secret { color: #d5bfff; }
 
     /* ===== GAMES ===== */
     .games { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; list-style: none; --cols: 3; }
@@ -484,10 +495,10 @@
     details.faq { padding: 18px 0; border-bottom: 1px solid var(--border); }
     details.faq summary {
       font-weight: 700; font-size: 1.04rem; cursor: pointer; list-style: none;
-      display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-right: 8px; color: var(--fg); text-wrap: balance;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-right: .6em; color: var(--fg); text-wrap: balance;
     }
     details.faq summary::-webkit-details-marker { display: none; }
-    details.faq summary::after { content: '+'; color: var(--ice); font-weight: 400; font-size: 1.4rem; transition: transform .2s; }
+    details.faq summary::after { content: '+'; color: var(--ice); font-weight: 400; font-size: 1.4rem; line-height: 1; flex: none; transition: transform .2s; }
     details.faq[open] summary::after { transform: rotate(45deg); }
     details.faq p { margin-top: 12px; color: var(--muted-fg); font-size: 0.97rem; line-height: 1.7; }
     /* The whole row reacts to a tap, not only the words. */
@@ -509,7 +520,7 @@
     /* ===== FOOTER ===== */
     footer.site { padding: 42px 24px 62px; text-align: center; color: var(--muted-fg); font-size: 0.9rem; }
     footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin: -10px 0 2px; }
-    footer.site .links a { padding: 10px 0; color: var(--muted-fg); margin: 0 14px; font-weight: 600; }
+    footer.site .links a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 0; color: var(--muted-fg); margin: 0 14px; font-weight: 600; }
     footer.site .links a:hover { color: var(--ice); }
     @media (min-width: 350px) and (max-width: 560px) { footer.site .links a { margin: 0 9px; } }
     footer.site .copyright { margin-top: 10px; color: var(--faint); }
@@ -528,7 +539,7 @@
     .wdl-more-list a:hover { color: var(--ice); border-color: var(--border-strong); background: rgba(255,255,255,0.06); }
 
     /* ===== A11Y ===== */
-    a:focus-visible, summary:focus-visible, .btn-play:focus-visible, .btn-ghost:focus-visible {
+    a:focus-visible, button:focus-visible, summary:focus-visible, .btn-play:focus-visible, .btn-ghost:focus-visible {
       outline: 3px solid var(--aurora-teal); outline-offset: 3px; border-radius: 8px;
     }
     /* Off-screen until a keyboard reaches it, then the first thing on the page. */
@@ -542,11 +553,8 @@
     .skip-link:hover { color: #221304; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
       .btn-play:hover, .place:hover, .game:hover, .feature-card:hover { transform: none !important; }
-      /* animation: none (not just a clamped duration) — an infinite 0.01ms loop
-         would still cycle. The flakes stay put as a static scatter. */
-      .hero .snowfall::before, .hero .snowfall::after { animation: none !important; }
     }
     /* Fold the links when larger text needs the space, even on wider screens. */
     nav.site { container: game-nav / inline-size; }
@@ -556,13 +564,54 @@
     }
     nav.site .brand { font-size: min(1.18rem, 9cqi); }
     .mobile-links { width: min(14rem, 100vw - 48px); }
+    @media (scripting: none) { nav.site { position: relative; } }
+    @media (forced-colors: active) { .hero h1 .grad { color: CanvasText; } }
+
+    /* Real image links also work with scripts disabled. Keep the focus ring inside clipped frames. */
+    :root { --preview-bg: var(--surface); --preview-accent: var(--ice); --preview-fg: var(--fg); }
+    a[data-preview] { position: relative; display: block; border-radius: var(--radius-lg); }
+    a[data-preview]:focus-visible { outline-offset: -5px; }
+    .place a[data-preview], .tour-stage a[data-preview] { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+    a[data-preview]::after {
+      position: absolute; bottom: 12px; left: 12px; width: 34px; height: 34px; border-radius: 50%;
+      content: ""; pointer-events: none; border: 1px solid var(--border-strong);
+      background: rgba(11,16,38,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6M7 10h6M10 7v6'/%3E%3C/svg%3E") center / 20px no-repeat;
+    }
+    a[data-preview]:is(:hover,:focus-visible)::after { background-color: var(--surface); border-color: var(--ice); }
+    .hero-phone a[data-preview]::after { content: none; }
+
+    /* Reflow groups when larger text no longer fits in multiple columns. */
+    main { container: island / inline-size; }
+    @container island (max-width: 55rem) {
+      .split { grid-template-columns: 1fr; gap: 32px; }
+      .places, .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .games { --cols: 2; }
+      .honest { grid-template-columns: 1fr; }
+    }
+    @container island (max-width: 36rem) {
+      .places { grid-template-columns: 1fr; }
+      .games { --cols: 1; }
+      .hero .lede { font-size: 1.04rem; margin-bottom: 24px; text-wrap: pretty; }
+      .hero-devices { margin-top: 32px; }
+      .hero-buttons a { justify-content: center; min-width: min(100%, 15rem); padding-inline: 18px; }
+      .stat { padding: 18px 10px; }
+      .hero-phone figcaption span { display: block; }
+      .hero-phone figcaption span + span::before { content: none; }
+    }
+    @container island (max-width: 18rem) {
+      .stats { grid-template-columns: 1fr; }
+      .shop-brace-label { white-space: normal; }
+      .shop-track .seg span { display: none; }
+      .hero .eyebrow { letter-spacing: .1em; }
+      .hero h1 { font-size: 2rem; }
+    }
   </style>
 </head>
-<body>
+<body id="top">
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="site" id="top">
+  <nav class="site">
     <div class="container">
       <a class="brand" href="#top" aria-label="Waddleton — back to top">
         <img src="app-icon-192.png?v=20261211b" width="512" height="512" alt="">
@@ -594,6 +643,7 @@
 
   <section class="hero">
     <div class="snowfall" aria-hidden="true"></div>
+    <button type="button" class="snow-toggle" hidden>Pause snow</button>
     <div class="container">
       <span class="eyebrow">Free · Plays in your browser</span>
       <h1>A snowy island to <span class="grad">waddle around.</span></h1>
@@ -610,10 +660,14 @@
 
       <div class="hero-devices">
         <div class="hero-shot">
-          <img src="rooms/plaza.jpg?v=20261211a" srcset="rooms/plaza.jpg?v=20261211a 1100w, rooms/plaza-1650.webp?v=20261211a 1650w, rooms/plaza-2200.webp?v=20261211a 2200w" sizes="(min-width: 1028px) 980px, calc(100vw - 48px)" width="1100" height="733" fetchpriority="high" alt="Waddleton's Town Square in play: four penguins, two of them in beanies and red scarves, standing on the oval ice rink under a green-and-violet aurora, a glowing ice sculpture of a penguin behind them, lit signs reading COZY BEAK, SHOP and GOLDEN KRILL on the buildings around the square, wooden signposts pointing to the Slopes, the Shore and Snow Forts, an Island Guide button in the corner, and the game's own chat bar along the bottom of the screen">
+          <a href="rooms/plaza-2200.webp?v=20261211a" data-preview="Town Square" aria-label="Enlarge Town Square">
+            <img src="rooms/plaza.jpg?v=20261211a" srcset="rooms/plaza.jpg?v=20261211a 1100w, rooms/plaza-1650.webp?v=20261211a 1650w, rooms/plaza-2200.webp?v=20261211a 2200w" sizes="(min-width: 1028px) 980px, calc(100vw - 48px)" width="1100" height="733" fetchpriority="high" alt="Waddleton's Town Square in play: four penguins, two of them in beanies and red scarves, standing on the oval ice rink under a green-and-violet aurora, a glowing ice sculpture of a penguin behind them, lit signs reading COZY BEAK, SHOP and GOLDEN KRILL on the buildings around the square, wooden signposts pointing to the Slopes, the Shore and Snow Forts, an Island Guide button in the corner, and the game's own chat bar along the bottom of the screen">
+          </a>
         </div>
         <figure class="hero-phone">
-          <img src="shots/iphone-island-20261212.webp" srcset="shots/iphone-island-20261212-300.webp 300w, shots/iphone-island-20261212-400.webp 400w, shots/iphone-island-20261212.webp 600w" sizes="(min-width: 1028px) 181px, (max-width: 760px) calc(24vw - 18px), calc(19.5vw - 19px)" width="600" height="1304" alt="Waddleton on iPhone: a penguin named Pebble on the Town Square ice beside two resident penguins and the ice penguin statue, under a green-and-violet aurora, with the Island Guide and chat bar below">
+          <a href="shots/iphone-island-20261212.webp" data-preview="iPhone preview" aria-label="Enlarge the preview of the upcoming iPhone app">
+            <img src="shots/iphone-island-20261212.webp" srcset="shots/iphone-island-20261212-300.webp 300w, shots/iphone-island-20261212-400.webp 400w, shots/iphone-island-20261212.webp 600w" sizes="(min-width: 1028px) 181px, (max-width: 760px) calc(24vw - 18px), calc(19.5vw - 19px)" width="600" height="1304" alt="Waddleton on iPhone: a penguin named Pebble on the Town Square ice beside two resident penguins and the ice penguin statue, under a green-and-violet aurora, with the Island Guide and chat bar below">
+          </a>
           <figcaption><span>iPhone app</span> <span>Coming soon</span></figcaption>
         </figure>
       </div>
@@ -637,13 +691,17 @@
       </div>
       
       <figure class="tour-stage">
-        <img src="shots/map.jpg?v=20261211a" srcset="shots/map.jpg?v=20261211a 1100w, shots/map-1650.webp?v=20261211a 1650w, shots/map-2200.webp?v=20261211a 2200w" sizes="(min-width: 1028px) 980px, calc(100vw - 48px)" width="1100" height="733" loading="lazy" alt="Waddleton's map panel open in the game, headed WADDLETON MAP: a painted arctic island at night under a green-and-violet aurora, with numbered pins for Town Square, The Slopes, Mountain Peak, The Shore, Snow Forts and Aurora City — Town Square picked out in gold — and one flat floe out on the water carrying no label at all">
-        <figcaption>The island map. Tap a pin and you're there. The unlabeled floe out on the water is the one with no name.</figcaption>
+        <a href="shots/map-2200.webp?v=20261211a" data-preview="The island map" aria-label="Enlarge The island map">
+          <img src="shots/map.jpg?v=20261211a" srcset="shots/map.jpg?v=20261211a 1100w, shots/map-1650.webp?v=20261211a 1650w, shots/map-2200.webp?v=20261211a 2200w" sizes="(min-width: 1028px) 980px, calc(100vw - 48px)" width="1100" height="733" loading="lazy" alt="Waddleton's map panel open in the game, headed WADDLETON MAP: a painted arctic island at night under a green-and-violet aurora, with numbered pins for Town Square, The Slopes, Mountain Peak, The Shore, Snow Forts and Aurora City — Town Square picked out in gold — and one flat floe out on the water carrying no label at all">
+        </a>
+        <figcaption>The island map. In the game, tap a pin to travel there. The unlabeled floe out on the water is the one with no name.</figcaption>
       </figure>
       <div class="places">
         <figure class="place">
           <span class="tag" aria-hidden="true">The Shore</span>
-          <img src="rooms/shore.jpg?v=20261211a" width="1100" height="733" alt="The Shore in play: four penguins gathered at a driftwood campfire on the snow — one in a pirate hat, one in a horned helmet — a glass-domed aquarium glowing turquoise on the left, painted signs reading AQUARIUM, BONKBERG, LAZY FLOE, ICE FISHING and WADDLE WAVES around the bay, a red-and-white lighthouse and a moonlit sea of drifting ice behind" loading="lazy">
+          <a href="rooms/shore.jpg?v=20261211a" data-preview="The Shore" aria-label="Enlarge The Shore">
+            <img src="rooms/shore.jpg?v=20261211a" width="1100" height="733" alt="The Shore in play: four penguins gathered at a driftwood campfire on the snow — one in a pirate hat, one in a horned helmet — a glass-domed aquarium glowing turquoise on the left, painted signs reading AQUARIUM, BONKBERG, LAZY FLOE, ICE FISHING and WADDLE WAVES around the bay, a red-and-white lighthouse and a moonlit sea of drifting ice behind" loading="lazy">
+          </a>
           <figcaption class="cap">
             <h3>The Shore</h3>
             <p>Fishing, surfing, a lazy drift down the floe — and the way into the aquarium.</p>
@@ -651,7 +709,9 @@
         </figure>
         <figure class="place">
           <span class="tag" aria-hidden="true">The Slopes</span>
-          <img src="rooms/slopes.jpg?v=20261211a" width="1100" height="733" alt="The Slopes in play: three penguins and a scarf-wearing snowman on the snow below a peak with a trail winding to the summit, painted signs reading SLED RUSH, PEAKLING, AVALANCHE ESCAPE, AVALANCHE DASH, MOUNTAIN PEAK and MY IGLOO, a timber lodge with a sled ramp on the left, a cluster of lit igloos on the right, and an Island Guide button in the corner" loading="lazy">
+          <a href="rooms/slopes.jpg?v=20261211a" data-preview="The Slopes" aria-label="Enlarge The Slopes">
+            <img src="rooms/slopes.jpg?v=20261211a" width="1100" height="733" alt="The Slopes in play: three penguins and a scarf-wearing snowman on the snow below a peak with a trail winding to the summit, painted signs reading SLED RUSH, PEAKLING, AVALANCHE ESCAPE, AVALANCHE DASH, MOUNTAIN PEAK and MY IGLOO, a timber lodge with a sled ramp on the left, a cluster of lit igloos on the right, and an Island Guide button in the corner" loading="lazy">
+          </a>
           <figcaption class="cap">
             <h3>The Slopes</h3>
             <p>Sledding, climbing, outrunning an avalanche. Your igloo's up here too.</p>
@@ -659,7 +719,9 @@
         </figure>
         <figure class="place">
           <span class="tag" aria-hidden="true">Snow Forts</span>
-          <img src="rooms/forts.jpg?v=20261211a" width="1100" height="733" alt="Snow Forts in play: three penguins in the middle of an open snow arena, a turreted fort with a blue flag signed SNOWBALL FIGHT on the left, a bunting-strung archway signed PENGUIN LEAP in the middle, and a domed ice pavilion flying a red flag, its sign reading MELTDOWN, on the right" loading="lazy">
+          <a href="rooms/forts.jpg?v=20261211a" data-preview="Snow Forts" aria-label="Enlarge Snow Forts">
+            <img src="rooms/forts.jpg?v=20261211a" width="1100" height="733" alt="Snow Forts in play: three penguins in the middle of an open snow arena, a turreted fort with a blue flag signed SNOWBALL FIGHT on the left, a bunting-strung archway signed PENGUIN LEAP in the middle, and a domed ice pavilion flying a red flag, its sign reading MELTDOWN, on the right" loading="lazy">
+          </a>
           <figcaption class="cap">
             <h3>Snow Forts</h3>
             <p>Snowball fights, big leaps, and some very thin ice.</p>
@@ -667,7 +729,9 @@
         </figure>
         <figure class="place">
           <span class="tag" aria-hidden="true">Aurora City</span>
-          <img src="rooms/aurora.jpg?v=20261211a" width="1100" height="733" alt="Aurora City in play: three penguins by a glowing pillar in a neon-lit night square, a driftwood-timbered building signed DRIFTWOOD on the left, a venue signed FLOE ARCADE in the middle and a domed hall edged in pink neon signed CLUB AURORA on the right, strung lights overhead" loading="lazy">
+          <a href="rooms/aurora.jpg?v=20261211a" data-preview="Aurora City" aria-label="Enlarge Aurora City">
+            <img src="rooms/aurora.jpg?v=20261211a" width="1100" height="733" alt="Aurora City in play: three penguins by a glowing pillar in a neon-lit night square, a driftwood-timbered building signed DRIFTWOOD on the left, a venue signed FLOE ARCADE in the middle and a domed hall edged in pink neon signed CLUB AURORA on the right, strung lights overhead" loading="lazy">
+          </a>
           <figcaption class="cap">
             <h3>Aurora City</h3>
             <p>Where the island stays up late — the arcade, the lounge, and the club.</p>
@@ -675,7 +739,9 @@
         </figure>
         <figure class="place">
           <span class="tag" aria-hidden="true">Step inside</span>
-          <img src="rooms/coffee.jpg?v=20261211a" width="1100" height="733" alt="Inside the Cozy Beak coffee house: two penguins in knit beanies standing on the wooden floor, deep armchairs in green, red, blue and mustard around little round tables and patterned rugs, a stone fireplace burning under a framed mountain painting, tall bookshelves with a sliding ladder, and a brass espresso machine steaming on a counter lined with mugs" loading="lazy">
+          <a href="rooms/coffee.jpg?v=20261211a" data-preview="The Cozy Beak" aria-label="Enlarge The Cozy Beak">
+            <img src="rooms/coffee.jpg?v=20261211a" width="1100" height="733" alt="Inside the Cozy Beak coffee house: two penguins in knit beanies standing on the wooden floor, deep armchairs in green, red, blue and mustard around little round tables and patterned rugs, a stone fireplace burning under a framed mountain painting, tall bookshelves with a sliding ladder, and a brass espresso machine steaming on a counter lined with mugs" loading="lazy">
+          </a>
           <figcaption class="cap">
             <h3>The Cozy Beak</h3>
             <p>The coffee house on the Town Square. Deep armchairs, a stone fireplace, and a brass espresso machine.</p>
@@ -684,7 +750,9 @@
         <figure class="place">
           <span class="tag secret" aria-hidden="true">Somewhere else</span>
           
-          <img src="rooms/iceberg.jpg?v=20261211a" width="1100" height="733" alt="Four penguins standing together on the wide snowy plateau of a flat-topped floe, two snow-capped driftwood logs and a wooden crate around them, ice cliffs glowing turquoise where they meet the dark ocean, and the moon and a green-and-violet aurora behind" loading="lazy">
+          <a href="rooms/iceberg.jpg?v=20261211a" data-preview="Unnamed floe" aria-label="Enlarge The place with no name">
+            <img src="rooms/iceberg.jpg?v=20261211a" width="1100" height="733" alt="Four penguins standing together on the wide snowy plateau of a flat-topped floe, two snow-capped driftwood logs and a wooden crate around them, ice cliffs glowing turquoise where they meet the dark ocean, and the moon and a green-and-violet aurora behind" loading="lazy">
+          </a>
           <figcaption class="cap">
             <h3>The place with no name</h3>
             <p>On the map it's just a shimmer out on the water. Tap it once and it finally gets a name, which we won't spoil here.</p>
@@ -709,7 +777,9 @@
           </ul>
         </div>
         <div>
-          <img src="rooms/arcade.jpg?v=20261211a" width="1100" height="733" alt="Inside the Floe Arcade: a penguin in a horned helmet and a puffer vest standing on the glossy ice floor in front of a round red rug, lit arcade cabinets lined up along the wall on either side of an archway that looks out on the aurora, and round porthole windows across the blue ice wall above" loading="lazy">
+          <a href="rooms/arcade.jpg?v=20261211a" data-preview="Floe Arcade" aria-label="Enlarge Floe Arcade">
+            <img src="rooms/arcade.jpg?v=20261211a" width="1100" height="733" alt="Inside the Floe Arcade: a penguin in a horned helmet and a puffer vest standing on the glossy ice floor in front of a round red rug, lit arcade cabinets lined up along the wall on either side of an archway that looks out on the aurora, and round porthole windows across the blue ice wall above" loading="lazy">
+          </a>
         </div>
       </div>
 
@@ -908,12 +978,34 @@
   </footer>
 
   <script>
-    /* A tap on a menu link closes the menu, so it never covers the section it leads to. */
     (function () {
+      const snow = document.querySelector('.snowfall');
+      const toggle = document.querySelector('.snow-toggle');
+      let paused = false, inView = true;
+      function syncSnow() {
+        snow.classList.toggle('falling', !paused && !document.hidden && inView);
+      }
+      toggle.addEventListener('click', () => {
+        paused = !paused;
+        toggle.textContent = paused ? 'Resume snow' : 'Pause snow';
+        toggle.classList.toggle('resume', paused);
+        syncSnow();
+      });
+      toggle.hidden = false;
+      document.addEventListener('visibilitychange', syncSnow);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          syncSnow();
+        }).observe(snow);
+      }
+      syncSnow();
+
       var menu = document.querySelector('.mobile-menu');
       if (!menu) return;
       menu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { menu.open = false; }); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+      document.addEventListener('focusin', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
       document.addEventListener('pointerdown', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
     })();
   </script>

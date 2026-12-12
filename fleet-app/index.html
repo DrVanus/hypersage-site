@@ -70,6 +70,9 @@
   --muted: #a5b0b7;
   --faint: #86939b;
   --accent: #88d5c9;
+  --preview-accent: var(--accent);
+  --preview-bg: var(--bg-deep);
+  --preview-fg: var(--ink);
   --accent-strong: #a0e2d7;
   --accent-ink: #102622;
   --teal: #20938e;
@@ -160,7 +163,7 @@ main { overflow-wrap: anywhere; }
 .window-bar i:nth-child(2) { background: #febc2e; }
 .window-bar i:nth-child(3) { background: #28c840; }
 .window-bar span { flex: 1; text-align: center; color: #6a747c; font: 600 .78rem/1 var(--font); margin-right: 52px; }
-.float { position: absolute; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(16,38,34,.06), 0 24px 60px -18px rgba(0,0,0,.6), 0 8px 24px -8px rgba(0,0,0,.35); background: #fff; }
+.float { display: block; position: absolute; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(16,38,34,.06), 0 24px 60px -18px rgba(0,0,0,.6), 0 8px 24px -8px rgba(0,0,0,.35); background: #fff; }
 .float-changes { width: 360px; right: -56px; bottom: 64px; }
 /* Fleet for iPhone, standing in front of the Mac window's sidebar. It hangs
    off .hero-devices, which wraps only the window, so the caption underneath
@@ -171,6 +174,7 @@ main { overflow-wrap: anywhere; }
 .hero-phone .phone-screen { border-radius: 27px; }
 .hero-phone-tag { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(max(-50%, -96px)); white-space: nowrap; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(136,213,201,.3); background: var(--bg); color: var(--accent); font: 600 .74rem/1.3 var(--font); box-shadow: 0 8px 22px -6px rgba(0,0,0,.6); }
 .download-notice { margin: 14px auto 0; max-width: 40rem; color: var(--muted); font-size: .875rem; line-height: 1.6; text-align: center; }
+.download-notice a { display: inline-flex; align-items: center; min-height: 24px; }
 .download .download-notice { margin-top: 14px; max-width: 40rem; font-size: .875rem; }
 .hero-caption { position: relative; z-index: 3; margin-top: 18px; color: var(--faint); font-size: .875rem; text-align: center; }
 .hero-caption a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; }
@@ -308,6 +312,24 @@ main { overflow-wrap: anywhere; }
 .js-reveal .reveal:focus-within { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */
+/* Leave room for the first row of dashboard metrics on laptop displays. */
+@media (min-width: 960px) {
+  .hero { padding-top: clamp(36px, 5vh, 60px); }
+  .hero h1 { max-width: none; text-wrap: balance; }
+  .hero h1 .accent { display: inline; margin-inline-start: .08em; }
+  .hero-visual { margin-top: clamp(30px, 4vh, 44px); }
+}
+@media (min-width: 960px) and (max-height: 810px) {
+  .hero { padding-top: 24px; }
+  .hero h1 { margin-top: 14px; font-size: clamp(3.1rem, 5.8vw, 4.4rem); }
+  .hero .lede { margin-top: 14px; }
+  .hero .cta-row { margin-top: 18px; }
+  .hero .fine { margin-top: 12px; }
+}
+@media (max-width: 360px) {
+  .hero .pill { padding-inline: 5px 9px; gap: 6px; font-size: .82rem; }
+}
+
 @media (max-width: 1240px) {
   .float-changes { right: -20px; }
   .hero-phone { left: -14px; }
@@ -324,7 +346,7 @@ main { overflow-wrap: anywhere; }
   .hero-visual .hero-phone .phone { padding: 5px; border-radius: 27px; }
   .hero-phone .phone-screen { border-radius: 22px; }
   .hero-phone-tag { left: auto; right: 0; bottom: auto; top: calc(100% + 10px); }
-  .hero-caption { margin-top: 64px; }
+  .hero-caption { margin-top: max(64px, 2.75rem); }
   .feature, .feature.flip, .devices, .split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .feature.flip .feature-copy, .devices.flip .feature-copy { order: 0; }
   .devices + .devices { margin-top: 88px; }
@@ -347,8 +369,8 @@ main { overflow-wrap: anywhere; }
   .hero-phone { right: -6px; bottom: -14px; width: 25%; }
   .hero-visual .hero-phone .phone { padding: 3px; border-radius: 15px; }
   .hero-phone .phone-screen { border-radius: 12px; }
-  .hero-phone-tag { padding: 6px 10px; font-size: .7rem; }
-  .hero-caption { margin-top: 60px; }
+  .hero-phone-tag { padding: 6px 10px; font-size: .7rem; max-width: calc(100vw - 32px); white-space: normal; width: max-content; }
+  .hero-caption { margin-top: max(60px, 3.8rem); }
   .cta-row .btn { width: 100%; }
   .hero .cta-row { gap: 4px; margin-top: 20px; }
   .hero .btn-ghost { border-color: transparent; background: transparent; min-height: 44px; }
@@ -396,24 +418,23 @@ main { overflow-wrap: anywhere; }
 }
 
 /* A link always opens the original capture, even without dialog support. */
-.shot-link { display: block; cursor: zoom-in; }
-.shot-link:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+.shot-link:not(.float) { display: block; }
+main a.shot-link:focus-visible { outline: 3px solid #0e7774; outline-offset: -4px; }
+.phone-screen .shot-link:focus-visible { outline-color: var(--accent); }
 .phone-island { pointer-events: none; }
-.shot-view { margin: auto; padding: 0; width: min(94vw, 1240px); max-width: none; max-height: 97vh; max-height: 97dvh; background: transparent; color: #f7fbfc; border: 0; }
-.shot-view::backdrop { background: rgba(5,10,13,.96); }
-html:has(.shot-view[open]) { overflow: hidden; }
-.shot-view img { display: block; margin: auto; width: auto; height: auto; max-width: 100%; max-height: calc(95vh - 132px); max-height: calc(95dvh - 132px); border-radius: 12px; }
-.shot-controls { display: flex; gap: 12px; align-items: center; justify-content: center; margin: 12px auto 0; }
-.shot-controls button { cursor: pointer; border: 1px solid #435357; background: #192327; color: inherit; border-radius: 12px; min-height: 44px; min-width: 48px; padding: 0 14px; font: inherit; font-weight: 600; font-size: .94rem; }
-.shot-controls button:hover { background: #274744; }
-.shot-controls button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.shot-view p { text-align: center; font-size: .875rem; margin: 0 0 10px; line-height: 1.5; color: #c9d5da; }
-.shot-view strong { color: white; display: block; font-size: 1.05rem; }
-@media (max-height: 490px) and (min-width: 540px) {
-  .shot-view img { max-height: calc(95dvh - 102px); }
-  .shot-view strong { display: inline; margin-right: 12px; }
+@media (hover: hover) and (pointer: fine) {
+  .shot-link::after {
+    content: ""; position: absolute; right: 10px; bottom: 10px;
+    width: 32px; height: 32px; border-radius: 10px; pointer-events: none;
+    background: no-repeat center / 18px url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23efffff' stroke-width='2' stroke-linecap='round' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6M7 10h6M10 7v6'/%3E%3C/svg%3E") rgba(7, 28, 30, .86);
+    opacity: 0;
+  }
+  .shot-link:is(:hover, :focus-visible)::after { opacity: 1; }
+  .window .shot-link::after { top: 10px; bottom: auto; }
+  .window .shot-link { position: relative; }
 }
 </style>
+<link rel="stylesheet" href="/assets/preview.css?v=20261212a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -449,7 +470,7 @@ html:has(.shot-view[open]) { overflow: hidden; }
   <div class="container">
     <a class="pill" href="#download"><span class="pill-tag">New</span>Fleet 1.4 for Mac · Free download</a>
     <h1 id="hero-title">Your apps. <span class="accent">A clearer view.</span></h1>
-    <p class="lede">Track downloads, estimated proceeds and release status across your apps, directly from Apple on your Mac.</p>
+    <p class="lede">Track every app&rsquo;s downloads, estimated proceeds and release status on your Mac with data from App Store Connect.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="https://hypersage.ai/fleet/downloads/Fleet-1.4-19-arm64.zip" download="Fleet-1.4-19-arm64.zip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
@@ -469,19 +490,19 @@ html:has(.shot-view[open]) { overflow: hidden; }
     <div class="hero-devices">
       <div class="window">
         <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Fleet</span></div>
-        <a class="shot-link" href="shots/mac-overview.webp" data-title="Mac overview" aria-label="Enlarge screenshot of Mac overview"><img src="shots/mac-overview.webp" width="2200" height="1375" alt="Fleet&rsquo;s Portfolio overview on Mac with its Sample data banner: 280 first-time downloads, $39.20 proceeds, 5 active trials and 2 of 2 apps live for Oct 28 to Nov 24, 2026, with 1d, 7d, 28d and Dates controls, a Needs you item and $83.44 of Apple Ads spend. Demo workspace." fetchpriority="high"></a>
+        <a class="shot-link" href="shots/mac-overview.webp" data-preview="Mac overview" aria-label="Enlarge screenshot of Mac overview"><img src="shots/mac-overview.webp" width="2200" height="1375" alt="Fleet&rsquo;s Portfolio overview on Mac with its Sample data banner: 280 first-time downloads, $39.20 proceeds, 5 active trials and 2 of 2 apps live for Oct 28 to Nov 24, 2026, with 1d, 7d, 28d and Dates controls, a Needs you item and $83.44 of Apple Ads spend. Demo workspace." fetchpriority="high"></a>
       </div>
       <div class="hero-phone">
         <span class="hero-phone-tag">iPhone &amp; iPad · coming soon</span>
         <div class="phone">
           <div class="phone-screen">
             <span class="phone-island" aria-hidden="true"></span>
-            <a class="shot-link" href="shots/phone-trends-dark.webp?v=14120p" data-title="Download trends" aria-label="Enlarge screenshot of Download trends"><img src="shots/phone-trends-dark.webp?v=14120p" width="786" height="1708" alt="Fleet in Dark Mode showing a 28-day downloads chart with the 7-day average and release changes enabled. Sample data." fetchpriority="high"></a>
+            <a class="shot-link" href="shots/phone-trends-dark.webp?v=14120p" data-preview="Download trends" aria-label="Enlarge screenshot of Download trends"><img src="shots/phone-trends-dark.webp?v=14120p" width="786" height="1708" alt="Fleet in Dark Mode showing a 28-day downloads chart with the 7-day average and release changes enabled. Sample data." fetchpriority="high"></a>
           </div>
         </div>
       </div>
     </div>
-    <img class="float float-changes" src="shots/card-changes.webp" width="832" height="580" alt="Latest changes card: Orbit Notes moved from In review to Ready to release on Nov 24, and Trail Journal from Being prepared to Waiting for review on Nov 23.">
+    <a class="shot-link float float-changes" href="shots/card-changes.webp" data-preview="Latest changes" aria-label="Enlarge screenshot of Latest changes"><img src="shots/card-changes.webp" width="832" height="580" alt="Latest changes card: Orbit Notes moved from In review to Ready to release on Nov 24, and Trail Journal from Being prepared to Waiting for review on Nov 23."></a>
     <figcaption class="hero-caption">Shown with Fleet&rsquo;s demo workspace. Select a screen to enlarge it.<br><a href="/fleet-app/shots/mac-overview.webp">View the full-size Mac screenshot</a></figcaption>
   </figure>
 </section>
@@ -533,8 +554,8 @@ html:has(.shot-view[open]) { overflow: hidden; }
         </ul>
       </div>
       <div class="stage">
-        <img class="card" src="shots/card-apps.webp" width="2248" height="342" alt="Apps table: Orbit Notes, ready to release, and Trail Journal, waiting for review, each with a 14-day trend and 140 downloads in 28 days." loading="lazy">
-        <img class="card offset" src="shots/card-needs.webp" width="2248" height="336" alt="Needs you card: Orbit Notes version 1.1 (12) is approved and waiting for you to release." loading="lazy">
+        <a class="shot-link card" href="shots/card-apps.webp" data-preview="Apps and trends" aria-label="Enlarge screenshot of Apps and trends"><img src="shots/card-apps.webp" width="2248" height="342" alt="Apps table: Orbit Notes, ready to release, and Trail Journal, waiting for review, each with a 14-day trend and 140 downloads in 28 days." loading="lazy"></a>
+        <a class="shot-link card offset" href="shots/card-needs.webp" data-preview="Awaiting release" aria-label="Enlarge screenshot of Awaiting release"><img src="shots/card-needs.webp" width="2248" height="336" alt="Needs you card: Orbit Notes version 1.1 (12) is approved and waiting for you to release." loading="lazy"></a>
         <span class="stage-caption">Demo workspace <a href="/fleet-app/shots/card-apps.webp" aria-label="View full-size apps screenshot">View full size</a></span>
       </div>
     </article>
@@ -551,8 +572,8 @@ html:has(.shot-view[open]) { overflow: hidden; }
         </ul>
       </div>
       <div class="stage">
-        <img class="card" src="shots/card-daily.webp" width="2248" height="554" alt="Day by day chart: first-time downloads for each day from Oct 28 to Nov 24, peaking at 15, with the last two days drawn paler as provisional." loading="lazy">
-        <img class="card narrow offset" src="shots/card-day.webp" width="920" height="1136" alt="Day details for Nov 22, 2026: 9 first-time downloads, 6 for Orbit Notes, 4 on iPhone and 2 on iPad, and 3 for Trail Journal." loading="lazy">
+        <a class="shot-link card" href="shots/card-daily.webp" data-preview="Daily downloads" aria-label="Enlarge screenshot of Daily downloads"><img src="shots/card-daily.webp" width="2248" height="554" alt="Day by day chart: first-time downloads for each day from Oct 28 to Nov 24, peaking at 15, with the last two days drawn paler as provisional." loading="lazy"></a>
+        <a class="shot-link card narrow offset" href="shots/card-day.webp" data-preview="Day details" aria-label="Enlarge screenshot of Day details"><img src="shots/card-day.webp" width="920" height="1136" alt="Day details for Nov 22, 2026: 9 first-time downloads, 6 for Orbit Notes, 4 on iPhone and 2 on iPad, and 3 for Trail Journal." loading="lazy"></a>
         <span class="stage-caption">Demo workspace <a href="/fleet-app/shots/card-daily.webp" aria-label="View full-size analytics screenshot">View full size</a></span>
       </div>
     </article>
@@ -569,8 +590,8 @@ html:has(.shot-view[open]) { overflow: hidden; }
         </ul>
       </div>
       <div class="stage">
-        <img class="card narrow" src="shots/card-release.webp" width="832" height="554" alt="Release pipeline: Orbit Notes version 1.1 (12) is ready to release and Trail Journal version 1.2 (18) is waiting for review, while version 1.0 of each is live." loading="lazy">
-        <img class="card offset" src="shots/card-reviews.webp" width="978" height="644" alt="Latest reviews card: two clearly labeled sample reviews, five stars for Orbit Notes and four stars for Trail Journal." loading="lazy">
+        <a class="shot-link card narrow" href="shots/card-release.webp" data-preview="Release pipeline" aria-label="Enlarge screenshot of Release pipeline"><img src="shots/card-release.webp" width="832" height="554" alt="Release pipeline: Orbit Notes version 1.1 (12) is ready to release and Trail Journal version 1.2 (18) is waiting for review, while version 1.0 of each is live." loading="lazy"></a>
+        <a class="shot-link card offset" href="shots/card-reviews.webp" data-preview="Latest reviews" aria-label="Enlarge screenshot of Latest reviews"><img src="shots/card-reviews.webp" width="978" height="644" alt="Latest reviews card: two clearly labeled sample reviews, five stars for Orbit Notes and four stars for Trail Journal." loading="lazy"></a>
         <span class="stage-caption">Demo workspace <a href="/fleet-app/shots/card-release.webp" aria-label="View full-size release pipeline screenshot">View full size</a></span>
       </div>
     </article>
@@ -595,13 +616,13 @@ html:has(.shot-view[open]) { overflow: hidden; }
       <div class="phone">
         <div class="phone-screen">
           <span class="phone-island" aria-hidden="true"></span>
-          <a class="shot-link" href="shots/phone-overview-dark.webp?v=14120p" data-title="Portfolio overview" aria-label="Enlarge screenshot of Portfolio overview"><img src="shots/phone-overview-dark.webp?v=14120p" width="786" height="1708" alt="Fleet’s demo overview in Dark Mode with first-time downloads, proceeds, an approved version awaiting release and Apple Ads results." loading="lazy"></a>
+          <a class="shot-link" href="shots/phone-overview-dark.webp?v=14120p" data-preview="Portfolio overview" aria-label="Enlarge screenshot of Portfolio overview"><img src="shots/phone-overview-dark.webp?v=14120p" width="786" height="1708" alt="Fleet’s demo overview in Dark Mode with first-time downloads, proceeds, an approved version awaiting release and Apple Ads results." loading="lazy"></a>
         </div>
       </div>
       <div class="phone">
         <div class="phone-screen">
           <span class="phone-island" aria-hidden="true"></span>
-          <a class="shot-link" href="shots/phone-widgets.webp" data-title="Home Screen widgets" aria-label="Enlarge screenshot of Home Screen widgets"><img src="shots/phone-widgets.webp" width="786" height="1707" alt="An iPhone Home Screen with two Fleet widgets labeled Sample data: 70 first-time downloads this week, 6 more than last week, charted day by day, then downloads by app and a version waiting to be released." loading="lazy"></a>
+          <a class="shot-link" href="shots/phone-widgets.webp" data-preview="Home Screen widgets" aria-label="Enlarge screenshot of Home Screen widgets"><img src="shots/phone-widgets.webp" width="786" height="1707" alt="An iPhone Home Screen with two Fleet widgets labeled Sample data: 70 first-time downloads this week, 6 more than last week, charted day by day, then downloads by app and a version waiting to be released." loading="lazy"></a>
         </div>
       </div>
     </div>
@@ -621,13 +642,13 @@ html:has(.shot-view[open]) { overflow: hidden; }
       <div class="phone">
         <div class="phone-screen">
           <span class="phone-island" aria-hidden="true"></span>
-          <a class="shot-link" href="shots/phone-day-light.webp?v=14120p" data-title="Downloads by device" aria-label="Enlarge screenshot of Downloads by device"><img src="shots/phone-day-light.webp?v=14120p" width="786" height="1708" alt="Daily breakdown in Light Mode showing 15 sample downloads across two apps, with Orbit Notes expanded to show iPhone and iPad totals." loading="lazy"></a>
+          <a class="shot-link" href="shots/phone-day-light.webp?v=14120p" data-preview="Downloads by device" aria-label="Enlarge screenshot of Downloads by device"><img src="shots/phone-day-light.webp?v=14120p" width="786" height="1708" alt="Daily breakdown in Light Mode showing 15 sample downloads across two apps, with Orbit Notes expanded to show iPhone and iPad totals." loading="lazy"></a>
         </div>
       </div>
       <div class="phone">
         <div class="phone-screen">
           <span class="phone-island" aria-hidden="true"></span>
-          <a class="shot-link" href="shots/phone-ads-dark.webp?v=14120p" data-title="Apple Ads results" aria-label="Enlarge screenshot of Apple Ads results"><img src="shots/phone-ads-dark.webp?v=14120p" width="786" height="1708" alt="Apple Ads in Dark Mode for Pine &amp; Orbit. A seven-day report from 4,172 impressions to 182 taps, 34 installs and 32 new downloads at $0.65 per new download." loading="lazy"></a>
+          <a class="shot-link" href="shots/phone-ads-dark.webp?v=14120p" data-preview="Apple Ads results" aria-label="Enlarge screenshot of Apple Ads results"><img src="shots/phone-ads-dark.webp?v=14120p" width="786" height="1708" alt="Apple Ads in Dark Mode for Pine &amp; Orbit. A seven-day report from 4,172 impressions to 182 taps, 34 installs and 32 new downloads at $0.65 per new download." loading="lazy"></a>
         </div>
       </div>
     </div>
@@ -898,65 +919,6 @@ html:has(.shot-view[open]) { overflow: hidden; }
   })();
 </script>
 
-<dialog class="shot-view" aria-label="Fleet screenshots">
-  <p aria-live="polite" aria-atomic="true"><strong></strong><span></span></p>
-  <div class="shot-controls">
-    <button type="button" data-step="-1" aria-label="Previous screenshot">←</button>
-    <button type="button" data-close autofocus>Close</button>
-    <button type="button" data-step="1" aria-label="Next screenshot">→</button>
-  </div>
-</dialog>
-<script>
-(function () {
-  const dialog = document.querySelector('.shot-view');
-  if (!dialog || !dialog.showModal) return;
-  const links = Array.from(document.querySelectorAll('.shot-link'));
-  const image = new Image();
-  image.alt = '';
-  dialog.insertBefore(image, dialog.querySelector('.shot-controls'));
-  let index = 0;
-  function show(i) {
-    index = (i + links.length) % links.length;
-    const link = links[index];
-    image.alt = link.querySelector('img').alt;
-    image.src = link.href;
-    dialog.querySelector('strong').textContent = link.dataset.title;
-    dialog.querySelector('span').textContent = (index + 1) + ' of ' + links.length;
-  }
-  links.forEach((link, i) => {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
-      event.preventDefault();
-      link.focus({preventScroll: true});
-      show(i);
-      dialog.showModal();
-    });
-  });
-  dialog.addEventListener('click', event => {
-    const step = event.target.closest('[data-step]');
-    if (step) show(index + Number(step.dataset.step));
-    if (event.target === dialog || event.target.closest('[data-close]')) dialog.close();
-  });
-  dialog.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      show(index + (event.key === 'ArrowLeft' ? -1 : 1));
-    }
-  });
-  let start;
-  image.addEventListener('touchstart', event => {
-    start = event.touches.length === 1 ? event.touches[0] : null;
-  }, {passive: true});
-  image.addEventListener('touchcancel', () => { start = null; });
-  image.addEventListener('touchend', event => {
-    if (!start || event.touches.length || window.visualViewport?.scale > 1) return;
-    const dx = event.changedTouches[0].clientX - start.clientX;
-    const dy = event.changedTouches[0].clientY - start.clientY;
-    start = null;
-    if (Math.abs(dx) > 44 && Math.abs(dx) > 2 * Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
-  }, {passive: true});
-})();
-</script>
+<script defer src="/assets/preview.js?v=20261212a"></script>
 </body>
 </html>
