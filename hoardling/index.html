@@ -39,11 +39,16 @@
   <link rel="apple-touch-icon" href="app-icon-180.png?v=20260915a">
   <link rel="preload" as="image" href="img/hero-cavern-1600.webp" imagesrcset="img/hero-cavern-900.webp 900w, img/hero-cavern-1600.webp 1600w" imagesizes="100vw" media="(min-width: 761px)">
 
+  <link rel="stylesheet" href="/assets/preview.css?v=20261212a">
+  <script defer src="/assets/preview.js?v=20261212a"></script>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
       /* Hoardling's own palette: the game's boot splash, title plates and HUD. */
+      --preview-bg: var(--bg);
+      --preview-fg: var(--ink-strong);
+      --preview-accent: var(--gold);
       --bg: #17100e;
       --bg-deep: #0c0705;
       --glow: #2a1710;
@@ -232,6 +237,9 @@
       border: 1px solid rgba(212, 168, 64, 0.34);
       box-shadow: 0 34px 70px rgba(0, 0, 0, 0.62), 0 0 70px rgba(255, 170, 60, 0.12);
     }
+    .phone [data-preview], .screen-frame [data-preview] { display: block; border-radius: 32px; }
+    .screen-frame [data-preview] { border-radius: 21px; }
+    .screens-note { color: var(--muted); font-size: .92rem; margin-top: 12px; }
     .phone img { display: block; width: 100%; height: auto; border-radius: 32px; }
     /* Composite each shadow with its artwork so WebKit clips it to the right layer. */
     .hero-wick, .step .art img, .machine .art img, .raider .art img, .wick-crew { transform: translateZ(0); }
@@ -250,7 +258,7 @@
     .embers i {
       position: absolute; bottom: -12px; width: 4px; height: 4px; border-radius: 50%;
       background: radial-gradient(circle, #ffd75e 0%, #ff9a3c 55%, rgba(255, 154, 60, 0) 72%);
-      opacity: 0; animation: ember 9s linear infinite;
+      opacity: 0; animation: ember 9s linear 1;
     }
     .embers i:nth-child(1) { left: 58%; animation-delay: 0s; }
     .embers i:nth-child(2) { left: 66%; animation-delay: 2.3s; animation-duration: 11s; }
@@ -679,8 +687,8 @@
       </div>
       <div class="hero-stage">
         <div class="phone">
-          <img src="shots/battle.webp?v=20260919a" width="640" height="1385"
-               alt="Wave 9 of 20 on The Coldroot Stair: a long column of helmeted raiders and a hooded figure in purple flame wind up a cobbled road below a blue-roofed castle on a heap of gold, past crossbows, gargoyle statues, a toothed treasure chest, a fire brazier, a propeller machine and a crystal drum, while a small red dragon crews a crossbow in the middle. Treasure reads 60 of 60, and the machine bar names each machine with its price.">
+          <a href="shots/battle.webp?v=20260919a" data-preview="The Coldroot Stair" aria-label="Enlarge screenshot of The Coldroot Stair"><img src="shots/battle.webp?v=20260919a" width="640" height="1385"
+               alt="Wave 9 of 20 on The Coldroot Stair: a long column of helmeted raiders and a hooded figure in purple flame wind up a cobbled road below a blue-roofed castle on a heap of gold, past crossbows, gargoyle statues, a toothed treasure chest, a fire brazier, a propeller machine and a crystal drum, while a small red dragon crews a crossbow in the middle. Treasure reads 60 of 60, and the machine bar names each machine with its price."></a>
           <img class="hero-wick" src="img/wick-hero-460.webp" width="460" height="516" alt="">
         </div>
       </div>
@@ -727,8 +735,8 @@
         </div>
         <figure class="shot-figure reveal">
           <div class="phone">
-            <img src="shots/getaway-recovered.webp?v=20260919a" width="640" height="1385" loading="lazy"
-                 alt="Wave 12 of 20: four armored raiders, each with a 5-coin badge over its head, carry their loot away from the castle's gold pile past a toothed treasure chest, while '+5 recovered!' rises beside them where the defenses have just stopped a carrier and sent its coins home. Treasure reads 40 of 60 and the wave panel reads 20 stolen.">
+            <a href="shots/getaway-recovered.webp?v=20260919a" data-preview="Coins recovered" aria-label="Enlarge screenshot of Coins recovered"><img src="shots/getaway-recovered.webp?v=20260919a" width="640" height="1385" loading="lazy"
+                 alt="Wave 12 of 20: four armored raiders, each with a 5-coin badge over its head, carry their loot away from the castle's gold pile past a toothed treasure chest, while '+5 recovered!' rises beside them where the defenses have just stopped a carrier and sent its coins home. Treasure reads 40 of 60 and the wave panel reads 20 stolen."></a>
           </div>
           <figcaption>Wave 12 on The Coldroot Stair. One carrier stopped, and its five coins are on their way home.</figcaption>
         </figure>
@@ -974,29 +982,30 @@
       <div class="container">
         <div class="section-eyebrow center">Screens</div>
         <h2 class="center">Torchlight, brass and a great deal of gold.</h2>
+        <p class="center screens-note">Select a screen to zoom in or browse the gallery.</p>
         <div class="screens">
           <figure class="screen-card reveal">
-            <div class="screen-frame"><img src="shots/getaway.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="Wave 10 of 20: a crowned raider in gold armor and a red cape walks back down the road from the castle's coin pile with a 25-coin badge over his head, while the red dragon crews a crossbow in the middle of the board. Treasure reads 35 of 60 and the wave panel reads 25 stolen."></div>
+            <div class="screen-frame"><a href="shots/getaway.webp?v=20260919a" data-preview="The getaway" aria-label="Enlarge screenshot of The getaway"><img src="shots/getaway.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="Wave 10 of 20: a crowned raider in gold armor and a red cape walks back down the road from the castle's coin pile with a 25-coin badge over his head, while the red dragon crews a crossbow in the middle of the board. Treasure reads 35 of 60 and the wave panel reads 25 stolen."></a></div>
             <figcaption><div class="screen-kind">The getaway</div><div class="screen-name">The Hoard King, 25 coins heavier</div></figcaption>
           </figure>
           <figure class="screen-card reveal">
-            <div class="screen-frame"><img src="shots/forks.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="A Final upgrade panel over the cavern, Pause and Back in its top corner, offers two paths, Overwinder and Windlass Rig. The selected Overwinder reads: every fifth shot deals double damage, damage 20 to 34, reach 118 to 130, with a gold button reading Build Overwinder, permanent choice, 110g. Below it, the crowned Hoard King walks into the crossbow's range."></div>
+            <div class="screen-frame"><a href="shots/forks.webp?v=20260919a" data-preview="Final upgrade" aria-label="Enlarge screenshot of Final upgrade"><img src="shots/forks.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="A Final upgrade panel over the cavern, Pause and Back in its top corner, offers two paths, Overwinder and Windlass Rig. The selected Overwinder reads: every fifth shot deals double damage, damage 20 to 34, reach 118 to 130, with a gold button reading Build Overwinder, permanent choice, 110g. Below it, the crowned Hoard King walks into the crossbow's range."></a></div>
             <figcaption><div class="screen-kind">Final upgrade</div><div class="screen-name">Pick one path, for good</div></figcaption>
           </figure>
           <figure class="screen-card reveal">
-            <div class="screen-frame"><img src="shots/duel.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="A cavern split in two: a blue-roofed castle on gold at the top left and a dark castle on a pile of gems at the top right, with raiders marching up both roads past bronze machines on the left and silver machines on the right, where a purple dragon crews one of them. A bar reads 60 Cinder."></div>
+            <div class="screen-frame"><a href="shots/duel.webp?v=20260919a" data-preview="Duel" aria-label="Enlarge screenshot of Duel"><img src="shots/duel.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="A cavern split in two: a blue-roofed castle on gold at the top left and a dark castle on a pile of gems at the top right, with raiders marching up both roads past bronze machines on the left and silver machines on the right, where a purple dragon crews one of them. A bar reads 60 Cinder."></a></div>
             <figcaption><div class="screen-kind">Duel</div><div class="screen-name">Same raiders, two roads</div></figcaption>
           </figure>
           <figure class="screen-card reveal">
-            <div class="screen-frame"><img src="shots/cavern.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="The Your Cavern sign hangs over a preview of Cobalt, a blue coat for Wick, with a button reading Unlock, 200 marks, above a grid of eight dragon colors, Ember equipped and the other seven priced in marks, and tabs for Wick, Coin, Hoard, Keep, Road and Works."></div>
+            <div class="screen-frame"><a href="shots/cavern.webp?v=20260919a" data-preview="Your Cavern" aria-label="Enlarge screenshot of Your Cavern"><img src="shots/cavern.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="The Your Cavern sign hangs over a preview of Cobalt, a blue coat for Wick, with a button reading Unlock, 200 marks, above a grid of eight dragon colors, Ember equipped and the other seven priced in marks, and tabs for Wick, Coin, Hoard, Keep, Road and Works."></a></div>
             <figcaption><div class="screen-kind">Your Cavern</div><div class="screen-name">Paid for in earned marks</div></figcaption>
           </figure>
           <figure class="screen-card reveal">
-            <div class="screen-frame"><img src="shots/guide.webp" width="640" height="1385" loading="lazy" alt="Wick's field guide open on its Machines tab, listing Gemsinger, Kobold Crossbow, Latch Mimic, Gargoyle Roost, Whirlyjack and Soot Brazier with their prices and short roles."></div>
+            <div class="screen-frame"><a href="shots/guide.webp" data-preview="Field guide" aria-label="Enlarge screenshot of Field guide"><img src="shots/guide.webp" width="640" height="1385" loading="lazy" alt="Wick's field guide open on its Machines tab, listing Gemsinger, Kobold Crossbow, Latch Mimic, Gargoyle Roost, Whirlyjack and Soot Brazier with their prices and short roles."></a></div>
             <figcaption><div class="screen-kind">Field guide</div><div class="screen-name">Every machine, explained</div></figcaption>
           </figure>
           <figure class="screen-card reveal">
-            <div class="screen-frame"><img src="shots/title.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="The Hoardling title screen: a small red dragon in goggles holding a wrench stands on a heap of gold between two lit braziers, under a sign reading Hoardling, Wick's Workshop. Below are the four campaign keeps with their stars, unearned ones shown as empty sockets, and buttons for Daily Siege and Duel."></div>
+            <div class="screen-frame"><a href="shots/title.webp?v=20260919a" data-preview="Wick’s Workshop" aria-label="Enlarge screenshot of Wick’s Workshop"><img src="shots/title.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="The Hoardling title screen: a small red dragon in goggles holding a wrench stands on a heap of gold between two lit braziers, under a sign reading Hoardling, Wick's Workshop. Below are the four campaign keeps with their stars, unearned ones shown as empty sockets, and buttons for Daily Siege and Duel."></a></div>
             <figcaption><div class="screen-kind">Wick's Workshop</div><div class="screen-name">Where every defense starts</div></figcaption>
           </figure>
         </div>
