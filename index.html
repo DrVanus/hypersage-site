@@ -548,6 +548,7 @@
     /* One task, its inputs, a sample answer and the matching product screen. */
     #ai .container { container: demo / inline-size; }
     #ai .section-head { margin-bottom: 26px; }
+    #ai .section-head p { max-width: 40em; text-wrap: balance; }
     #ai .section-head .eyebrow, #ai .section-head h2 { margin-bottom: 8px; }
     .context-engine {
       --example-accent: #F2BB61;
@@ -621,6 +622,11 @@
       font-size: clamp(1.2rem,4.85cqi,1.65rem); line-height: 1.25; font-weight: 550; letter-spacing: -.03em;
       text-wrap: balance; min-height: 2.5em;
     }
+    .example-method:empty { display: none; }
+    .example-method {
+      margin-top: 8px; color: #BBC9DC; font-size: .95rem; line-height: 1.5;
+      min-height: 3em; text-wrap: balance;
+    }
     .example-flow {
       display: grid; grid-template-columns: minmax(0,1fr) 14% 24%;
       position: relative; margin: 18px 0 22px;
@@ -679,7 +685,10 @@
       border-left: 1px solid var(--line);
       background: radial-gradient(ellipse at 50% 55%,var(--edge),transparent 72%),linear-gradient(140deg,var(--wash),transparent);
     }
-    .example-screen img.is-loading { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .example-screen img { transition: opacity .18s ease-out; }
+    }
+    .example-screen img.is-loading { opacity: 0; transition: none; }
     .example-preview::before, .example-preview::after {
       content: ""; position: absolute; inset: 4% -10%; border: 1px solid var(--edge);
       border-radius: 50%; transform: rotate(32deg); opacity: .48; z-index: -1;
@@ -736,6 +745,7 @@
       .example-flow { margin-top: 12px; grid-template-columns: minmax(0,1fr) 12% max(5.25rem,25%); }
       .example-result { padding: 13px; }
       .example-result h3 { font-size: 1.1rem; }
+      .example-method { font-size: .9rem; min-height: 4.5em; text-wrap: pretty; }
       .example-detail { font-size: .9rem; }
       .engine-foot a { font-size: .85rem; }
       .example-app > img { width: 34px; height: 34px; }
@@ -752,6 +762,7 @@
     @container walkthrough (max-width: 17.5rem) {
       .example-app { flex-wrap: wrap; }
       .example-prompt { min-height: 3.75em; }
+      .example-method { min-height: 6em; }
       .engine-foot { column-gap: 6px; }
       .example-processor strong { font-size: .74rem; }
       .example-app > img { display: block; }
@@ -976,7 +987,7 @@
     @media print { .showcase-controls { display: none; } }
     .universe-orbit { position: absolute; width: 100%; height: 63%; top: 16%; border: 1px solid #A68DEC30; border-radius: 50%; transform: rotate(-24deg); box-shadow: 0 0 70px #759BE80B, inset 0 0 50px #76DCC709; z-index: -1; }
     .universe-orbit::after { content: ''; position: absolute; inset: 24px -24px; border: 1px solid #72DFC320; border-radius: 50%; }
-    .showcase-phone { position: absolute; display: block; width: 34%; top: 58px; transition: transform .24s ease; }
+    .showcase-phone { position: absolute; display: block; width: 34%; top: 58px; }
     .phone-glass { display: block; padding: 5px; border-radius: 25px; background: #151B29; border: 1px solid #A1B7CE55; box-shadow: 0 24px 60px #0009, inset 0 0 0 1px #ffffff0C; }
     .phone-glass { position: relative; }
     .phone-screen { display: block; position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 420 / 913; background: #10131C; border-radius: 20px; }
@@ -1165,10 +1176,14 @@
       .journey .showcase-stage[data-layout="duo"] .phone-right { margin-top: 44px; }
     }
     @media (max-width: 340px) { .showcase-select { width: 9.6em; } }
-    /* While two layouts trade places, the outgoing scene is a copy laid over
-       the stage. It is decoration: the live scene underneath owns the content. */
-    .showcase-ghost { position: absolute; inset: 0 0 auto 0; z-index: 5; pointer-events: none; }
-    .phone-screen img.screen-entering { box-shadow: 0 0 34px 10px #0009; }
+    /* Blend only the two device groups, keeping the orbit and controls still.
+       Plus-lighter preserves brightness where the two layouts overlap. */
+    .showcase-art { position: relative; }
+    .showcase-frames { position: relative; isolation: isolate; }
+    .showcase-ghost {
+      position: absolute; inset: 0 0 auto; z-index: 5; pointer-events: none;
+      mix-blend-mode: plus-lighter;
+    }
     @container showcase (max-width: 15em) {
       .showcase-controls {
         display: grid;
@@ -1446,10 +1461,15 @@
         </div>
 
         <figure class="product-universe journey" aria-label="Explore HyperSage apps">
-          <div class="showcase-stage"><div class="universe-orbit" aria-hidden="true"></div>
-          <div class="showcase-phone phone-left"><span class="phone-glass"><span class="phone-screen"><img src="assets/showcase/nightshelf-familiar-20261212.webp" alt="Nightshelf: the illustrated Familiar Tales shelf, with Cinderella, Snow White, Sleeping Beauty and Beauty and the Beast" width="420" height="913"></span></span><span class="phone-caption"><span class="phone-name">Find a story</span><small></small></span></div>
-          <div class="showcase-phone phone-featured"><span class="phone-glass"><span class="phone-screen"><img src="assets/showcase/nightshelf-reader-pro-20261212.webp" alt="Nightshelf Pro: The Wind in the Willows reader paused with Mira chosen, a 30-minute sleep timer set and every timer preset unlocked" width="420" height="913" fetchpriority="high"></span></span><span class="phone-caption"><span class="phone-name">Listen with Pro</span><small></small></span></div>
-          <div class="showcase-phone phone-right"><span class="phone-glass"><span class="phone-screen"><img src="assets/showcase/nightshelf-story-20261212.webp" alt="Nightshelf with Pro: the bedtime-story creator with an idea, a Pastoral mood and a 30-minute length" width="420" height="913"></span></span><span class="phone-caption"><span class="phone-name">Create with Pro</span><small></small></span></div>
+          <div class="showcase-art">
+            <div class="universe-orbit" aria-hidden="true"></div>
+            <div class="showcase-frames">
+              <div class="showcase-stage">
+                <div class="showcase-phone phone-left"><span class="phone-glass"><span class="phone-screen"><img src="assets/showcase/nightshelf-familiar-20261212.webp" alt="Nightshelf: the illustrated Familiar Tales shelf, with Cinderella, Snow White, Sleeping Beauty and Beauty and the Beast" width="420" height="913"></span></span><span class="phone-caption"><span class="phone-name">Find a story</span><small></small></span></div>
+                <div class="showcase-phone phone-featured"><span class="phone-glass"><span class="phone-screen"><img src="assets/showcase/nightshelf-reader-pro-20261212.webp" alt="Nightshelf Pro: The Wind in the Willows reader paused with Mira chosen, a 30-minute sleep timer set and every timer preset unlocked" width="420" height="913" fetchpriority="high"></span></span><span class="phone-caption"><span class="phone-name">Listen with Pro</span><small></small></span></div>
+                <div class="showcase-phone phone-right"><span class="phone-glass"><span class="phone-screen"><img src="assets/showcase/nightshelf-story-20261212.webp" alt="Nightshelf with Pro: the bedtime-story creator with an idea, a Pastoral mood and a 30-minute length" width="420" height="913"></span></span><span class="phone-caption"><span class="phone-name">Create with Pro</span><small></small></span></div>
+              </div>
+            </div>
           </div>
           <div class="showcase-controls" hidden role="group" aria-label="Product showcase controls"><button class="showcase-control" type="button" id="showcase-prev" aria-label="Previous app"><span aria-hidden="true">←</span></button><label class="sr-only" for="showcase-app">Choose an app to explore</label><select class="showcase-select" id="showcase-app">
             <option value="0">Nightshelf</option>
@@ -1868,66 +1888,66 @@
   <section class="block systems" id="ai">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Inside the products</span>
+        <span class="eyebrow">Inside HyperSage AI</span>
         <h2>AI with a job to do.</h2>
-        <p>See how it works across 11 apps.</p>
+        <p>We build a layer of intelligence for each app, from the way a companion speaks to the tools and checks behind its answers.</p>
       </div>
       <div class="context-engine" role="region" aria-label="Product walkthroughs">
         <ul class="example-jobs" aria-label="Choose a task">
           <li class="proof-card" data-example="saffra">
             <a href="#product-saffra"><img src="icons/saffra.webp?v=20261211c" width="26" height="26" alt="" loading="lazy"><span>Plan dinner</span></a>
             <div class="proof-head"><span>In Saffra</span> <span class="availability">Live on iOS</span></div>
-            <p>Saffra checks your pantry against the time you have and shows what else you’ll need.</p>
+            <p>Saffra checks cooking times and ranks recipes by how many ingredients you already have.</p>
           </li>
           <li class="proof-card" data-example="wingmate">
             <a href="#product-wingmate"><img src="icons/wingmate.webp" width="26" height="26" alt="" loading="lazy"><span>Write a reply</span></a>
             <div class="proof-head"><span>In Wingmate</span> <span class="availability">Live on iOS</span></div>
-            <p>Ava drafts a reply using the messages you share and explains why it fits.</p>
+            <p>Ava picks up on the pancake joke and uses texts you share to match your style.</p>
           </li>
           <li class="proof-card" data-example="nightshelf">
             <a href="#product-nightshelf"><img src="icons/nightshelf.webp?v=20261211c" width="26" height="26" alt="" loading="lazy"><span>Tell a bedtime story</span></a>
             <div class="proof-head"><span>In Nightshelf</span> <span class="availability">Live on iOS · Pro</span></div>
-            <p>With Pro, choose a mood and length for a new bedtime story. This screen shows the settings.</p>
+            <p>Nightshelf uses your chosen mood to set the scene and fits the story to your listening time.</p>
           </li>
           <li class="proof-card" data-example="storyvault">
             <a href="#product-storyvault"><img src="icons/storyvault.webp" width="26" height="26" alt="" loading="lazy"><span>Choose a path</span></a>
             <div class="proof-head"><span>In StoryVault AI</span> <span class="availability">Live on iOS</span></div>
-            <p>StoryVault AI continues the scene after each choice. You can also write a move of your own.</p>
+            <p>StoryVault weaves your choices into the next scene, drawing on your role and the current chapter.</p>
           </li>
           <li class="proof-card" data-example="rowan">
             <a href="#product-rowan"><img src="icons/rowan.webp" width="26" height="26" alt="" loading="lazy"><span>Prepare for a visit</span></a>
             <div class="proof-head"><span>In Rowan</span> <span class="availability">Live on iOS</span></div>
-            <p>Rowan organizes the entries and questions you choose to share at your appointment.</p>
+            <p>Rowan builds the brief on your device. Share a draft and Rowan can help you phrase a question.</p>
           </li>
           <li class="proof-card" data-example="cryptosage">
             <a href="#product-cryptosage"><img src="icons/cryptosage.webp" width="26" height="26" alt="" loading="lazy"><span>Read a portfolio</span></a>
             <div class="proof-head"><span>In CryptoSage AI</span> <span class="availability">Live on iOS</span></div>
-            <p>CryptoSage AI breaks down a demo portfolio by asset. The percentages are rounded.</p>
+            <p>CryptoSage calculates each holding’s share of the portfolio before the AI explains the numbers.</p>
           </li>
           <li class="proof-card" data-example="loam">
             <a href="#product-loam"><img src="icons/loam.webp" width="26" height="26" alt="" loading="lazy"><span>Find a promise</span></a>
             <div class="proof-head"><span>In Loam</span> <span class="availability">Coming soon</span></div>
-            <p>Loam answers from the relevant notes and links back to the original so you can check the wording.</p>
+            <p>Loam finds the relevant note and links back to it so you can check the exact wording.</p>
           </li>
           <li class="proof-card" data-example="quietoak">
             <a href="#product-quietoak"><img src="icons/quietoak.webp?v=20260908a" width="26" height="26" alt="" loading="lazy"><span>Pause before texting</span></a>
             <div class="proof-head"><span>In Quietoak</span> <span class="availability">Coming soon</span></div>
-            <p>Willow offers a skill to practice. You decide whether to start the guided exercise.</p>
+            <p>Willow suggests a skill for this moment. Quietoak checks both your message and the reply for safety.</p>
           </li>
           <li class="proof-card" data-example="holohound">
             <a href="#product-holohound"><img src="icons/holohound.webp" width="26" height="26" alt="" loading="lazy"><span>Identify a card</span></a>
             <div class="proof-head"><span>In Holohound</span> <span class="availability">Coming soon</span></div>
-            <p>Hound can use the relevant card details to answer questions about a scan. Market quotes show their source and date when available.</p>
+            <p>Hound matches the card number to its set and can tell you if it’s already in your binder.</p>
           </li>
           <li class="proof-card" data-example="alder">
             <a href="#product-alder"><img src="icons/alder.webp" width="26" height="26" alt="" loading="lazy"><span>Review progress</span></a>
             <div class="proof-head"><span>In Alder</span> <span class="availability">Coming soon</span></div>
-            <p>Alder keeps a separate count for each habit, including time from previous attempts.</p>
+            <p>Alder counts each habit separately and keeps the days from earlier attempts in your overall total.</p>
           </li>
           <li class="proof-card" data-example="mythkin">
             <a href="#product-mythkin"><img src="icons/mythkin.webp" width="26" height="26" alt="" loading="lazy"><span>Solve a mystery</span></a>
             <div class="proof-head"><span>In Mythkin</span> <span class="availability">Coming soon · 18+</span></div>
-            <p>Mythkin is for adults 18 and older. Sherlock Holmes is an AI character with an AI-generated portrait.</p>
+            <p>Mythkin uses Holmes’s backstory and examples of how he speaks to shape his reply to your clue.</p>
           </li>
         </ul>
         <div class="example-work">
@@ -1962,6 +1982,7 @@
               <span class="engine-counter" aria-hidden="true">01 / 11</span>
             </div>
             <p class="example-prompt">“What can I make tonight? I’ve got about 30 minutes.”</p>
+            <p class="example-method"></p>
             <div class="example-flow">
               <dl class="example-context">
                 <div><dt>Pantry</dt><dd>Garlic, olive oil</dd></div>
@@ -2012,8 +2033,9 @@
       <details class="model-note">
         <summary>Models and safeguards</summary>
         <div class="model-note-content">
-          <p>The main models come from Anthropic and OpenAI. Claude powers most writing features, with OpenAI in others and for generated images.</p>
-          <p>The provider, what leaves your device, what is remembered and the safeguards in place differ from app to app. Most artwork is made ahead of time and ships with the app.</p>
+          <p>For writing and conversation, we use Claude from Anthropic in some features and GPT models from OpenAI in others. We also use OpenAI to generate images.</p>
+          <p>We design the instructions, tools and checks for each companion. CryptoSage does the math before the model explains your portfolio. Wingmate compares Quick Replies after the model writes them and filters out suggestions that sound alike.</p>
+          <p>AI can make mistakes. Safeguards vary by feature. Each app’s privacy policy explains what it sends, what it saves and which providers it uses. Most artwork is made ahead of time and ships with the app.</p>
         </div>
       </details>
     </div>
@@ -2111,7 +2133,7 @@
 <script id="voice-data" type="application/json">[{"id": "mira", "name": "Mira", "app": "Nightshelf", "group": "nightshelf", "role": "American · Soft", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.977237221, "href": "/nightshelf/#sound", "alt": "Mira, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261030/mira-bedtime.mp3", "portrait": "nightshelf/audio-art/20261031/mira.webp", "width": 512, "height": 512}, {"id": "rowan", "name": "Rowan", "app": "Nightshelf", "group": "nightshelf", "role": "American · Warm", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.851138038, "href": "/nightshelf/#sound", "alt": "Rowan, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261030/rowan-bedtime.mp3", "portrait": "nightshelf/audio-art/20261031/rowan.webp", "width": 512, "height": 512}, {"id": "alden", "name": "Alden", "app": "Nightshelf", "group": "nightshelf", "role": "American · Relaxed", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.426579519, "href": "/nightshelf/#sound", "alt": "Alden, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/alden-v3.mp3", "portrait": "nightshelf/audio-art/20261031/alden.webp", "width": 512, "height": 512}, {"id": "clara", "name": "Clara", "app": "Nightshelf", "group": "nightshelf", "role": "British · Calm", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.602559586, "href": "/nightshelf/#sound", "alt": "Clara, Nightshelf narrator illustration", "note": "Clara also reads the one-time free English welcome. Choosing her for ongoing narration requires Pro.", "src": "nightshelf/audio/20261031/clara-v1.mp3", "portrait": "nightshelf/audio-art/20261031/clara.webp", "width": 512, "height": 512}, {"id": "ellis", "name": "Ellis", "app": "Nightshelf", "group": "nightshelf", "role": "British · Rich", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.72443596, "href": "/nightshelf/#sound", "alt": "Ellis, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/ellis-v1.mp3", "portrait": "nightshelf/audio-art/20261031/ellis.webp", "width": 512, "height": 512}, {"id": "finn", "name": "Finn", "app": "Nightshelf", "group": "nightshelf", "role": "Scottish · Clear", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.609536897, "href": "/nightshelf/#sound", "alt": "Finn, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/finn-v2.mp3", "portrait": "nightshelf/audio-art/20261031/finn.webp", "width": 512, "height": 512}, {"id": "arun", "name": "Arun", "app": "Nightshelf", "group": "nightshelf", "role": "Indian · Unhurried", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.82224265, "href": "/nightshelf/#sound", "alt": "Arun, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/arun-v1.mp3", "portrait": "nightshelf/audio-art/20261031/arun.webp", "width": 512, "height": 512}, {"id": "nora", "name": "Nora", "app": "Nightshelf", "group": "nightshelf", "role": "Irish · Melodic", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.785235635, "href": "/nightshelf/#sound", "alt": "Nora, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/nora-v1.mp3", "portrait": "nightshelf/audio-art/20261031/nora.webp", "width": 512, "height": 512}, {"id": "iris", "name": "Iris", "app": "Nightshelf", "group": "nightshelf", "role": "Australian · Gentle", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.841395142, "href": "/nightshelf/#sound", "alt": "Iris, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/iris-v1.mp3", "portrait": "nightshelf/audio-art/20261031/iris.webp", "width": 512, "height": 512}, {"id": "lucia", "name": "Lucia", "app": "Nightshelf", "group": "nightshelf", "role": "Warm · Expressive", "status": "iOS · Available", "transcript": "The little house lay still under the moon, and a soft wind crossed the garden as if to say good-night.", "rate": 0.85, "volume": 0.691830971, "href": "/nightshelf/#sound", "alt": "Lucia, Nightshelf narrator illustration", "note": "English narrator preview, at Nightshelf’s default bedtime pace.", "src": "nightshelf/audio/20261031/lucia-v1.mp3", "portrait": "nightshelf/audio-art/20261031/lucia.webp", "width": 512, "height": 512}, {"id": "willow", "name": "Willow", "app": "Quietoak", "group": "quietoak", "role": "Grounding companion", "status": "iOS · Coming soon", "src": "quietoak/audio/voices-20261030/sample-willow.m4a", "portrait": "quietoak/motion/art/willow-dimensional.webp", "transcript": "Hi, I'm Willow. Whatever you're carrying right now, we can set it down together for a moment and just breathe.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 640, "height": 640, "alt": "Willow, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "sage", "name": "Sage", "app": "Quietoak", "group": "quietoak", "role": "Clear, thoughtful companion", "status": "iOS · Coming soon", "src": "quietoak/audio/voices-20261030/sample-sage.m4a", "portrait": "quietoak/motion/art/sage-dimensional.webp", "transcript": "I'm Sage. When things feel like too much, we'll find one small, doable next step — and take it together.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 640, "height": 640, "alt": "Sage, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "river", "name": "River", "app": "Quietoak", "group": "quietoak", "role": "Curious companion", "status": "iOS · Coming soon", "src": "quietoak/audio/voices-20261030/sample-river.m4a", "portrait": "quietoak/motion/art/river-dimensional.webp", "transcript": "Hey, I'm River. There's no wrong way to start — just tell me how today's going, and we'll take it from there.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 616, "height": 640, "alt": "River, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "sol", "name": "Sol", "app": "Quietoak", "group": "quietoak", "role": "Encouraging companion", "status": "iOS · Coming soon", "src": "quietoak/audio/voices-20261030/sample-sol.m4a", "portrait": "quietoak/motion/art/sol-dimensional.webp", "transcript": "I'm Sol. Even on the heaviest days, we can find one warm thing to stand on. I'm glad you're here.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 610, "height": 640, "alt": "Sol, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "stone", "name": "Stone", "app": "Quietoak", "group": "quietoak", "role": "Steady companion", "status": "iOS · Coming soon", "src": "quietoak/audio/voices-20261030/sample-stone.m4a", "portrait": "quietoak/motion/art/stone-dimensional.webp", "transcript": "I'm Stone. We've got time. Nothing here has to be fixed right now — let's just take one breath, and then the next.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 640, "height": 640, "alt": "Stone, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "fern", "name": "Fern", "app": "Quietoak", "group": "quietoak", "role": "Gentle companion", "status": "iOS · Coming soon", "src": "quietoak/audio/voices-20261030/sample-fern.m4a", "portrait": "quietoak/motion/art/fern-dimensional.webp", "transcript": "I'm Fern. You don't have to be okay right now, or fix anything. Let's just be gentle with whatever this is.", "rate": 1, "volume": 1, "href": "/quietoak/#companions", "color": "#A8D9BF", "width": 640, "height": 640, "alt": "Fern, Quietoak companion illustration", "note": "A preview of the companions coming to Quietoak for iOS."}, {"id": "saffra", "name": "Saffra", "app": "Saffra", "group": "saffra", "role": "AI chef", "status": "iOS · Available", "href": "/saffra/", "transcript": "Hi, I'm Saffra. Warm two tablespoons of olive oil over medium heat. Add the shallots and a pinch of salt, then stir for three minutes. You're looking for a gentle sizzle. Ready for the next step?", "rate": 1, "volume": 1, "alt": "Saffra, illustrated cooking companion wearing a chef hat and sage-green jacket", "src": "saffra/audio/20261031/saffra.mp3", "portrait": "saffra/audio-art/saffra-20261031.webp", "note": "Voice cooking includes one free session. Saffra Pro gives you more.", "width": 512, "height": 512}, {"id": "sv-storyteller", "name": "Storyteller", "app": "StoryVault AI", "group": "storyvault", "role": "Warm storytelling", "status": "iOS · Available", "src": "storyvault/audio/20261031/storyteller.mp3", "portrait": "storyvault/audio-art/storyteller.webp", "transcript": "Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. \"We have until sunrise,\" she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. \"Welcome home,\" whispered a voice neither of them knew.", "rate": 1, "volume": 1, "href": "/storyvault/", "color": "#D4B67C", "width": 512, "height": 512, "alt": "Storyteller, StoryVault narrator illustration", "note": "An English story excerpt, narrated with StoryVault Pro."}, {"id": "sv-adventurer", "name": "Adventurer", "app": "StoryVault AI", "group": "storyvault", "role": "Lively adventure", "status": "iOS · Available", "src": "storyvault/audio/20261031/adventurer.mp3", "portrait": "storyvault/audio-art/adventurer.webp", "transcript": "Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. \"We have until sunrise,\" she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. \"Welcome home,\" whispered a voice neither of them knew.", "rate": 1, "volume": 1, "href": "/storyvault/", "color": "#D4B67C", "width": 512, "height": 512, "alt": "Adventurer, StoryVault narrator illustration", "note": "An English story excerpt, narrated with StoryVault Pro."}, {"id": "sv-mystery", "name": "Mystery", "app": "StoryVault AI", "group": "storyvault", "role": "Atmospheric suspense", "status": "iOS · Available", "src": "storyvault/audio/20261031/mystery.mp3", "portrait": "storyvault/audio-art/mystery.webp", "transcript": "Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. \"We have until sunrise,\" she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. \"Welcome home,\" whispered a voice neither of them knew.", "rate": 1, "volume": 1, "href": "/storyvault/", "color": "#D4B67C", "width": 512, "height": 512, "alt": "Mystery, StoryVault narrator illustration", "note": "An English story excerpt, narrated with StoryVault Pro."}, {"id": "wm-marcus", "name": "Marcus", "app": "Wingmate", "group": "wingmate", "role": "Confident & Direct", "status": "iOS · Available", "transcript": "Hey, good to see you. Let's make some moves today.", "rate": 1, "volume": 1.0, "href": "/wingmate/#coaches", "alt": "Marcus, Wingmate coach illustration", "note": "Marcus’s hello in the app, in the same ElevenLabs voice that reads replies aloud.", "src": "wingmate/audio/20261114/marcus.mp3", "portrait": "wingmate/assets/coaches/coach-marcus.webp?v=20260919a", "width": 240, "height": 240}, {"id": "wm-jade", "name": "Jade", "app": "Wingmate", "group": "wingmate", "role": "The Female Perspective", "status": "iOS · Available", "transcript": "Hi! Great to see you — I've got your back.", "rate": 1, "volume": 0.72, "href": "/wingmate/#coaches", "alt": "Jade, Wingmate coach illustration", "note": "Jade’s hello in the app, in the same ElevenLabs voice that reads replies aloud.", "src": "wingmate/audio/20261114/jade.mp3", "portrait": "wingmate/assets/coaches/coach-jade.webp?v=20260919a", "width": 240, "height": 240}, {"id": "wm-eli", "name": "Eli", "app": "Wingmate", "group": "wingmate", "role": "Chill & Funny", "status": "iOS · Available", "transcript": "Yo! What's good? Let's have some fun with this.", "rate": 1, "volume": 1.0, "href": "/wingmate/#coaches", "alt": "Eli, Wingmate coach illustration", "note": "Eli’s hello in the app, in the same ElevenLabs voice that reads replies aloud.", "src": "wingmate/audio/20261114/eli.mp3", "portrait": "wingmate/assets/coaches/coach-eli.webp?v=20260919a", "width": 240, "height": 240}, {"id": "wm-ava", "name": "Ava", "app": "Wingmate", "group": "wingmate", "role": "Strategic & Analytical", "status": "iOS · Available", "transcript": "Hello again. Ready to break things down whenever you are.", "rate": 1, "volume": 1.0, "href": "/wingmate/#coaches", "alt": "Ava, Wingmate coach illustration", "note": "Ava’s hello in the app, in the same ElevenLabs voice that reads replies aloud.", "src": "wingmate/audio/20261114/ava.mp3", "portrait": "wingmate/assets/coaches/coach-ava.webp?v=20260919a", "width": 240, "height": 240}]</script>
 <script id="voice-app-data" type="application/json">[{"id": "nightshelf", "name": "Nightshelf", "caption": "10 AI narrators", "label": "Nightshelf / AI narrators · Pro", "foot": "Stories for winding down.", "href": "/nightshelf/#sound", "defaultVoice": "mira", "accent": "#d9be83", "coming": false, "icon": "assets/voices/icons/nightshelf-20261031.webp"}, {"id": "quietoak", "name": "Quietoak", "caption": "6 AI companions", "label": "Quietoak / AI companions", "foot": "A little space to be yourself.", "href": "/quietoak/#companions", "defaultVoice": "willow", "accent": "#a8d9bf", "coming": true, "icon": "assets/voices/icons/quietoak-20261031.webp"}, {"id": "saffra", "name": "Saffra", "caption": "AI chef", "label": "Saffra / AI chef", "foot": "Good company in the kitchen.", "href": "/saffra/", "defaultVoice": "saffra", "accent": "#efb186", "coming": false, "icon": "assets/voices/icons/saffra-20261031.webp"}, {"id": "storyvault", "name": "StoryVault AI", "caption": "3 AI narrators", "label": "StoryVault AI / AI narrators · Pro", "foot": "Every story has a voice.", "href": "/storyvault/", "defaultVoice": "sv-storyteller", "accent": "#c6b4f0", "coming": false, "icon": "assets/voices/icons/storyvault-20261031.webp"}, {"id": "wingmate", "name": "Wingmate", "caption": "4 AI coaches", "label": "Wingmate / AI dating coaches", "foot": "Four perspectives. One next move.", "href": "/wingmate/#coaches", "defaultVoice": "wm-marcus", "accent": "#e7aec8", "coming": false, "icon": "assets/voices/icons/wingmate-20261031.webp"}]</script>
 <script src="assets/companion-presence.js?v=20261212a" defer></script>
-<script src="assets/voice-sampler.js?v=20261212b" defer></script>
+<script src="assets/voice-sampler.js?v=20261212c" defer></script>
 <!-- END HYPERSAGE VOICE DATA AND CONTROLLER -->
 
   <section class="block" id="about">
@@ -2321,6 +2343,7 @@
           "icon": "icons/nightshelf.webp?v=20261211c",
           "inputLabel": "You choose",
           "screen": "assets/showcase/nightshelf-story-20261212.webp",
+          "screenNote": "Nightshelf Pro settings for a new story with a Pastoral mood and a listening time of about 30 minutes.",
           "alt": "Nightshelf with Pro: the bedtime-story creator with an idea, a Pastoral mood and a 30-minute length",
           "height": 913
         },
@@ -2410,6 +2433,7 @@
           "icon": "icons/cryptosage.webp",
           "inputLabel": "You ask",
           "screen": "assets/showcase/cryptosage-journey-2.webp",
+          "screenNote": "This demo portfolio shows four assets. The percentages in the example are rounded.",
           "alt": "CryptoSage AI: portfolio allocation and holdings using demo data",
           "height": 913
         },
@@ -2501,6 +2525,7 @@
           "icon": "icons/holohound.webp",
           "inputLabel": "You ask",
           "screen": "assets/showcase/holohound-journey-20261211-2.webp",
+          "screenNote": "This report shows the card’s set and number. When available, market quotes include their source and date.",
           "alt": "Holohound’s Umbreon VMAX report, with card details, a cached quote with its source date, and separate US and European prices",
           "height": 913,
           "actor": "Hound",
@@ -2527,7 +2552,7 @@
             ]
           ],
           "result": "Two milestones",
-          "detail": "You’ve gone 12 days without vaping. Your 90 days without alcohol bring your all-time total to 127 days.",
+          "detail": "You’ve gone 90 days without alcohol and 12 days without vaping.",
           "url": "/alder/",
           "icon": "icons/alder.webp",
           "inputLabel": "You ask",
@@ -2563,6 +2588,7 @@
           "icon": "icons/mythkin.webp",
           "inputLabel": "You tell Holmes",
           "screen": "assets/showcase/mythkin-journey-2.webp",
+          "screenNote": "Mythkin is for adults 18 and older. Sherlock Holmes is an AI character with an AI-generated portrait.",
           "alt": "Mythkin, 18+. An AI-generated portrait of Sherlock Holmes accompanies a fictional conversation about a torn ticket.",
           "height": 911,
           "actor": "Holmes",
@@ -2579,6 +2605,8 @@
         return engine.querySelector('[data-example="' + item.id + '"]');
       });
       var preview = screen.querySelector('img');
+      var nextPreview = new Image();
+      nextPreview.fetchPriority = 'low';
       function revealPreview() { preview.classList.remove('is-loading'); }
       preview.addEventListener('load', revealPreview);
       preview.addEventListener('error', revealPreview);
@@ -2609,6 +2637,8 @@
         engine.querySelector('.engine-counter').textContent = String(index + 1).padStart(2, '0') + ' / ' + cases.length;
         engine.querySelector('.example-label').textContent = item.inputLabel;
         engine.querySelector('.example-prompt').textContent = '“' + item.prompt + '”';
+        var method = jobs[index].querySelector('p').textContent;
+        engine.querySelector('.example-method').textContent = method;
         engine.querySelectorAll('.example-context > div').forEach(function (row, i) {
           row.querySelector('dt').textContent = item.context[i][0];
           row.querySelector('dd').textContent = item.context[i][1];
@@ -2646,7 +2676,7 @@
         }
         if (manual) {
           engine.querySelector('#example-announcement').textContent =
-            item.name + '. ' + item.availability + '. ' + item.prompt + ' ' + item.result + '. ' + item.detail;
+            item.name + '. ' + item.availability + '. ' + item.prompt + ' ' + method + ' ' + item.result + '. ' + item.detail;
         }
       }
 
@@ -2664,7 +2694,7 @@
             image.alt = item.alt;
             image.src = item.screen;
             viewer.querySelector('#viewer-title').textContent = item.name;
-            viewer.querySelector('#viewer-note').textContent = jobs[index].querySelector('p').textContent;
+            viewer.querySelector('#viewer-note').textContent = item.screenNote || jobs[index].querySelector('p').textContent;
             viewer.querySelector('.viewer-image').replaceChildren(image);
             viewer.showModal();
             viewer.scrollTop = 0;
@@ -2685,6 +2715,9 @@
         play.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' automatic walkthroughs');
         play.querySelector('path').setAttribute('d', paused ? 'M7 5l11 7-11 7Z' : 'M8 5v14M16 5v14');
         if (play.hidden || paused || !visible || document.hidden || (!explicitPlay && (hovered || focused))) return;
+        // Warm only the next visible desktop preview during automatic playback.
+        var nextScreen = cases[(index + 1) % cases.length].screen;
+        if (screen.offsetWidth && nextPreview.getAttribute('src') !== nextScreen) nextPreview.src = nextScreen;
         // Every resumed reading interval starts with a full progress bar duration.
         void engine.offsetWidth;
         engine.classList.add('autoplay-running');
@@ -2941,7 +2974,7 @@
       function schedule() {
         clearTimeout(timer);
         timer = null;
-        if (canRotate()) timer = setTimeout(function () { show(past(current, 1), false, 1); }, INTERVAL);
+        if (!pendingManual && canRotate()) timer = setTimeout(function () { show(past(current, 1), false); }, INTERVAL);
       }
       function loadScreen(item) {
         return new Promise(function (resolve, reject) {
@@ -2956,8 +2989,7 @@
         });
       }
       var stage = figure.querySelector('.showcase-stage');
-      var STAGGER = 100, GLIDE = 'cubic-bezier(.5,0,.15,1)';
-      var swaps = [], fetched = {}, slow = null, failed = -1;
+      var transition = null, fetched = {}, slow = null, failed = -1;
       // The next scene in a direction, stepping once over a scene that just failed to load.
       function past(from, direction) {
         var next = (from + direction + scenes.length) % scenes.length;
@@ -2999,23 +3031,12 @@
         explore.querySelector('.showcase-explore-arrow').textContent = leaves ? '↗' : '→';
         if (leaves) { explore.target = '_blank'; explore.rel = 'noopener'; } else { explore.removeAttribute('target'); explore.removeAttribute('rel'); }
       }
-      // Words change while they are invisible: out, swap, back in.
-      function retext(el, delay, change) {
-        var done = false;
-        function apply() { if (!done) { done = true; change(); } }
-        swaps.push(apply);
-        var out = el.animate([{opacity: 1}, {opacity: 0}], {duration: 150, delay: delay, easing: 'ease-in', fill: 'forwards'});
-        out.finished.then(function () {
-          apply();
-          out.cancel();
-          el.animate([{opacity: 0}, {opacity: 1}], {duration: 320, easing: 'ease-out'});
-        }, function () {});
-      }
-      // The scene with no motion at all: first choice for reduced motion, and
-      // the state every transition ends in.
       function place(index, images) {
         var scene = scenes[index], duo = layoutOf(index) === 'duo';
-        if (duo) stage.setAttribute('data-layout', 'duo'); else stage.removeAttribute('data-layout');
+        if (duo) {
+          stage.setAttribute('data-layout', 'duo');
+          sides[0].querySelector('.phone-screen').replaceChildren();
+        } else stage.removeAttribute('data-layout');
         slotsFor(index).forEach(function (slot, i) {
           var screen = slot.querySelector('.phone-screen');
           dress(images[i], scene[i]);
@@ -3025,62 +3046,68 @@
           label(slot, scene[i]);
         });
       }
-      // Phones to phones: the frames hold still and each screen is covered by
-      // the next one sliding across it, left phone first. A frame is never
-      // empty and two screens are never blended into each other.
-      function advance(index, images, dir) {
-        scenes[index].forEach(function (item, i) {
-          var slot = sides[i], screen = slot.querySelector('.phone-screen');
-          var old = screen.querySelector('img'), image = images[i];
-          var timing = {duration: 780, delay: i * STAGGER, easing: GLIDE, fill: 'both'};
-          dress(image, item);
-          image.className = 'screen-entering';
-          // The leaving screen is only being covered: screen readers hear the new one.
-          old.setAttribute('aria-hidden', 'true');
-          screen.appendChild(image);
-          old.animate([{transform: 'none', filter: 'brightness(1)'}, {transform: 'translateX(' + (-24 * dir) + '%)', filter: 'brightness(.45)'}], timing);
-          var slide = image.animate([{transform: 'translateX(' + (101 * dir) + '%)'}, {transform: 'none'}], timing);
-          slide.finished.then(function () { if (old.parentNode) old.remove(); image.className = ''; slide.cancel(); }, function () {});
-          retext(slot.querySelector('.phone-caption'), i * STAGGER + 200, function () { label(slot, item); });
-        });
-      }
-      // Between phones and a desktop pair the frames themselves change, so the
-      // old scene lifts away as a copy while the new one rises through it.
-      function exchange(index, images) {
-        var ghost = document.createElement('div');
-        ghost.className = 'showcase-stage showcase-ghost';
-        if (stage.hasAttribute('data-layout')) ghost.setAttribute('data-layout', stage.getAttribute('data-layout'));
-        ghost.setAttribute('aria-hidden', 'true');
-        var fresh = sides.map(function (slot) { return slot.cloneNode(true); });
-        sides.forEach(function (slot) { ghost.appendChild(slot); });
-        fresh.forEach(function (slot) { stage.appendChild(slot); });
-        sides = fresh;
-        figure.insertBefore(ghost, stage.nextSibling);
-        place(index, images);
-        var leaving = Array.prototype.filter.call(ghost.children, function (slot) { var style = getComputedStyle(slot); return style.display !== 'none' && style.visibility !== 'hidden'; });
-        var exits = leaving.map(function (slot, i) {
-          return slot.animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateY(-14px) scale(.96)'}],
-            {duration: 240, delay: i * 40, easing: 'cubic-bezier(.4,0,.8,.3)', fill: 'both'}).finished;
-        });
-        Promise.all(exits).then(function () { ghost.remove(); }, function () {});
-        slotsFor(index).forEach(function (slot, i) {
-          slot.animate([{opacity: 0, transform: 'translateY(30px) scale(.95)'}, {opacity: 1, transform: 'none'}],
-            {duration: 680, delay: 150 + i * 110, easing: 'cubic-bezier(.16,.84,.3,1)', fill: 'backwards'});
-        });
-      }
-      // Jump any transition still running to its end state.
+      // The live DOM always describes one complete, decoded scene. Only the
+      // outgoing pixels are temporary. Never change a link from an animation callback.
       function finalize() {
-        [stage, summary].forEach(function (el) {
-          if (el.getAnimations) el.getAnimations({subtree: true}).forEach(function (animation) { animation.cancel(); });
+        if (!transition) return;
+        transition.layers.forEach(function (layer) { layer.remove(); });
+        transition.animations.forEach(function (animation) { animation.cancel(); });
+        transition = null;
+      }
+      function present(index, images, image) {
+        finalize();
+        var animate = current !== index && !restricted() && !document.hidden && !!stage.animate;
+        var sameFrames = layoutOf(current) === 'trio' && layoutOf(index) === 'trio';
+        var layers = [], animations = [];
+        if (animate) {
+          if (sameFrames) {
+            layers = sides.map(function (slot) { return slot.querySelector('.phone-screen img'); });
+          } else {
+            // Change silhouettes as one composition, including their shadows.
+            var ghost = stage.cloneNode(false);
+            ghost.classList.add('showcase-ghost');
+            sides.forEach(function (slot) {
+              // Clone just the frame. Reuse the decoded pixels even on a cold cache.
+              var old = slot.querySelector('.phone-screen img');
+              if (old) old.remove();
+              var frame = slot.cloneNode(true);
+              if (old) frame.querySelector('.phone-screen').appendChild(old);
+              ghost.appendChild(frame);
+            });
+            stage.after(ghost);
+            layers.push(ghost);
+          }
+          layers.forEach(function (layer) { layer.setAttribute('aria-hidden', 'true'); });
+        }
+        place(index, images);
+        describe(index, image);
+        if (!animate) return;
+
+        var fade = {duration: sameFrames ? 230 : 290, easing: 'cubic-bezier(.42,0,.22,1)', fill: 'both'};
+        layers.forEach(function (layer, i) {
+          // Keep the incoming screen opaque under the old one. The three
+          // devices stay perfectly registered, even between light and dark UIs.
+          if (sameFrames) sides[i].querySelector('.phone-screen').appendChild(layer);
+          animations.push(layer.animate([{opacity:1}, {opacity:0}], fade));
         });
-        Array.prototype.forEach.call(figure.querySelectorAll('.showcase-ghost'), function (ghost) { ghost.remove(); });
-        var waiting = swaps; swaps = [];
-        waiting.forEach(function (apply) { apply(); });
-        sides.forEach(function (slot) {
-          var screens = slot.querySelectorAll('.phone-screen img');
-          for (var k = 0; k < screens.length - 1; k++) screens[k].remove();
-          if (screens.length) screens[screens.length - 1].className = '';
+        if (!sameFrames) {
+          animations.push(stage.animate([{opacity:0}, {opacity:1}], fade));
+          animations.push(stage.animate([{transform:'translateY(8px)'}, {transform:'none'}],
+            {duration:460, easing:'cubic-bezier(.22,1,.36,1)'}));
+        }
+        var words = [summary];
+        if (sameFrames) sides.forEach(function (slot) { words.push(slot.querySelector('.phone-caption')); });
+        words.forEach(function (el) {
+          animations.push(el.animate([{opacity:0, transform:'translateY(4px)'}, {opacity:1, transform:'none'}],
+            {delay:65, duration:310, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}));
         });
+        // Rapid input can decode ahead. Only the latest request will commit,
+        // once the current dissolve has finished. No queued intermediate apps.
+        var ready = animations[0].finished.catch(function () {});
+        var active = {layers:layers, animations:animations, ready:ready};
+        transition = active;
+        function cleanUp() { if (active === transition) finalize(); }
+        Promise.all(animations.map(function (a) { return a.finished; })).then(cleanUp, cleanUp);
       }
       // Warm the next scene so Next, and the timer, never wait on the network.
       function prefetch(index) {
@@ -3107,8 +3134,7 @@
         prefetch((index + 1) % scenes.length);
         schedule();
       }
-      function tidy(token) { setTimeout(function () { if (token === version) finalize(); }, 1500); }
-      function show(index, manual, dir) {
+      function show(index, manual) {
         clearTimeout(timer);
         clearTimeout(slow);
         var token = ++version;
@@ -3122,22 +3148,14 @@
         // A missing portrait must never prevent the product screens from loading.
         var person = apps[index].companion;
         var art = person ? loadScreen(person).catch(function () { return null; }) : null;
-        Promise.all([Promise.all(scenes[index].map(loadScreen)), art]).then(function (loaded) {
+        Promise.all([Promise.all(scenes[index].map(loadScreen)), art, transition && transition.ready]).then(function (loaded) {
           var images = loaded[0], image = loaded[1];
           if (token !== version || (!manual && !canRotate())) return;
           clearTimeout(slow);
           // The old scene stays fully usable while the new one decodes, or if a
           // screen cannot load.
-          finalize();
-          var moving = !restricted() && !document.hidden && !!figure.animate;
-          if (!moving) { place(index, images); describe(index, image); }
-          else {
-            if (layoutOf(index) === 'trio' && layoutOf(current) === 'trio') advance(index, images, dir < 0 ? -1 : 1);
-            else exchange(index, images);
-            retext(summary, 260, function () { describe(index, image); });
-          }
+          present(index, images, image);
           settle(index, manual);
-          tidy(token);
         }).catch(function () {
           if (token !== version) return;
           clearTimeout(slow);
@@ -3155,11 +3173,11 @@
         paused = true; explicitPlay = false;
         stopAutomatic();
         updatePlay();
-        show(past(requested, direction), true, direction);
+        show(past(requested, direction), true);
       }
       figure.querySelector('#showcase-prev').addEventListener('click', function () { step(-1); });
       figure.querySelector('#showcase-next').addEventListener('click', function () { step(1); });
-      menu.addEventListener('change', function () { paused = true; explicitPlay = false; stopAutomatic(); updatePlay(); show(Number(menu.value), true, Number(menu.value) < current ? -1 : 1); });
+      menu.addEventListener('change', function () { paused = true; explicitPlay = false; stopAutomatic(); updatePlay(); show(Number(menu.value), true); });
       play.addEventListener('click', function () {
         paused = !paused;
         explicitPlay = !paused;
@@ -3194,6 +3212,15 @@
         explicitPlay = false;
         stopAutomatic();
       }
+      // Keep a delayed load from changing the destination under a press.
+      summary.addEventListener('pointerdown', function () {
+        holdProfile();
+        if (pendingManual) {
+          clearTimeout(slow);
+          version++; pendingManual = false; requested = current;
+          note.textContent = restingNote; menu.value = String(current);
+        }
+      });
       summary.addEventListener('focusin', function () {
         holdProfile();
         finalize();

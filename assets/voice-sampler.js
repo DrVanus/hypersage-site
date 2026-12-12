@@ -28,6 +28,12 @@ function updateTime() {
  section.querySelector("#time").textContent = duration ? fmt(audio.currentTime || 0) + " / " + fmt(duration) : "Short preview";
 }
 // Both play controls use the same element, time position and request guards.
+function setIcon(button, icon) {
+ // Replacing an unchanged SVG can stall WebKit during a showcase transition.
+ if (button.dataset.icon === icon) return;
+ button.innerHTML = symbols[icon];
+ button.dataset.icon = icon;
+}
 function renderSample() {
  const featured = byId.get(sample.dataset.sample);
  sample.hidden = !featured;
@@ -38,14 +44,14 @@ function renderSample() {
  sample.dataset.state = mode;
  sample.setAttribute("aria-label", label);
  sample.title = label;
- sample.innerHTML = symbols[mode === "loading" ? "loading" : active ? "pause" : "play"];
+ setIcon(sample, mode === "loading" ? "loading" : active ? "pause" : "play");
 }
 function setState(next, detail) {
  state = next;
  play.disabled = false;
  play.dataset.state = next;
  const active = next === "playing" || next === "loading";
- play.innerHTML = symbols[next === "loading" ? "loading" : active ? "pause" : "play"];
+ setIcon(play, next === "loading" ? "loading" : active ? "pause" : "play");
  play.setAttribute("aria-label", (active ? "Pause " : "Play ") + voice.name + " sample");
  section.querySelector("#play-action").textContent = next === "loading" ? "Loading " + voice.name + "…" : next === "playing" ? "Listening to " + voice.name : next === "ended" ? "Listen again" : next === "paused" ? "Continue listening" : "Listen to " + voice.name;
  const labels = { ready:"Ready when you are", loading:"Loading audio…", playing:"Playing", paused:"Paused", ended:"Sample finished", error:"Audio unavailable. Try again." };
@@ -105,7 +111,7 @@ function selectApp(id) {
  window.updateCompanionPresence?.(null);
  renderSample();
  play.disabled = true; play.dataset.state = "upcoming"; play.setAttribute("aria-label", "Voice previews coming soon");
- play.innerHTML = symbols.play; stateEl.textContent = "Voice previews coming soon";
+ setIcon(play, "play"); stateEl.textContent = "Voice previews coming soon";
  section.querySelector("[data-current-name]").textContent = app.pendingTitle;
  section.querySelector("[data-current-role]").textContent = app.pendingRole;
  section.querySelector("[data-current-status]").textContent = app.pendingStatus;
