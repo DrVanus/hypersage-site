@@ -1055,8 +1055,10 @@
     .journey .phone-caption { position: relative; margin-top: max(15px, 1em); }
     /* A Mac or browser product shows its desktop window with its iPhone app in
        front of it. The window reuses the featured slot and the phone the right
-       one, so both layouts share one set of frames. */
-    .journey .showcase-stage[data-layout="duo"] .phone-left { display: none; }
+       one, so both layouts share one set of frames. The unused left phone stays
+       in the grid, invisible, so a pair is never shorter than three phones and
+       the controls below never move. */
+    .journey .showcase-stage[data-layout="duo"] .phone-left { visibility: hidden; }
     .journey .showcase-stage[data-layout="duo"] .phone-featured { grid-column: 1 / span 87; margin-top: 30px; z-index: 1; }
     .journey .showcase-stage[data-layout="duo"] .phone-right { grid-column: 71 / span 30; margin-top: 96px; z-index: 3; }
     .journey .showcase-stage[data-layout="duo"] .phone-right .phone-glass { transform: none; box-shadow: 0 24px 60px #000C, -14px 10px 40px #0007, inset 0 0 0 1px #ffffff0C; }
@@ -1064,7 +1066,7 @@
     .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-glass::before { content: ''; position: absolute; top: 7px; left: 10px; width: 6px; height: 6px; border-radius: 50%; background: #A1B7CE70; box-shadow: 10px 0 #A1B7CE4D, 20px 0 #A1B7CE4D; }
     .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-screen { border-radius: 4px 4px 9px 9px; }
     .journey .showcase-stage[data-layout="duo"] .phone-caption small { display: block; }
-    .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-caption { padding-right: 16%; }
+    .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-caption { padding-right: 22%; }
     .journey .phone-name { max-width: 100%; overflow-wrap: anywhere; }
     .showcase-explore { flex-wrap: wrap; justify-content: center; max-width: 100%; }
     .showcase-explore-name { white-space: nowrap; }
@@ -2530,7 +2532,7 @@
       function schedule() {
         clearTimeout(timer);
         timer = null;
-        if (canRotate()) timer = setTimeout(function () { show((current + 1) % scenes.length, false, 1); }, INTERVAL);
+        if (canRotate()) timer = setTimeout(function () { show(past(current, 1), false, 1); }, INTERVAL);
       }
       function loadScreen(item) {
         return new Promise(function (resolve, reject) {
@@ -2547,7 +2549,12 @@
       var stage = figure.querySelector('.showcase-stage');
       var summary = figure.querySelector('.showcase-summary');
       var STAGGER = 100, GLIDE = 'cubic-bezier(.5,0,.15,1)';
-      var swaps = [], fetched = {}, slow = null;
+      var swaps = [], fetched = {}, slow = null, failed = -1;
+      // The next scene in a direction, stepping once over a scene that just failed to load.
+      function past(from, direction) {
+        var next = (from + direction + scenes.length) % scenes.length;
+        return next === failed ? (next + direction + scenes.length) % scenes.length : next;
+      }
       // Two screens are a Mac or browser window with its iPhone app in front.
       function layoutOf(index) { return scenes[index].length === 2 ? 'duo' : 'trio'; }
       function slotsFor(index) { return layoutOf(index) === 'duo' ? [sides[1], sides[2]] : sides; }
@@ -2604,6 +2611,8 @@
           var timing = {duration: 780, delay: i * STAGGER, easing: GLIDE, fill: 'both'};
           dress(image, item);
           image.className = 'screen-entering';
+          // The leaving screen is only being covered: screen readers hear the new one.
+          old.setAttribute('aria-hidden', 'true');
           screen.appendChild(image);
           old.animate([{transform: 'none', filter: 'brightness(1)'}, {transform: 'translateX(' + (-24 * dir) + '%)', filter: 'brightness(.45)'}], timing);
           var slide = image.animate([{transform: 'translateX(' + (101 * dir) + '%)'}, {transform: 'none'}], timing);
@@ -2624,7 +2633,7 @@
         sides = fresh;
         figure.insertBefore(ghost, stage.nextSibling);
         place(index, images);
-        var leaving = Array.prototype.filter.call(ghost.children, function (slot) { return getComputedStyle(slot).display !== 'none'; });
+        var leaving = Array.prototype.filter.call(ghost.children, function (slot) { var style = getComputedStyle(slot); return style.display !== 'none' && style.visibility !== 'hidden'; });
         var exits = leaving.map(function (slot, i) {
           return slot.animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateY(-14px) scale(.96)'}],
             {duration: 240, delay: i * 40, easing: 'cubic-bezier(.4,0,.8,.3)', fill: 'both'}).finished;
@@ -2658,6 +2667,7 @@
       function settle(index, manual) {
         current = requested = index;
         pendingManual = false;
+        failed = -1;
         restingNote = (index + 1) + ' of ' + apps.length + ' apps · Real screens';
         note.textContent = restingNote;
         menu.value = String(index);
@@ -2698,6 +2708,7 @@
           if (token !== version) return;
           clearTimeout(slow);
           pendingManual = false; requested = current; menu.value = String(current);
+          failed = index;
           note.textContent = restingNote;
           if (manual) {
             note.textContent = 'Couldn’t load that view. Please try again.';
@@ -2710,7 +2721,7 @@
         paused = true; explicitPlay = false;
         stopAutomatic();
         updatePlay();
-        show((requested + direction + scenes.length) % scenes.length, true, direction);
+        show(past(requested, direction), true, direction);
       }
       figure.querySelector('#showcase-prev').addEventListener('click', function () { step(-1); });
       figure.querySelector('#showcase-next').addEventListener('click', function () { step(1); });
@@ -2763,6 +2774,9 @@
       controls.hidden = false;
       restingNote = '1 of ' + apps.length + ' apps · Real screens';
       note.textContent = restingNote;
+      // A browser can restore the menu's last choice on Back, after this script
+      // has run; the menu always follows the stage.
+      addEventListener('pageshow', function () { menu.value = String(requested); });
       updatePlay();
       if (document.readyState === 'complete') prefetch(1);
       else addEventListener('load', function () { prefetch(1); });

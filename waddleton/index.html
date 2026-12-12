@@ -327,7 +327,12 @@
     .hero-phone figcaption span + span::before { content: '\00B7\00A0'; }
     @media (min-width: 1200px) {
       .hero-phone { right: -58px; }
-      .hero-phone figcaption { right: 50%; transform: translateX(50%); }
+      /* Centred over the phone, but never past the window edge: 470px is half the
+         980px painting, plus the phone's 58px overhang, minus half its width, plus 17px. */
+      .hero-phone figcaption { right: 50%; transform: translateX(min(50%, 50vw - 470px)); }
+    }
+    @media print {
+      .hero-phone, .hero-phone figcaption { box-shadow: none; }
     }
     @media (max-width: 760px) {
       .hero-phone { right: -8px; bottom: -16px; width: 24%; padding: 3px; border-radius: 15px; }

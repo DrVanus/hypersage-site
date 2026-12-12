@@ -168,10 +168,10 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
 .hero-phone { position: absolute; z-index: 2; left: -46px; bottom: -36px; width: 16.6%; max-width: 186px; }
 .hero-visual .hero-phone .phone { width: 100%; margin-top: 0; padding: 6px; border-radius: 33px; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 30px 70px -20px rgba(0,0,0,.85), 0 12px 30px -10px rgba(0,0,0,.5); }
 .hero-phone .phone-screen { border-radius: 27px; }
-.hero-phone .phone-status { height: 31px; padding: 4px 17px 0 20px; font-size: .56rem; }
+.hero-phone .phone-status { height: 31px; padding: 4px 17px 0 20px; font-size: 9px; }
 .hero-phone .phone-status svg { height: 7px; }
 .hero-phone .phone-island { top: 7px; height: 17px; }
-.hero-phone-tag { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); white-space: nowrap; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(136,213,201,.3); background: var(--bg); color: var(--accent); font: 600 .74rem/1.3 var(--font); box-shadow: 0 8px 22px -6px rgba(0,0,0,.6); }
+.hero-phone-tag { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(max(-50%, -96px)); white-space: nowrap; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(136,213,201,.3); background: var(--bg); color: var(--accent); font: 600 .74rem/1.3 var(--font); box-shadow: 0 8px 22px -6px rgba(0,0,0,.6); }
 .download-notice { margin: 14px auto 0; max-width: 40rem; color: var(--muted); font-size: .875rem; line-height: 1.6; text-align: center; }
 .download .download-notice { margin-top: 14px; max-width: 40rem; font-size: .875rem; }
 .hero-caption { margin-top: 18px; color: var(--faint); font-size: .875rem; text-align: center; }
@@ -227,8 +227,8 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
 .phone { position: relative; z-index: 1; width: min(280px, 44vw); padding: 9px; border-radius: 46px; background: linear-gradient(160deg, #2b3236, #0b0e10); box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 40px 90px -30px rgba(0,0,0,.85); }
 .phone:nth-child(2) { margin-top: 64px; }
 .phone-screen { position: relative; border-radius: 38px; overflow: hidden; background: var(--paper); }
-.phone-status { display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 6px 26px 0 30px; color: #11181c; font: 600 .82rem/1 var(--font); }
-.phone-status svg { height: 11px; width: auto; }
+.phone-status { display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 6px 26px 0 30px; color: #11181c; font: 600 13px/1 var(--font); }
+.phone-status svg { height: 11px; width: auto; max-width: 26%; }
 .phone-island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 31%; height: 26px; border-radius: 20px; background: #050607; }
 
 /* ---------- Bento ---------- */
@@ -318,7 +318,7 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
   .hero-phone { left: auto; right: -10px; bottom: -16px; width: 19%; max-width: none; }
   .hero-visual .hero-phone .phone { padding: 5px; border-radius: 27px; }
   .hero-phone .phone-screen { border-radius: 22px; }
-  .hero-phone .phone-status { height: 26px; padding: 3px 13px 0 16px; font-size: .5rem; }
+  .hero-phone .phone-status { height: 26px; padding: 3px 13px 0 16px; font-size: 8px; }
   .hero-phone .phone-status svg { height: 6px; }
   .hero-phone .phone-island { top: 6px; height: 14px; }
   .hero-phone-tag { left: auto; right: 0; bottom: auto; top: calc(100% + 10px); }
@@ -362,7 +362,7 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
   .phones { gap: 14px; }
   .phone { padding: 6px; border-radius: 34px; }
   .phone-screen { border-radius: 29px; }
-  .phone-status { height: 34px; padding: 4px 18px 0 22px; font-size: .66rem; }
+  .phone-status { height: 34px; padding: 4px 18px 0 22px; font-size: 10.5px; }
   .phone-status svg { height: 8px; }
   .phone-island { top: 7px; height: 19px; }
   .phone:nth-child(2) { margin-top: 40px; }
@@ -370,6 +370,9 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
   .footer { margin-top: 80px; }
   .footer-cols { gap: 36px; }
   .brand small { display: none; }
+}
+@media (max-width: 400px) {
+  .phone-status { padding-left: 16px; font-size: 9.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -385,6 +388,7 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
 }
 @media print {
   .nav, .hero::before, .hero::after, .float, .hero-phone, .download .cta-row { display: none; }
+  .hero-caption { margin-top: 18px; }
   body { background: #fff; color: #111; }
 }
 </style>
