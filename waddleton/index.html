@@ -162,7 +162,7 @@
       --maxw: 1140px;
     }
 
-    html { scroll-behavior: smooth; color-scheme: only dark; background: var(--bg); }
+    html { scroll-behavior: smooth; scroll-padding-top: 12px; color-scheme: only dark; background: var(--bg); }
 
     body {
       font-family: -apple-system, 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
@@ -400,7 +400,11 @@
     .place .tag.secret { color: var(--aurora-violet); }
 
     /* ===== GAMES ===== */
-    .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 14px; list-style: none; }
+    .games { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; list-style: none; --cols: 4; }
+    .games > * { flex: 0 0 calc((100% - (var(--cols) - 1) * 14px) / var(--cols) - .05px); min-width: 0; }
+    @media (max-width: 929px) { .games { --cols: 3; } }
+    @media (max-width: 709px) { .games { --cols: 2; } }
+    @media (max-width: 489px) { .games { --cols: 1; } }
     .game {
       padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--radius);
       background: rgba(255,255,255,0.028);
@@ -438,7 +442,7 @@
     .split-points strong { color: var(--fg); }
 
     /* ===== HONEST BAND ===== */
-    .honest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .honest { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     @media (max-width: 820px) { .honest { grid-template-columns: 1fr; } }
     .honest-card { padding: 26px 24px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: rgba(255,255,255,0.025); }
     .honest-card h3 { font-weight: 800; font-size: 1.1rem; margin-bottom: 8px; color: var(--aurora-teal); }
@@ -495,7 +499,7 @@
 
     /* ===== FOOTER ===== */
     footer.site { padding: 42px 24px 62px; text-align: center; color: var(--muted-fg); font-size: 0.9rem; }
-    footer.site .links { margin-bottom: 12px; }
+    footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 0; margin-bottom: 12px; }
     footer.site .links a { color: var(--muted-fg); margin: 0 14px; font-weight: 600; }
     footer.site .links a:hover { color: var(--ice); }
     footer.site .copyright { margin-top: 10px; color: var(--faint); }

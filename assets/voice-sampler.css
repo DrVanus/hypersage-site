@@ -235,6 +235,9 @@
 #voices .voice-fallback li{overflow-wrap:anywhere}
 @media(max-width:1050px){#voices .app-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){#voices .app-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#voices .app-tab{padding:12px 10px;gap:9px}#voices .app-tab-icon{width:31px;height:31px;border-radius:9px}#voices .coach-preview{max-width:250px;gap:14px}#voices .voice-upcoming{font-size:14px}}
+/* A last row that is not full is stretched to fill the width, whatever the number of apps. */
+@media(min-width:701px) and (max-width:1050px){#voices .app-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}#voices .app-tab{grid-column:span 2}#voices .app-tab:nth-last-child(2):nth-child(3n+1),#voices .app-tab:nth-last-child(2):nth-child(3n+1)+.app-tab{grid-column:span 3}#voices .app-tab:last-child:nth-child(3n+1){grid-column:1/-1}}
+@media(max-width:700px){#voices .app-tab:last-child:nth-child(odd){grid-column:1/-1}#voices .voice-option:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])){grid-column:1/-1}}
 @media(forced-colors:active){#voices .app-tab[aria-pressed=true],#voices .voice-option[aria-pressed=true]{outline:2px solid Highlight;outline-offset:1px}#voices .play-toggle{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}}
 
 #voices .voice-heading :is(h2,h3){min-width:0;max-width:100%;overflow-wrap:anywhere}

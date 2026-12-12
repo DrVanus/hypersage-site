@@ -58,7 +58,7 @@
       --radius-lg: 20px;
     }
 
-    html { scroll-behavior: smooth; color-scheme: only dark; background: var(--bg); }
+    html { scroll-behavior: smooth; scroll-padding-top: 18px; color-scheme: only dark; background: var(--bg); }
 
     body {
       font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
@@ -286,7 +286,10 @@
     .tally-caps .ct { width: calc(73% + 24px); text-align: right; flex: none; }
 
     /* ===== FEATURES ===== */
-    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; }
+    .features-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; --cols: 3; }
+    .features-grid > * { flex: 0 0 calc((100% - (var(--cols) - 1) * 18px) / var(--cols) - .05px); min-width: 0; }
+    @media (max-width: 869px) { .features-grid { --cols: 2; } }
+    @media (max-width: 589px) { .features-grid { --cols: 1; } }
     .feature-card {
       padding: 26px; background: var(--surface);
       border: 1px solid var(--border); border-radius: var(--radius-lg);

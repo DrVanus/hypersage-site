@@ -180,14 +180,15 @@
        device bezel. The insights frame (.rest) stands for no-JS and
        reduced-motion; .playing is added by JS only when motion is welcome. */
     .analyze-player-fig { max-width: 320px; margin: 0 auto; }
-    .analyze-player { position: relative; aspect-ratio: 828 / 1799; border-radius: 34px; overflow: hidden; }
+    .analyze-player { position: relative; aspect-ratio: 828 / 1799; border-radius: 34px; overflow: hidden; isolation: isolate; }
     .analyze-player img {
       position: absolute; inset: 0; width: 100%; height: auto; display: block;
-      opacity: 0; transition: opacity 0.45s ease;
+      /* The outgoing frame holds still until the next one has faded in over it. */
+      opacity: 0; transition: opacity 0s linear 0.45s;
     }
-    .analyze-player img.rest { opacity: 1; }
-    .analyze-player.playing img.rest:not(.on) { opacity: 0; }
-    .analyze-player.playing img.on { opacity: 1; }
+    .analyze-player img.rest { opacity: 1; z-index: 1; transition: opacity 0.45s ease; }
+    .analyze-player.playing img.rest:not(.on) { opacity: 0; z-index: auto; transition: opacity 0s linear 0.45s; }
+    .analyze-player.playing img.on { opacity: 1; z-index: 1; transition: opacity 0.45s ease; }
     .analyze-caption {
       margin-top: 14px; text-align: center; color: var(--muted, #9aa0ae);
       font-size: 0.92rem; min-height: 2.8em;
@@ -248,13 +249,14 @@
     }
 
     /* Hero carousel — crossfades real app screenshots inside the phone frame. */
-    .carousel { position: relative; }
+    .carousel { position: relative; isolation: isolate; }
     .carousel .screen img,
     .carousel img {
       position: absolute; inset: 0;
-      opacity: 0; transition: opacity 1s ease; will-change: opacity;
+      /* The outgoing screen holds still until the next one has faded in over it, so the phone never dims. */
+      opacity: 0; transition: opacity 0s linear 0.6s; will-change: opacity;
     }
-    .carousel img.active { opacity: 1; }
+    .carousel img.active { opacity: 1; z-index: 1; transition: opacity 0.6s ease; }
     .carousel-caption {
       margin-top: 22px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em;
       color: var(--muted); min-height: 1.2em; text-align: center;
@@ -290,7 +292,10 @@
     .panel { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 
     /* ===== FEATURES ===== */
-    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 18px; }
+    .features-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; --cols: 3; }
+    .features-grid > * { flex: 0 0 calc((100% - (var(--cols) - 1) * 18px) / var(--cols) - .05px); min-width: 0; }
+    @media (max-width: 1019px) { .features-grid { --cols: 2; } }
+    @media (max-width: 689px) { .features-grid { --cols: 1; } }
     .feature-card {
       padding: 32px 28px; background: var(--surface);
       border: 1px solid var(--line); border-radius: var(--radius);
@@ -515,10 +520,11 @@
     }
 
     /* ===== PLATFORMS ===== */
-    .platform-cards { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; }
-    @media (max-width: 1100px) { .platform-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    @media (max-width: 640px) { .platform-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 420px) { .platform-cards { grid-template-columns: 1fr; max-width: 300px; margin: 0 auto; } }
+    .platform-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; --cols: 7; }
+    .platform-cards > * { flex: 0 0 calc((100% - (var(--cols) - 1) * 16px) / var(--cols) - .05px); min-width: 0; }
+    @media (max-width: 1100px) { .platform-cards { --cols: 4; } }
+    @media (max-width: 640px) { .platform-cards { --cols: 2; } }
+    @media (max-width: 420px) { .platform-cards { --cols: 1; max-width: 300px; margin: 0 auto; } }
     .platform-card {
       display: flex; flex-direction: column; align-items: center; text-align: center;
       padding: 26px 14px 26px; background: var(--surface);
@@ -578,7 +584,7 @@
     footer .f-col h3 { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 16px; }
     footer .f-col a { display: block; color: var(--muted); font-size: 0.9rem; padding: 5px 0; transition: color .2s; }
     footer .f-col a:hover { color: var(--amber); }
-    footer .f-bottom { border-top: 1px solid var(--line); margin-top: 42px; padding-top: 24px; color: var(--faint); font-size: 0.8rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    footer .f-bottom { flex: 1 1 100%; border-top: 1px solid var(--line); margin-top: 42px; padding-top: 24px; color: var(--faint); font-size: 0.8rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
     /* ===== FOOTER: SIBLING PRODUCTS ===== */
     footer .hs-more { flex: 1 1 100%; min-width: 0; border-top: 1px solid var(--line); margin-top: 42px; padding-top: 24px; }
@@ -632,7 +638,7 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
       .feature-card:hover, .coach-card:hover, .step:hover, .btn:hover, .screen-card:hover .device, .platform-card:hover { transform: none !important; }
-      .carousel img { transition: none; }
+      .carousel img, .carousel img.active { transition: none; }
     }
     /* Connection atlas: a quiet, static constellation built from the coach palette. */
     body::before {

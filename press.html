@@ -29,10 +29,19 @@
     .facts th { color: #8894A8; font-weight: 500; white-space: nowrap; width: 11em; }
     .facts td { overflow-wrap: anywhere; }
     @media (max-width: 560px) { .facts th { width: 7em; white-space: normal; padding-right: 10px; } }
-    .asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 18px 0; padding: 0; list-style: none; }
+    main.legal .asset-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 18px 0; padding: 0; list-style: none; }
+    @media (max-width: 660px) {
+      main.legal .asset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .asset-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
     .asset-grid li { border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px; text-align: center; }
     .asset-grid img { width: 56px; height: 56px; object-fit: contain; border-radius: 12px; display: block; margin: 0 auto 10px; }
+    .asset-grid .key-art { width: 100%; object-fit: cover; }
     .asset-grid a { display: inline-block; margin-top: 2px; }
+    @media (max-width: 660px) {
+      .asset-grid li { padding: 14px 8px; }
+      .asset-grid .key-art { width: calc(100% - 12px); height: auto; aspect-ratio: 1200 / 630; margin-top: 4px; }
+    }
     .oneliners li { margin-bottom: 10px; }
   </style>
   <script src="/v.js" defer></script>
@@ -99,7 +108,7 @@
     <ul class="asset-grid" role="list">
       <li><img src="logo.png" alt="HyperSage mark"><a href="brand/logomark-source.png" download>Studio mark 512×512 (PNG)</a></li>
       <li><img src="apple-touch-icon.png" alt="HyperSage app icon"><a href="apple-touch-icon.png" download>Icon 180×180 (PNG)</a></li>
-      <li><img src="og-image.png?v=20261211a" alt="HyperSage key art" style="width:100%;height:56px;object-fit:cover;"><a href="og-image.png?v=20261211a" download="og-image.png">Key art 1200×630 (PNG)</a></li>
+      <li><img src="og-image.png?v=20261212a" class="key-art" width="1200" height="630" alt="HyperSage key art"><a href="og-image.png?v=20261212a" download="og-image.png">Key art 1200×630 (PNG)</a></li>
     </ul>
 
     <h2>Product icons</h2>

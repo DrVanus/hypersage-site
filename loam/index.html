@@ -154,6 +154,9 @@
     }
 
     html { scroll-behavior: smooth; color-scheme: only light; background: var(--bg); }
+    /* Menu links stop with the section's heading clear of the sticky header. */
+    #contract { scroll-margin-top: 52px; }
+    @media (max-width: 860px) { html { scroll-padding-top: 56px; } #contract { scroll-margin-top: 34px; } }
 
     body {
       /* Matches the app's stacks: serif display over a system body face. */
@@ -567,16 +570,17 @@
     .tend-stage .screen-fig { max-width: 300px; width: 100%; --tilt: -0.5deg; }
     /* Six real frames stacked; the tended one (.rest) stands until — and unless —
        the crossfade rig takes over. .playing is set by JS only under js-reveal. */
-    .tend-player { position: relative; aspect-ratio: 497 / 1080; }
+    .tend-player { position: relative; aspect-ratio: 497 / 1080; isolation: isolate; }
     .tend-player img {
       position: absolute; inset: 0; width: 100%; height: auto; display: block;
       border-radius: 14px; border: 1px solid var(--rule);
       background: var(--surface);
-      opacity: 0; transition: opacity 0.45s ease;
+      /* The outgoing frame holds still until the next one has faded in over it. */
+      opacity: 0; transition: opacity 0s linear 0.45s;
     }
     .tend-player img.rest { opacity: 1; }
     .tend-player.playing img.rest:not(.on) { opacity: 0; }
-    .tend-player.playing img.on { opacity: 1; }
+    .tend-player.playing img.on { opacity: 1; z-index: 1; transition: opacity 0.45s ease; }
     /* Captions swap per frame; hold two lines so the page below never shifts. */
     .tend-stage figcaption { min-height: 2.6em; }
     @media (max-width: 900px) { .screens-row { grid-template-columns: 1fr 1fr; } }

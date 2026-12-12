@@ -241,16 +241,17 @@
     .hero-art .carousel {
       position: relative; overflow: hidden;
       border-radius: 32px; aspect-ratio: 900 / 1955;
-      background: #0C0A14;
+      background: #0C0A14; isolation: isolate;
     }
     .hero-art .carousel img {
       position: absolute; inset: 0;
       width: 100%; height: 100%; object-fit: cover;
       border-radius: 32px;
-      opacity: 0; transition: opacity 1s ease;
+      /* The outgoing screen holds still until the next one has faded in over it, so the phone never dims. */
+      opacity: 0; transition: opacity 0s linear 0.8s;
       will-change: opacity;
     }
-    .hero-art .carousel img.active { opacity: 1; }
+    .hero-art .carousel img.active { opacity: 1; z-index: 1; transition: opacity 0.8s ease; }
     .hero-art .carousel-column { display: flex; flex-direction: column; align-items: center; }
     .carousel-dots { display: flex; justify-content: center; gap: 5px; margin-top: 20px; }
     .carousel-dots button {
@@ -353,7 +354,12 @@
     .panel { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 
     /* ===== FEATURES ===== */
-    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px; }
+    .features-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; --cols: 3; }
+    .features-grid > * { flex: 0 0 calc((100% - (var(--cols) - 1) * 20px) / var(--cols) - .05px); min-width: 0; }
+    #features .features-grid { --cols: 4; }
+    @media (max-width: 1109px) { #features .features-grid { --cols: 2; } }
+    @media (max-width: 839px) { .features-grid { --cols: 2; } }
+    @media (max-width: 569px) { .features-grid, #features .features-grid { --cols: 1; } }
     .feature-card {
       padding: 30px 26px; background: var(--card);
       border: 1px solid var(--border); border-radius: var(--radius-lg);
@@ -730,6 +736,7 @@
     .hero-art .carousel, .hero-art .carousel img { border-radius: 23px; }
     .hero-art .carousel img { object-fit: contain; }
     .preview-caption { margin-top: 14px; font-size: .75rem; letter-spacing: .05em; color: var(--muted-fg); }
+    .hero-text .preview-caption { text-align: inherit; }
     .carousel-dots { margin-top: 4px; gap: 0; }
     .carousel-dots button { width: 44px; height: 36px; }
     .carousel-pause { min-height: 36px; font-size: .74rem; margin-top: 0; padding: 7px 12px; }
@@ -741,9 +748,9 @@
     .feature-card { background: linear-gradient(145deg, #20172d, #14111c); }
     .feature-card::before { height: 1px; opacity: .8; }
     .draft-strip { padding-top: 40px; }
-    .heroes-grid { grid-template-columns: repeat(3, 1fr); }
+    .heroes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .hero-card { background: radial-gradient(ellipse at 50% 10%, rgba(139,92,246,.10), transparent 65%), var(--card); }
-    .hero-card .portrait { width: 148px; height: 148px; }
+    .hero-card .portrait { width: 148px; height: 148px; max-width: 100%; }
     .screen-frame img { object-fit: contain; }
     .screen-frame a { display: block; border-radius: 19px; cursor: zoom-in; }
     .screen-frame a:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 5px; }
@@ -802,6 +809,7 @@
       .showcase-detail { margin-top: 36px; }
       .heroes-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
       .hero-card { padding: 18px 10px; }
+      .hero-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
       .hero-card .portrait { width: 110px; height: 110px; max-width: 100%; }
       .hero-card .name { font-size: 1rem; }
       .hero-card .epithet { font-size: .69rem; }
