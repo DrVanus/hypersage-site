@@ -136,6 +136,8 @@
     }
 
     h1, h2, h3, h4 { text-wrap: balance; }
+    .section-block > .container > .lede, .cta-strip p, .adv-more, .screen-label, .section-eyebrow { text-wrap: balance; }
+    @media (max-width: 900px) { .hero-text .lede { text-wrap: balance; } }
 
     /* ===== Ornament divider ===== */
     .ornament {
@@ -473,6 +475,7 @@
       margin-top: 14px; text-align: center; color: var(--muted-fg);
       font-size: 0.9rem; min-height: 2.6em; max-width: 320px;
       margin-left: auto; margin-right: auto;
+      position: relative; z-index: 1; /* above the phone's drop shadow, which greyed it */
     }
     /* Side buttons — titanium rails */
     .device::before,
@@ -546,6 +549,7 @@
       .stat { flex: 1 1 42%; padding: 14px 8px; }
       .stat:nth-child(3)::before { display: none; }
     }
+    @media (max-width: 366px) { .stat + .stat::before { display: none; } }
     .stat-value {
       font-family: 'Playfair Display', Georgia, serif;
       font-weight: 700; font-size: 2.3rem;
@@ -669,7 +673,7 @@
       gap: 24px;
     }
     .journey-steps li { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
-    .journey-number { color: var(--accent); font-family: 'Playfair Display', Georgia, serif; font-size: 1.1rem; line-height: 1.55; }
+    .journey-number { flex: none; white-space: nowrap; color: var(--accent); font-family: 'Playfair Display', Georgia, serif; font-size: 1.1rem; line-height: 1.55; }
     .journey-steps h3 { font-size: .94rem; font-weight: 600; margin-bottom: 5px; }
     .journey-steps p { color: var(--muted-fg); font-size: .86rem; line-height: 1.6; }
     .adventure-section { position: relative; background: radial-gradient(ellipse at 22% 65%, rgba(107,63,160,.12), transparent 65%); }
@@ -731,6 +735,7 @@
         inset 0 0 0 1px rgba(0,0,0,0.5);
     }
     .screen-card .screen-label {
+      position: relative; z-index: 1;
       margin-top: 18px;
       font-size: 0.86rem;
       color: var(--muted-fg);
@@ -1016,7 +1021,7 @@
       display: flex; justify-content: space-between; align-items: center;
       gap: 16px;
       padding: 15px 0;
-      color: var(--fg);
+      color: var(--fg); text-wrap: balance;
     }
     details.faq summary::-webkit-details-marker { display: none; }
     details.faq summary::after {
@@ -1028,6 +1033,10 @@
       transition: transform .25s var(--ease);
     }
     details.faq[open] summary::after { transform: rotate(45deg); }
+    /* The whole card row reacts to a tap, not only the words. */
+    details.faq summary { position: relative; }
+    details.faq summary::before { content: ''; position: absolute; inset: -4px -22px; }
+    details.faq[open] summary::before { bottom: 0; }
     details.faq p {
       padding-bottom: 18px;
       color: var(--muted-fg);
@@ -1159,7 +1168,7 @@
       border-top: 1px solid var(--border);
     }
     footer.site .footer-inner {
-      max-width: 1120px; margin: 0 auto;
+      max-width: 1072px; margin: 0 auto;
       display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between;
       gap: 22px;
@@ -1174,8 +1183,8 @@
       display: block;
       color: var(--tertiary-fg); font-weight: 400; font-size: 0.8rem;
     }
-    footer.site .links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-    footer.site .links a { color: var(--muted-fg); }
+    footer.site .links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-block: -8px; }
+    footer.site .links a { padding: 8px 0; color: var(--muted-fg); }
     footer.site .links a:hover { color: var(--accent); }
     footer.site .copyright {
       width: 100%;
@@ -1186,7 +1195,7 @@
     @media (max-width: 640px) {
       footer.site .footer-inner { flex-direction: column; text-align: center; }
       footer.site .brand { flex-direction: column; }
-      footer.site .links { justify-content: center; }
+      footer.site .links { justify-content: center; max-width: 240px; margin-left: auto; margin-right: auto; }
     }
 
     /* ===== Sibling apps strip (footer) ===== */
@@ -1533,7 +1542,7 @@
     <div class="container">
       <span class="section-anchor" id="adventure" aria-hidden="true"></span>
       <div class="adventure-intro reveal">
-        <div class="section-eyebrow center">How the adventure unfolds</div>
+        <div class="section-eyebrow center">How the adventure&nbsp;unfolds</div>
         <h2 id="adventure-heading">Your choice writes<br><em class="grad">the next page.</em></h2>
       </div>
       <ol class="journey-steps reveal" aria-label="How AI Adventure works">
@@ -1729,7 +1738,7 @@
   <section class="section-block tight" id="daynight" style="background: linear-gradient(180deg, rgba(23,16,48,0.0), rgba(23,16,48,0.5) 18%, rgba(23,16,48,0.5) 82%, rgba(23,16,48,0.0));">
     <div class="container">
       <div class="section-eyebrow center">Day &amp; night</div>
-      <h2 style="text-align:center;" class="reveal">Read it. Write it. <em class="grad">Live it.</em></h2>
+      <h2 style="text-align:center;" class="reveal">Read&nbsp;it. Write&nbsp;it. <em class="grad">Live&nbsp;it.</em></h2>
       <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Warm parchment by day, deep violet after dark. Shape a new story, choose a character, and find a voice for the journey.</p>
       <div class="screens-grid reveal-stagger" tabindex="0" role="region" aria-label="More app screenshots">
         <div class="screen-card">
@@ -2023,6 +2032,10 @@
           const menu = document.querySelector('.mobile-menu');
           if (menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
         }
+      });
+      document.addEventListener('pointerdown', event => {
+        const menu = document.querySelector('.mobile-menu');
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
       });
     })();
   </script>

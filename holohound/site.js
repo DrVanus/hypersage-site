@@ -3,7 +3,9 @@
   const dialog = document.querySelector('.screen-dialog');
   const image = dialog?.querySelector('.dialog-image');
   const title = document.querySelector('#screen-dialog-title');
-  let opener = null;
+  let opener = null, tapped = false;
+  // iPhone Safari rings whatever a script focuses. After a tap that ring is left out; after a key press it stays.
+  const focusOn = element => { if (tapped && element.matches(':focus-visible')) element.blur(); element.focus({preventScroll:true, focusVisible:!tapped}); };
   if (dialog && typeof dialog.showModal === 'function') {
     document.querySelectorAll('.screen-open').forEach(link => {
       link.addEventListener('click', event => {
@@ -15,11 +17,13 @@
         title.textContent = link.dataset.title;
         dialog.showModal();
         dialog.scrollTop = 0;
+        tapped = event.detail > 0; focusOn(dialog.querySelector('.dialog-close'));
         document.body.style.overflow = 'hidden';
       });
     });
     dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('keydown', event => {
+      tapped = false;
       if (event.key !== 'Tab') return;
       const controls = [...dialog.querySelectorAll('button, a[href], [tabindex="0"]')].filter(control => !control.disabled);
       const first = controls[0], last = controls[controls.length - 1];
@@ -30,14 +34,14 @@
       }
     });
     dialog.addEventListener('click', event => { if (event.target === dialog && (event.clientX < dialog.getBoundingClientRect().left || event.clientX > dialog.getBoundingClientRect().right || event.clientY < dialog.getBoundingClientRect().top || event.clientY > dialog.getBoundingClientRect().bottom)) dialog.close(); });
-    dialog.addEventListener('close', () => { document.body.style.overflow = ''; opener?.focus({preventScroll:true}); });
+    dialog.addEventListener('close', () => { document.body.style.overflow = ''; if (opener) focusOn(opener); });
   }
   const rail = document.querySelector('.screens-rail');
   const arrows = [...document.querySelectorAll('.gallery-arrow')];
   if (rail && arrows.length) {
     document.documentElement.classList.add('js-gallery');
     const update = () => {
-      arrows[0].disabled = rail.scrollLeft < 2;
+      arrows[0].disabled = rail.scrollLeft < 8;
       arrows[1].disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
     };
     arrows.forEach(button => button.addEventListener('click', () => {
@@ -69,4 +73,5 @@
   const menu = document.querySelector('.mobile-menu');
   menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.open = false; }));
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+  document.addEventListener('pointerdown', event => { if (menu?.open && !menu.contains(event.target)) menu.open = false; });
 })();

@@ -87,6 +87,11 @@
     }
 
     h1, h2, h3, .display { font-family: ui-serif, 'New York', Charter, Georgia, 'Times New Roman', serif; }
+    h1, h2, h3 { text-wrap: balance; }
+    @media (min-width: 341px) { .sentence { display: inline-block; } }
+    .keep { white-space: nowrap; }
+    .section-block > .container > .lede, .safety-band p, .sf-desc, .sf-exit, .disclaimer p, footer.site .copyright { text-wrap: balance; }
+    @media (max-width: 1100px) { .hero-text .lede, .hero-flow p { text-wrap: balance; } }
 
     /* The app's hero gradient, softened into a page-wide atmosphere. */
     body::before {
@@ -158,13 +163,14 @@
     .mobile-menu[open] > summary { background: var(--card-soft); }
     .mobile-links {
       position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
-      display: flex; flex-direction: column; gap: 2px; min-width: 200px;
+      display: flex; flex-direction: column; gap: 2px; width: max-content; min-width: 200px; max-width: calc(100vw - 32px);
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 8px; box-shadow: 0 16px 40px rgba(59,45,79,0.14);
+      max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
     }
     .mobile-links a { color: var(--fg); font-weight: 600; padding: 10px 12px; border-radius: 8px; }
     .mobile-links a:hover { background: var(--card-soft); color: var(--primary-dark); }
-    @media (max-width: 860px) { nav.site .links { display: none; } .mobile-menu { display: block; } }
+    @media (max-width: 860px) { nav.site .links { display: none; } nav.site .btn-nav { margin-left: auto; } .mobile-menu { display: block; } }
 
     /* ===== HERO ===== */
     /* Decorative glows may bleed visually, but they must not widen the page.
@@ -291,7 +297,7 @@
       background: radial-gradient(ellipse at center, var(--primary-glow), transparent 65%);
       pointer-events: none; z-index: -1;
     }
-    .how-image { width: 100%; max-width: 199px; display: block; margin: 0 auto; object-fit: contain; }
+    .how-image { width: 100%; height: auto; max-width: 199px; display: block; margin: 0 auto; object-fit: contain; }
     .how-steps { list-style: none; counter-reset: step; }
     .how-steps li { counter-increment: step; padding: 16px 0 16px 64px; position: relative; border-bottom: 1px solid var(--border); }
     .how-steps li:last-child { border-bottom: none; }
@@ -302,7 +308,7 @@
       background: var(--card-soft); border: 1px solid var(--border-strong); border-radius: 50%;
       font-family: ui-serif, Georgia, serif;
     }
-    .how-steps h3 { font-weight: 700; font-size: 1.14rem; margin-bottom: 4px; }
+    .how-steps h3 { padding-top: 8px; font-weight: 700; font-size: 1.14rem; line-height: 1.3; text-wrap: balance; margin-bottom: 6px; }
     .how-steps p { color: var(--muted-fg); font-size: 0.97rem; }
 
     /* ===== FEATURES ===== */
@@ -378,7 +384,7 @@
     .spotlight-points li::before { content: ''; position: absolute; left: 0; top: calc(9px + 0.62em); transform: translateY(-50%); width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
     .spotlight-points strong { color: var(--fg); }
     .spotlight-grid.flip { grid-template-columns: 1.18fr 0.82fr; }
-    @media (max-width: 900px) { .spotlight-grid.flip { grid-template-columns: 1fr; } .spotlight-grid.flip .spotlight-phone { order: -1; } }
+    @media (max-width: 900px) { .spotlight-grid.flip { grid-template-columns: 1fr; } }
 
     /* ===== QUOTE / TRANSLATION STRIP ===== */
     .translate {
@@ -407,7 +413,7 @@
     @media (max-width: 640px) { .safety-band { flex-direction: column; text-align: center; align-items: center; } }
     .safety-band .glyph { flex: 0 0 auto; color: var(--emergency); }
     .safety-band .glyph svg { width: 40px; height: 40px; }
-    .safety-band h2 { font-weight: 700; font-size: 1.2rem; margin-bottom: 6px; }
+    .safety-band h2 { font-weight: 700; font-size: 1.2rem; line-height: 1.3; margin-bottom: 8px; }
     .safety-band p { color: var(--muted-fg); font-size: 0.98rem; }
     .safety-band strong { color: var(--emergency); }
 
@@ -449,7 +455,7 @@
     .boundary-col { padding: 28px 26px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
     .boundary-col.is { border-top: 3px solid var(--good); }
     .boundary-col.isnt { border-top: 3px solid var(--accent); }
-    .boundary-col h3 { font-weight: 700; font-size: 1.2rem; margin-bottom: 14px; }
+    .boundary-col h3 { font-weight: 700; font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
     .boundary-col ul { list-style: none; }
     .boundary-col li { position: relative; padding: 8px 0 8px 28px; font-size: 0.96rem; color: var(--muted-fg); }
     .boundary-col li::before {
@@ -468,13 +474,17 @@
        about 27px tall — under the 44×44 minimum target. */
     details.faq summary {
       font-weight: 700; font-size: 1.05rem; cursor: pointer; list-style: none;
-      display: flex; justify-content: space-between; align-items: center; padding-right: 8px; color: var(--fg);
-      min-height: 44px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-right: 8px; color: var(--fg);
+      min-height: 44px; text-wrap: balance;
     }
     details.faq summary::-webkit-details-marker { display: none; }
     details.faq summary::after { content: '+'; color: var(--primary-dark); font-weight: 400; font-size: 1.4rem; transition: transform .2s; }
     details.faq[open] summary::after { transform: rotate(45deg); }
     details.faq p { margin-top: 12px; color: var(--muted-fg); font-size: 0.98rem; line-height: 1.7; }
+    /* The whole row reacts to a tap, not only the words. */
+    details.faq summary { position: relative; }
+    details.faq summary::before { content: ''; position: absolute; inset: -18px 0; }
+    details.faq[open] summary::before { bottom: 0; }
 
     /* ===== CTA ===== */
     .cta-strip {
@@ -597,7 +607,8 @@
     .gallery-viewer img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 160px); margin: auto; border-radius: 16px; }
     .gallery-viewer figcaption { font-size: .78rem; color: var(--muted-fg); text-align: center; margin-top: 10px; }
     .cta-strip { background: url('art/dawn-garden.svg?v=20261030a') center 65% / cover no-repeat, #eee4f2; padding: 88px 24px; }
-    .cta-strip h2 { max-width: 660px; margin: 0 auto 18px; font-weight: 500; }
+    @media (min-width: 360px) and (max-width: 440px) { .cta-strip { background-position: 0 65%; } }
+    .cta-strip h2 { max-width: 660px; margin: 0 auto 18px; font-weight: 500; line-height: 1.2; text-wrap: balance; }
     footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
     footer.site .links a { display: inline-flex; align-items: center; min-height: 44px; margin: 0 8px; }
     @media (max-width: 1100px) and (min-width: 901px) {
@@ -643,15 +654,17 @@
       .flow-glyph { grid-row: 1 / 3; margin: 2px 0 0; }
       .flow-name { font-size: 1rem; }
       .hero-flow p { font-size: .86rem; }
-      .screens-grid { display: flex; overflow-x: auto; padding: 8px 6px 30px; gap: 24px; scroll-snap-type: x mandatory; scrollbar-color: #aa97bc transparent; scrollbar-width: thin; }
+      .screens-grid { display: flex; overflow-x: auto; margin-inline: -22px; padding: 12px 22px 44px; scroll-padding: 0 22px; gap: 24px; scroll-snap-type: x mandatory; scrollbar-color: #aa97bc transparent; scrollbar-width: thin; }
       .screen-card { flex: 0 0 78%; scroll-snap-align: center; min-width: 0; }
       .screens-help { max-width: 280px; line-height: 1.6; }
       .screen-label { min-height: 55px; }
       .dawn-landscape { background-position: 63% top; background-size: auto 1050px; }
       .scene-note strong { padding-left: 20px; }
     }
+    @media (max-width: 360px) { footer.site .links { max-width: 190px; margin-left: auto; margin-right: auto; } }
     @media (max-width: 350px) {
       .container { padding-left: 18px; padding-right: 18px; }
+      .screens-grid { margin-inline: -18px; padding-inline: 18px; scroll-padding: 0 18px; }
       .eyebrow { font-size: .6rem; }
       .hero-image { height: 420px; }
       .hero-phone { width: 148px; right: 0; }
@@ -660,6 +673,12 @@
       .hero-text h1 { font-size: 2.6rem; }
     }
     @media (prefers-reduced-motion: reduce) { .hero-phone:hover { transform: rotate(5deg); } }
+    /* Phones and short windows: the picture fills the viewer and scrolls; the top bar stays in reach. */
+    @media (max-width: 600px), (max-height: 520px) {
+      .gallery-viewer { padding: 0 14px 14px; overscroll-behavior: contain; }
+      .viewer-bar { position: sticky; top: 0; z-index: 1; margin: 0; padding: 14px 0 12px; background: #fbf4ef; }
+      .gallery-viewer img { width: min(100%, 360px); max-height: none; }
+    }
 
   </style>
 
@@ -866,7 +885,7 @@
       <div class="how-grid">
         <div>
           <div class="section-eyebrow">How it works</div>
-          <h2>You talk. Rowan keeps <em>the record.</em></h2>
+          <h2><span class="sentence">You talk.</span> <span class="sentence">Rowan keeps <em>the record.</em></span></h2>
           <p class="lede">No forms to fill in. Rowan turns what you say into an entry you can look back on and bring to your next appointment.</p>
           
           <ol class="how-steps" role="list">
@@ -886,7 +905,7 @@
         </div>
         <div class="how-figure">
           
-          <img class="how-image" src="art/rowan_steady.png?v=20260731a" alt="Rowan resting steadily" loading="lazy">
+          <img class="how-image" src="art/rowan_steady.png?v=20260731a" alt="Rowan resting steadily" width="398" height="700" loading="lazy">
         </div>
       </div>
     </div>
@@ -1039,7 +1058,7 @@
       <div class="safety-band">
         <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.8-8 10-4.6-1.2-8-5-8-10V6z"/><path d="M12 8v4M12 16h.01"/></svg></div>
         <div>
-          <h2>In an emergency, don't type — call 911.</h2>
+          <h2>In an emergency, <span class="keep">don't type —</span> <span class="keep">call 911.</span></h2>
           <p>Rowan is not an emergency service. Your phone screens every message for signs of a medical emergency the moment you send it, and an independent check on our server reads everything else before Rowan answers. If something looks urgent, Rowan stops and points you to emergency care. That help is <strong>never metered and never paywalled</strong>. No check replaces calling for help, so never delay care because of something in this app.</p>
           
           <div class="safety-flow" aria-hidden="true">
@@ -1111,7 +1130,7 @@
       <div class="spotlight-grid flip">
         <div>
           <div class="section-eyebrow">Privacy</div>
-          <h2>No account. No ads. <em>No trackers.</em></h2>
+          <h2><span class="keep">No account.</span> <span class="keep">No ads.</span> <em class="keep">No trackers.</em></h2>
           <p style="color: var(--muted-fg); font-size: 1.05rem;">Here's where your health data goes, including the parts that leave your phone.</p>
           <ul class="spotlight-points" role="list">
             <li><strong>No sign-up.</strong> No email or password is required. Your install is identified by a random device ID. A name you choose to share can be included in conversation context.</li>
@@ -1123,7 +1142,7 @@
 
             <li><strong>Delete means delete.</strong> One tap erases what Rowan keeps on your phone and purges your conversations, symptom logs, safety events, and usage counters from our server. You get a receipt of what was removed.</li>
           </ul>
-          <p style="margin-top: 22px;"><a href="privacy.html" style="font-weight:700;">Read the full privacy policy →</a></p>
+          <p style="margin-top: 12px;"><a href="privacy.html" style="display:inline-block;padding:10px 0;font-weight:700;">Read the full privacy policy →</a></p>
         </div>
         <div class="spotlight-phone">
 
@@ -1195,7 +1214,7 @@
 
   <section class="disclaimer">
     <div class="container">
-      <p>Rowan is an AI companion for organizing your own health information. It is not a doctor, nurse, or licensed clinician, not a medical device, and not a substitute for professional care — it does not diagnose or treat. Always check with a qualified healthcare professional before making medical decisions. In an emergency, don't type — call 911 or your local emergency number. 18+.</p>
+      <p>Rowan is an AI companion for organizing your own health information. It is not a doctor, nurse, or licensed clinician, not a medical device, and not a substitute for professional care — it does not diagnose or treat. Always check with a qualified healthcare professional before making medical decisions. In an emergency, don't type — call 911 or your local emergency number.&nbsp;18+.</p>
     </div>
   </section>
 
@@ -1246,7 +1265,10 @@
     (function () {
       var viewer = document.querySelector('.gallery-viewer');
       if (!viewer || typeof viewer.showModal !== 'function') return;
-      var lastTrigger, savedOverflow;
+      var lastTrigger, savedOverflow, tapped = false;
+      // iPhone Safari rings whatever a script focuses. After a tap that ring is left out; after a key press it stays.
+      function focusOn(element) { if (tapped && element.matches(':focus-visible')) element.blur(); element.focus({ preventScroll: true, focusVisible: !tapped }); }
+      viewer.addEventListener('keydown', function () { tapped = false; });
       var enlarged = document.createElement('img');
       enlarged.width = 780; enlarged.height = 1688; enlarged.alt = '';
       viewer.querySelector('figure').prepend(enlarged);
@@ -1258,7 +1280,7 @@
         button.className = 'screen-zoom'; button.type = 'button';
         button.setAttribute('aria-label', 'Enlarge ' + title + ' screenshot');
         img.parentNode.insertBefore(button, img); button.appendChild(img);
-        button.addEventListener('click', function () {
+        button.addEventListener('click', function (event) {
           lastTrigger = button;
           viewer.querySelector('img').src = img.src;
           viewer.querySelector('img').alt = img.alt;
@@ -1266,6 +1288,8 @@
           savedOverflow = document.body.style.overflow;
           document.body.style.overflow = 'hidden';
           viewer.showModal();
+          viewer.scrollTop = 0;
+          tapped = event.detail > 0; focusOn(viewer.querySelector('.viewer-close'));
         });
       });
       viewer.querySelector('button').addEventListener('click', function () { viewer.close(); });
@@ -1275,11 +1299,12 @@
       } });
       viewer.addEventListener('close', function () {
         document.body.style.overflow = savedOverflow || '';
-        if (lastTrigger) lastTrigger.focus({ preventScroll: true });
+        if (lastTrigger) focusOn(lastTrigger);
       });
       var menu = document.querySelector('.mobile-menu');
       menu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { menu.open = false; }); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+      document.addEventListener('pointerdown', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
     })();
   </script>
 

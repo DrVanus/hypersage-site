@@ -15,14 +15,14 @@
   <meta property="og:description" content="Make a penguin, meet other players, and dive into 17 arcade games. Free, in your browser.">
   <meta property="og:url" content="https://hypersage.ai/waddleton/">
   <meta property="og:site_name" content="Waddleton">
-  <meta property="og:image" content="https://hypersage.ai/waddleton/og-image.png?v=20260913a">
+  <meta property="og:image" content="https://hypersage.ai/waddleton/og-image.png?v=20261212a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Waddleton — a snowy island to waddle around">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Waddleton — a snowy island to waddle around.">
   <meta name="twitter:description" content="Make a penguin, meet other players, and dive into 17 arcade games. Free, in your browser.">
-  <meta name="twitter:image" content="https://hypersage.ai/waddleton/og-image.png?v=20260913a">
+  <meta name="twitter:image" content="https://hypersage.ai/waddleton/og-image.png?v=20261212a">
   <meta name="twitter:image:alt" content="Waddleton — a snowy island to waddle around">
 
   <link rel="sitemap" type="application/xml" href="sitemap.xml">
@@ -39,7 +39,7 @@
         "url": "https://hypersage.ai/waddleton/",
         "name": "Waddleton — a snowy island to waddle around.",
         "description": "Make a penguin, explore a painted arctic island, meet other players, and play 17 arcade games. Free in your browser, with nothing to download and no sign-up form.",
-        "primaryImageOfPage": "https://hypersage.ai/waddleton/og-image.png?v=20260913a",
+        "primaryImageOfPage": "https://hypersage.ai/waddleton/og-image.png?v=20261212a",
         "about": { "@id": "https://hypersage.ai/waddleton/#game" }
       },
       {
@@ -51,7 +51,7 @@
         "gamePlatform": "Web browser",
         "playMode": "MultiPlayer",
         "url": "https://waddleton.pages.dev/",
-        "image": "https://hypersage.ai/waddleton/og-image.png?v=20260913a",
+        "image": "https://hypersage.ai/waddleton/og-image.png?v=20261212a",
         "description": "Make a penguin, explore a painted arctic island, meet other players, and play 17 arcade games. Free in your browser, with nothing to download and no sign-up form.",
         "publisher": { "@type": "Organization", "@id": "https://hypersage.ai/#org", "name": "HyperSage AI Labs", "url": "https://hypersage.ai/" },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://waddleton.pages.dev/" },
@@ -190,6 +190,10 @@
     .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
     h1, h2, h3 { letter-spacing: -0.015em; }
+    h1, h2, h3 { text-wrap: balance; }
+    @media (min-width: 341px) { .sentence { display: inline-block; } }
+    .center > .lede, .cta-strip p, .stat .l, .section-block > .container > p { text-wrap: balance; }
+    @media (max-width: 900px) { .hero-text .lede { text-wrap: balance; } }
 
     /* ===== NAV ===== */
     nav.site {
@@ -223,6 +227,7 @@
       display: flex; flex-direction: column; gap: 2px; min-width: 200px;
       background: var(--surface); border: 1px solid var(--border-strong);
       border-radius: 14px; padding: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
     }
     .mobile-links a { color: var(--fg); font-weight: 600; padding: 10px 12px; border-radius: 8px; }
     .mobile-links a:hover { background: var(--raised); }
@@ -400,9 +405,8 @@
     .place .tag.secret { color: var(--aurora-violet); }
 
     /* ===== GAMES ===== */
-    .games { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; list-style: none; --cols: 4; }
+    .games { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; list-style: none; --cols: 3; }
     .games > * { flex: 0 0 calc((100% - (var(--cols) - 1) * 14px) / var(--cols) - .05px); min-width: 0; }
-    @media (max-width: 929px) { .games { --cols: 3; } }
     @media (max-width: 709px) { .games { --cols: 2; } }
     @media (max-width: 489px) { .games { --cols: 1; } }
     .game {
@@ -429,7 +433,7 @@
       margin-bottom: 16px; color: var(--ice);
     }
     .feature-card .icon-box svg { width: 24px; height: 24px; }
-    .feature-card h3 { font-weight: 800; font-size: 1.16rem; margin-bottom: 8px; }
+    .feature-card h3 { font-weight: 800; font-size: 1.16rem; line-height: 1.3; margin-bottom: 10px; }
     .feature-card p { color: var(--muted-fg); font-size: 0.95rem; }
 
     /* ===== SPLIT ===== */
@@ -445,7 +449,7 @@
     .honest { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     @media (max-width: 820px) { .honest { grid-template-columns: 1fr; } }
     .honest-card { padding: 26px 24px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: rgba(255,255,255,0.025); }
-    .honest-card h3 { font-weight: 800; font-size: 1.1rem; margin-bottom: 8px; color: var(--aurora-teal); }
+    .honest-card h3 { font-weight: 800; font-size: 1.1rem; line-height: 1.3; margin-bottom: 10px; color: var(--aurora-teal); }
     .honest-card p { color: var(--muted-fg); font-size: 0.95rem; }
 
     /* ===== SHOP SPLIT BAR (decorative) =====
@@ -479,12 +483,16 @@
     details.faq { padding: 18px 0; border-bottom: 1px solid var(--border); }
     details.faq summary {
       font-weight: 700; font-size: 1.04rem; cursor: pointer; list-style: none;
-      display: flex; justify-content: space-between; align-items: center; padding-right: 8px; color: var(--fg);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-right: 8px; color: var(--fg); text-wrap: balance;
     }
     details.faq summary::-webkit-details-marker { display: none; }
     details.faq summary::after { content: '+'; color: var(--ice); font-weight: 400; font-size: 1.4rem; transition: transform .2s; }
     details.faq[open] summary::after { transform: rotate(45deg); }
     details.faq p { margin-top: 12px; color: var(--muted-fg); font-size: 0.97rem; line-height: 1.7; }
+    /* The whole row reacts to a tap, not only the words. */
+    details.faq summary { position: relative; }
+    details.faq summary::before { content: ''; position: absolute; inset: -18px 0; }
+    details.faq[open] summary::before { bottom: 0; }
 
     /* ===== CTA ===== */
     .cta-strip {
@@ -494,14 +502,15 @@
         radial-gradient(ellipse 60% 100% at 50% 100%, rgba(176,138,255,0.10), transparent 70%);
       border-top: 1px solid var(--border);
     }
-    .cta-strip h2 { font-weight: 800; font-size: clamp(2rem, 4.6vw, 2.9rem); margin-bottom: 14px; }
+    .cta-strip h2 { font-weight: 800; font-size: clamp(2rem, 4.6vw, 2.9rem); line-height: 1.2; margin-bottom: 14px; }
     .cta-strip p { color: var(--muted-fg); font-size: 1.08rem; margin-bottom: 28px; max-width: 560px; margin-left: auto; margin-right: auto; }
 
     /* ===== FOOTER ===== */
     footer.site { padding: 42px 24px 62px; text-align: center; color: var(--muted-fg); font-size: 0.9rem; }
-    footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 0; margin-bottom: 12px; }
-    footer.site .links a { color: var(--muted-fg); margin: 0 14px; font-weight: 600; }
+    footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin: -10px 0 2px; }
+    footer.site .links a { padding: 10px 0; color: var(--muted-fg); margin: 0 14px; font-weight: 600; }
     footer.site .links a:hover { color: var(--ice); }
+    @media (min-width: 350px) and (max-width: 560px) { footer.site .links a { margin: 0 9px; } }
     footer.site .copyright { margin-top: 10px; color: var(--faint); }
 
     /* ===== FOOTER: SIBLING PRODUCTS ===== */
@@ -614,7 +623,7 @@
     <div class="container">
       <div class="center">
         <div class="section-eyebrow">The island</div>
-        <h2>Seven places to be. <em>One of them has no name.</em></h2>
+        <h2><span class="sentence">Seven places to be.</span> <em class="sentence">One of them has no name.</em></h2>
         <p class="lede">Every area is a painting you can walk into, and each one has doors, games, and penguins standing around. The Town Square up top is one of them: coffee on one side, dinner on the other, the shop in the middle. Here's the rest of the island. Walk between them, or take the map.</p>
       </div>
       
@@ -682,7 +691,7 @@
       <div class="split">
         <div>
           <div class="section-eyebrow">The arcade</div>
-          <h2>Seventeen games. <em>Walk right in.</em></h2>
+          <h2><span class="sentence">Seventeen games.</span> <em class="sentence">Walk right in.</em></h2>
           <p style="color: var(--muted-fg); font-size: 1.04rem;">Eleven have their own door out on the island: walk up to the dock, the trailhead, the fort, or the shore ice, and go in. The rest are cabinets in Aurora City's Floe Arcade, and the map's game directory takes you straight to any of the seventeen. Play for Snowflakes, then spend them on a hat to wear back outside.</p>
           <ul class="split-points" role="list">
             <li><strong>Beat your personal best</strong> and your score goes up on a shared leaderboard.</li>
@@ -722,7 +731,7 @@
     <div class="container">
       <div class="center">
         <div class="section-eyebrow">Together</div>
-        <h2>The island is live. <em>Say hello.</em></h2>
+        <h2><span class="sentence">The island is live.</span> <em class="sentence">Say hello.</em></h2>
         
         <p class="lede">Other players wander the island right alongside you, and so do its resident penguins.</p>
       </div>
@@ -782,7 +791,7 @@
     <div class="container">
       <div class="center">
         <div class="section-eyebrow">Straight answers</div>
-        <h2>No ads. <em>Nothing you have to buy.</em></h2>
+        <h2><span class="sentence">No ads.</span> <em class="sentence">Nothing you have to buy.</em></h2>
         <p class="lede">Every room and mini-game is free to play.</p>
       </div>
       
@@ -889,5 +898,15 @@
     <div class="copyright">© 2026 <a href="https://hypersage.ai/" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">HyperSage AI Labs LLC</a>. Waddleton — mind the thin ice.</div>
   </footer>
 
+  <script>
+    /* A tap on a menu link closes the menu, so it never covers the section it leads to. */
+    (function () {
+      var menu = document.querySelector('.mobile-menu');
+      if (!menu) return;
+      menu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { menu.open = false; }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+      document.addEventListener('pointerdown', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    })();
+  </script>
 </body>
 </html>

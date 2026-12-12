@@ -168,6 +168,8 @@
     }
 
     h1, h2, h3 { font-family: var(--serif); letter-spacing: -0.015em; }
+    h1, h2, h3 { text-wrap: balance; }
+    .screen-fig figcaption { text-wrap: balance; }
 
     /* The app's paper, as page atmosphere: a faint ruled wash. */
     body::before {
@@ -243,12 +245,18 @@
       position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px;
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       box-shadow: var(--shadow-card); padding: 10px; display: flex; flex-direction: column;
+      max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
     }
     .mobile-links a { padding: 10px 12px; border-radius: 8px; font-weight: 600; color: var(--fg); }
     .mobile-links a:hover { background: var(--surface-soft); }
     @media (max-width: 860px) {
       nav.site .links { display: none; }
+      nav.site .btn-nav { margin-left: auto; white-space: nowrap; }
       .mobile-menu { display: block; }
+    }
+    @media (max-width: 350px) {
+      nav.site .container { gap: 12px; }
+      nav.site .btn-nav { padding: 9px 12px; font-size: .82rem; }
     }
 
     /* ===== HERO ===== */
@@ -281,7 +289,7 @@
       line-height: 1.06;
       letter-spacing: -0.024em;
       font-weight: 700;
-      margin: 0 0 20px -0.04em; /* optical hang: the T's serif sits on the margin */
+      margin: 0 0 clamp(20px, 4.4vw, 34px) -0.04em; /* optical hang: the T's serif sits on the margin */
       text-wrap: balance;
     }
     .hero h1 .soft { color: var(--tint); font-style: italic; }
@@ -308,7 +316,7 @@
     /* The hedgehog stands ON the desk instead of floating: softer shadow up
        high, a contact ellipse under his feet. */
     .hero-image { text-align: center; position: relative; }
-    .hero-image img { max-width: min(88%, 380px); height: auto; filter: drop-shadow(0 10px 18px rgba(41,35,23,0.14)); }
+    .hero-image img { max-width: min(88%, 380px); height: auto; filter: drop-shadow(0 10px 18px rgba(41,35,23,0.14)); will-change: transform; }
     .hero-image::after {
       content: '';
       position: absolute; left: 50%; bottom: 4px; width: 56%; height: 24px;
@@ -367,7 +375,7 @@
     .flow-glyph svg { width: 15px; height: 15px; }
     .flow-name { font-size: 1.02rem; line-height: 26px; }
     .hero-flow p { font-size: 0.95rem; color: var(--muted-fg); line-height: 26px; }
-    @media (max-width: 720px) { .hero-flow { grid-template-columns: 1fr; } }
+    @media (max-width: 840px) { .hero-flow { grid-template-columns: 1fr; } }
 
     /* ===== SECTIONS ===== */
     /* Notebook rhythm: sections breathe as a phrase, not a metronome. */
@@ -379,7 +387,7 @@
        the same mark on every engine. */
     hr.notebook-rule {
       border: 0; height: 1px; width: calc(100% - 48px); max-width: 1052px;
-      margin: 0 auto; position: relative;
+      margin: 0 auto; position: relative; overflow: visible;
       background: linear-gradient(90deg, transparent, var(--border) 18%, var(--border) 82%, transparent);
     }
     hr.notebook-rule::after {
@@ -408,7 +416,7 @@
       background: var(--companion-soft); color: var(--companion);
       font-weight: 700; font-family: var(--serif); font-size: 1.15rem;
     }
-    .how-steps h3 { font-size: 1.18rem; margin-bottom: 4px; }
+    .how-steps h3 { padding-top: 8px; font-size: 1.18rem; line-height: 1.3; text-wrap: balance; margin-bottom: 6px; }
     .how-steps p { color: var(--muted-fg); font-size: 0.97rem; }
     .how-figure { text-align: center; }
     .how-figure img { width: 100%; max-width: 210px; height: auto; }
@@ -508,7 +516,7 @@
     .feature-card {
       position: relative;
       display: grid; grid-template-columns: 42px 1fr; column-gap: 18px;
-      align-items: start;
+      align-items: start; align-content: start;
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px 24px;
@@ -526,7 +534,7 @@
       background: var(--companion-soft); color: var(--companion);
     }
     .icon-box svg { width: 22px; height: 22px; }
-    .feature-card h3 { grid-column: 2; grid-row: 1; align-self: center; font-size: 1.18rem; margin: 0; }
+    .feature-card h3 { grid-column: 2; grid-row: 1; align-self: center; font-size: 1.18rem; line-height: 1.3; margin: 0; }
     .feature-card p { grid-column: 2; grid-row: 2; margin-top: 6px; font-size: 0.95rem; color: var(--muted-fg); }
     @media (max-width: 900px) { .features-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 620px) { .features-grid { grid-template-columns: 1fr; } }
@@ -582,12 +590,13 @@
     .tend-player.playing img.rest:not(.on) { opacity: 0; }
     .tend-player.playing img.on { opacity: 1; z-index: 1; transition: opacity 0.45s ease; }
     /* Captions swap per frame; hold two lines so the page below never shifts. */
-    .tend-stage figcaption { min-height: 2.6em; }
+    .tend-stage figcaption { min-height: 3.3em; }
     @media (max-width: 900px) { .screens-row { grid-template-columns: 1fr 1fr; } }
     /* Two across is ~143px a phone at 390 — unreadable. One large frame at a time, swiped. */
     @media (max-width: 520px) {
       .screens-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%;
-                     overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 12px; }
+                     overflow-x: auto; scroll-snap-type: x mandatory;
+                     margin-inline: -24px; padding: 10px 24px 34px; scroll-padding: 0 24px; }
       .screens-row .screen-fig { scroll-snap-align: center; }
     }
 
@@ -599,7 +608,7 @@
       border-radius: 6px var(--radius) var(--radius) 6px;
       padding: 24px;
     }
-    .boundary-card h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--tint-ink); }
+    .boundary-card h3 { font-size: 1.05rem; line-height: 1.3; margin-bottom: 8px; color: var(--tint-ink); }
     .boundary-card p { font-size: 0.94rem; color: var(--muted-fg); }
     @media (max-width: 860px) { .boundary-grid { grid-template-columns: 1fr; } }
 
@@ -609,15 +618,19 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 16px 20px; box-shadow: var(--shadow-card);
     }
-    .faq-list summary { cursor: pointer; font-family: var(--serif); font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 28px; }
+    .faq-list summary { cursor: pointer; font-family: var(--serif); font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 28px; text-wrap: balance; }
     .faq-list summary::-webkit-details-marker { display: none; }
+    /* The whole card row reacts to a tap, not only the words. */
+    .faq-list summary { position: relative; }
+    .faq-list summary::before { content: ''; position: absolute; inset: -16px -20px; }
+    .faq-list details[open] summary::before { bottom: 0; }
     .faq-list summary::after { content: '+'; color: var(--companion); font-size: 1.3rem; font-weight: 400; }
     .faq-list details[open] summary::after { content: '–'; }
     .faq-list details p { margin-top: 10px; color: var(--muted-fg); font-size: 0.96rem; }
 
     /* ===== CTA: the closing note, paperclipped ===== */
     .cta-band { text-align: center; padding: clamp(72px, 8vw, 112px) 0 clamp(88px, 9vw, 128px); }
-    .cta-band h2 { margin-bottom: 10px; }
+    .cta-band h2 { margin-bottom: 10px; line-height: 1.2; }
     .cta-band .lede { margin: 0 auto 26px; }
     .cta-note {
       --tilt: 0.4deg;
@@ -647,7 +660,9 @@
       font-size: 0.9rem; color: var(--muted-fg); background: rgba(255,252,245,0.6);
     }
     footer.site .container { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
-    footer.site .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    footer.site .foot-links { display: flex; gap: 0 22px; flex-wrap: wrap; margin-block: -10px; }
+    footer.site .foot-links a { padding: 10px 0; }
+    footer.site .container > a { padding: 10px 0; margin-block: -10px; }
     footer.site a { color: var(--muted-fg); font-weight: 600; }
     footer.site a:hover { color: var(--tint); }
 
@@ -674,8 +689,8 @@
     /* A pencil circle around the contract's key phrase. */
     .circled { position: relative; display: inline-block; padding: 0 0.14em; }
     .circled .circle-ink {
-      position: absolute; left: -0.3em; top: -0.26em;
-      width: calc(100% + 0.6em); height: calc(100% + 0.52em);
+      position: absolute; left: -0.7em; top: -0.2em;
+      width: calc(100% + 1.7em); height: calc(100% + 0.4em);
       overflow: visible; pointer-events: none;
     }
     .circled .circle-ink path {
@@ -730,7 +745,7 @@
     .js-reveal .said.demo-armed .said-jot { visibility: hidden; }
     .js-reveal .said.demo-armed .said-typed::after {
       content: ''; display: inline-block; width: 2px; height: 1.05em;
-      margin-left: 2px; vertical-align: -0.18em; background: var(--fg);
+      margin: 0 -4px 0 2px; vertical-align: -0.18em; background: var(--fg);
       animation: loam-caret 1.05s steps(1) infinite;
     }
     @keyframes loam-caret { 50% { opacity: 0; } }
@@ -890,7 +905,7 @@
           </ol>
         </div>
         <div class="how-figure">
-          <img src="art/loam_tending.png?v=20261212a" alt="Loam tidying a small stack of notes" loading="lazy">
+          <img src="art/loam_tending.png?v=20261212a" alt="Loam tidying a small stack of notes" width="565" height="700" loading="lazy">
         </div>
       </div>
     </div>
@@ -901,7 +916,7 @@
   <section class="section-block tight" id="contract">
     <div class="container">
       <div class="section-eyebrow" style="text-align:center;">The Tidy contract</div>
-      <h2 style="text-align:center; margin-bottom:26px;">Slips fixed. Voice untouched. <em class="circled">Never rephrased.<svg class="circle-ink" viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M243 16 C 168 -6 38 2 22 46 C 8 86 118 108 200 98 C 272 89 292 52 252 28" pathLength="1"/></svg></em></h2>
+      <h2 style="text-align:center; margin-bottom:26px;">Slips&nbsp;fixed. Voice&nbsp;untouched. <em class="circled">Never rephrased.<svg class="circle-ink" viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M243 16 C 168 -6 38 2 22 46 C 8 86 118 108 200 98 C 272 89 292 52 252 28" pathLength="1"/></svg></em></h2>
       <div class="translate">
         
         <div class="said">
@@ -1182,7 +1197,11 @@
         ];
         var tStep = -1, tTimer = null;
         var tAdvance = function () {
-          tStep = (tStep + 1) % tSteps.length;
+          var tNext = (tStep + 1) % tSteps.length;
+          /* On a slow connection, stay on this frame until the next one is here. */
+          if (!(tFrames[tNext].complete && tFrames[tNext].naturalWidth)) { tTimer = window.setTimeout(tAdvance, 250); return; }
+          tStep = tNext;
+          tendPlayer.classList.add('playing');
           for (var i = 0; i < tFrames.length; i++) {
             tFrames[i].classList.toggle('on', i === tStep);
           }
@@ -1192,7 +1211,7 @@
         var tpio = new IntersectionObserver(function (entries) {
           entries.forEach(function (en) {
             if (en.isIntersecting) {
-              if (tTimer === null) { tendPlayer.classList.add('playing'); tAdvance(); }
+              if (tTimer === null) { tAdvance(); }
             } else if (tTimer !== null) {
               window.clearTimeout(tTimer); tTimer = null;
             }
@@ -1243,6 +1262,21 @@
        observer cannot be built, restoring the composed static card. */
     strip.classList.add('demo-armed');
 
+    /* The mended sentence can need one line more than the slips did. Hold the
+       paper at that height from the start, so nothing below it moves. */
+    function hold() {
+      if (!live()) return;
+      var was = [], i;
+      said.style.minHeight = '';
+      for (i = 0; i < mends.length; i++) { was.push(mends[i].classList.contains('mended')); mends[i].classList.add('mended'); }
+      var tall = said.offsetHeight;
+      for (i = 0; i < mends.length; i++) if (!was[i]) mends[i].classList.remove('mended');
+      said.style.minHeight = tall + 'px';
+      said.style.alignContent = 'start';
+    }
+    hold();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(hold);
+
     function later(fn, ms) {
       timers.push(setTimeout(function () {
         if (!live()) { bail(); return; }
@@ -1253,6 +1287,7 @@
        and restore the audited static truth — slips shown, no demo residue. */
     function bail() {
       while (timers.length) clearTimeout(timers.pop());
+      said.style.minHeight = said.style.alignContent = '';
       said.classList.remove('demo-armed');
       strip.classList.remove('demo-armed', 'demo-logged', 'demo-done');
       for (var i = 0; i < mends.length; i++) { mends[i].classList.remove('mended'); editSemantics(mends[i], false); }
@@ -1379,6 +1414,16 @@
       });
     }
   })();
+  </script>
+  <script>
+    /* A tap on a menu link closes the menu, so it never covers the section it leads to. */
+    (function () {
+      var menu = document.querySelector('.mobile-menu');
+      if (!menu) return;
+      menu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { menu.open = false; }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+      document.addEventListener('pointerdown', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    })();
   </script>
 
 </body>

@@ -432,8 +432,8 @@ CARDS = {
          box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 90px rgba(177,163,255,.18); }
 """,
         "kicker": "Holohound · For collectors",
-        "h1": 'Your cards.<br><span class="grad">A whole new light.</span>',
-        "sub": "Free, unlimited card scanning. Five games in one binder. And Hound, your AI card companion.",
+        "h1": 'Your cards.<br><span class="grad">A whole new&nbsp;light.</span>',
+        "sub": "Free, unlimited card scanning. Five games in one binder. And Hound, your AI card&nbsp;companion.",
     },
     "fleet-app": {
         # The public product page lives at /fleet-app/ because /fleet/ is the

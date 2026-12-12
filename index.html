@@ -215,6 +215,7 @@
       display: flex; flex-direction: column; gap: 2px; min-width: 210px;
       background: var(--panel); border: 1px solid var(--line-strong);
       border-radius: 14px; padding: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
     }
     .mobile-links a { color: var(--fg); font-weight: 500; padding: 11px 12px; border-radius: 9px; }
     .mobile-links a:hover { background: rgba(255,255,255,0.05); }
@@ -396,9 +397,10 @@
       .example-context dd { font-size: .69rem; }
       .engine-foot { column-gap: 4px; }
     }
-    /* Measured: the longest product name clears the box at 375px and up at .76rem. */
-    @media (max-width: 374px) { .example-processor strong { font-size: .7rem; } }
-    @media (max-width: 340px) { .example-processor strong { white-space: normal; } }
+    /* Measured: the longest product name clears the box above 400px at .76rem. */
+    @media (max-width: 400px) { .example-processor strong { font-size: .7rem; } }
+    @media (max-width: 374px) { .example-processor strong { white-space: normal; } }
+    @media (max-width: 340px) { .example-processor strong { font-size: .64rem; } }
 
     /* ===== LOGO / WORDMARK STRIP ===== */
     /* No margin-top. It used to ADD to the hero's own bottom padding — 64+40=104px
@@ -687,7 +689,8 @@
       .layer-proof { grid-auto-columns: calc((100% - 16px - 48px) / 2); }
     }
     @media (max-width: 700px) {
-      .layer-proof { grid-auto-columns: 90%; gap: 12px; }
+      /* The cards run to the edge of the screen instead of stopping at the text margin. */
+      .layer-proof { grid-auto-columns: 90%; gap: 12px; margin-inline: -24px; padding-inline: 24px; scroll-padding: 0 24px; }
       .proof-card { padding: 20px; }
     }
     /* A direct route back to the complete portfolio follows the examples. */
@@ -727,6 +730,7 @@
     .cta h2 { overflow-wrap: anywhere; font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 700; margin-bottom: 16px; line-height: 1.22; }
     .cta .btn { max-width: 100%; white-space: normal; }
     .cta .btn span:first-child { min-width: 0; overflow-wrap: anywhere; }
+    @media (max-width: 340px) { .cta .btn { padding-inline: 18px; } }
     .cta p { color: var(--muted); font-size: 1.1rem; max-width: 560px; margin: 0 auto 30px; }
     /* .cta p (0,1,1) outranked .cta-routes (0,1,0): the routes rendered at 1.1rem in --muted
        with no gap above the button. Qualify the selector so the designed values apply. */
@@ -889,6 +893,8 @@
     .showcase-control:focus-visible { outline: 2px solid var(--brand-a); outline-offset: 1px; }
     .showcase-count { min-width: 48px; color: var(--muted); font: .75rem/1 'JetBrains Mono',monospace; text-align: center; }
     .showcase-toggle { border-left: 1px solid #A8B7D333; border-radius: 0 999px 999px 0; padding: 0 13px; gap: 7px; font-size: .73rem; }
+    /* "Pause" and "Play" take the same room, so the arrows never move under the pointer. */
+    @media (min-width: 401px) { .showcase-toggle { min-width: 6.9em; } }
     .showcase-toggle svg { width: 12px; height: 12px; fill: currentColor; }
     .showcase-note { margin: 12px 0 0; text-align: center; font-size: .72rem; color: var(--muted); }
     @media print { .showcase-controls { display: none; } }
@@ -942,7 +948,7 @@
     .approach-row { grid-template-columns: 1fr; gap: 8px; padding: 25px 0; }
     .approach-row .k { color: var(--brand-a); font-size: .65rem; }
     .approach-row h3 { font-size: 1.17rem; }
-    .cta { margin: 0 24px 60px; padding: 64px 0; border: 1px solid #A7B7F333; border-radius: 30px; background: radial-gradient(ellipse at 15% 100%,#25736B55,transparent 65%),radial-gradient(ellipse at 90% 0%,#6753A54D,transparent 65%),#101725; }
+    .cta { margin: 0 max(24px, calc(50% - 626px)) 60px; padding: 64px 0; border: 1px solid #A7B7F333; border-radius: 30px; background: radial-gradient(ellipse at 15% 100%,#25736B55,transparent 65%),radial-gradient(ellipse at 90% 0%,#6753A54D,transparent 65%),#101725; }
     footer.site { background: #080B14; }
     @media (min-width: 1180px) { .products-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } .products-grid > aside { grid-column: auto !important; } .products-grid[data-filter="all"] > article:last-of-type:nth-of-type(3n+1) ~ aside { grid-column: 2 / -1 !important; } .products-grid[data-filter="all"] > article:last-of-type:nth-of-type(3n) ~ aside { grid-column: 1 / -1 !important; } .product { --card-padding: 25px; } }
     @media (min-width: 1700px) { .hero h1 { font-size: 4.6rem; } }
@@ -1007,11 +1013,11 @@
     .showcase-select { min-width: 0; max-width: 140px; width: 140px; min-height: 44px; height: 44px; padding: 0 8px; border: 0; border-radius: 6px; color: var(--fg); background: #101625; font: 500 .8rem/1.3 'Inter',sans-serif; cursor: pointer; }
     .showcase-select:focus-visible { outline: 2px solid var(--brand-a); outline-offset: 1px; }
     .showcase-summary { text-align: center; min-height: 68px; margin: 0 0 8px; }
-    .showcase-tagline { font-size: .85rem; line-height: 1.5; margin: 0; color: var(--muted); }
-    .showcase-explore { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: .85rem; color: var(--fg); }
+    .showcase-tagline { font-size: .85rem; line-height: 1.5; margin: 0; color: var(--muted); text-wrap: balance; }
+    .showcase-explore { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; font-size: .85rem; color: var(--fg); }
     .showcase-explore:hover { color: var(--brand-a); }
     .showcase-explore:focus-visible { outline: 2px solid var(--brand-a); outline-offset: 3px; }
-    .journey .phone-caption { white-space: normal; line-height: 1.4; min-height: 2.8em; padding: 0 3px; }
+    .journey .phone-caption { white-space: normal; line-height: 1.4; min-height: 2.8em; margin-inline: -2px; text-wrap: balance; }
     .journey .phone-caption small { display: none; }
     .showcase-stage { height: 550px; }
     @media (min-width: 761px) and (max-width: 1099px) { .showcase-stage { height: 430px; } }
@@ -1075,7 +1081,9 @@
     .showcase-controls { flex-wrap: wrap; justify-content: center; }
     .showcase-select { flex: 0 0 auto; width: 10em; max-width: 100%; }
     @media (min-width: 761px) and (max-width: 1099px) {
-      .journey .showcase-stage { min-height: 436px; }
+      .journey .showcase-stage { min-height: 0; }
+      .journey .phone-glass { padding: 3px; border-radius: 19px; }
+      .journey .phone-screen { border-radius: 14px; }
       .journey .showcase-phone { margin-top: 60px; }
       .journey .phone-featured { margin-top: 15px; }
       .journey .showcase-stage[data-layout="duo"] .phone-featured { margin-top: 40px; }
@@ -1103,11 +1111,12 @@
     }
     @media (max-width: 400px) {
       .showcase-controls { gap: 0; padding: 4px; }
-      .showcase-select { width: 9.2em; }
+      .showcase-select { width: 10.4em; }
       .showcase-summary { min-height: 84px; }
       .journey .showcase-stage[data-layout="duo"] .phone-featured { margin-top: 18px; }
       .journey .showcase-stage[data-layout="duo"] .phone-right { margin-top: 44px; }
     }
+    @media (max-width: 340px) { .showcase-select { width: 9.6em; } }
     /* While two layouts trade places, the outgoing scene is a copy laid over
        the stage. It is decoration: the live scene underneath owns the content. */
     .showcase-ghost { position: absolute; inset: 0 0 auto 0; z-index: 5; pointer-events: none; }
@@ -1124,7 +1133,7 @@
       .showcase-controls:has(.showcase-toggle[hidden]) { grid-template-columns: repeat(2, minmax(44px, 1fr)); }
       .showcase-select { grid-column: 1 / -1; grid-row: 1; width: 100%; }
       .showcase-control { grid-row: 2; }
-      .showcase-toggle { border-left: 0; border-radius: 50%; padding: 0; }
+      .showcase-toggle { min-width: 44px; border-left: 0; border-radius: 50%; padding: 0; }
     }
 
     /* A browsable collection with a shared action hierarchy. */
@@ -1358,7 +1367,7 @@
   <section class="hero">
     <div class="aurora-scene" aria-hidden="true">
       <svg class="aurora-ribbon" viewBox="0 0 1400 900" fill="none" preserveAspectRatio="xMidYMid slice">
-        <defs><linearGradient id="ribbon-light" x1="50" y1="650" x2="1350" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD4BF"/><stop offset=".5" stop-color="#77A4F9"/><stop offset="1" stop-color="#B690F8"/></linearGradient><filter id="ribbon-blur"><feGaussianBlur stdDeviation="30"/></filter></defs>
+        <defs><linearGradient id="ribbon-light" x1="50" y1="650" x2="1350" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD4BF"/><stop offset=".5" stop-color="#77A4F9"/><stop offset="1" stop-color="#B690F8"/></linearGradient><filter id="ribbon-blur" y="-25%" height="150%"><feGaussianBlur stdDeviation="30"/></filter></defs>
         <path class="ribbon-halo" d="M-120 680C210 120 440 250 680 535S1120 850 1470 140" stroke="url(#ribbon-light)" stroke-width="95" filter="url(#ribbon-blur)"/>
         <path d="M-120 680C210 120 440 250 680 535S1120 850 1470 140" stroke="url(#ribbon-light)" stroke-width="1.3" opacity=".5"/>
         <path d="M-100 711C235 150 450 275 690 555S1140 870 1480 170" stroke="url(#ribbon-light)" stroke-width=".6" opacity=".35"/>
@@ -2560,7 +2569,7 @@
           if (s) s.focus();
         }
       });
-      document.addEventListener('click', function (e) {
+      document.addEventListener('pointerdown', function (e) {
         if (menu.hasAttribute('open') && !menu.contains(e.target)) menu.removeAttribute('open');
       });
     })();

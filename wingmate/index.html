@@ -94,6 +94,10 @@
     a { color: inherit; text-decoration: none; }
     .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
     h1, h2, h3, .display { font-family: 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.02em; }
+    h1, h2, h3 { text-wrap: balance; }
+    @media (min-width: 341px) { .sentence { display: inline-block; } }
+    .section-head.center p, .coach-card .desc, .screen-card figcaption p, .step p, .cta p, .pc-rule { text-wrap: balance; }
+    @media (max-width: 900px) { .fr-text p { text-wrap: balance; } }
 
     .eyebrow {
       display: inline-block;
@@ -167,6 +171,7 @@
       display: flex; flex-direction: column; gap: 2px; min-width: 200px;
       background: var(--surface); border: 1px solid var(--line-strong);
       border-radius: 14px; padding: 8px; box-shadow: 0 24px 56px rgba(0,0,0,0.55);
+      max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
     }
     .mobile-links a { color: var(--fg); font-weight: 500; padding: 12px 14px; border-radius: 10px; font-size: 0.94rem; }
     .mobile-links a:hover { background: rgba(255,255,255,0.06); }
@@ -190,8 +195,9 @@
     .analyze-player.playing img.rest:not(.on) { opacity: 0; z-index: auto; transition: opacity 0s linear 0.45s; }
     .analyze-player.playing img.on { opacity: 1; z-index: 1; transition: opacity 0.45s ease; }
     .analyze-caption {
+      position: relative; z-index: 1; /* above the phone's drop shadow */
       margin-top: 14px; text-align: center; color: var(--muted, #9aa0ae);
-      font-size: 0.92rem; min-height: 2.8em;
+      font-size: 0.92rem; min-height: 3.3em;
     }
     .device {
       position: relative;
@@ -295,6 +301,8 @@
     .features-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; --cols: 3; }
     .features-grid > * { flex: 0 0 calc((100% - (var(--cols) - 1) * 18px) / var(--cols) - .05px); min-width: 0; }
     @media (max-width: 1019px) { .features-grid { --cols: 2; } }
+    /* A last card without a partner takes the whole row. */
+    @media (min-width: 690px) and (max-width: 1019px) { .features-grid > :last-child:nth-child(odd) { flex-basis: 100%; } }
     @media (max-width: 689px) { .features-grid { --cols: 1; } }
     .feature-card {
       padding: 32px 28px; background: var(--surface);
@@ -554,7 +562,7 @@
     details.faq summary {
       font-weight: 600; font-size: 1.04rem; cursor: pointer; list-style: none;
       display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      color: var(--fg-strong);
+      color: var(--fg-strong); text-wrap: balance;
     }
     details.faq summary::-webkit-details-marker { display: none; }
     details.faq summary::after {
@@ -563,6 +571,10 @@
     }
     details.faq[open] summary::after { transform: rotate(45deg); }
     details.faq p { margin-top: 12px; color: var(--muted); font-size: .97rem; line-height: 1.7; }
+    /* The whole row reacts to a tap, not only the words. */
+    details.faq summary { position: relative; }
+    details.faq summary::before { content: ''; position: absolute; inset: -18px 0; }
+    details.faq[open] summary::before { bottom: 0; }
     /* ===== CTA ===== */
     .cta {
       text-align: center; padding: 100px 24px;
@@ -575,7 +587,7 @@
     .cta p { color: var(--muted); font-size: 1.08rem; max-width: 500px; margin: 0 auto 34px; line-height: 1.65; }
 
     /* ===== FOOTER ===== */
-    footer.site { border-top: 1px solid var(--line); padding: 56px 24px 48px; }
+    footer.site { border-top: 1px solid var(--line); padding: 56px 0 48px; }
     footer.site .container { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
     footer .f-brand { max-width: 300px; }
     footer .f-brand .brand { margin-bottom: 14px; }
@@ -668,7 +680,7 @@
     .orbit-jade { --orbit: var(--jade); right: 0; top: 32%; }
     .orbit-eli { --orbit: var(--eli); left: -2%; top: 64%; }
     .orbit-ava { --orbit: var(--ava); right: 5%; top: 83%; }
-    .carousel-caption { margin-top: 19px; font-size: .78rem; }
+    .carousel-caption { position: relative; z-index: 1; margin-top: 19px; font-size: .78rem; }
     .carousel-dots { flex-wrap: wrap; max-width: 310px; }
     section.block { padding: 78px 0; }
     .section-head .eyebrow { display: inline-block; background: none; border: 0; padding: 0; letter-spacing: .2em; }
@@ -708,7 +720,14 @@
       .orbit-marcus { left: 0; } .orbit-eli { left: 0; } .orbit-jade { right: 0; } .orbit-ava { right: 0; }
       .feature-rows { gap: 60px; }
       .section-head { margin-bottom: 36px; }
+      section.cta { padding-left: 0; padding-right: 0; } /* the container inside has the margin */
+      /* The pattern fades out above the caption, so none of its dots lands on the words. */
+      section.hero::before {
+        background-position: 64% 100%, 0 0;
+        -webkit-mask-image: linear-gradient(#000 60%, transparent 88%); mask-image: linear-gradient(#000 60%, transparent 88%);
+      }
     }
+    @media (max-width: 400px) { .orbit-ava { top: 72%; } }
     #keyboard, #connections { overflow-x: clip; }
     .fresh-screens { display: grid; grid-template-columns: repeat(3, minmax(0, 270px)); justify-content: center; gap: 38px; }
     .fresh-screens figcaption { margin-top: 24px; }
@@ -932,7 +951,7 @@
         <div class="feature-row" style="--accent: var(--jade); --accent-glow: rgba(52,211,153,0.16);">
           <div class="fr-text">
             <span class="fr-eyebrow">Wingmate Keyboard</span>
-            <h3>Open Replies. Pick a line that fits.</h3>
+            <h3><span class="sentence">Open Replies.</span> <span class="sentence">Pick a line that fits.</span></h3>
             <p>In your chat, open Replies in the Wingmate keyboard, tap Turn on and confirm Apple’s screen-sharing sheet (starting screen assist may open Wingmate before you return to your chat). The next time the keyboard appears it opens on Replies by itself, and your first replies arrive without a tap. Tap More replies for a fresh set you haven’t seen, or switch coaches for a different take.</p>
             <ul class="fr-points">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>One still picture per fresh set of replies; Try again reuses it. No screen video or audio, and typing alone sends nothing, though a visible draft can be in the picture.</li>
@@ -952,7 +971,7 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">What you get</span>
-        <h2>Stop guessing <span class="grad-text">what to say.</span></h2>
+        <h2>Stop guessing <span class="grad-text">what to&nbsp;say.</span></h2>
         <p>Wingmate reads your conversations, knows the app you're on, and gives you advice that fits the moment.</p>
       </div>
       <div class="features-grid">
@@ -1124,7 +1143,7 @@
     <div class="container">
       <div class="section-head center">
         <span class="eyebrow">Works where you date</span>
-        <h2>Coaching that knows <span class="grad-text">the platform.</span></h2>
+        <h2>Coaching that knows <span class="grad-text">the&nbsp;platform.</span></h2>
         <p>Every app has its own rules. Your coach adjusts to each one.</p>
       </div>
       <div class="platform-cards">
@@ -1294,13 +1313,22 @@
         dotsWrap.appendChild(button);
         return button;
       });
+      var wanted = 0;
       function show(index) {
+        var chosen = slides[index];
+        wanted = index;
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle('active', i === index);
+          dot.setAttribute('aria-pressed', String(i === index));
+        });
+        // On a slow connection, keep the current screen until the chosen one is here.
+        if (!chosen.classList.contains('active') && !(chosen.complete && chosen.naturalWidth)) {
+          chosen.addEventListener('load', function () { if (wanted === index) show(index); }, { once: true });
+          return;
+        }
         slides.forEach(function (slide, i) {
-          var selected = i === index;
-          slide.classList.toggle('active', selected);
-          slide.setAttribute('aria-hidden', String(!selected));
-          dots[i].classList.toggle('active', selected);
-          dots[i].setAttribute('aria-pressed', String(selected));
+          slide.classList.toggle('active', i === index);
+          slide.setAttribute('aria-hidden', String(i !== index));
         });
         if (caption) {
           var label = document.createElement('span');
@@ -1350,8 +1378,12 @@
       }
       function advance() {
         if (!playing || document.hidden || !visible || preference.matches) { pause(false); return; }
+        if (step + 1 >= steps.length) { pause(true); return; }
+        var following = frames[step + 1];
+        // On a slow connection, stay on this screen until the next one is here.
+        if (!(following.complete && following.naturalWidth)) { timer = window.setTimeout(advance, 250); return; }
         step += 1;
-        if (step >= steps.length) { pause(true); return; }
+        player.classList.add('playing');
         frames.forEach(function (frame, index) { frame.classList.toggle('on', index === step); });
         player.setAttribute('aria-label', steps[step].say);
         if (cap) cap.textContent = steps[step].say;
@@ -1361,7 +1393,6 @@
         if (playing) { pause(false); return; }
         if (preference.matches || document.hidden || !visible) return;
         if (step >= steps.length - 1) step = -1;
-        player.classList.add('playing');
         setPlaying(true);
         advance();
       });
@@ -1396,6 +1427,9 @@
           menu.open = false;
           menu.querySelector('summary').focus();
         }
+      });
+      document.addEventListener('pointerdown', function (event) {
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
       });
     })();
   </script>

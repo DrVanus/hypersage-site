@@ -25,7 +25,9 @@
   const counter = document.getElementById('screen-counter');
   const links = [...document.querySelectorAll('main a[href*="screenshots/"]')];
   const unique = [...document.querySelectorAll('.gallery-card > a')];
-  let current = 0, opener = null;
+  let current = 0, opener = null, tapped = false;
+  // iPhone Safari rings whatever a script focuses. After a tap that ring is left out; after a key press it stays.
+  const focusOn = element => { if (tapped && element.matches(':focus-visible')) element.blur(); element.focus({preventScroll:true, focusVisible:!tapped}); };
   const zoom = document.getElementById('screen-zoom');
   zoom.addEventListener('click', () => {
     const expanded = dialog.classList.toggle('is-zoomed');
@@ -47,12 +49,14 @@
     event.preventDefault(); opener = link;
     display(unique.findIndex(item => item.href === link.href));
     document.documentElement.classList.add('dialog-open');
-    dialog.showModal(); document.getElementById('screen-close').focus();
+    dialog.showModal(); dialog.scrollTop = 0;
+    tapped = event.detail > 0; focusOn(document.getElementById('screen-close'));
   });
   document.getElementById('screen-close').addEventListener('click', () => dialog.close());
   document.getElementById('screen-prev').addEventListener('click', () => display(current - 1));
   document.getElementById('screen-next').addEventListener('click', () => display(current + 1));
   dialog.addEventListener('keydown', event => {
+    tapped = false;
     if (event.key === 'ArrowRight') {event.preventDefault(); display(current + 1);}
     if (event.key === 'ArrowLeft') {event.preventDefault(); display(current - 1);}
   });
@@ -63,6 +67,6 @@
   });
   dialog.addEventListener('close', () => {
     document.documentElement.classList.remove('dialog-open');
-    if (opener) opener.focus({preventScroll:true});
+    if (opener) focusOn(opener);
   });
 })();

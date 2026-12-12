@@ -156,23 +156,28 @@ update();
  const picture = dialog.querySelector('img');
  const title = dialog.querySelector('#screen-dialog-title');
  const count = dialog.querySelector('.screen-dialog-count');
- let current = 0, opener = null;
+ let current = 0, opener = null, tapped = false;
+ // iPhone Safari rings whatever a script focuses. After a tap that ring is left out; after a key press it stays.
+ const focusOn = element => {if(tapped&&element.matches(':focus-visible'))element.blur();element.focus({preventScroll:true,focusVisible:!tapped});};
  function show(index) {
   current = (index + links.length) % links.length;
   const link = links[current], source = link.querySelector('img');
   picture.src = link.href; picture.alt = source.alt;
   title.textContent = link.closest('figure').querySelector('h3').textContent;
   count.textContent = (current + 1) + ' / ' + links.length;
+  picture.parentNode.scrollTop = 0;
  }
  links.forEach((link,index) => link.addEventListener('click',event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault(); opener=link;show(index);dialog.showModal();
+  event.preventDefault(); opener=link;show(index);dialog.showModal();picture.parentNode.scrollTop=0;
+  tapped=event.detail>0;focusOn(dialog.querySelector('.screen-dialog-close'));
   document.body.classList.add('screenshot-open');
  }));
  dialog.querySelector('.screen-dialog-close').addEventListener('click',()=>dialog.close());
  dialog.querySelector('.screen-dialog-prev').addEventListener('click',()=>show(current-1));
  dialog.querySelector('.screen-dialog-next').addEventListener('click',()=>show(current+1));
  dialog.addEventListener('keydown',event=>{
+  tapped=false;
   if(event.key==='ArrowRight'){event.preventDefault();show(current+1);}
   if(event.key==='ArrowLeft'){event.preventDefault();show(current-1);}
  });
@@ -181,9 +186,11 @@ update();
   const r=dialog.getBoundingClientRect();
   if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
  });
- dialog.addEventListener('close',()=>{document.body.classList.remove('screenshot-open');opener?.focus({preventScroll:true});});
+ dialog.addEventListener('close',()=>{document.body.classList.remove('screenshot-open');if(opener)focusOn(opener);});
  const menu=document.querySelector('.mobile-nav');
  menu?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.open=false;}));
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.open){menu.open=false;menu.querySelector('summary').focus();}});
+ document.addEventListener('pointerdown',event=>{if(menu?.open&&!menu.contains(event.target))menu.open=false;});
 })();
 
 // Living covers: muted loops of real app screens, laid over a still of their first frame.

@@ -71,6 +71,9 @@
     }
 
     h1, h2, h3, .display { font-family: ui-serif, Georgia, 'Times New Roman', serif; letter-spacing: -0.015em; }
+    h1, h2, h3 { text-wrap: balance; }
+    .section-block > .container > .lede, .cta-strip p, .screen-label, footer.site .copyright { text-wrap: balance; }
+    @media (max-width: 900px) { .hero-text .lede, .hero-note { text-wrap: balance; } }
 
     /* Hearth light — a low, warm glow, like a lamp left on. */
     body::before {
@@ -129,6 +132,7 @@
       display: flex; flex-direction: column; gap: 2px; min-width: 200px;
       background: var(--surface); border: 1px solid var(--border-strong);
       border-radius: 14px; padding: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
     }
     .mobile-links a { color: var(--fg); font-weight: 600; padding: 10px 12px; border-radius: 8px; }
     .mobile-links a:hover { background: var(--raised); }
@@ -203,7 +207,7 @@
     /* ===== HOW ===== */
     .how-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 52px; align-items: center; }
     @media (max-width: 900px) { .how-grid { grid-template-columns: 1fr; gap: 34px; } }
-    .how-image { width: 100%; max-width: 320px; display: block; margin: 0 auto; object-fit: contain; border-radius: 22px; }
+    .how-image { width: 100%; height: auto; max-width: 320px; display: block; margin: 0 auto; object-fit: contain; border-radius: 22px; }
     .how-steps { list-style: none; counter-reset: step; }
     .how-steps li { counter-increment: step; padding: 16px 0 16px 64px; position: relative; border-bottom: 1px solid var(--border); }
     .how-steps li:last-child { border-bottom: none; }
@@ -213,7 +217,7 @@
       font-family: ui-serif, Georgia, serif; font-weight: 700; font-size: 1.15rem; color: var(--tint);
       background: var(--tint-soft); border: 1px solid var(--border-strong); border-radius: 50%;
     }
-    .how-steps h3 { font-weight: 700; font-size: 1.14rem; margin-bottom: 4px; }
+    .how-steps h3 { padding-top: 8px; font-weight: 700; font-size: 1.14rem; line-height: 1.3; text-wrap: balance; margin-bottom: 6px; }
     .how-steps p { color: var(--muted-fg); font-size: 0.96rem; }
 
     /* ===== CLOCKS (signature visual) =====
@@ -284,11 +288,18 @@
       font-weight: 700; font-size: 0.9rem; color: var(--tint);
     }
     .tally-caps .ct { width: calc(73% + 24px); text-align: right; flex: none; }
+    @media (max-width: 560px) {
+      .tally-caps { flex-wrap: wrap; gap: 2px 14px; }
+      .tally-caps .c1 { width: 100%; text-align: left; }
+      .tally-caps .ct { width: auto; text-align: left; }
+    }
 
     /* ===== FEATURES ===== */
-    .features-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; --cols: 3; }
+    .features-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; --cols: 4; }
     .features-grid > * { flex: 0 0 calc((100% - (var(--cols) - 1) * 18px) / var(--cols) - .05px); min-width: 0; }
-    @media (max-width: 869px) { .features-grid { --cols: 2; } }
+    @media (max-width: 1099px) { .features-grid { --cols: 2; } }
+    /* A last card without a partner takes the whole row. */
+    @media (min-width: 590px) and (max-width: 1099px) { .features-grid > :last-child:nth-child(odd) { flex-basis: 100%; } }
     @media (max-width: 589px) { .features-grid { --cols: 1; } }
     .feature-card {
       padding: 26px; background: var(--surface);
@@ -371,7 +382,7 @@
       border-left: 4px solid var(--danger);
       border-radius: var(--radius-lg); padding: 28px 30px;
     }
-    .crisis-band h2 { font-weight: 700; font-size: 1.22rem; margin-bottom: 8px; }
+    .crisis-band h2 { font-weight: 700; font-size: 1.22rem; line-height: 1.3; margin-bottom: 10px; }
     .crisis-band > p { color: var(--muted-fg); font-size: 0.98rem; margin-bottom: 18px; }
     /* One obvious action carries the urgent case; the specialised lines sit
        underneath so six numbers are not presented as six equal choices. */
@@ -396,7 +407,8 @@
     .crisis-btn.alt { background: transparent; border: 1px solid var(--border-strong); color: var(--fg); }
     .crisis-btn.alt:hover { border-color: var(--danger); color: var(--fg); }
     @media (max-width: 560px) { .crisis-actions { width: 100%; } .crisis-btn { flex: 1 1 0; } }
-    .crisis-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 10px 26px; }
+    .crisis-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 26px; }
+    @media (max-width: 589px) { .crisis-list { grid-template-columns: minmax(0, 1fr); } }
     .crisis-list li { font-size: 0.95rem; color: var(--muted-fg); padding-left: 18px; position: relative; }
     .crisis-list li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: var(--danger); }
     .crisis-list strong { color: var(--fg); font-weight: 700; }
@@ -420,7 +432,7 @@
     .boundary-col { padding: 28px 26px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
     .boundary-col.is { border-top: 3px solid var(--accent); }
     .boundary-col.isnt { border-top: 3px solid var(--danger); }
-    .boundary-col h3 { font-weight: 700; font-size: 1.2rem; margin-bottom: 14px; }
+    .boundary-col h3 { font-weight: 700; font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
     .boundary-col ul { list-style: none; }
     .boundary-col li { position: relative; padding: 8px 0 8px 28px; font-size: 0.96rem; color: var(--muted-fg); }
     .boundary-col li::before { position: absolute; left: 0; top: 8px; font-weight: 700; }
@@ -432,13 +444,17 @@
     details.faq { padding: 18px 0; border-bottom: 1px solid var(--border); }
     details.faq summary {
       font-weight: 700; font-size: 1.05rem; cursor: pointer; list-style: none;
-      min-height: 44px; display: flex; justify-content: space-between; align-items: center;
-      padding-right: 8px; color: var(--fg);
+      min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding-right: 8px; color: var(--fg); text-wrap: balance;
     }
     details.faq summary::-webkit-details-marker { display: none; }
     details.faq summary::after { content: '+'; color: var(--tint); font-weight: 400; font-size: 1.4rem; transition: transform .2s; }
     details.faq[open] summary::after { transform: rotate(45deg); }
     details.faq p { margin-top: 12px; color: var(--muted-fg); font-size: 0.98rem; line-height: 1.7; }
+    /* The whole row reacts to a tap, not only the words. */
+    details.faq summary { position: relative; }
+    details.faq summary::before { content: ''; position: absolute; inset: -18px 0; }
+    details.faq[open] summary::before { bottom: 0; }
 
     /* ===== CTA ===== */
     .cta-strip {
@@ -446,7 +462,7 @@
       background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(224,164,88,0.12), transparent 70%);
       border-top: 1px solid var(--border); margin-top: 66px;
     }
-    .cta-strip h2 { font-family: ui-serif, Georgia, serif; font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 14px; }
+    .cta-strip h2 { font-family: ui-serif, Georgia, serif; font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.2; margin-bottom: 14px; }
     .cta-strip p { color: var(--muted-fg); font-size: 1.06rem; margin-bottom: 26px; max-width: 560px; margin-left: auto; margin-right: auto; }
 
     /* ===== DISCLAIMER ===== */
@@ -461,6 +477,7 @@
     footer.site .links a { color: var(--muted-fg); margin: 0 14px; font-weight: 600; }
     footer.site .links a:hover { color: var(--tint); }
     footer.site .copyright { margin-top: 10px; color: var(--tertiary-fg); }
+    @media (max-width: 380px) { footer.site .links { max-width: 190px; margin-left: auto; margin-right: auto; } }
 
     /* ===== FOOTER · SIBLING STRIP ===== */
     .sibling-strip { max-width: 780px; margin: 30px auto 24px; padding-top: 26px; border-top: 1px solid var(--border); }
@@ -634,7 +651,7 @@
         <div class="hero-text">
           <span class="eyebrow"><span style="text-transform:none">iOS</span> · 18+</span>
           <h1>Your own plan <span class="soft">for a craving.</span></h1>
-          <p class="lede">Write down what you want to do the next time a craving shows up. When it does, open SOS. Your plan, the people you trust and a timer are in one place. Keep a recovery journal, track sober days across restarts, and choose whether to turn on AI replies.</p>
+          <p class="lede">Write down what you want to do the next time a craving shows up. When it does, open SOS. Your plan, the people you trust and a timer are in one place. Keep a recovery journal, track sober days across restarts, and choose whether to turn on AI&nbsp;replies.</p>
           <div class="hero-buttons">
             <a href="mailto:support@hypersage.ai?subject=Notify%20me%20when%20Alder%20launches" class="btn-warm">
               <span>Email me at launch</span>
@@ -699,7 +716,7 @@
         </div>
         <div>
           
-          <img class="how-image companion-art" src="art/alder_listening.png?v=20260731a" alt="Alder listening, head tilted" loading="lazy">
+          <img class="how-image companion-art" src="art/alder_listening.png?v=20260731a" alt="Alder listening, head tilted" width="760" height="760" loading="lazy">
         </div>
       </div>
     </div>
@@ -953,7 +970,7 @@
           <div class="section-eyebrow">Privacy</div>
           <h2>Your recovery is <em>your business.</em></h2>
           <p style="color: var(--muted-fg); font-size: 1.04rem;">Your recovery journal works without an account. You can check in, use SOS and keep your plans on your phone with cloud AI turned off.</p>
-          <p style="margin-top: 22px;"><a href="privacy.html" style="font-weight:700;">Read the full privacy policy →</a></p>
+          <p style="margin-top: 12px;"><a href="privacy.html" style="display:inline-block;padding:10px 0;font-weight:700;">Read the full privacy policy →</a></p>
         </div>
         <ul class="spotlight-points" role="list">
           <li><strong>Optional cloud replies.</strong> With your permission, your message and selected details, including your last seven check-ins, go to Alder’s server and Anthropic.</li>
@@ -1060,6 +1077,14 @@
           });
         });
       });
+    })();
+    /* A tap on a menu link closes the menu, so it never covers the section it leads to. */
+    (function () {
+      var menu = document.querySelector('.mobile-menu');
+      if (!menu) return;
+      menu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { menu.open = false; }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+      document.addEventListener('pointerdown', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
     })();
   </script>
 

@@ -76,6 +76,8 @@
     img { max-width: 100%; display: block; }
 
     .container { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { text-wrap: balance; }
+    .section-desc, .stat-label, .fd-shot-caption { text-wrap: balance; }
 
     /* padding-bottom on all background-clip:text spans keeps descenders
        (g, y, p) inside the paint box — without it they clip at the baseline. */
@@ -160,7 +162,7 @@
     .section-divider::after {
       content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
       width: 200px; height: 16px;
-      background: radial-gradient(ellipse, rgba(224,130,48,0.08), transparent);
+      background: radial-gradient(ellipse closest-side, rgba(224,130,48,0.1), transparent);
     }
 
     /* Icons */
@@ -245,6 +247,8 @@
       font-size: 0.85rem; font-weight: 600; font-family: inherit;
       cursor: pointer; transition: all 0.2s;
     }
+    .toggle-btn { position: relative; }
+    .toggle-btn::before { content: ''; position: absolute; inset: -7px 0; }
     .toggle-btn.active { background: linear-gradient(135deg, #E08230, #B8651C); color: #fff; }
     .toggle-save { font-size: 0.7rem; color: #F5C088; font-weight: 600; opacity: 0.85; }
 
@@ -278,8 +282,8 @@
       box-shadow: 0 2px 8px rgba(224,130,48,0.3);
     }
     .nav-links a.nav-cta:hover { box-shadow: 0 4px 16px rgba(224,130,48,0.4); background: linear-gradient(135deg, #F09848, #C97520); }
-    .nav-toggle { display: none; background: none; border: none; color: var(--fg); cursor: pointer; padding: 4px; }
-    .nav-toggle svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .nav-toggle { display: none; width: 44px; height: 44px; background: none; border: 1px solid var(--border); border-radius: 10px; color: var(--fg); cursor: pointer; padding: 0; }
+    .nav-toggle svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
 
     /* Hero */
     .hero {
@@ -706,6 +710,7 @@
     .price-features li.off { color: rgba(154,142,128,0.85); text-decoration: line-through; }
     .price-features li.off::before { content: '\2715'; color: rgba(154,142,128,0.75); }
     .price-card .btn-warm, .price-card .btn-outline { width: 100%; justify-content: center; margin-top: 24px; }
+    @media (max-width: 340px) { .price-card .btn-warm, .price-card .btn-outline { text-align: center; padding-left: 12px; padding-right: 12px; font-size: .9rem; } }
 
     /* FAQ */
     .faq-list { max-width: 680px; margin: 40px auto 0; }
@@ -716,15 +721,17 @@
       font-size: 0.95rem; font-weight: 600; text-align: left;
       padding: 20px 0; cursor: pointer; display: flex;
       justify-content: space-between; align-items: center; font-family: inherit;
+      text-wrap: balance;
     }
     .faq-q .faq-icon { flex-shrink: 0; margin-left: 16px; color: var(--primary); font-size: 1.2rem; transition: transform 0.2s; }
     .faq-item.open .faq-icon { transform: rotate(45deg); }
-    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.45s ease; }
+    /* A closed answer is also hidden from the keyboard and screen readers. */
+    .faq-a { max-height: 0; overflow: hidden; visibility: hidden; transition: max-height 0.45s ease, visibility 0.45s; }
     /* Bumped from 400px — some answers now run longer (the AI / accuracy /
        allergens entries) and were getting clipped at the bottom. 800px is
        enough headroom for any current answer; the transition still feels
        crisp because most answers stop well short of the cap. */
-    .faq-item.open .faq-a { max-height: 800px; }
+    .faq-item.open .faq-a { max-height: 800px; visibility: visible; }
     .faq-a p { padding: 0 0 20px; font-size: 0.88rem; color: var(--muted-fg); line-height: 1.65; }
 
     /* CTA */
@@ -756,8 +763,8 @@
     .footer-brand p { font-size: 0.82rem; color: var(--muted-fg); margin-top: 12px; max-width: 280px; line-height: 1.55; }
     .footer-col h2 { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(154,142,128,0.85); margin-bottom: 14px; }
     .footer-col ul { list-style: none; }
-    .footer-col li { margin-bottom: 8px; }
-    .footer-col a { font-size: 0.82rem; color: var(--muted-fg); transition: color 0.2s; }
+    .footer-col li { margin-bottom: 0; }
+    .footer-col a { display: inline-block; padding: 6px 0; font-size: 0.82rem; color: var(--muted-fg); transition: color 0.2s; }
     .footer-col a:hover { color: #F5C088; }
     .footer-bottom {
       margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
@@ -809,7 +816,7 @@
     .fd-shot .cook-player img.rest { position: relative; opacity: 1; }
     .fd-shot .cook-player.playing img.rest:not(.on) { opacity: 0; }
     .fd-shot .cook-player.playing img.on { opacity: 1; z-index: 1; transition: opacity 0.45s ease, transform 0.4s ease; }
-    .cook-player-fig .fd-shot-caption { min-height: 2.6em; }
+    .cook-player-fig .fd-shot-caption { min-height: 3.2em; }
 
     /* Device frame. The screenshots are now clean 968x2088 captures (iPhone
        1:2.157) with no baked-in bezel, so the phone is drawn here instead of
@@ -829,6 +836,7 @@
     }
     .fd-shot:hover img { transform: translateY(-4px); }
     .fd-shot .fd-shot-caption {
+      position: relative; z-index: 1; /* above the phone's drop shadow */
       margin-top: 12px; font-size: 0.75rem; font-weight: 600;
       color: var(--muted-fg); letter-spacing: 0.02em;
     }
@@ -864,7 +872,7 @@
       transition: transform 0.4s ease;
     }
     .time-card:hover img { transform: translateY(-4px); }
-    .time-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 5px; letter-spacing: -0.01em; }
+    .time-card h3 { position: relative; z-index: 1; font-size: 0.95rem; font-weight: 700; margin-bottom: 5px; letter-spacing: -0.01em; }
     .time-card p { font-size: 0.8rem; color: var(--muted-fg); line-height: 1.5; max-width: 230px; margin: 0 auto; }
 
     /* Cooking-mode flow strip — how a cook actually plays out. */
@@ -915,7 +923,7 @@
     /* Responsive */
     @media (max-width: 1099px) {
       .section-title { font-size: 2.15rem; }
-      .features-grid { grid-template-columns: repeat(3, 1fr); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
       .steps { grid-template-columns: repeat(2, 1fr); }
       .concept-grid { gap: 40px; }
       section { padding: 72px 0; }
@@ -925,18 +933,18 @@
 
     @media (max-width: 900px) {
       .nav-links { display: none; }
+      /* The same solid panel as the other product pages, so the page never reads through the links. */
       .nav-links.open {
-        display: flex; flex-direction: column; position: absolute;
-        top: 64px; left: 0; right: 0;
-        /* -webkit- prefix REQUIRED: this was the one backdrop-filter of seven in
-           this file without it, and iOS Safari needs the prefixed form. Without
-           the blur, a 0.95-alpha panel lets the hero type read straight through
-           the open menu — "Time-Aware" landing on top of "Your kitchen," — on
-           the exact devices this site is selling to. */
-        background: rgba(14,12,10,0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-        padding: 20px 24px; gap: 16px; border-bottom: 1px solid var(--border);
+        display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+        position: absolute; top: calc(100% + 8px); right: 24px; min-width: 210px;
+        max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
+        padding: 8px; background: #17130F; border: 1px solid rgba(224,130,48,0.26);
+        border-radius: 14px; box-shadow: 0 24px 56px rgba(0,0,0,0.55);
       }
-      .nav-toggle { display: block; }
+      .nav-links.open a { flex-shrink: 0; padding: 12px 14px; border-radius: 10px; font-size: 0.94rem; line-height: 1.4; color: var(--fg); }
+      .nav-links.open a:hover { background: rgba(224,130,48,0.12); }
+      .nav-links.open a.nav-cta { margin-top: 6px; font-size: 0.94rem; text-align: center; color: #fff; background: linear-gradient(135deg, #E08230, #B8651C); }
+      .nav-toggle { display: grid; place-items: center; }
       .hero h1 { font-size: 2.5rem; }
       .hero .subtitle { font-size: 1rem; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -945,7 +953,7 @@
       .chat-preview { order: -1; }
       .features-grid { grid-template-columns: repeat(2, 1fr); }
       .steps { grid-template-columns: 1fr; gap: 24px; }
-      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+      .pricing-grid { grid-template-columns: 1fr; gap: 36px; max-width: 420px; margin-left: auto; margin-right: auto; }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
       .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
       .section-title { font-size: 1.85rem; }
@@ -1141,8 +1149,8 @@
       <a href="#faq">FAQ</a>
       <a href="https://apps.apple.com/app/id6792760857" class="nav-cta" target="_blank" rel="noopener">Download</a>
     </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu">
-      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
     </button>
   </div>
 </nav>
@@ -1647,7 +1655,7 @@
     <div class="fd-grid">
       <div class="fd-copy anim">
         <span class="section-label">The Recipe Page</span>
-        <h2>Everything you need to know<br><span class="gradient-text-warm">before you commit.</span></h2>
+        <h2>Everything you need to&nbsp;know<br><span class="gradient-text-warm">before you commit.</span></h2>
         <p>Can I cook this tonight, with what I have? The recipe page answers that first, and "Let's cook" is one tap away.</p>
         <ul class="fd-points">
           <li>
@@ -1884,21 +1892,29 @@
 <script>
 
   // Mobile nav
-  document.getElementById('navToggle').addEventListener('click', function() {
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-  document.querySelectorAll('.nav-links a').forEach(function(a) {
-    a.addEventListener('click', function() { document.getElementById('navLinks').classList.remove('open'); });
-  });
+  (function() {
+    var button = document.getElementById('navToggle'), links = document.getElementById('navLinks');
+    function show(open) { links.classList.toggle('open', open); button.setAttribute('aria-expanded', String(open)); }
+    button.addEventListener('click', function() { show(!links.classList.contains('open')); });
+    links.addEventListener('click', function(e) { if (e.target.closest('a')) show(false); });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && links.classList.contains('open')) { show(false); button.focus(); }
+    });
+    document.addEventListener('pointerdown', function(e) {
+      if (links.classList.contains('open') && !links.contains(e.target) && !button.contains(e.target)) show(false);
+    });
+  })();
 
   // FAQ
   document.querySelectorAll('.faq-q').forEach(function(btn) {
     btn.addEventListener('click', function() {
       var item = this.parentElement;
       var open = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(function(i) { i.classList.remove('open'); });
-      if (!open) item.classList.add('open');
+      document.querySelectorAll('.faq-item').forEach(function(i) { i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); });
+      if (!open) { item.classList.add('open'); this.setAttribute('aria-expanded', 'true'); }
     });
+    btn.setAttribute('aria-expanded', 'false');
+    btn.querySelector('.faq-icon').setAttribute('aria-hidden', 'true');
   });
 
   // Scroll animations. Feature-checked: an older WebView without
@@ -1947,15 +1963,21 @@
 
     function show(n) {
       i = (n + shots.length) % shots.length;
-      shots.forEach(function(shot, index) {
-        var active = index === i;
-        shot.classList.toggle('is-active', active);
-        shot.setAttribute('aria-hidden', active ? 'false' : 'true');
-      });
+      var chosen = shots[i];
       dots.forEach(function(dot, index) {
         var active = index === i;
         dot.classList.toggle('is-active', active);
         dot.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      // On a slow connection, keep the current screen until the chosen one is here.
+      if (!chosen.classList.contains('is-active') && !(chosen.complete && chosen.naturalWidth)) {
+        chosen.addEventListener('load', function() { if (shots[i] === chosen) show(i); }, { once: true });
+        return;
+      }
+      shots.forEach(function(shot, index) {
+        var active = index === i;
+        shot.classList.toggle('is-active', active);
+        shot.setAttribute('aria-hidden', active ? 'false' : 'true');
       });
       if (caption) caption.textContent = shots[i].getAttribute('data-caption') || shots[i].alt;
     }
@@ -2029,7 +2051,11 @@
     ];
     var step = -1, timer = null;
     function advance() {
-      step = (step + 1) % steps.length;
+      var following = (step + 1) % steps.length;
+      // On a slow connection, stay on this frame until the next one is here.
+      if (!(frames[following].complete && frames[following].naturalWidth)) { timer = window.setTimeout(advance, 250); return; }
+      step = following;
+      player.classList.add('playing');
       for (var i = 0; i < frames.length; i++) frames[i].classList.toggle('on', i === step);
       if (cap) cap.textContent = steps[step].say;
       timer = window.setTimeout(advance, steps[step].hold);
@@ -2037,7 +2063,7 @@
     new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
-          if (timer === null) { player.classList.add('playing'); advance(); }
+          if (timer === null) advance();
         } else if (timer !== null) { window.clearTimeout(timer); timer = null; }
       });
     }, { threshold: 0.3 }).observe(player);

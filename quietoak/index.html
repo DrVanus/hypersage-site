@@ -602,12 +602,16 @@
     details.faq summary {
       font-weight: 700; font-size: 1.05rem; cursor: pointer; list-style: none;
       display: flex; justify-content: space-between; align-items: center;
-      padding-right: 8px; color: var(--fg);
+      padding-right: 8px; color: var(--fg); text-wrap: balance;
     }
     details.faq summary::-webkit-details-marker { display: none; }
     details.faq summary::after { content: '+'; color: var(--primary-dark); font-weight: 400; font-size: 1.4rem; transition: transform .2s; }
     details.faq[open] summary::after { transform: rotate(45deg); }
     details.faq p { margin-top: 12px; color: var(--muted-fg); font-size: 0.98rem; line-height: 1.7; }
+    /* The whole row reacts to a tap, not only the words. */
+    details.faq summary { position: relative; }
+    details.faq summary::before { content: ''; position: absolute; inset: -18px 0; }
+    details.faq[open] summary::before { bottom: 0; }
 
     /* ===== CTA ===== */
     .cta-strip {
@@ -665,7 +669,7 @@
     .skip-link { position: fixed; left: 16px; top: -100px; z-index: 100; background: var(--surface); padding: 12px 18px; border-radius: 8px; font-weight: 700; }
     .skip-link:focus { top: 12px; }
     .screen-frame > a { display: block; cursor: zoom-in; }
-    .screen-frame:focus-within { outline: 3px solid var(--primary-dark); outline-offset: 4px; }
+    .screen-frame:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: 4px; }
     .audio-status { text-align: center; color: var(--muted-fg); font-size: .875rem; }
     .audio-status { min-height: 1.65em; margin-top: 12px; }
     @media (max-width: 880px) {
@@ -682,7 +686,9 @@
       .hero-image { width: 300px; min-height: 500px; }
       .hero-companions { width: 170px; left: -4px; }
       .screen-label { font-size: .875rem; }
-      footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
+    }
+    @media (max-width: 500px) {
+      footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; max-width: 220px; margin-left: auto; margin-right: auto; }
       footer.site .links a { margin: 0; padding: 6px 0; }
     }
 
@@ -804,7 +810,7 @@
 }
 </script>
   <link rel="preload" as="image" href="art/oak-clearing-20261030.webp">
-  <link rel="stylesheet" href="woodland.css?v=20261030b">
+  <link rel="stylesheet" href="woodland.css?v=20261212a">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1018,7 +1024,7 @@
     </div>
   </section>
 
-  <section class="choice-band"><div class="container"><div class="section-eyebrow">You set the pace</div><h2>AI is a choice.<br><em>Your practice is still yours.</em></h2><p>Use the local diary, skills and written plans with AI sharing off. When you enable AI, messages and disclosed context are sent to our backend and an AI provider to generate replies.</p><a href="privacy.html">Read how your information is used <span aria-hidden="true">↗</span></a></div></section>
+  <section class="choice-band"><div class="container"><div class="section-eyebrow">You set the pace</div><h2>AI is a choice.<br><em>Your practice is still&nbsp;yours.</em></h2><p>Use the local diary, skills and written plans with AI sharing off. When you enable AI, messages and disclosed context are sent to our backend and an AI provider to generate replies.</p><a href="privacy.html">Read how your information is used <span aria-hidden="true">↗</span></a></div></section>
 
   <section class="section-block tight">
     <div class="container">
@@ -1035,7 +1041,7 @@
   <section class="section-block" id="pricing" style="background: rgba(255,255,255,0.45);">
     <div class="container">
       <div class="section-eyebrow" style="text-align:center;">Pricing</div>
-      <h2 style="text-align:center;">A generous free plan. <em>Plus when you want more.</em></h2>
+      <h2 style="text-align:center;"><span class="sentence">A generous free plan.</span> <em class="sentence">Plus when you want more.</em></h2>
       <p class="lede" style="text-align:center; margin-left:auto; margin-right:auto;">The skills, the diary card, all six companions, and the crisis kit are free. Plus adds more messages, a premium voice, and a personal PDF you can save or share.</p>
       <div class="plans">
         <div class="plan">
@@ -1115,7 +1121,7 @@
   </section>
 
   <section class="cta-strip">
-    <h2>A quieter moment starts<br>with one small step.</h2>
+    <h2>A quieter moment starts <br>with one small step.</h2>
     <p>Quietoak is coming to iPhone. Ask us to let you know when it is ready.</p>
     <a href="mailto:support@hypersage.ai?subject=Notify%20me%20when%20Quietoak%20launches" class="btn-warm">
       <span>Email me at launch</span>
@@ -1157,6 +1163,7 @@
       document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
       });
+      document.addEventListener('pointerdown', function (event) { if (menu.open && !menu.contains(event.target)) menu.open = false; });
     })();
   </script>
 
@@ -1173,6 +1180,6 @@
     <p class="dialog-original"><a id="screen-original" href="screenshots/release-20261210/01-companion-chat.webp" target="_blank" rel="noopener">Open full-size screenshot ↗</a></p>
     <div class="dialog-controls"><button type="button" id="screen-prev" aria-label="Previous screenshot">← Previous</button><span id="screen-counter" aria-live="polite"></span><button type="button" id="screen-next" aria-label="Next screenshot">Next →</button></div>
   </dialog>
-  <script defer src="gallery.js?v=20261030b"></script>
+  <script defer src="gallery.js?v=20261212a"></script>
 </body>
 </html>

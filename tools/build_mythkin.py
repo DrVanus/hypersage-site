@@ -1237,7 +1237,12 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
   }}
   function sync(){{
     if(timer){{clearInterval(timer);timer=null;}}
-    if(moving())timer=setInterval(function(){{show((i+1)%slides.length);}},{HERO_MS});
+    if(moving())timer=setInterval(function(){{
+      /* On a slow connection, stay on this portrait until the next one is here. */
+      var n=(i+1)%slides.length,next=slides[n].querySelector('img');
+      if(next&&!(next.complete&&next.naturalWidth)){{next.loading='eager';return;}}
+      show(n);
+    }},{HERO_MS});
     if(btn){{
       /* Nothing to pause when Reduce Motion has already stopped it. */
       btn.hidden=!!(reduce&&reduce.matches);

@@ -20,7 +20,7 @@
   --border-strong: rgba(255,255,255,0.17);
 }
 
-html { scroll-behavior: smooth; color-scheme: only dark; background: var(--bg); }
+html { scroll-behavior: smooth; color-scheme: only dark; background: var(--bg); scroll-padding-top: 80px; }
 
 body {
   font-family: -apple-system, 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
@@ -71,12 +71,13 @@ a:focus-visible { outline: 3px solid var(--aurora-teal); outline-offset: 3px; bo
   .legal-nav .brand img { width: 26px; height: 26px; }
   .legal-nav .links { gap: 14px; font-size: 0.85rem; }
 }
+@media (max-width: 340px) { .legal-nav .brand img { display: none; } }
 
 main.legal { max-width: 760px; margin: 0 auto; padding: 56px 24px 96px; }
 main.legal h1 { font-weight: 800; font-size: 2.4rem; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 12px; color: var(--fg); }
 main.legal .updated { color: var(--muted-fg); font-size: 0.95rem; margin-bottom: 36px; }
-main.legal h2 { font-size: 1.28rem; font-weight: 800; margin-top: 36px; margin-bottom: 12px; color: var(--ice); }
-main.legal h3 { font-size: 1.05rem; font-weight: 700; margin-top: 22px; margin-bottom: 8px; color: var(--fg); }
+main.legal h2 { line-height: 1.3; font-size: 1.28rem; font-weight: 800; margin-top: 36px; margin-bottom: 12px; color: var(--ice); }
+main.legal h3 { line-height: 1.35; font-size: 1.05rem; font-weight: 700; margin-top: 22px; margin-bottom: 8px; color: var(--fg); }
 main.legal p, main.legal li { color: var(--muted-fg); margin-bottom: 14px; }
 main.legal ul { padding-left: 22px; margin-bottom: 14px; }
 main.legal li { margin-bottom: 6px; }
