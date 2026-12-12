@@ -143,7 +143,7 @@ CARDS = {
         "sub": "Step into Beowulf, Dracula, or a world only you and the AI know. Every choice rewrites the next page.",
     },
     "saffra": {
-        "art": "saffra-hat.png",
+        "art": "audio-art/saffra-20261031.webp",
         "css": """
   .og { background:
         radial-gradient(circle at 79% 52%, rgba(224,130,48,0.16), transparent 55%),
@@ -274,7 +274,7 @@ CARDS = {
         "sub": "Write down what you want to do the next time a craving shows up. When it does, open SOS. No account.",
     },
     "wingmate": {
-        "art": "assets/screens/screen-ava-20261016.webp",
+        "art": "assets/screens/screen-ava-20261212.webp",
         "css": """
   @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 300 700; src: url('../fonts/space-grotesk.woff2') format('woff2'); }
   @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; src: url('../fonts/inter.woff2') format('woff2'); }
@@ -368,7 +368,7 @@ CARDS = {
         "sub": "Cleopatra. Sherlock Holmes. Marcus Aurelius. Ada Lovelace. 470 figures from history, myth and literature, each written at length. They remember what you tell them.",
     },
     "gemburrow": {
-        "art": "shots/shot-20261030-career.webp",
+        "art": "shots/shot-20261211-career.webp",
         "css": """
   @font-face { font-family: Baloo; src: url('fonts/baloo-2-latin.woff2') format('woff2'); font-weight: 500 800; font-display: block; }
   @font-face { font-family: Inter; src: url('fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
@@ -381,7 +381,7 @@ CARDS = {
   .og-right { padding-right:50px; }
   .art { width:245px; height:auto; max-height:550px; object-fit:contain; padding:7px; border-radius:29px; background:#302014; border:1px solid #cba16180; box-shadow:0 22px 50px #0009; }
 """,
-        "kicker": "GemBurrow",
+        "kicker": "Gemburrow",
         "h1": 'A little digging.<br><span class="grad">A lot of wonder.</span>',
         "sub": "A cozy gem-digging puzzle.<br>Play free in your browser.",
     },
@@ -466,7 +466,7 @@ CARDS = {
         "sub": "Release status, downloads and estimated proceeds for every app you ship, in one focused Mac workspace.",
     },
     "hexhunter": {
-        "art": "assets/art/cover.jpg",
+        "art": "assets/art/lone-hunter.webp",
         "css": """
   /* The page's own atmosphere (body::before) over --bg-2 -> --bg, plus one extra
      --violet-glow pass so the top-left burns as hot as the 640px card this replaces. */
@@ -483,11 +483,12 @@ CARDS = {
        background-image: linear-gradient(178deg, #ECE7F5 60%, #B9ADCA 165%); }
   h1 .grad { background-image: linear-gradient(180deg, #F0D875 0%, #D4AF37 78%); }
   .sub { color: #B9ADCA; }
-  /* The hero's own cover plate (the page's .hero-bg), bled full-height like the
-     card it replaces and feathered into the violet so the huntress faces the horde. */
-  .art { width: 540px; height: 630px; object-position: 60% 45%; opacity: 0.82;
-         -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%, #000 100%);
-         mask-image: linear-gradient(90deg, transparent 0%, #000 40%, #000 100%); }
+  /* The painting the app's home screen and its first App Store picture open on
+     since 2026-08-23, bled full-height and feathered into the violet, with the
+     lone hunter whole and centred in front of the horde. */
+  .art { width: 540px; height: 630px; object-position: 50% 78%;
+         -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%, #000 100%);
+         mask-image: linear-gradient(90deg, transparent 0%, #000 34%, #000 100%); }
 """,
         # "Coming to iOS" outlived the 2026-08-26 release by six days of link
         # previews; the page's own hero eyebrow is the source of this string.
