@@ -481,7 +481,7 @@ html:has(.shot-view[open]) { overflow: hidden; }
       </div>
     </div>
     <img class="float float-changes" src="shots/card-changes.webp" width="832" height="580" alt="Latest changes card: Orbit Notes moved from In review to Ready to release on Nov 24, and Trail Journal from Being prepared to Waiting for review on Nov 23.">
-    <figcaption class="hero-caption">Sample data on Mac and iPhone. Select a screen to enlarge it.<br><a href="/fleet-app/shots/mac-overview.webp">View the full-size Mac screenshot</a></figcaption>
+    <figcaption class="hero-caption">Shown with Fleet&rsquo;s demo workspace. Select a screen to enlarge it.<br><a href="/fleet-app/shots/mac-overview.webp">View the full-size Mac screenshot</a></figcaption>
   </figure>
 </section>
 
@@ -631,7 +631,7 @@ html:has(.shot-view[open]) { overflow: hidden; }
       </div>
     </div>
   </div>
-  <div class="container"><p class="devices-caption">Select a screen to enlarge it. All figures are sample data. Choose System, Light or Dark in <a href="/fleet/support.html#appearance">Settings → Appearance</a>.</p></div>
+  <div class="container"><p class="devices-caption">Choose System, Light or Dark in <a href="/fleet/support.html#appearance">Settings → Appearance</a>.</p></div>
 </section>
 
 <section class="section" aria-labelledby="details-title" style="padding-top: 0">
@@ -920,7 +920,7 @@ html:has(.shot-view[open]) { overflow: hidden; }
     image.alt = link.querySelector('img').alt;
     image.src = link.href;
     dialog.querySelector('strong').textContent = link.dataset.title;
-    dialog.querySelector('span').textContent = 'Sample data · ' + (index + 1) + ' of ' + links.length;
+    dialog.querySelector('span').textContent = (index + 1) + ' of ' + links.length;
   }
   links.forEach((link, i) => {
     link.setAttribute('aria-haspopup', 'dialog');
