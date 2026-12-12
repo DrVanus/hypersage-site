@@ -116,15 +116,20 @@ details.faq p { font-size:.9rem; }
 .cta-strip h2 { font-family:Georgia,serif; font-weight:400; font-size:clamp(2.3rem,4vw,3.6rem); }
 .cta-strip p { font-size:.95rem; }
 footer.site { font-size:.8rem; }
-.screen-dialog { position:fixed; inset:0; margin:auto; width:min(680px,calc(100% - 28px)); max-height:calc(100dvh - 28px); padding:18px 22px; background:#F7F5EC; border:1px solid #C5CEBE; border-radius:20px; color:var(--fg); box-shadow:0 30px 100px #0005; overflow:auto; }
+.screen-dialog { container:screenshot / inline-size; position:fixed; inset:0; margin:auto; width:min(680px,calc(100% - 28px)); max-height:calc(100dvh - 28px); padding:18px 22px; background:#F7F5EC; border:1px solid #C5CEBE; border-radius:20px; color:var(--fg); box-shadow:0 30px 100px #0005; overflow:auto; }
 .screen-dialog::backdrop { background:rgba(16,31,24,.82); backdrop-filter:blur(8px); }
 .screen-dialog button { font:inherit; font-size:.82rem; min-height:44px; padding:8px 15px; border:1px solid var(--border); border-radius:99px; color:var(--primary-dark); background:transparent; cursor:pointer; }
 .dialog-toolbar { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-bottom:12px; font-size:.75rem; }
-.dialog-toolbar button span { font-size:1.3rem; padding-left:5px; }
+.dialog-toolbar button span { font-size:1.3rem; line-height:1; vertical-align:middle; padding-left:5px; }
 .screen-dialog figure { margin:0; text-align:center; }
+.dialog-picture { display:grid; grid-template-columns:minmax(0,1fr); place-items:center; touch-action:pan-y pinch-zoom; }
+.dialog-picture img { grid-area:1 / 1; min-width:0; }
+#screen-status { text-align:center; font-size:.88rem; }
+#screen-status:empty { display:none; }
 .screen-dialog figure img { display:block; width:auto; max-width:100%; height:auto; max-height:calc(100dvh - 290px); margin:auto; border-radius:18px; }
 .screen-dialog figcaption { font-size:.83rem; line-height:1.5; margin:12px auto; max-width:480px; }
 .dialog-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:.75rem; }
+#screen-counter { white-space:nowrap; font-variant-numeric:tabular-nums; }
 html.dialog-open { overflow:hidden; }
 @media(max-width:1000px) { .hero-text h1 { font-size:3.65rem; } .hero-layout { gap:20px; } .hero-image { padding-right:8px; } .hero-companions.presence { left:-42px; width:190px; height:190px; } .section-heading { gap:40px; } }
 @media(max-width:880px) {
@@ -174,11 +179,24 @@ html.dialog-open { overflow:hidden; }
 .screen-dialog.is-zoomed figure img { width:100%; max-height:none; border-radius:0; }
 @media(max-width:600px) { .section-block h2 { font-size:2.25rem; } .dialog-toolbar-actions { gap:4px; } .dialog-toolbar button { padding-inline:10px; } #screen-zoom { display:none; } }
 /* Phones and short windows: the picture fills the viewer and scrolls; both bars stay in reach. */
-@media(max-width:600px),(max-height:520px) {
+@media(max-width:600px),(max-height:920px) {
  .screen-dialog { padding:0 12px; overscroll-behavior:contain; }
  .dialog-toolbar { top:0; padding:12px 0 10px; }
  .screen-dialog figure img { width:min(100%,360px); max-height:none; }
  .dialog-controls { position:sticky; bottom:0; z-index:1; padding:10px 0 12px; background:#F7F5EC; }
+}
+@media(max-height:420px) {
+ .dialog-toolbar, .dialog-controls { padding-block:5px; line-height:1.2; }
+ .screen-dialog button { padding-block:3px; line-height:1.2; }
+}
+@container screenshot (max-width:15rem) {
+ /* Arrow-only controls keep their accessible names when labels no longer fit. */
+ .dialog-controls button { width:48px; font-size:0; padding:0; }
+ .dialog-controls button::before { font-size:1rem; line-height:1; }
+ #screen-prev::before { content:'←'; }
+ #screen-next::before { content:'→'; }
+ .dialog-toolbar { gap:8px; }
+ .dialog-toolbar button { white-space:nowrap; }
 }
 
 :root { --crisis-text:#B84D35; }

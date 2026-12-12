@@ -255,11 +255,10 @@
       position: absolute; inset: 0;
       width: 100%; height: 100%; object-fit: cover;
       border-radius: 32px;
-      /* The outgoing screen holds still until the next one has faded in over it, so the phone never dims. */
-      opacity: 0; transition: opacity 0s linear 0.8s;
-      will-change: opacity;
+      opacity: 0;
     }
-    .hero-art .carousel img.active { opacity: 1; z-index: 1; transition: opacity 0.8s ease; }
+    .hero-art .carousel img.active { opacity: 1; z-index: 1; }
+    .carousel-dots button:disabled { opacity: .4; cursor: default; }
     .hero-art .carousel-column { display: flex; flex-direction: column; align-items: center; }
     .carousel-dots { display: flex; justify-content: center; gap: 5px; margin-top: 20px; }
     .carousel-dots button {
@@ -786,7 +785,7 @@
     .screen-name { font-size: .94rem; }
     .boss-art { position: relative; isolation: isolate; text-align: center; padding: 26px; }
     .boss-art::before { content: ''; position: absolute; top: 14px; left: 50%; width: min(100% - 28px, 384px); aspect-ratio: 1; transform: translateX(-50%); z-index: -1; border: 1px solid rgba(212,175,55,.2); border-radius: 50%; background: radial-gradient(circle, rgba(139,92,246,.2), transparent 70%); box-shadow: 0 0 0 15px rgba(212,175,55,.025); }
-    .boss-art img { display: block; width: min(100%, 360px); height: auto; margin: auto; filter: drop-shadow(0 20px 36px rgba(0,0,0,.65)); }
+    .boss-art img { display: block; width: min(100%, 360px); height: auto; margin: auto; transform: translateZ(0); filter: drop-shadow(0 20px 36px rgba(0,0,0,.65)); }
     @media (max-width: 560px) { .boss-art img { width: min(100%, 250px); } .boss-art::before { width: min(100% - 28px, 274px); } .cta-strip::before { display: none; } }
     .gallery-hint { text-align: center; font-size: .8rem; color: var(--muted-fg); margin-top: 20px; }
     .shot-dialog { position: fixed; inset: 0; width: min(96vw, 720px); max-width: 96vw; max-height: 96dvh; margin: auto; padding: 20px; background: #100d19; color: var(--fg); border: 1px solid var(--border-strong); border-radius: 20px; box-shadow: 0 30px 100px #000; }
@@ -1021,7 +1020,7 @@
           <div class="carousel-column">
             <div class="device">
               
-              <div class="carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="Hexhunter screenshots">
+              <div class="carousel" id="heroCarousel" role="group" aria-roledescription="carousel" aria-label="Hexhunter screenshots">
                 <img class="active" fetchpriority="high" decoding="async" src="assets/screens/20261030-horde.jpg" width="900" height="1955" alt="A level 13 hunt in the Ossuary: Vess surrounded by enemies, hexes and glowing enemy shots as a MASSACRE streak lands.">
                 <img decoding="async" src="assets/screens/20261030-draft.jpg" width="900" height="1955" alt="The level-up draft offers Quickened, Garlic Ring, Plague Rats and Runic Might, with Reroll and Banish controls.">
                 <img decoding="async" src="assets/screens/20261030-frostvault.jpg" width="900" height="1955" alt="A hunt in the Frostvault, with icy landmarks, chill fields, glowing pickups and a Warding Ritual.">
@@ -1574,82 +1573,109 @@
       var slides = Array.prototype.slice.call(carousel.querySelectorAll('img'));
       if (slides.length < 2) return;
 
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var DELAY = 3600;
-      var i = 0, timer = null, paused = false;
-
-      var dots = slides.map(function (_, idx) {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var visible = !('IntersectionObserver' in window), hovered = false, paused = false;
+      var i = 0, timer, fade, request = 0, pointerPause = null;
+      var dots = slides.map(function (slide, idx) {
         var b = document.createElement('button');
         b.type = 'button';
         b.setAttribute('aria-label', 'Show screenshot ' + (idx + 1) + ' of ' + slides.length);
         b.setAttribute('aria-controls', 'heroCarousel');
-        b.setAttribute('aria-pressed', 'false');
-        b.addEventListener('click', function () { pick(idx); restart(); });
+        b.setAttribute('aria-pressed', String(idx === i));
+        b.classList.toggle('active', idx === i);
+        slide.setAttribute('aria-hidden', String(idx !== i));
+        b.addEventListener('click', function () {
+          paused = true;
+          sync();
+          pick(idx, true);
+        });
         dotsWrap.appendChild(b);
         return b;
       });
 
       function show(n) {
-        slides[i].classList.remove('active');
-        slides[i].setAttribute('aria-hidden', 'true');
+        if (n === i) return;
+        var old = slides[i];
+        if (fade) fade.cancel();
+        old.classList.remove('active');
+        old.setAttribute('aria-hidden', 'true');
         dots[i].classList.remove('active');
         dots[i].setAttribute('aria-pressed', 'false');
-        i = (n + slides.length) % slides.length;
+        i = n;
         slides[i].classList.add('active');
         slides[i].setAttribute('aria-hidden', 'false');
         dots[i].classList.add('active');
         dots[i].setAttribute('aria-pressed', 'true');
-      }
-
-      // On a slow connection, keep the current screen until the next or chosen one is here.
-      var wanted = null;
-      function ready(n) { var s = slides[(n + slides.length) % slides.length]; return s.complete && s.naturalWidth > 0; }
-      function next() { if (wanted === null && ready(i + 1)) show(i + 1); }
-      function pick(idx) {
-        wanted = null;
-        if (ready(idx)) { show(idx); return; }
-        wanted = idx;
-        slides[idx].addEventListener('load', function () { if (wanted === idx) { wanted = null; show(idx); } }, { once: true });
-      }
-
-      function stop() { if (timer) { clearInterval(timer); timer = null; } }
-
-      function restart() {
-        stop();
-        if (!reduce && !paused) timer = setInterval(next, DELAY);
-      }
-
-      // Initial state
-      slides.forEach(function (slide, idx) { slide.setAttribute('aria-hidden', idx === 0 ? 'false' : 'true'); });
-      dots[0].classList.add('active');
-      dots[0].setAttribute('aria-pressed', 'true');
-
-      if (!reduce) {
-        var pointerPause = null;
-        function setPaused(value) {
-          paused = value;
-          if (pauseBtn) pauseBtn.textContent = paused ? 'Resume rotation' : 'Pause rotation';
-          if (paused) stop(); else restart();
+        // Hold the new screenshot opaque under the outgoing one, even on wraparound.
+        if (old.naturalWidth && old.animate && !reduce.matches && !document.hidden) {
+          fade = old.animate([{opacity:1, zIndex:2}, {opacity:0, zIndex:2}],
+            {duration:240, easing:'cubic-bezier(.42,0,.22,1)'});
         }
-        // Focus stops rotation until the visitor explicitly resumes it.
-        if (carouselColumn) carouselColumn.addEventListener('focusin', function () { setPaused(true); });
-        if (pauseBtn) {
-          pauseBtn.hidden = false;
-          // Preserve a pointer's intent when its focus event pauses the carousel.
-          pauseBtn.addEventListener('pointerdown', function () { pointerPause = !paused; });
-          pauseBtn.addEventListener('pointercancel', function () { pointerPause = null; });
-          pauseBtn.addEventListener('click', function (event) {
-            setPaused(event.detail > 0 && pointerPause !== null ? pointerPause : !paused);
-            pointerPause = null;
-          });
-        }
-        restart();
-        (carouselColumn || carousel).addEventListener('mouseenter', stop);
-        (carouselColumn || carousel).addEventListener('mouseleave', restart);
-        document.addEventListener('visibilitychange', function () {
-          if (document.hidden) stop(); else restart();
-        });
       }
+
+      function rotating() {
+        return visible && !reduce.matches && !paused && !hovered && !document.hidden;
+      }
+      function sync() {
+        clearTimeout(timer);
+        if (rotating()) timer = setTimeout(function () { pick((i + 1) % slides.length, false); }, 6000);
+        pauseBtn.hidden = reduce.matches;
+        pauseBtn.textContent = paused ? 'Resume rotation' : 'Pause rotation';
+        if (fade && (document.hidden || !visible || reduce.matches)) fade.cancel();
+      }
+      async function pick(n, manual) {
+        var ticket = ++request;
+        // A failed screenshot cannot block the remainder of the automatic tour.
+        for (var step = 0; step < slides.length; step++) {
+          var img = slides[n];
+          try {
+            if (img.decode) await img.decode();
+            if (ticket !== request) return;
+            if (img.complete && img.naturalWidth) {
+              if (manual || rotating() || !slides[i].naturalWidth) show(n);
+              break;
+            }
+          } catch (error) {
+            if (ticket !== request) return;
+          }
+          if (manual) break;
+          n = (n + 1) % slides.length;
+        }
+        sync();
+      }
+      slides.forEach(function (slide, idx) {
+        function unavailable() {
+          dots[idx].disabled = true;
+          dots[idx].setAttribute('aria-label', 'Screenshot ' + (idx + 1) + ' unavailable');
+          if (idx === i) pick((i + 1) % slides.length, false);
+        }
+        slide.addEventListener('error', unavailable, {once:true});
+        if (slide.complete && !slide.naturalWidth) unavailable();
+      });
+      // A visitor can resume while the button still has pointer or keyboard focus.
+      carouselColumn.addEventListener('focusin', function () { paused = true; sync(); });
+      pauseBtn.addEventListener('pointerdown', function () { pointerPause = !paused; });
+      pauseBtn.addEventListener('pointercancel', function () { pointerPause = null; });
+      pauseBtn.addEventListener('click', function (event) {
+        paused = event.detail > 0 && pointerPause !== null ? pointerPause : !paused;
+        pointerPause = null;
+        hovered = false;
+        sync();
+      });
+      carouselColumn.addEventListener('pointerenter', function (event) {
+        if (event.pointerType !== 'touch') { hovered = true; sync(); }
+      });
+      carouselColumn.addEventListener('pointerleave', function () { hovered = false; sync(); });
+      document.addEventListener('visibilitychange', sync);
+      if (reduce.addEventListener) reduce.addEventListener('change', sync);
+      else reduce.addListener(sync);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          visible = entries[entries.length - 1].isIntersecting;
+          sync();
+        }).observe(carousel);
+      }
+      sync();
     })();
   </script>
 

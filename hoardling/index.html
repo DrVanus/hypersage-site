@@ -233,6 +233,8 @@
       box-shadow: 0 34px 70px rgba(0, 0, 0, 0.62), 0 0 70px rgba(255, 170, 60, 0.12);
     }
     .phone img { display: block; width: 100%; height: auto; border-radius: 32px; }
+    /* Composite each shadow with its artwork so WebKit clips it to the right layer. */
+    .hero-wick, .step .art img, .machine .art img, .raider .art img, .wick-crew { transform: translateZ(0); }
     /* Wick stands at the phone's lower-left corner, measured against the phone
        itself so he covers only its bezel at every width, never its screen. */
     .hero-stage .phone .hero-wick {

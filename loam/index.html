@@ -576,19 +576,10 @@
     /* The live take, taped in at the top of the screens spread. */
     .tend-stage { display: flex; justify-content: center; margin-top: clamp(32px, 4vw, 48px); }
     .tend-stage .screen-fig { max-width: 300px; width: 100%; --tilt: -0.5deg; }
-    /* Six real frames stacked; the tended one (.rest) stands until — and unless —
-       the crossfade rig takes over. .playing is set by JS only under js-reveal. */
+    .tend-stage [data-walkthrough] { --step-color: var(--companion-ink); }
     .tend-player { position: relative; aspect-ratio: 497 / 1080; isolation: isolate; }
-    .tend-player img {
-      position: absolute; inset: 0; width: 100%; height: auto; display: block;
-      border-radius: 14px; border: 1px solid var(--rule);
-      background: var(--surface);
-      /* The outgoing frame holds still until the next one has faded in over it. */
-      opacity: 0; transition: opacity 0s linear 0.45s;
-    }
-    .tend-player img.rest { opacity: 1; }
-    .tend-player.playing img.rest:not(.on) { opacity: 0; }
-    .tend-player.playing img.on { opacity: 1; z-index: 1; transition: opacity 0.45s ease; }
+    .tend-player img { position: absolute; inset: 0; background: var(--surface); opacity: 0; }
+    .tend-player img[data-current] { opacity: 1; z-index: 1; }
     /* Captions swap per frame; hold two lines so the page below never shifts. */
     .tend-stage figcaption { min-height: 3.3em; }
     @media (max-width: 900px) { .screens-row { grid-template-columns: 1fr 1fr; } }
@@ -822,6 +813,8 @@
       } catch (e) {}
     })();
   </script>
+  <link rel="stylesheet" href="/assets/walkthrough.css?v=20261212a">
+  <script src="/assets/walkthrough.js?v=20261212a" defer></script>
 </head>
 <body>
 
@@ -873,7 +866,7 @@
             </a>
             <a href="#how" class="btn-outline">See how it works</a>
           </div>
-          <p class="hero-note">Use the notebook on its own. Optional AI uses Claude by Anthropic, with permission before sharing.</p>
+          <p class="hero-note">Basic Tidy works on your device. With your permission, Loam uses Claude to answer questions and links back to the original notes.</p>
         </div>
         <div class="hero-image">
           <img src="art/loam_steady-20261212.webp" alt="Loam, a plush hedgehog companion holding a pencil" width="542" height="700" fetchpriority="high">
@@ -1015,19 +1008,25 @@
       <p class="lede" style="margin: 0 auto;">Serif headings, cream pages, and a companion who writes in sienna pencil.</p>
       
       <div class="tend-stage">
-        <figure class="screen-fig">
-          <div class="tend-player" id="tend-player" role="img" aria-label="Six real frames from one take: a blank page, a title jotted, a rambly note written with its slips left in, then Done — the Tidied by Loam banner reports 2 clean lines and 4 fixes, nothing rephrased — and the kept original one tap away">
-            <img src="shots/tend-1.jpg?v=20261212a" alt="" width="497" height="1080" decoding="async">
-            <img src="shots/tend-2.jpg?v=20261212a" alt="" width="497" height="1080" loading="lazy" decoding="async">
-            <img src="shots/tend-3.jpg?v=20261212a" alt="" width="497" height="1080" loading="lazy" decoding="async">
-            <img src="shots/tend-4.jpg?v=20261212a" alt="" width="497" height="1080" loading="lazy" decoding="async">
-            <img src="shots/tend-5.jpg?v=20261212a" alt="" width="497" height="1080" class="rest" decoding="async">
-            <img src="shots/tend-6.jpg?v=20261212a" alt="" width="497" height="1080" loading="lazy" decoding="async">
+        <figure data-walkthrough="demo" class="screen-fig">
+          <div class="tend-player" id="tend-player" data-frames role="img" aria-label="Loam makes four small fixes and keeps your wording.">
+            <img data-caption="Start a new note." data-hold="2000" src="shots/tend-1.jpg?v=20261212a" alt="" width="497" height="1080" decoding="async">
+            <img data-caption="Give the note a title." data-hold="2200" src="shots/tend-2.jpg?v=20261212a" alt="" width="497" height="1080" loading="lazy" decoding="async">
+            <img data-caption="Jot it down, slips and all." data-hold="3000" src="shots/tend-3.jpg?v=20261212a" alt="" width="497" height="1080" loading="lazy" decoding="async">
+            <img data-caption="“confrim by fri” stays as typed until you finish." data-hold="4000" src="shots/tend-4.jpg?v=20261212a" alt="" width="497" height="1080" loading="lazy" decoding="async">
+            <img data-current data-caption="Loam makes four small fixes and keeps your wording." data-hold="5000" src="shots/tend-5.jpg?v=20261212a" alt="" width="497" height="1080" decoding="async">
+            <img data-caption="The original is one tap away." data-hold="4400" src="shots/tend-6.jpg?v=20261212a" alt="" width="497" height="1080" loading="lazy" decoding="async">
           </div>
-          <figcaption id="tend-caption">One real take, from first jot to tidied note</figcaption>
+          <div data-controls role="group" aria-label="Loam editing demo" hidden>
+            <button type="button" data-prev aria-label="Previous screen" aria-controls="tend-player">←</button>
+            <button type="button" data-play aria-controls="tend-player">Play demo</button>
+            <button type="button" data-next aria-label="Next screen" aria-controls="tend-player">→</button>
+          </div>
+          <div role="status"></div>
+          <figcaption id="tend-caption"><span data-position aria-hidden="true"></span><span data-legend aria-live="polite">Loam makes four small fixes and keeps your wording.</span></figcaption>
         </figure>
       </div>
-      <div class="screens-row">
+      <div class="screens-row" tabindex="0" role="region" aria-label="Loam app screens. Scroll horizontally on small screens.">
         <figure class="screen-fig">
           <img src="shots/L-home.webp?v=20261212a" alt="The Notes pile: pinned notes lead, sections label the day, and a digest reports what Loam tended" loading="lazy" width="780" height="1695">
           <figcaption>The pile, tended and labeled</figcaption>
@@ -1196,47 +1195,6 @@
     /* 120ms lets first paint show the pre-state so above-the-fold ink draws on. */
     window.setTimeout(revealVisible, 120);
 
-    /* The tend crossfade runs only here — under the same motion gate — and
-       pauses offscreen. Reduced-motion and no-JS readers keep the tended frame.
-       Every frame is a real screenshot; this rig only paces them. */
-    var tendPlayer = document.getElementById('tend-player');
-    if (tendPlayer && root.classList.contains('js-reveal')) {
-      try {
-        var tFrames = tendPlayer.querySelectorAll('img');
-        var tCaption = document.getElementById('tend-caption');
-        var tSteps = [
-          { hold: 1300, say: 'A blank page…' },
-          { hold: 1500, say: '…a title jotted…' },
-          { hold: 1500, say: '…then the ramble, slips and all…' },
-          { hold: 2100, say: '“confrim by fri”, “3wk lead time” — left exactly as typed' },
-          { hold: 3400, say: 'Done → Tidied by Loam. 2 clean lines · 4 fixes, nothing rephrased' },
-          { hold: 2600, say: 'And the original? Kept, one tap away' }
-        ];
-        var tStep = -1, tTimer = null;
-        var tAdvance = function () {
-          var tNext = (tStep + 1) % tSteps.length;
-          /* On a slow connection, stay on this frame until the next one is here. */
-          if (!(tFrames[tNext].complete && tFrames[tNext].naturalWidth)) { tTimer = window.setTimeout(tAdvance, 250); return; }
-          tStep = tNext;
-          tendPlayer.classList.add('playing');
-          for (var i = 0; i < tFrames.length; i++) {
-            tFrames[i].classList.toggle('on', i === tStep);
-          }
-          if (tCaption) { tCaption.textContent = tSteps[tStep].say; }
-          tTimer = window.setTimeout(tAdvance, tSteps[tStep].hold);
-        };
-        var tpio = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) {
-            if (en.isIntersecting) {
-              if (tTimer === null) { tAdvance(); }
-            } else if (tTimer !== null) {
-              window.clearTimeout(tTimer); tTimer = null;
-            }
-          });
-        }, { threshold: 0.35 });
-        tpio.observe(tendPlayer);
-      } catch (e) { /* the tended frame stands */ }
-    }
     /* Last resort: nothing revealed shortly after load — drop the effect. */
     window.setTimeout(function () {
       if (!document.querySelector('.is-in')) { io.disconnect(); root.classList.remove('js-reveal'); }

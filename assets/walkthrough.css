@@ -1,0 +1,57 @@
+/* Each product supplies its accent and phone frame. Keep navigation stable
+   as the caption, screen and play state change. */
+[data-walkthrough] { min-width: 0; max-width: 100%; }
+[data-frames] { touch-action: pan-y pinch-zoom; }
+[data-frames] img { user-select: none; -webkit-user-drag: none; }
+[data-controls] {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 100%; margin: 14px auto 0; max-width: 100%; gap: 4px; color: var(--step-color);
+}
+[data-controls][hidden], [data-controls] [hidden] { display: none; }
+[data-controls] button {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; border: 1px solid transparent; border-radius: 30px;
+  font: inherit; line-height: 1.15; color: inherit; background: transparent;
+  padding: 0; min-height: 44px; min-width: 44px; touch-action: manipulation;
+}
+[data-controls] > button {
+  border-color: color-mix(in srgb, currentColor 32%, transparent);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  font-size: 19px; flex: none;
+}
+[data-controls] [data-play] {
+  padding-inline: 10px; gap: 8px; width: 9em; max-width: 100%;
+  font-size: .84rem; font-weight: 600;
+}
+[data-play]::before {
+  content: ""; border: 5px solid transparent; border-right: 0;
+  border-left: 8px solid currentColor; flex: none;
+}
+[data-play][data-playing]::before {
+  border: 0; border-inline: 3px solid currentColor; width: 9px; height: 10px; box-sizing: border-box;
+}
+[data-controls] button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+@media (hover: hover) {
+  [data-controls] button:hover { background-color: color-mix(in srgb, currentColor 12%, transparent); }
+}
+[data-controls] [data-dots] { display: flex; min-width: 0; flex: 1; max-width: var(--dot-width); }
+[data-dots] button { flex: 1; min-width: 0; }
+[data-dots] button::before {
+  content: ""; height: 7px; width: 7px; border-radius: 6px;
+  background: currentColor; opacity: .56;
+}
+[data-dots] button[aria-pressed="true"]::before { width: min(20px,85%); opacity: 1; }
+[data-walkthrough] [role="status"] {
+  text-align: center; font-size: .85rem; line-height: 1.5; color: inherit;
+}
+[data-walkthrough] [role="status"]:not(:empty) { margin: 8px auto; }
+[data-walkthrough="demo"] [data-controls] { gap: 6px; }
+[data-controls] [data-play] { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+[data-walkthrough="demo"] [data-legend] { text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-dots] button::before { transition: width .18s ease, opacity .18s ease; }
+}
+[data-position]:not(:empty) {
+  display: inline-block; color: var(--step-color); font-variant-numeric: tabular-nums;
+  font-size: .8rem; font-style: normal; margin-inline-end: .65em; white-space: nowrap;
+}

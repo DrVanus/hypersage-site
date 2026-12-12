@@ -911,7 +911,7 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
 <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
 <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
-<link rel="stylesheet" href="style.css?v=20261212b">
+<link rel="stylesheet" href="style.css?v=20261212c">
 <script type="application/ld+json">
 {app_ld}
 </script>
@@ -1216,61 +1216,73 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
   var slides=frame.querySelectorAll('.slide');
   if(slides.length<2)return;
   var btn=document.getElementById('lit-pause');
-  var reduce=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
-  var i=0,timer=null,paused=false,hover=false;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  var i=0,timer,fade,paused=false,hover=false,focused=false,visible=!('IntersectionObserver' in window);
 
-  function show(n){{
-    slides[i].classList.remove('on');
-    slides[i].setAttribute('aria-hidden','true');
-    i=n;
-    slides[i].classList.add('on');
-    slides[i].removeAttribute('aria-hidden');
-    /* Wake the NEXT slide's image while the current one is still on screen. A
-       lazy image that only starts loading as it fades in arrives after the
-       crossfade has finished, so the frame shows its own background for a beat
-       — the one failure a carousel cannot hide. */
-    var nx=slides[(i+1)%slides.length].querySelector('img');
-    if(nx&&nx.loading==='lazy')nx.loading='eager';
-  }}
   function moving(){{
-    return !paused && !hover && !document.hidden && !(reduce&&reduce.matches);
+    return visible && !paused && !hover && !focused && !document.hidden && !reduce.matches;
+  }}
+  async function advance(){{
+    // Keep the current portrait and its byline together until a successor can paint.
+    for(var step=1;step<slides.length;step++){{
+      var n=(i+step)%slides.length;
+      var image=slides[n].querySelector('img');
+      image.loading='eager';
+      try{{
+        if(image.decode)await image.decode();
+      }}catch(error){{continue;}}
+      if(!moving() && slides[i].querySelector('img').naturalWidth)return;
+      if(!image.complete || !image.naturalWidth)continue;
+      var old=slides[i];
+      old.classList.remove('on');
+      old.setAttribute('aria-hidden','true');
+      i=n;
+      slides[i].classList.add('on');
+      slides[i].removeAttribute('aria-hidden');
+      // Only the picture dissolves. The quote and room label never double up.
+      if(old.animate && moving()){{
+        fade=old.animate([{{opacity:1,zIndex:2}},{{opacity:0,zIndex:2}}],
+          {{duration:240,easing:'cubic-bezier(.42,0,.22,1)'}});
+      }}
+      break;
+    }}
+    sync();
   }}
   function sync(){{
-    if(timer){{clearInterval(timer);timer=null;}}
-    if(moving())timer=setInterval(function(){{
-      /* On a slow connection, stay on this portrait until the next one is here. */
-      var n=(i+1)%slides.length,next=slides[n].querySelector('img');
-      if(next&&!(next.complete&&next.naturalWidth)){{next.loading='eager';return;}}
-      show(n);
-    }},{HERO_MS});
-    if(btn){{
-      /* Nothing to pause when Reduce Motion has already stopped it. */
-      btn.hidden=!!(reduce&&reduce.matches);
-      btn.dataset.state=paused?'paused':'playing';
-      btn.setAttribute('aria-label',
-        paused?'Resume the changing portrait':'Pause the changing portrait');
-    }}
+    clearTimeout(timer);
+    if(moving()){{
+      slides[(i+1)%slides.length].querySelector('img').loading='eager';
+      timer=setTimeout(advance,{HERO_MS});
+    }}else if(fade)fade.cancel();
+    btn.hidden=reduce.matches;
+    btn.dataset.state=paused?'paused':'playing';
+    btn.setAttribute('aria-label',
+      paused?'Resume the changing portrait':'Pause the changing portrait');
   }}
-  /* hover/focus is a TRANSIENT hold, not the reader's setting — it stops the
-     timer without touching `paused`, so the button keeps telling the truth
-     about the choice they actually made. */
-  ['pointerenter','focusin'].forEach(function(ev){{
-    frame.addEventListener(ev,function(){{hover=true;sync();}});
+  frame.addEventListener('pointerenter',function(e){{
+    if(e.pointerType!=='touch'){{hover=true;sync();}}
   }});
-  ['pointerleave','focusout'].forEach(function(ev){{
-    frame.addEventListener(ev,function(){{hover=false;sync();}});
-  }});
+  frame.addEventListener('pointerleave',function(){{hover=false;sync();}});
+  frame.addEventListener('focusin',function(){{focused=true;sync();}});
+  frame.addEventListener('focusout',function(){{focused=false;sync();}});
   document.addEventListener('visibilitychange',sync);
-  if(reduce&&reduce.addEventListener)reduce.addEventListener('change',sync);
-  if(btn)btn.addEventListener('click',function(){{
+  if(reduce.addEventListener)reduce.addEventListener('change',sync);
+  else reduce.addListener(sync);
+  btn.addEventListener('click',function(){{
     paused=!paused;
-    /* A press is a decision, so it outranks the hover hold that the press
-       itself created — without this, tapping pause on a touch device leaves
-       `hover` true and the button appears to do nothing. */
-    hover=false;
+    hover=focused=false;
     sync();
   }});
-  sync();
+  if('IntersectionObserver' in window){{
+    new IntersectionObserver(function(entries){{
+      visible=entries[entries.length-1].isIntersecting;
+      sync();
+    }}).observe(frame);
+  }}
+  var first=slides[0].querySelector('img');
+  first.addEventListener('error',advance,{{once:true}});
+  if(first.complete&&!first.naturalWidth)advance();
+  else sync();
 }})();
 </script>
 </body>
