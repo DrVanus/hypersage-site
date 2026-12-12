@@ -29,7 +29,7 @@
 #voices [data-app=quietoak] .art-stage:before,#voices [data-app=quietoak] .art-stage:after{border-color:#a8d9bf10}
 #voices .stage-eyebrow{position:absolute;top:24px;left:27px;color:var(--accent);font-size:10px;letter-spacing:.17em;text-transform:uppercase}
 #voices .stage-foot{position:absolute;bottom:24px;left:20px;right:20px;text-align:center;font-size:12px;color:#b8b3a9}
-#voices .hero-portrait{width:min(100%,344px);height:344px;object-fit:contain;filter:drop-shadow(0 20px 25px #0004);border-radius:24px}
+#voices .hero-portrait{width:min(100%,344px);height:344px;object-fit:contain;filter:drop-shadow(0 10px 10px #0004);border-radius:24px}
 #voices .room-details{padding:31px 38px 29px;border-left:1px solid #ffffff08;display:flex;flex-direction:column;justify-content:center}
 #voices .availability{font-size:10px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;border:1px solid #d9be8335;background:#d9be830b;color:#e6d3a8;border-radius:100px;padding:5px 10px;margin-bottom:12px}
 #voices .availability:before{content:"";width:5px;height:5px;border-radius:100%;background:currentColor}
