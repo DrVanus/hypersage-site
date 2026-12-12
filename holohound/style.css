@@ -189,3 +189,17 @@ footer.site a{color:var(--dim)}
 header.site{display:flex;align-items:center;gap:12px;max-width:var(--maxw);margin:0 auto;padding:24px 20px 0}
 header.site .brand{margin:0;font-size:1rem;color:var(--text)}
 header.site .mark{width:30px;height:30px}
+
+/* Keep enlarged text inside the hero grid and leave room for the menu. */
+.marketing main{overflow-wrap:anywhere}
+.hero-layout>*{min-width:0}
+@media(max-width:450px){.hero h1{font-size:min(2.65rem,20vw)}}
+.marketing nav.site .container{container:header / inline-size}
+@container header (max-width:48rem){
+  .nav-links,.btn-nav{display:none}
+  .mobile-menu{display:block}
+}
+@container header (max-width:13rem){
+  .brand{gap:6px;font-size:1rem}
+  .brand img{width:30px;height:30px}
+}

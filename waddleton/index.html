@@ -165,6 +165,7 @@
     html { scroll-behavior: smooth; scroll-padding-top: 12px; color-scheme: only dark; background: var(--bg); }
 
     body {
+      overflow-wrap: anywhere;
       font-family: -apple-system, 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
       background: var(--bg);
       color: var(--fg);
@@ -547,6 +548,14 @@
          would still cycle. The flakes stay put as a static scatter. */
       .hero .snowfall::before, .hero .snowfall::after { animation: none !important; }
     }
+    /* Fold the links when larger text needs the space, even on wider screens. */
+    nav.site { container: game-nav / inline-size; }
+    @container game-nav (max-width: 54rem) {
+      nav.site .links { display: none; }
+      .mobile-menu { display: block; }
+    }
+    nav.site .brand { font-size: min(1.18rem, 9cqi); }
+    .mobile-links { width: min(14rem, 100vw - 48px); }
   </style>
 </head>
 <body>
@@ -568,7 +577,7 @@
         <a href="https://waddleton.pages.dev/" class="btn-play" target="_blank" rel="noopener">Play free</a>
       </div>
       <details class="mobile-menu">
-        <summary aria-label="Open menu">☰</summary>
+        <summary aria-label="Menu">☰</summary>
         <div class="mobile-links">
           <a href="#island">The island</a>
           <a href="#arcade">Arcade</a>

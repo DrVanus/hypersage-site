@@ -285,7 +285,7 @@
     /* Centered eyebrows keep their inline text-align by staying block. */
     #contract .section-eyebrow, #features .section-eyebrow, #screens .section-eyebrow { display: block; }
     .hero h1 {
-      font-size: clamp(2.55rem, 1.05rem + 6.6vw, 4.15rem);
+      font-size: clamp(min(2.55rem, 18vw), 1.05rem + 6.6vw, 4.15rem);
       line-height: 1.06;
       letter-spacing: -0.024em;
       font-weight: 700;
@@ -366,15 +366,15 @@
     /* Card interiors sit ON the 26px ruling (Vanus: "the text could fit
        better"): the head row and every body line are 26px boxes, and the
        rules start exactly at the content top — no dead gap under the tape. */
-    .flow-head { display: flex; align-items: center; gap: 10px; height: 26px; }
+    .flow-head { display: flex; align-items: center; gap: 10px; min-height: 26px; }
     .flow-glyph {
       width: 26px; height: 26px; border-radius: 8px; flex: none;
       display: flex; align-items: center; justify-content: center;
       background: var(--tint-soft); color: var(--tint-ink);
     }
     .flow-glyph svg { width: 15px; height: 15px; }
-    .flow-name { font-size: 1.02rem; line-height: 26px; }
-    .hero-flow p { font-size: 0.95rem; color: var(--muted-fg); line-height: 26px; }
+    .flow-name { font-size: 1.02rem; line-height: max(26px, 1.35em); }
+    .hero-flow p { font-size: 0.95rem; color: var(--muted-fg); line-height: max(26px, 1.35em); }
     @media (max-width: 840px) { .hero-flow { grid-template-columns: 1fr; } }
 
     /* ===== SECTIONS ===== */
@@ -687,10 +687,11 @@
       box-decoration-break: clone;
     }
     /* A pencil circle around the contract's key phrase. */
+    #contract h2 > span { display: inline-block; max-width: 100%; }
     .circled { position: relative; display: inline-block; padding: 0 0.14em; }
     .circled .circle-ink {
-      position: absolute; left: -0.7em; top: -0.2em;
-      width: calc(100% + 1.7em); height: calc(100% + 0.4em);
+      position: absolute; left: max(-20px, -0.7em); top: -0.2em;
+      width: calc(100% + min(20px, .7em) + min(22px, 1em)); height: calc(100% + 0.4em);
       overflow: visible; pointer-events: none;
     }
     .circled .circle-ink path {
@@ -783,6 +784,22 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+
+    /* Switch to the menu when larger type leaves too little room for the links. */
+    nav.site .container { container: site-header / inline-size; }
+    @container site-header (max-width: 51rem) {
+      nav.site .links { display: none; }
+      nav.site .btn-nav { margin-left: auto; }
+      .mobile-menu { display: block; }
+    }
+    .mobile-links { width: max-content; max-width: calc(100vw - 44px); overflow-wrap: anywhere; }
+    main, footer.site { overflow-wrap: anywhere; }
+    @container site-header (max-width: 18rem) {
+      nav.site .btn-nav { display: none; }
+    }
+    .hero-layout > div, .faq-list details { min-width: 0; }
+    .ledger-row-demo { flex-wrap: wrap; }
+    .ledger-row-demo .what { flex-basis: 8em; }
   </style>
   <script>
     /* Motion gate (estate pattern): the class lands only when motion is
@@ -916,7 +933,7 @@
   <section class="section-block tight" id="contract">
     <div class="container">
       <div class="section-eyebrow" style="text-align:center;">The Tidy contract</div>
-      <h2 style="text-align:center; margin-bottom:26px;">Slips&nbsp;fixed. Voice&nbsp;untouched. <em class="circled">Never rephrased.<svg class="circle-ink" viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M243 16 C 168 -6 38 2 22 46 C 8 86 118 108 200 98 C 272 89 292 52 252 28" pathLength="1"/></svg></em></h2>
+      <h2 style="text-align:center; margin-bottom:26px;"><span>Slips fixed.</span> <span>Voice untouched.</span> <em class="circled">Never rephrased.<svg class="circle-ink" viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M243 16 C 168 -6 38 2 22 46 C 8 86 118 108 200 98 C 272 89 292 52 252 28" pathLength="1"/></svg></em></h2>
       <div class="translate">
         
         <div class="said">

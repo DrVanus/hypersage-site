@@ -254,3 +254,17 @@ body.screenshot-open{overflow:hidden}
 
 /* Phones and short windows: the picture fills the viewer and scrolls; both bars stay in reach. */
 @media(max-width:600px),(max-height:520px){.screen-dialog-image{display:block;padding:12px;overscroll-behavior:contain}.screen-dialog-image img{display:block;width:min(100%,360px);height:auto;margin:auto}}
+
+/* Keep the compact navigation reachable in landscape and with larger text. */
+.mobile-nav>div{max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain}
+.site-nav{container:header / inline-size}
+@container header (max-width:23rem){
+ .nav-download{display:none}
+ .nav-inner{flex-wrap:nowrap}
+}
+@container header (max-width:15rem){
+ .brand{font-size:1rem}
+ .brand img{display:none}
+}
+.hero-actions{flex-wrap:wrap}
+.plan{min-width:0;overflow-wrap:anywhere}

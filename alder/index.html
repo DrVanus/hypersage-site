@@ -504,6 +504,19 @@
       .clock-hand { animation: none !important; }
       .tally-seg.total::after { animation: none !important; }
     }
+
+    /* Switch to the menu when larger type leaves too little room for the links. */
+    nav.site .container { container: site-header / inline-size; }
+    @container site-header (max-width: 46rem) {
+      nav.site .links { display: none; }
+      .mobile-menu { display: block; }
+    }
+    .mobile-links { width: max-content; max-width: calc(100vw - 44px); overflow-wrap: anywhere; }
+    main, footer.site { overflow-wrap: anywhere; }
+    .spotlight-grid > div, .hero-layout > div { min-width: 0; }
+    .tally-caps .ct { max-width: 100%; }
+    .tally-caps { flex-wrap: wrap; }
+    .crisis-btn { overflow-wrap: normal; }
   </style>
 
 <script type="application/ld+json">

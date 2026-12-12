@@ -222,3 +222,17 @@ html.dialog-open { overflow:hidden; }
 @media(max-width:1000px) { .listening-layout { gap:38px; } .listening-card { padding-inline:24px; } }
 @media(max-width:880px) { .listening-layout { grid-template-columns:1fr; gap:35px; } .listening-copy { max-width:600px; } .listening-card { width:min(100%,480px); justify-self:center; } }
 @media(max-width:380px) { .listening-card { padding-inline:20px; border-radius:100px 100px 24px 24px; } .listening-card .gp-row { flex-wrap:wrap; gap:14px; } .listening-card .gp-play { flex-basis:100%; justify-content:center; } .listening-art { width:160px; height:150px; } }
+
+/* Switch to the menu when larger type leaves too little room for the links. */
+nav.site .container { container: site-header / inline-size; }
+@container site-header (max-width: 49rem) {
+  nav.site .links { display: none; }
+  .mobile-menu { display: block; }
+}
+.mobile-links { width: max-content; max-width: calc(100vw - 44px); overflow-wrap: anywhere; }
+main, footer.site { overflow-wrap: anywhere; }
+.plan, .section-heading > div { min-width: 0; }
+.companions-grid { container: companions / inline-size; }
+@container companions (max-width: 16rem) {
+  .companion-card { grid-column: 1 / -1; }
+}

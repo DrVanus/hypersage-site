@@ -120,8 +120,9 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
 .menu-panel a:hover { background: var(--raised); }
 
 /* ---------- Buttons ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 12px; font: 600 .97rem/1.2 var(--font); text-decoration: none; letter-spacing: -.005em; transition: background-color .15s ease, border-color .15s ease, transform .15s ease; white-space: nowrap; }
-.btn svg { width: 18px; height: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 12px; font: 600 .97rem/1.2 var(--font); text-decoration: none; letter-spacing: -.005em; transition: background-color .15s ease, border-color .15s ease, transform .15s ease; max-width: 100%; text-align: center; }
+main { overflow-wrap: anywhere; }
+.btn svg { flex: none; width: 18px; height: 18px; }
 .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 30px -8px rgba(136,213,201,.45), 0 1px 0 rgba(255,255,255,.35) inset; }
 .btn-primary:hover { background: var(--accent-strong); text-decoration: none; }
 .btn-ghost { color: var(--ink); border: 1px solid var(--line-strong); background: rgba(255,255,255,.02); }
@@ -143,7 +144,7 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
 }
 .pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(23,27,30,.7); color: var(--muted); font-size: .86rem; text-decoration: none; min-height: 36px; }
 .pill:hover { color: var(--ink); border-color: #4a545a; text-decoration: none; }
-.pill-tag { background: rgba(136,213,201,.14); color: var(--accent); border-radius: 999px; padding: 3px 10px; font-weight: 600; font-size: .78rem; }
+.pill-tag { flex: none; background: rgba(136,213,201,.14); color: var(--accent); border-radius: 999px; padding: 3px 10px; font-weight: 600; font-size: .78rem; }
 .hero h1 { margin: 20px auto 0; font-size: clamp(2.7rem, 6.7vw, 4.85rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; max-width: 17ch; }
 .hero h1 .accent { display: block; background: linear-gradient(100deg, #b9efe6 0%, var(--accent) 45%, #4fc0b3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
 .lede { margin: 18px auto 0; max-width: 40rem; color: var(--muted); font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.55; text-wrap: balance; }
