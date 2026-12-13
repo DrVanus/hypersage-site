@@ -463,7 +463,6 @@
     }
     .clip-link svg { flex: none; }
     .clip-link:hover { color: #140e1f; background: var(--gold-bright); }
-    .clip-note { font-size: .84rem; color: var(--muted-fg); text-align: center; text-wrap: balance; }
     @container hunters (max-width: 54rem) {
       .roster { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
       .roster button { flex-direction: row; padding: 3px 6px; }
@@ -940,10 +939,6 @@
       .shot-dialog:has(video) .dialog-top { margin: 0; padding: 5px 0; }
       .shot-dialog video { max-height: calc(96dvh - 72px); }
     }
-    .version-label {
-      font: 700 .7rem/1.5 'Inter',sans-serif; letter-spacing: .16em;
-      text-transform: uppercase; color: var(--gold-bright); text-align: center; margin-bottom: 10px;
-    }
     /* Fit both the game and its controls on a portrait tablet. */
     .hero .container { container: hunt / inline-size; }
     @media (max-width: 900px) {
@@ -1025,7 +1020,7 @@
       "name": "Is the art hand-drawn?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. We use AI to generate the character artwork, then select and refine it for the game. The 1.4 preview shows the new paintings and attack animations."
+        "text": "No. We use AI to generate the character artwork, then select and refine it for the game."
       }
     }
   ]
@@ -1076,7 +1071,7 @@
     <div class="container">
       <div class="hero-layout">
         <div class="hero-text">
-          <span class="eyebrow">Out now on <span style="text-transform:none">iOS</span></span>
+          <span class="eyebrow">Horde survival · <span style="text-transform:none">iOS</span></span>
           <h1>Survive the <span class="glow">Horde.</span><br>Draft Your <span class="doom">Doom.</span></h1>
           <p class="lede">Your hunter aims. You dodge the horde, draft a new card each level and evolve your weapons. Can you last 15 minutes?</p>
           <div class="hero-buttons">
@@ -1084,7 +1079,7 @@
               <span>Download on the App Store</span>
             </a>
             <a href="#heroes" class="btn-ghost">
-              <span>Preview 1.4</span>
+              <span>Watch the hunters</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
@@ -1099,7 +1094,6 @@
             <path d="m300 70 8 14-8 14-8-14Zm230 216 8 14-8 14-8-14ZM300 502l8 14-8 14-8-14ZM70 286l8 14-8 14-8-14Z"/>
           </svg>
           <div class="carousel-column">
-            <span class="version-label">1.4 Gameplay Preview</span>
             <a class="shot-link" href="assets/hunt14/horde.webp" aria-label="Enlarge screenshot of The Ashlands">
               <div class="device">
                 <div class="carousel" id="heroCarousel" role="group" aria-roledescription="carousel" aria-label="Hexhunter screenshots">
@@ -1124,9 +1118,9 @@
 
   <section class="section-block tight panel" id="preview" aria-labelledby="preview-title">
     <div class="container" id="heroes">
-      <div class="section-eyebrow">Hexhunter 1.4 preview</div>
+      <div class="section-eyebrow">Meet the hunters</div>
       <h2 id="preview-title">Nine hunters. <em>Nine opening moves.</em></h2>
-      <p class="lede">Pick a hunter to see their starting attack in one of three repainted arenas.</p>
+      <p class="lede">Pick a hunter to watch their starting attack in one of the three arenas.</p>
       <div id="lineup">
         <article id="hunter-huntress" class="hunter ossuary" data-name="Vess">
           <div class="hunter-art"><img src="assets/hunt14/huntress.webp" alt="Brown leather, a hood and a crossbow held in both hands" width="512" height="512" loading="lazy"></div>
@@ -1237,7 +1231,6 @@
           </div>
         </article>
       </div>
-      <p class="clip-note">These silent clips show staged boss encounters in the 1.4 preview.</p>
     </div>
   </section>
 
@@ -1676,7 +1669,7 @@
         </details>
         <details class="faq">
           <summary>Is the art hand-drawn?</summary>
-          <p>No. We use AI to generate the character artwork, then select and refine it for the game. The 1.4 preview shows the new paintings and attack animations.</p>
+          <p>No. We use AI to generate the character artwork, then select and refine it for the game.</p>
         </details>
       </div>
     </div>
@@ -1697,7 +1690,7 @@
 
   <section class="cta-strip" id="download">
     <h2>The horde is waiting.</h2>
-    <p>Play the current version free on iPhone.</p>
+    <p>Play free on iPhone.</p>
     <a href="https://apps.apple.com/app/id6792798732" class="btn-primary" target="_blank" rel="noopener">
       <span>Download on the App Store</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -1730,7 +1723,7 @@
       var roster = document.createElement('div');
       roster.className = 'roster';
       roster.setAttribute('role', 'group');
-      roster.setAttribute('aria-label', 'Choose a hunter to preview');
+      roster.setAttribute('aria-label', 'Choose a hunter');
       function select(index) {
         hunters.forEach(function (hunter, i) {
           hunter.hidden = i !== index;
