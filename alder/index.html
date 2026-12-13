@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#171310">
+  <meta name="theme-color" content="#09191B">
   <title>Alder Recovery Journal — sober days &amp; craving plans</title>
   <meta name="description" content="Track sober days, write a plan for cravings and keep your trusted contacts close in SOS. Optional AI replies. Coming to iPhone for adults 18+.">
   <meta name="robots" content="index, follow">
@@ -16,49 +16,53 @@
   <meta property="og:description" content="Track each habit separately. Keep your plan for cravings, a timer and trusted contacts in SOS. Optional AI replies. Coming to iPhone for adults 18+.">
   <meta property="og:url" content="https://hypersage.ai/alder/">
   <meta property="og:site_name" content="Alder">
-  <meta property="og:image" content="https://hypersage.ai/alder/og-image.png?v=20261213a">
+  <meta property="og:image" content="https://hypersage.ai/alder/og-image.png?v=20261213b">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Alder — your recovery, day by day">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Alder Recovery Journal — Your recovery, day by day.">
   <meta name="twitter:description" content="Track each habit separately. Keep your plan for cravings, a timer and trusted contacts in SOS. Optional AI replies. Coming to iPhone for adults 18+.">
-  <meta name="twitter:image" content="https://hypersage.ai/alder/og-image.png?v=20261213a">
+  <meta name="twitter:image" content="https://hypersage.ai/alder/og-image.png?v=20261213b">
   <meta name="twitter:image:alt" content="Alder — your recovery, day by day">
 
   <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
   <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
 
+  <link rel="preload" as="image" href="art/moonlight.webp" fetchpriority="high">
+  <link rel="preload" as="font" href="fonts/Fraunces-Roman.var.woff2" type="font/woff2" crossorigin>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-    /* Palette re-keyed directly from alder-app/tokens.json (dark scheme). */
+    @font-face {
+      font-family: 'Fraunces'; font-weight: 100 900; font-style: normal;
+      font-display: swap; src: url('fonts/Fraunces-Roman.var.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Fraunces'; font-weight: 100 900; font-style: italic;
+      font-display: swap; src: url('fonts/Fraunces-Italic.var.woff2') format('woff2');
+    }
     :root {
-      --bg: #171310;
-      --surface: #211B16;
-      --raised: #2A2219;
-      --fg: #F5EDE3;
-      --muted-fg: #A99C8C;
-      /* Was #8A7E70, which measured 4.30:1 on --surface, 3.95:1 on --raised and
-         3.73:1 under the hero glow — below AA for the small text it carries
-         (the crisis-band caveat, the hero AI disclaimer, the small status
-         badges, the footer). #9E9184 measures 6.01:1 on --bg, 5.55:1 on
-         --surface, 5.10:1 on --raised and 4.81:1 under the glow, and stays
-         visibly dimmer than --muted-fg so the hierarchy survives. */
-      --tertiary-fg: #9E9184;
-      --tint: #E0A458;          /* candle amber */
-      --tint-soft: #3A2E1F;
-      --accent: #8FB996;        /* healing green */
-      --accent-soft: #22301F;
-      --danger: #E0725C;
-      --border: #352B22;
-      --border-strong: #4A3D30;
+      --bg: #09191B;
+      --surface: #12272A;
+      --raised: #1B3031;
+      --fg: #FFF5E4;
+      --muted-fg: #C6D3CF;
+      --tertiary-fg: #ABBDB9;
+      --tint: #FFC780;
+      --tint-soft: #332E24;
+      --accent: #A5D3B6;
+      --accent-soft: #193932;
+      --danger: #F59780;
+      --border: #2C4140;
+      --border-strong: #49615D;
       --on-tint: #231505;
       --radius: 12px;
       --radius-lg: 20px;
+      --nav-height: 76px;
     }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 18px; color-scheme: only dark; background: var(--bg); }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); color-scheme: only dark; background: var(--bg); }
 
     body {
       font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
@@ -70,25 +74,14 @@
       overflow-x: hidden;
     }
 
-    h1, h2, h3, .display { font-family: ui-serif, Georgia, 'Times New Roman', serif; letter-spacing: -0.015em; }
+    h1, h2, h3, .display { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; letter-spacing: -0.015em; }
     h1, h2, h3 { text-wrap: balance; }
     .section-block > .container > .lede, .cta-strip p, .screen-label, footer.site .copyright { text-wrap: balance; }
-    @media (max-width: 900px) { .hero-text .lede, .hero-note { text-wrap: balance; } }
-
-    /* Hearth light — a low, warm glow, like a lamp left on. */
-    body::before {
-      content: '';
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background:
-        radial-gradient(ellipse 65% 45% at 18% -8%, rgba(224,164,88,0.13), transparent 62%),
-        radial-gradient(ellipse 55% 45% at 88% 6%, rgba(143,185,150,0.07), transparent 66%),
-        radial-gradient(ellipse 80% 45% at 50% 106%, rgba(224,164,88,0.05), transparent 72%);
-    }
 
     a { color: var(--tint); text-decoration: none; transition: color .2s; }
-    a:hover { color: #EFC08A; }
+    a:hover { color: var(--fg); }
 
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    .container { max-width: 1192px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
     /* Skip link — first thing in the tab order, invisible until focused. */
     .skip-link {
@@ -102,21 +95,30 @@
     /* ===== NAV ===== */
     nav.site {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(23,19,16,0.82);
-      backdrop-filter: saturate(150%) blur(16px);
-      -webkit-backdrop-filter: saturate(150%) blur(16px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(7, 22, 25, .78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px #FBD9971C;
     }
-    nav.site .container { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
+    nav.site .container {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; min-height: var(--nav-height);
+    }
     nav.site .brand {
-      display: flex; align-items: center; gap: 12px;
-      font-family: ui-serif, Georgia, serif; font-weight: 700;
-      color: var(--fg); font-size: 1.2rem;
+      display: flex; align-items: center; gap: 11px;
+      font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -.023em;
+      color: var(--fg); font-size: 1.7rem;
     }
-    nav.site .brand img { width: 36px; height: 36px; border-radius: 10px; }
-    nav.site .links { display: flex; gap: 20px; font-size: 0.95rem; flex-wrap: nowrap; white-space: nowrap; }
-    nav.site .links a { color: var(--muted-fg); font-weight: 600; }
-    nav.site .links a:hover { color: var(--fg); }
+    nav.site .brand img { width: 39px; height: 39px; border-radius: 11px; }
+    nav.site .links { display: flex; gap: clamp(20px, 2.7vw, 40px); font-size: .96rem; white-space: nowrap; }
+    nav.site .links a { color: #DFE5DE; padding-block: 10px; font-weight: 540; }
+    nav.site .links a:hover { color: var(--tint); }
+    nav.site .help-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 8px 17px; border: 1px solid #FFC7806B;
+      font-size: .92rem; font-weight: 630; border-radius: 50px;
+    }
+    nav.site .help-link:hover { border-color: var(--tint); background: #FFC78010; }
 
     .mobile-menu { display: none; position: relative; }
     .mobile-menu > summary {
@@ -138,82 +140,131 @@
     .mobile-links a:hover { background: var(--raised); }
     @media (max-width: 880px) { nav.site .links { display: none; } .mobile-menu { display: block; } }
 
-    /* ===== HERO ===== */
-    section.hero { padding: 76px 0 60px; position: relative; }
-    .hero-layout { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 52px; align-items: center; }
-    @media (max-width: 900px) { .hero-layout { grid-template-columns: 1fr; gap: 34px; text-align: center; } }
-    .eyebrow {
-      display: inline-block; font-size: 0.75rem; font-weight: 700;
-      letter-spacing: 0.16em; color: var(--tint); text-transform: uppercase;
-      margin-bottom: 18px; padding: 6px 14px;
-      background: var(--tint-soft); border: 1px solid var(--border-strong); border-radius: 999px;
+    @media (max-width: 880px) {
+      :root { --nav-height: 64px; }
+      nav.site { background: rgba(7, 22, 25, .92); }
+      nav.site .container { gap: 8px; padding-inline: 16px 10px; }
+      nav.site .brand { gap: 8px; font-size: 1.45rem; }
+      nav.site .brand img { width: 35px; height: 35px; }
+      nav.site .help-link { margin-left: auto; font-size: .83rem; padding-inline: 12px; gap: 6px; }
+      .mobile-menu > summary { border: 0; color: var(--fg); }
     }
-    .hero-text h1 {
-      font-weight: 700; font-size: clamp(2.4rem, 5.6vw, 3.9rem);
-      line-height: 1.12; padding-bottom: 0.08em; margin-bottom: 18px;
+    @media (max-width: 345px) { nav.site .help-link svg { display: none; } }
+    @container site-header (max-width: 19rem) {
+      nav.site .help-link { padding-inline: 8px; font-size: .81rem; line-height: 1.1; text-align: center; }
+      nav.site .help-link svg { display: none; }
     }
-    .hero-text h1 .soft { color: var(--tint); }
-    .hero-text .lede { font-size: 1.14rem; color: var(--muted-fg); max-width: 540px; margin-bottom: 28px; }
-    @media (max-width: 900px) { .hero-text .lede { margin-left: auto; margin-right: auto; } }
+    @container site-header (max-width: 15rem) {
+      nav.site .brand { font-size: 1.12rem; }
+      nav.site .brand img { display: none; }
+    }
+
+    /* Night sky and lake */
+    :root {
+      --preview-bg: var(--bg);
+      --preview-fg: var(--fg);
+      --preview-accent: var(--tint);
+    }
+    .hero {
+      margin-top: calc(-1 * var(--nav-height));
+      min-height: clamp(660px, 51vw, 980px);
+      padding: calc(var(--nav-height) + 56px) 0 64px;
+      display: grid; align-items: center; isolation: isolate;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background:
+        linear-gradient(0deg, var(--bg), transparent 18%),
+        linear-gradient(90deg, rgba(5,17,20,.53), rgba(5,17,20,.25) 43%, transparent 56%),
+        url('art/moonlight.webp') 60% 34% / cover no-repeat;
+    }
+    .hero .container { width: 100%; }
+    .hero-text { max-width: 50%; }
+    .hero .eyebrow {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 22px;
+      color: var(--tint); font-weight: 600; font-size: .93rem; letter-spacing: .04em;
+    }
+    .eyebrow svg { width: 26px; height: 26px; flex-shrink: 0; }
+    .hero h1 {
+      font-size: clamp(min(3.5rem, 6.8vw), 6.05vw, 5.45rem); line-height: 1.04; font-weight: 560;
+      letter-spacing: -.024em; word-spacing: .055em; text-wrap: initial; text-shadow: 0 3px 20px #07121066;
+    }
+    .hero h1 em { color: var(--tint); font-weight: 470; }
+    .hero .lede {
+      color: #E1E7DF; font-size: clamp(1.12rem, 1.43vw, 1.28rem);
+      line-height: 1.55; margin: 24px 0 30px;
+      max-width: 24em; text-wrap: balance;
+    }
     .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
-    @media (max-width: 900px) { .hero-buttons { justify-content: center; } }
-
+    .btn-warm, .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border: 1px solid transparent; border-radius: 100px; padding: 14px 23px;
+      font-size: 1rem; line-height: 1.4; font-weight: 650; min-height: 52px;
+      transition: box-shadow .2s, background .2s, transform .2s, border-color .2s;
+    }
     .btn-warm {
-      display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px;
-      background: linear-gradient(135deg, var(--tint), #EFC08A);
-      color: var(--on-tint); font-weight: 700; font-size: 1rem; border-radius: var(--radius);
-      transition: transform .15s, box-shadow .15s;
-      box-shadow: 0 8px 28px rgba(224,164,88,0.22);
+      color: var(--on-tint); background: linear-gradient(175deg,#FFDAA3,#F4B363);
+      box-shadow: 0 5px 28px #EE9B3F24, inset 0 1px #FFF5E44A;
     }
-    .btn-warm:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(224,164,88,0.32); color: var(--on-tint); }
-    .btn-outline {
-      display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px;
-      color: var(--fg); background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border-strong); border-radius: var(--radius);
-      font-weight: 600; font-size: 1rem; transition: background .2s, border-color .2s;
+    .btn-warm:hover { color: var(--on-tint); transform: translateY(-2px); box-shadow: 0 8px 30px #EE9B3F42; }
+    .btn-outline { min-width: 10em; color: var(--fg); background: #0F2026AD; border-color: #FFE1AD5C; }
+    .btn-outline:hover, .btn-outline.playing { color: var(--tint); background: #0E2024EB; border-color: var(--tint); }
+    .btn-outline svg { color: var(--tint); }
+    .btn-outline.playing .wave, .btn-outline:not(.playing) .pause { display: none; }
+    .hero-note { margin-top: 18px; color: var(--muted-fg); font-size: .92rem; line-height: 1.45; min-height: 2.9em; }
+    .down-link {
+      position: absolute; bottom: 4%; left: calc(50% - 24px); width: 48px; height: 48px;
+      display: grid; place-items: center; color: var(--fg); border-radius: 50%;
     }
-    .btn-outline:hover { background: rgba(255,255,255,0.07); border-color: var(--tint); color: var(--tint); }
+    .down-link:hover { color: var(--tint); background: #12272A99; }
+    @media (max-width: 1000px) {
+      .hero-buttons { gap: 10px; }
+      .hero-buttons a { padding: 13px 17px; }
+      .btn-outline { min-width: 9.25em; }
+    }
+    @media (max-width: 880px) {
+      .hero {
+        --art-height: clamp(328px, 96vw, 508px);
+        padding: calc(var(--art-height) - 22px) 0 78px;
+        text-align: center; min-height: auto;
+      }
+      .hero::before {
+        top: 22px; height: var(--art-height);
+        background: linear-gradient(0deg, var(--bg) 1%, transparent 29%),
+                    url('art/moonlight.webp') 93% center / cover no-repeat;
+      }
+      .hero .container { padding-inline: 18px; }
+      .hero-text { max-width: 540px; margin: auto; }
+      .hero .eyebrow, .hero-buttons { justify-content: center; }
+      .hero .eyebrow { font-size: .86rem; margin-bottom: 11px; gap: 8px; }
+      .hero h1 { font-size: clamp(1.55rem, 12.1vw, 4rem); }
+      .hero .lede { margin: 18px auto 22px; font-size: 1.07rem; text-wrap: balance; }
+      .hero-note { font-size: .84rem; text-wrap: balance; margin-top: 16px; }
+      .down-link { bottom: 24px; }
+    }
+    @media (max-width: 450px) {
+      .hero-buttons a { padding: 12px 14px; gap: 8px; font-size: .92rem; min-height: 50px; }
+      .hero-buttons svg { width: 18px; }
+    }
+    @media (max-width: 365px) {
+      .hero-buttons a { padding-inline: 10px; font-size: .86rem; }
+      .btn-outline { min-width: 8.5em; }
+      .hero-buttons .btn-warm svg { display: none; }
+    }
 
-    .hero-note { margin-top: 20px; font-size: 0.87rem; color: var(--tertiary-fg); }
-    @media (max-width: 900px) { .hero-note { margin-left: auto; margin-right: auto; max-width: 460px; } }
-
-    /* The companion and chip art ships as RGB with a baked dark field (no alpha),
-       so on any background it reads as a pasted square. Fade the frame edge out
-       and the sprite sits in the page instead of on it. */
     .companion-art {
       -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 92%);
       mask-image: radial-gradient(closest-side, #000 58%, transparent 92%);
     }
-
-    .hero-text .lede, .hero-note, .feature-card p { text-wrap: pretty; }
-    @media (max-width: 900px) {
-      section.hero { padding: 40px 0; }
-      .hero-layout { gap: 12px; }
-      .hero-text .lede, .hero-note { text-wrap: balance; }
-    }
-    @media (max-width: 480px) {
-      .hero-buttons { gap: 10px; }
-      .hero-buttons a { width: min(100%, 19rem); justify-content: center; padding-block: 12px; }
-      .hero-text h1 { font-size: clamp(2.1rem, 10vw, 2.8rem); }
-      .hero-text .lede { font-size: 1.05rem; margin-bottom: 22px; }
-    }
-    :root { --preview-bg: var(--bg); --preview-fg: var(--fg); --preview-accent: var(--tint); }
-    .hero-image { position: relative; width: min(100%, 425px); margin: 0 auto; }
     .hero-device {
-      display: block; width: 62%; margin-left: 32%; border-radius: 14% / 7%;
-      padding: 1.3%; background: #392919; border: 1px solid #a18051; cursor: zoom-in;
-      box-shadow: inset 0 0 0 2px #171512, 0 18px 42px #0008;
+      display: block; width: min(100%, 276px); margin: auto; border-radius: 14% / 7%;
+      padding: 6px; background: #33291C; border: 1px solid #B0936F; cursor: zoom-in;
+      box-shadow: inset 0 0 0 3px #171512, 0 26px 54px #0009;
+      transition: border-color .2s;
     }
+    .hero-device:hover { border-color: var(--tint); }
     .hero-device img { width: 100%; height: auto; display: block; border-radius: 12% / 6%; }
-    .hero-image > img { position: absolute; width: 50%; left: -8%; bottom: -2%; height: auto; pointer-events: none; }
     a.screen-frame { display: block; }
-    @media (max-width: 900px) { .hero-image { max-width: 370px; margin-top: 16px; } }
-    .hero-image::after {
-      content: ''; position: absolute; inset: -24px;
-      background: radial-gradient(ellipse at center, rgba(224,164,88,0.18), transparent 66%);
-      pointer-events: none; z-index: -1;
-    }
-    @media (max-width: 900px) { .hero-image::after { inset: 0; } }
 
     /* ===== SECTION ===== */
     section { position: relative; }
@@ -221,39 +272,46 @@
     .section-block.tight { padding: 48px 0; }
     .band { background: rgba(255,255,255,0.018); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .section-eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tint); margin-bottom: 14px; }
-    .section-block h2 { font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.2; margin-bottom: 16px; }
-    .section-block h2 em { font-style: normal; color: var(--tint); }
+    .section-block h2 { font-weight: 550; letter-spacing: -.022em; word-spacing: .025em; font-size: clamp(2.05rem, 4vw, 3.25rem); line-height: 1.2; margin-bottom: 16px; }
+    .section-block h2 em { font-weight: 480; color: var(--tint); }
     .section-block .lede { color: var(--muted-fg); font-size: 1.06rem; max-width: 640px; margin-bottom: 44px; }
 
     /* ===== HOW ===== */
-    .how-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 52px; align-items: center; }
+    #how {
+      background: linear-gradient(var(--bg), transparent 22%, transparent 77%, var(--bg)),
+                  linear-gradient(90deg, #061317E8, #061317B5 44%, transparent 63%),
+                  url('art/lakeside.webp') center / cover no-repeat;
+    }
+    .how-grid { display: grid; grid-template-columns: 46% 37%; justify-content: space-between; align-items: center; }
+    .how-grid .lede { margin-bottom: 12px; }
+    @media (max-width: 900px) {
+      #how { background: none; padding-top: 24px; }
+      #how::before {
+        content: ''; position: absolute; inset: auto 0 0; height: 700px;
+        background: linear-gradient(var(--bg), transparent 30%, transparent 78%, var(--bg)),
+                    url('art/lakeside.webp') 82% center / cover no-repeat;
+      }
+      #how .container { max-width: 610px; }
+    }
     @media (max-width: 900px) { .how-grid { grid-template-columns: 1fr; gap: 34px; } }
-    .how-image { width: 100%; height: auto; max-width: 320px; display: block; margin: 0 auto; object-fit: contain; border-radius: 22px; }
     .how-steps { list-style: none; counter-reset: step; }
     .how-steps li { counter-increment: step; padding: 16px 0 16px 64px; position: relative; border-bottom: 1px solid var(--border); }
     .how-steps li:last-child { border-bottom: none; }
     .how-steps li::before {
       content: counter(step); position: absolute; left: 0; top: 16px;
       width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
-      font-family: ui-serif, Georgia, serif; font-weight: 700; font-size: 1.15rem; color: var(--tint);
+      font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.15rem; color: var(--tint);
       background: var(--tint-soft); border: 1px solid var(--border-strong); border-radius: 50%;
     }
-    .how-steps h3 { padding-top: 8px; font-weight: 700; font-size: 1.14rem; line-height: 1.3; text-wrap: balance; margin-bottom: 6px; }
+    .how-steps h3 { padding-top: 6px; font-weight: 550; font-size: 1.27rem; line-height: 1.3; text-wrap: balance; margin-bottom: 6px; }
     .how-steps p { color: var(--muted-fg); font-size: 0.96rem; }
 
-    /* ===== CLOCKS (signature visual) =====
-       Illustrates only what the page already states: one clock per target
-       (how-steps 1, "Track each habit"), targets named in how-steps 1
-       and the FAQ, day counts already on this page (the 90-day Today shot,
-       the 30-day chip, the 87 days of the lapse section), against the
-       day-one-to-a-year chip ladder. Quiet one-tick-per-second hand; no
-       confetti, nothing gamified. */
-    .clock-strip { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
-    .clock-card {
-      flex: 0 1 220px; min-width: 180px; text-align: center; padding: 26px 22px 22px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-    }
-    .clock-dial { width: 104px; height: 104px; display: block; margin: 0 auto 14px; }
+    /* Example counters, one for each habit */
+    #clocks { padding-top: 12px; padding-bottom: 72px; }
+    .clock-strip { display: grid; gap: 8px; grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 760px; margin: auto; }
+    .clock-card { min-width: 0; text-align: center; padding: 12px 0; }
+    .clock-card + .clock-card { border-left: 1px solid var(--border); }
+    .clock-dial { width: min(80%,104px); height: auto; display: block; margin: 0 auto 14px; }
     .clock-ring { fill: none; stroke: var(--tint-soft); stroke-width: 5; }
     .clock-arc { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
     .clock-hand circle { fill: var(--tint); }
@@ -263,7 +321,7 @@
     .clock-card:nth-child(3) .clock-hand { animation-delay: -47s; }
     @keyframes alder-tick { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .clock-target { display: block; font-weight: 700; font-size: 1rem; color: var(--fg); }
-    .clock-count { display: block; font-family: ui-serif, Georgia, serif; font-weight: 700; font-size: 1.65rem; line-height: 1.25; color: var(--tint); }
+    .clock-count { display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(1.22rem,4vw,1.65rem); line-height: 1.25; color: var(--tint); }
     .clock-count small { font-size: 0.95rem; font-weight: 600; color: var(--muted-fg); font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif; }
     .clock-note { max-width: 600px; margin: 26px auto 0; text-align: center; color: var(--tertiary-fg); font-size: 0.9rem; line-height: 1.6; }
 
@@ -305,7 +363,7 @@
     .tally-caps { display: flex; gap: 14px; margin-top: 8px; font-size: 0.78rem; color: var(--tertiary-fg); line-height: 1.45; }
     .tally-caps .c1 {
       width: 58%; text-align: right; flex: none;
-      font-family: ui-serif, Georgia, 'Times New Roman', serif;
+      font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
       font-weight: 700; font-size: 0.9rem; color: var(--tint);
     }
     .tally-caps .ct { width: calc(73% + 24px); text-align: right; flex: none; }
@@ -316,37 +374,40 @@
     }
 
     /* ===== FEATURES ===== */
-    .features-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; --cols: 4; }
-    .features-grid > * { flex: 0 0 calc((100% - (var(--cols) - 1) * 18px) / var(--cols) - .05px); min-width: 0; }
-    @media (max-width: 1099px) { .features-grid { --cols: 2; } }
-    /* A last card without a partner takes the whole row. */
-    @media (min-width: 590px) and (max-width: 1099px) { .features-grid > :last-child:nth-child(odd) { flex-basis: 100%; } }
-    @media (max-width: 589px) { .features-grid { --cols: 1; } }
-    .feature-card {
-      padding: 26px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: var(--radius-lg);
-      transition: transform .2s, border-color .2s, box-shadow .2s;
+    #features {
+      background: radial-gradient(ellipse at 75% 100%, #1D3535, transparent 75%),
+                  linear-gradient(165deg, #192928, #0E2024);
     }
-    .feature-card:hover { transform: translateY(-4px); border-color: var(--border-strong); box-shadow: 0 18px 44px rgba(0,0,0,0.45); }
+    .features-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 36px 46px; }
+    .feature-card { border-top: 1px solid var(--border-strong); padding: 24px 0 4px; }
+    @media (max-width: 940px) { .features-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 589px) {
+      .features-grid { grid-template-columns: 1fr; gap: 18px; }
+      .feature-card { display: grid; grid-template-columns: auto 1fr; column-gap: 15px; }
+      .feature-card .icon-box { grid-row: span 2; }
+    }
     .feature-card .icon-box {
       width: 48px; height: 48px; border-radius: 13px;
       display: flex; align-items: center; justify-content: center;
-      background: var(--tint-soft); border: 1px solid var(--border-strong);
+      background: #FFC7800C; border: 1px solid #FFC78042;
       margin-bottom: 16px; color: var(--tint);
     }
     .feature-card .icon-box svg { width: 24px; height: 24px; }
-    .feature-card h3 { font-weight: 700; font-size: 1.2rem; line-height: 1.2; margin-bottom: 8px; }
+    .feature-card p a { text-decoration: underline; text-underline-offset: .2em; }
+    .feature-card h3 { font-weight: 540; font-size: 1.3rem; line-height: 1.2; margin-bottom: 8px; }
     .feature-card p { color: var(--muted-fg); font-size: 0.96rem; }
-    /* Build-status badge. Every card carries one, because badging only the
-       unbuilt card silently asserts that everything else is finished. */
-    .feature-card .status {
-      display: inline-block; margin-top: 12px; font-size: 0.7rem; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--tertiary-fg);
-      border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px 10px;
-    }
-    .feature-card .status.built { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-soft); }
 
     /* ===== SCREENS ===== */
+    #screens {
+      background: linear-gradient(90deg, transparent, #09191B85 33%, #09191B85 67%, transparent),
+                  url('art/forest.webp') center / 100% 100% no-repeat;
+    }
+    @media (max-width: 1100px) {
+      #screens {
+        background: linear-gradient(180deg, #09191B30, #09191B77 42%, var(--bg) 100%),
+                    url('art/forest.webp') top center / 100% auto no-repeat;
+      }
+    }
     .screens-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; max-width: 820px; margin: 0 auto; }
     @media (max-width: 760px) { .screens-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
     .screen-card { text-align: center; }
@@ -360,11 +421,7 @@
     .screen-label { margin-top: 12px; font-size: 0.84rem; color: var(--muted-fg); line-height: 1.4; }
     .screen-label strong { display: block; color: var(--tint); font-weight: 700; margin-bottom: 2px; font-size: 0.9rem; }
 
-    /* Appearance switch. Dark is the default because it is the appearance the
-       product is FOR — the page's own headline is "at 3am" — and because the
-       site itself is committed-dark, so a light grid used to read as a
-       screenshot of some other app. No-JS falls back to the dark set, which is
-       what the src attributes already hold. */
+    /* The dark gallery works without JavaScript. */
     .scheme-toggle[hidden] { display: none; }
     .screens-grid .screen-frame { position: relative; }
     .screens-grid .leaving { position: absolute; inset: 0; pointer-events: none; }
@@ -395,7 +452,7 @@
     .spotlight-points li::before { content: ''; position: absolute; left: 0; top: calc(9px + 0.62em); transform: translateY(-50%); width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
     .spotlight-points strong { color: var(--fg); }
     .spotlight-grid.flip { grid-template-columns: 1.18fr 0.82fr; }
-    @media (max-width: 900px) { .spotlight-grid.flip { grid-template-columns: 1fr; } .spotlight-grid.flip .spotlight-phone { order: -1; } }
+    @media (max-width: 900px) { .spotlight-grid.flip { grid-template-columns: 1fr; } }
 
     /* ===== CHIPS ===== */
     .chip-row { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
@@ -483,14 +540,36 @@
     details.faq summary::before { content: ''; position: absolute; inset: -18px 0; }
     details.faq[open] summary::before { bottom: 0; }
 
+    #lapse {
+      background: linear-gradient(110deg, #2E2923, #121D1E 57%, #102225);
+    }
+    #milestones {
+      background: radial-gradient(ellipse at 70% 40%, #64432266, transparent 58%);
+    }
+    #boundary { background: linear-gradient(transparent, #102225); }
+    #privacy-spotlight {
+      background: linear-gradient(90deg, #061317B5, #061317E8 50%, #061317F2),
+                  url('art/lakeside.webp') 75% 58% / cover no-repeat;
+    }
+    @media (max-width: 900px) {
+      .section-block { padding: 54px 0; }
+      .section-block.tight { padding: 32px 0; }
+      .spotlight-phone { order: 1; }
+    }
+    @media (max-width: 500px) {
+      .container { padding-inline: 20px; }
+      .crisis-band, .boundary-col { padding: 22px 18px; }
+      .crisis-btn { padding: 12px 8px; min-width: min(100%, 6.4rem); }
+    }
+
     /* ===== CTA ===== */
     .cta-strip {
-      text-align: center; padding: 76px 24px;
-      background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(224,164,88,0.12), transparent 70%);
-      border-top: 1px solid var(--border); margin-top: 66px;
+      text-align: center; padding: clamp(70px,7vw,132px) 20px clamp(190px,16vw,330px);
+      background: linear-gradient(var(--bg), transparent 28%, transparent 86%, var(--bg)),
+                  url('art/daybreak.webp') center 62% / cover no-repeat;
     }
-    .cta-strip h2 { font-family: ui-serif, Georgia, serif; font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.2; margin-bottom: 14px; }
-    .cta-strip p { color: var(--muted-fg); font-size: 1.06rem; margin-bottom: 26px; max-width: 560px; margin-left: auto; margin-right: auto; }
+    .cta-strip h2 { font-weight: 540; letter-spacing: -.023em; font-size: clamp(2.2rem, 4vw, 3.55rem); line-height: 1.15; margin-bottom: 14px; }
+    .cta-strip p { color: var(--fg); font-size: 1.09rem; margin: 0 auto 22px; max-width: 490px; }
 
     /* ===== DISCLAIMER ===== */
     .disclaimer { padding: 36px 0 8px; }
@@ -525,7 +604,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-      .btn-warm:hover, .feature-card:hover, .screen-card:hover .screen-frame { transform: none !important; }
+      .btn-warm:hover, .crisis-btn:hover, .screen-card:hover .screen-frame { transform: none !important; }
       /* An infinite 0.01ms tick would flicker, not stop — park the hand instead.
          Same for the tally's still-counting pulse: parked, fully opaque. */
       .clock-hand { animation: none !important; }
@@ -534,13 +613,21 @@
 
     /* Switch to the menu when larger type leaves too little room for the links. */
     nav.site .container { container: site-header / inline-size; }
-    @container site-header (max-width: 46rem) {
+    @container site-header (max-width: 50rem) {
       nav.site .links { display: none; }
+      nav.site .help-link { margin-left: auto; }
       .mobile-menu { display: block; }
+    }
+    @media (max-width: 30rem) {
+      .how-steps li { padding-left: 48px; }
+      .how-steps li::before { width: 34px; height: 34px; }
+      .clock-target { font-size: clamp(.68rem, 4vw, 1rem); }
+      .clock-count small { display: block; }
+      .mobile-menu > summary { padding-inline: 4px; }
     }
     .mobile-links { width: max-content; max-width: calc(100vw - 44px); overflow-wrap: anywhere; }
     main, footer.site { overflow-wrap: anywhere; }
-    .spotlight-grid > div, .hero-layout > div { min-width: 0; }
+    .spotlight-grid > div, .how-grid > div { min-width: 0; }
     .tally-caps .ct { max-width: 100%; }
     .tally-caps { flex-wrap: wrap; }
     .crisis-btn { overflow-wrap: normal; }
@@ -653,11 +740,11 @@
   <link rel="stylesheet" href="/assets/preview.css?v=20261212a">
   <script defer src="/assets/preview.js?v=20261213a"></script>
 </head>
-<body>
+<body id="top">
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="site" id="top">
+  <nav class="site" aria-label="Main">
     <div class="container">
       <a class="brand" href="#top" aria-label="Alder — back to top">
         <img src="app-icon-192.png?v=20261211b" alt="" width="512" height="512">
@@ -667,17 +754,19 @@
         <a href="#how">How it works</a>
         <a href="#features">Features</a>
         <a href="#screens">Screens</a>
-        <a href="#help">Get help now</a>
         <a href="#faq">FAQ</a>
         <a href="support.html">Support</a>
       </div>
+      <a href="#help" class="help-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m5 5 4 4m6 6 4 4m0-14-4 4m-6 6-4 4"/></svg>
+        Get help now
+      </a>
       <details class="mobile-menu">
-        <summary aria-label="Navigation menu">☰</summary>
+        <summary aria-label="Navigation menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
         <div class="mobile-links">
           <a href="#how">How it works</a>
           <a href="#features">Features</a>
           <a href="#screens">Screens</a>
-          <a href="#help">Get help now</a>
           <a href="#faq">FAQ</a>
           <a href="support.html">Support</a>
         </div>
@@ -687,54 +776,37 @@
 
   <main id="main" tabindex="-1">
 
-  <section class="hero">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="container">
-      <div class="hero-layout">
-        <div class="hero-text">
-          <span class="eyebrow">Coming to <span style="text-transform:none">iPhone</span> · 18+</span>
-          <h1>Your recovery, <span class="soft">day by day.</span></h1>
-          <p class="lede">Track sober days for each habit. When a craving hits, open SOS for the plan you wrote, a 20-minute timer and your trusted contacts.</p>
-          <div class="hero-buttons">
-            <a href="mailto:support@hypersage.ai?subject=Notify%20me%20when%20Alder%20launches" class="btn-warm">
-              <span>Email me at launch</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <a href="#how" class="btn-outline">See how it works</a>
-          </div>
-          <p class="hero-note">Free journal and SOS · Optional AI chat</p>
+      <div class="hero-text">
+        <div class="eyebrow">
+          <svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+            <path d="M11 3C12 12 13 13 21 14C13 15 12 17 11 25C10 17 9 15 1 14C9 13 10 12 11 3Z"/>
+            <path d="M21 0C21.6 4.8 22 5.4 27 6C22 6.6 21.6 7.2 21 12C20.4 7.2 20 6.6 15 6C20 5.4 20.4 4.8 21 0Z"/>
+          </svg>
+          Coming to iPhone &nbsp;·&nbsp; 18+
         </div>
-        <div class="hero-image">
-          <a class="hero-device" href="shots/home-dark.webp?v=20261211a" data-preview-ref aria-label="Enlarge the Today screen">
-            <img src="shots/home-dark.webp?v=20261211a" data-allow-duplicate="true" width="780" height="1688" alt="Alder’s Today screen with separate counts for two habits, a daily check-in and shortcuts to get support." fetchpriority="high">
+        <h1 id="hero-title">Your recovery,<br> <em>day by day.</em></h1>
+        <p class="lede">A journal for your sober days, a plan for cravings, and a listening ear when you want one.</p>
+        <div class="hero-buttons">
+          <a href="mailto:support@hypersage.ai?subject=Notify%20me%20when%20Alder%20launches" class="btn-warm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+            Email me at launch
           </a>
-          <img class="companion-art" src="art/alder_steady-20261212.webp" alt="Alder, a warm barn-owl companion lit like a candle in the dark" width="760" height="760" fetchpriority="high">
+          <a href="art/listening-reply.mp3" class="btn-outline" id="hear-alder" aria-describedby="sample-transcript">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path class="wave" d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/>
+              <path class="pause" d="M8 5v14m8-14v14"/>
+            </svg>
+            <span>Hear Alder</span>
+          </a>
         </div>
+        <audio id="sample" preload="none" src="art/listening-reply.mp3"></audio>
+        <p class="hero-note" id="sample-note" role="status">Free journal and SOS &nbsp;·&nbsp; Optional AI chat</p>
+        <span hidden id="sample-transcript">“I’m listening. You don’t have to sort it all out right now.”</span>
       </div>
     </div>
-  </section>
-
-  <section class="section-block tight" id="help">
-    <div class="container">
-      <div class="crisis-band">
-        <div class="crisis-top">
-          <div class="crisis-intro">
-            <h2>Need help right now?</h2>
-            <p>In immediate danger, call your local emergency number. The numbers below serve the United States.</p>
-          </div>
-          <div class="crisis-actions">
-            <a class="crisis-btn" href="tel:911">911<small>Emergency</small></a>
-            <a class="crisis-btn alt" href="tel:988">988<small>Call or text</small></a>
-          </div>
-        </div>
-        <ul class="crisis-list" role="list">
-          <li><a href="tel:18004843731">1-800-484-3731</a> — Never Use Alone, if you're going to use by yourself</li>
-          <li><a href="tel:18006624357">1-800-662-4357</a> — SAMHSA National Helpline, free and confidential, 24/7</li>
-          <li><a href="https://findtreatment.gov/" rel="noopener">findtreatment.gov</a> — find care near you</li>
-          <li><a href="tel:18004262537">1-800-GAMBLER</a> — for gambling</li>
-        </ul>
-        <p class="foot">These are US numbers. On an overdose call, ask for naloxone — many states have Good Samaritan laws for making that call. Alder is not an emergency service and no one at Alder sees your messages in real time, so if someone is in danger, call.</p>
-      </div>
-    </div>
+    <a class="down-link" href="#how" aria-label="See how Alder works"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a>
   </section>
 
   <section class="section-block" id="how">
@@ -742,7 +814,7 @@
       <div class="how-grid">
         <div>
           <div class="section-eyebrow">How it works</div>
-          <h2>Make a plan <em>in your own words.</em></h2>
+          <h2>Make a plan<br> <em>in your own words.</em></h2>
           <p class="lede">Write down what you want to do when a familiar urge returns. You can come back to that plan in a tap.</p>
           <ol class="how-steps" role="list">
             <li>
@@ -754,14 +826,15 @@
               <p>Save the steps you want to take and the people you’d like to reach. SOS keeps them together with the timer.</p>
             </li>
             <li>
-              <h3>Keep your progress</h3>
-              <p>After a lapse, you can write down what happened and adjust your plan. You decide whether to restart that clock. Your total keeps the days you’ve earned.</p>
+              <h3>Check in with yourself</h3>
+              <p>Note how you felt, what brought on a craving and what helped. Look back through your week or talk it over with Alder.</p>
             </li>
           </ol>
         </div>
         <div>
-          
-          <img class="how-image companion-art" src="art/alder_listening-20261212.webp" alt="Alder listening, head tilted" width="760" height="760" loading="lazy">
+          <a class="hero-device" href="shots/home-dark.webp?v=20261213b" data-preview-ref aria-label="Enlarge the Today screen">
+            <img src="shots/home-dark.webp?v=20261213b" data-allow-duplicate="true" width="880" height="1912" alt="Alder’s Today screen with a 23-day count, a completed check-in, and shortcuts to SOS and chat." loading="lazy">
+          </a>
         </div>
       </div>
     </div>
@@ -814,20 +887,20 @@
       <div class="features-grid">
 
         <div class="feature-card">
-          <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <h3>Separate day counts</h3>
-          <p>See your current count and your total sober days across every attempt, separately for each habit.</p>
+          <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h13v18H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM4 18a3 3 0 0 1 3-3h13M9 7h6m-6 4h4"/></svg></div>
+          <h3>Daily check-ins</h3>
+          <p>Save a mood, a craving level and a few words about the day. See them together in your weekly journal.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
           <h3>Talk to Alder</h3>
-          <p>With cloud AI on, Alder can draw on your goals, your day counts and the reasons you wrote down for making a change.</p>
+          <p>Type or speak to Alder. With your permission, cloud AI replies can draw on your goals and a summary of recent check-ins.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 22l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
-          <h3>SOS, one tap from anywhere</h3>
+          <h3>Your SOS plan</h3>
           <p>Your saved plan, a 20-minute timer, trusted contacts and crisis numbers are always available for free.</p>
         </div>
 
@@ -839,7 +912,7 @@
 
         <div class="feature-card">
           <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 4-7 5 5"/><path d="M3 21h18"/></svg></div>
-          <h3>See your milestones</h3>
+          <h3>Milestones</h3>
           
           <p>Look back at the urges you got through and the milestone chips you’ve earned.</p>
         </div>
@@ -851,21 +924,15 @@
           <p>No account, no ads. Your recovery record lives on your phone, and the <a href="privacy.html">privacy policy</a> explains what is shared when you request a cloud AI reply.</p>
         </div>
 
-        <div class="feature-card">
-          <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
-          <h3>Reach someone you trust</h3>
-          <p>Find your saved contacts and helplines when you want to talk to a person. Alder works alongside meetings, medication and professional care.</p>
-        </div>
-
       </div>
     </div>
   </section>
 
   <section class="section-block" id="screens">
     <div class="container" style="text-align:center;">
-      <div class="section-eyebrow">The app</div>
-      <h2>Inside your journal.</h2>
-      <p class="lede" style="margin-left:auto; margin-right:auto; margin-bottom:28px;">See a daily check-in, a plan for a craving and a record of your progress. Switch between light and dark to see how Alder looks on your phone.</p>
+      <div class="section-eyebrow">Explore the app</div>
+      <h2>Inside your <em>journal.</em></h2>
+      <p class="lede" style="margin-left:auto; margin-right:auto; margin-bottom:28px;">Follow a check‑in from today’s note to your weekly journal. Open any screen for a closer look.</p>
 
       <div class="scheme-toggle" hidden role="group" aria-label="App appearance">
         <button type="button" data-scheme="dark" aria-pressed="true">Dark</button>
@@ -875,29 +942,28 @@
       <p class="scheme-status" role="status"></p>
       <div class="screens-grid" id="screens-grid">
         <div class="screen-card">
-          <a class="screen-frame" data-preview="Today" aria-label="Enlarge the Today screen" href="shots/home-dark.webp?v=20261211a"><img data-allow-duplicate="true" data-shot="home" src="shots/home-dark.webp?v=20261211a" alt="Alder's Today screen late at night: a young tree under a dark sky, 90 days and 3 hours off alcohol, 127 days sober across all attempts, separate counts of 90 for Alcohol and 12 for Vaping, the daily recovery check-in with a Check in button, and Ride out a craving and Talk to Alder underneath" width="780" height="1688" loading="lazy"></a>
-          <div class="screen-label"><strong>Today</strong>Today’s counts and check-in</div>
+          <a class="screen-frame" data-preview="Today" aria-label="Enlarge Today" href="shots/home-dark.webp?v=20261213b"><img data-allow-duplicate="true" data-shot="home" src="shots/home-dark.webp?v=20261213b" alt="Today shows 23 days without alcohol, 31 days across all attempts, and a completed check-in." width="880" height="1912" loading="lazy"></a>
+          <div class="screen-label"><strong>Today</strong>Your day at a glance</div>
         </div>
         <div class="screen-card">
-          <a class="screen-frame" data-preview="Alder" aria-label="Enlarge Alder" href="shots/chat-dark.webp?v=20261211a"><img data-shot="chat" src="shots/chat-dark.webp?v=20261211a" alt="A conversation with Alder, with AI replies turned off so the answer comes from the phone: the user says they are having a craving right now, Alder answers that cravings crest and break, usually within about 20 minutes, and a Ride this one out card offers a 20-minute urge timer, guided urge surfing and your support contacts" width="780" height="1688" loading="lazy"></a>
-          <div class="screen-label"><strong>Alder</strong>A reply with cloud AI turned off</div>
-        </div>
-        
-        <div class="screen-card">
-          <a class="screen-frame" data-preview="SOS" aria-label="Enlarge SOS" href="shots/sos-dark.webp?v=20261211a"><img data-shot="sos" src="shots/sos-dark.webp?v=20261211a" alt="Alder's SOS screen: Call or text 988 at the top, a 20-minute timer counting down from 19:58 with a Stop the timer link, and the saved next-time plan, If I feel an urge after dinner, I'll step outside and call Sam, above Your people" width="780" height="1688" loading="lazy"></a>
-          <div class="screen-label"><strong>SOS</strong>Your plan and a 20-minute timer</div>
+          <a class="screen-frame" data-preview="Check-in" aria-label="Enlarge Check-in" href="shots/checkin-dark.webp?v=20261213b"><img data-shot="checkin" src="shots/checkin-dark.webp?v=20261213b" alt="A check-in with mood, craving intensity, tiredness and a note about a walk with Sam." width="880" height="1912" loading="lazy"></a>
+          <div class="screen-label"><strong>Check-in</strong>How today felt</div>
         </div>
         <div class="screen-card">
-          <a class="screen-frame" data-preview="Toolbox" aria-label="Enlarge Toolbox" href="shots/toolbox-dark.webp?v=20261211a"><img data-shot="toolbox" src="shots/toolbox-dark.webp?v=20261211a" alt="Alder's toolbox: urge surfing, playing the tape forward, DEADS and SOBER breathing, each labeled with how long it takes, then HALT check and A lapse is data under Understand, and If-then plans and Your reasons under Plan ahead" width="780" height="1688" loading="lazy"></a>
-          <div class="screen-label"><strong>Toolbox</strong>Exercises and how long they take</div>
+          <a class="screen-frame" data-preview="Journal" aria-label="Enlarge Journal" href="shots/progress-dark.webp?v=20261213b"><img data-shot="progress" src="shots/progress-dark.webp?v=20261213b" alt="A chart of seven check-ins and a journal entry about a walk after dinner." width="880" height="1912" loading="lazy"></a>
+          <div class="screen-label"><strong>Journal</strong>A week of check-ins</div>
         </div>
         <div class="screen-card">
-          <a class="screen-frame" data-preview="Progress" aria-label="Enlarge Progress" href="shots/progress-dark.webp?v=20261211a"><img data-shot="progress" src="shots/progress-dark.webp?v=20261211a" alt="Alder's progress screen: the bronze chip ladder with everything from 24 hours to 90 days earned, a note that 37 earlier days are part of the story, and a seven-day craving chart" width="780" height="1688" loading="lazy"></a>
-          <div class="screen-label"><strong>Progress</strong>Milestones you’ve reached</div>
+          <a class="screen-frame" data-preview="Talk to Alder" aria-label="Enlarge Talk to Alder" href="shots/voice-dark.webp?v=20261213b"><img data-shot="voice" src="shots/voice-dark.webp?v=20261213b" alt="Alder’s owl and the Talk button. Hands-free is on, cloud AI replies are off and the conversation has not started." width="880" height="1912" loading="lazy"></a>
+          <div class="screen-label"><strong>Talk to Alder</strong>Hands-free conversation</div>
         </div>
         <div class="screen-card">
-          <a class="screen-frame" data-preview="Daily check-in" aria-label="Enlarge Daily check-in" href="shots/checkin-dark.webp?v=20261211a"><img data-shot="checkin" src="shots/checkin-dark.webp?v=20261211a" alt="Alder's daily check-in, filled in: how the day went, a craving level for Alcohol and for Vaping, what's underneath it, one line to remember, and the Save check-in button" width="780" height="1688" loading="lazy"></a>
-          <div class="screen-label"><strong>Check in</strong>How you felt today</div>
+          <a class="screen-frame" data-preview="SOS" aria-label="Enlarge SOS" href="shots/sos-dark.webp?v=20261213b"><img data-shot="sos" src="shots/sos-dark.webp?v=20261213b" alt="The 20-minute timer and a saved plan to call Sam for a walk after dinner." width="880" height="1912" loading="lazy"></a>
+          <div class="screen-label"><strong>SOS</strong>Your plan and timer</div>
+        </div>
+        <div class="screen-card">
+          <a class="screen-frame" data-preview="Toolbox" aria-label="Enlarge Toolbox" href="shots/toolbox-dark.webp?v=20261213b"><img data-shot="toolbox" src="shots/toolbox-dark.webp?v=20261213b" alt="Urge surfing, playing the tape forward, breathing exercises and planning tools with time estimates." width="880" height="1912" loading="lazy"></a>
+          <div class="screen-label"><strong>Toolbox</strong>Exercises for a craving</div>
         </div>
       </div>
     </div>
@@ -1025,6 +1091,30 @@
     </div>
   </section>
 
+  <section class="section-block tight" id="help" tabindex="-1" aria-labelledby="help-title">
+    <div class="container">
+      <div class="crisis-band">
+        <div class="crisis-top">
+          <div class="crisis-intro">
+            <h2 id="help-title">Need help right now?</h2>
+            <p>In immediate danger, call your local emergency number. The numbers below serve the United States.</p>
+          </div>
+          <div class="crisis-actions">
+            <a class="crisis-btn" href="tel:911">911<small>Emergency</small></a>
+            <a class="crisis-btn alt" href="tel:988">988<small>Call or text</small></a>
+          </div>
+        </div>
+        <ul class="crisis-list" role="list">
+          <li><a href="tel:18004843731">1-800-484-3731</a> — Never Use Alone, if you're going to use by yourself</li>
+          <li><a href="tel:18006624357">1-800-662-4357</a> — SAMHSA National Helpline, free and confidential, 24/7</li>
+          <li><a href="https://findtreatment.gov/" rel="noopener">findtreatment.gov</a> — find care near you</li>
+          <li><a href="tel:18004262537">1-800-GAMBLER</a> — for gambling</li>
+        </ul>
+        <p class="foot">These are US numbers. On an overdose call, ask for naloxone — many states have Good Samaritan laws for making that call. Alder is not an emergency service and no one at Alder sees your messages in real time, so if someone is in danger, call.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section-block" id="faq">
     <div class="container">
       <div class="section-eyebrow" style="text-align:center;">Common questions</div>
@@ -1131,7 +1221,7 @@
             image.alt = old.alt;
             image.width = +old.getAttribute('width');
             image.height = +old.getAttribute('height');
-            image.src = 'shots/' + old.dataset.shot + suffix + '.webp?v=20261211a';
+            image.src = 'shots/' + old.dataset.shot + suffix + '.webp?v=20261213b';
             await image.decode();
             return image;
           });
@@ -1170,6 +1260,45 @@
         buttons.forEach(button => button.addEventListener('click', () => change(button)));
         toggle.hidden = false;
       }
+    })();
+    // This is a fixed sample from the app. Only play it on request.
+    (function () {
+      const audio = document.getElementById('sample');
+      if (!audio.canPlayType('audio/mpeg')) return;
+      const control = document.getElementById('hear-alder');
+      const label = control.querySelector('span');
+      const note = document.getElementById('sample-note');
+      const transcript = document.getElementById('sample-transcript').textContent;
+      const idle = note.textContent;
+      function reset() {
+        control.classList.remove('playing');
+        label.textContent = 'Hear Alder';
+        note.textContent = idle;
+      }
+      control.setAttribute('role', 'button');
+      control.addEventListener('keydown', event => {
+        if (event.key === ' ') { event.preventDefault(); control.click(); }
+      });
+      control.addEventListener('click', event => {
+        event.preventDefault();
+        if (!audio.paused) { audio.pause(); return; }
+        audio.play().catch(error => {
+          if (error.name === 'AbortError') return;
+          reset();
+          note.textContent = 'Audio unavailable. ' + transcript;
+        });
+      });
+      audio.addEventListener('play', () => {
+        control.classList.add('playing');
+        label.textContent = 'Pause';
+        note.textContent = transcript;
+      });
+      audio.addEventListener('pause', () => {
+        control.classList.remove('playing');
+        label.textContent = 'Resume';
+      });
+      audio.addEventListener('ended', reset);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) audio.pause(); });
     })();
     /* A tap on a menu link closes the menu, so it never covers the section it leads to. */
     (function () {

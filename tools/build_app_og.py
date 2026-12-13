@@ -226,40 +226,26 @@ CARDS = {
         "sub": "Track symptoms and medications. Bring your questions to your next appointment.",
     },
     "alder": {
-        "art": "art/alder_steady.png",
+        "art": "art/moonlight.webp",
         "css": """
-  /* Alder is committed-dark ("Hearth"): the page's own --bg #171310 under its own
-     glows — the hero halo rgba(224,164,88,0.18) moved to the art side, plus the two
-     body::before lamps (amber 0.13, healing green 0.07). */
-  .og { background:
-        radial-gradient(ellipse 48% 66% at 79% 50%, rgba(224,164,88,0.18), transparent 66%),
-        radial-gradient(ellipse 65% 45% at 10% -12%, rgba(224,164,88,0.13), transparent 62%),
-        radial-gradient(ellipse 55% 45% at 94% 4%, rgba(143,185,150,0.07), transparent 66%),
-        #171310; }
-  /* The site's eyebrow is a pill, not bare text: --tint on --tint-soft, --border-strong. */
-  /* Pinned to one row: at 0.16em the pill wrapped and left "18+" alone. */
-  .kicker { display: inline-flex; font-size: 19px; letter-spacing: 0.09em; white-space: nowrap; color: #E0A458;
-            font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, system-ui, sans-serif;
-            padding: 9px 20px; background: #3A2E1F; border: 1px solid #4A3D30; border-radius: 999px; }
-  /* Alder loads no webfont: h1 is the page's ui-serif stack, body text its system stack. */
-  h1 { font-family: ui-serif, Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 72px;
-       background-image: linear-gradient(180deg, #F5EDE3 0%, #F5EDE3 100%); }
-  /* The hero's .soft span is flat --tint and NOT italic. The shell only clips
-     .grad/.ital, so em carries its own clip; nowrap keeps the second line together. */
-  h1 em { font-style: normal; white-space: nowrap; color: transparent;
-          -webkit-background-clip: text; background-clip: text;
-          background-image: linear-gradient(180deg, #E0A458 0%, #E0A458 100%); }
-  .sub { font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, system-ui, sans-serif;
-         color: #A99C8C; text-wrap: pretty; }
-  /* The companion ships RGB with a baked dark field, so the page's own mask feathers
-     it into the card instead of pasting a square onto it. */
-  .art { width: 470px; height: 470px;
-         -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 92%);
-         mask-image: radial-gradient(closest-side, #000 58%, transparent 92%); }
+  @font-face { font-family: 'Fraunces'; font-weight: 100 900; font-style: normal;
+               src: url('fonts/Fraunces-Roman.var.woff2') format('woff2'); }
+  @font-face { font-family: 'Fraunces'; font-weight: 100 900; font-style: italic;
+               src: url('fonts/Fraunces-Italic.var.woff2') format('woff2'); }
+  .og { background: linear-gradient(90deg, rgba(5,17,20,.53), transparent 57%),
+                    #09191B url('art/moonlight.webp') 60% center / cover; }
+  .og-right { display: none; }
+  .og-left { width: 625px; padding-left: 74px; }
+  .kicker, .sub { font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif; }
+  .kicker { font-size: 21px; letter-spacing: .04em; text-transform: none; color: #FFC780; }
+  h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 560; font-size: 80px;
+       line-height: 1.04; letter-spacing: -.025em; word-spacing: .05em; color: #FFF5E4; }
+  h1 em { color: #FFC780; font-weight: 470; }
+  .sub { color: #E1E7DF; max-width: 450px; font-size: 25px; text-wrap: balance; }
 """,
-        "kicker": "Recovery journal · Coming to iOS · 18+",
+        "kicker": "Alder · Coming to iPhone · 18+",
         "h1": "Your recovery,<br><em>day by day.</em>",
-        "sub": "Track sober days for each habit. Open SOS for your plan, a timer and trusted contacts.",
+        "sub": "A journal for your sober days, a plan for cravings, and a listening ear when you want one.",
     },
     "wingmate": {
         "art": "assets/v16/keyboard-main-first.webp",
