@@ -44,6 +44,24 @@ class HomepageOrder(unittest.TestCase):
         stage = re.search(r'<div class="showcase-stage">.*?<div class="showcase-controls"', HTML, re.S)[0]
         self.assertEqual(re.findall(r'<img src="([^"]+)"', stage), [s["src"] for s in scenes[0]])
 
+    def test_responsive_screens(self):
+        # The first two screens must work alone on narrow displays.
+        pairs = {"waddleton/": ["ipad", "iphone"], "fleet-app/": ["desktop", "ipad"]}
+        scenes = {scene[0]["href"]: scene for scene in records("scenes")}
+        for url, scene in scenes.items():
+            with self.subTest(url=url):
+                self.assertEqual(len(scene), 3)
+                self.assertEqual(len({item["src"] for item in scene}), 3)
+                self.assertEqual([i for i, item in enumerate(scene) if item.get("wideOnly")],
+                                 [2] if url in pairs else [])
+                if url in pairs:
+                    devices = [item["device"] for item in scene]
+                    self.assertEqual(devices[:2], pairs[url])
+                    self.assertCountEqual(devices, ["desktop", "ipad", "iphone"])
+                    for item in scene:
+                        self.assertTrue(item["alt"] and item["name"] and item["caption"])
+                        self.assertTrue((Path(__file__).resolve().parents[1] / item["src"]).is_file())
+
     def test_walkthroughs_and_voices(self):
         cases = records("cases")
         ids = [item["id"] for item in cases]

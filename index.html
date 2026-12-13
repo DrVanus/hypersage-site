@@ -1187,16 +1187,16 @@
     .journey .phone-left .phone-glass { transform: rotate(-8deg); }
     .journey .phone-right .phone-glass { transform: rotate(8deg); }
     .journey .phone-caption { position: relative; margin-top: max(15px, 1em); }
-    /* The paired scenes use the featured and right slots. Keep the hidden
-       left slot in the grid to reserve the height of the three-phone scenes. */
-    .journey .showcase-stage[data-layout="duo"] .phone-left { visibility: hidden; }
+    /* The hidden phone reserves the exact height of a normal slide, even
+       when the paired view grows to include a desktop, tablet and phone. */
+    .journey .showcase-stage[data-layout] .phone-left { visibility: hidden; }
     .journey .showcase-stage[data-layout="duo"] .phone-featured { grid-column: 1 / span 87; margin-top: 30px; z-index: 1; }
     .journey .showcase-stage[data-layout="duo"] .phone-right { grid-column: 73 / span 28; margin-top: 22cqw; z-index: 3; }
     .journey .showcase-stage[data-layout="duo"] .phone-right .phone-glass { transform: none; box-shadow: 0 24px 60px #000C, -14px 10px 40px #0007, inset 0 0 0 1px #ffffff0C; }
-    .journey .showcase-stage[data-layout="duo"] .phone-featured:not(.is-tablet) .phone-glass { padding: 20px 4px 4px; border-radius: 13px; }
-    .journey .showcase-stage[data-layout="duo"] .phone-featured:not(.is-tablet) .phone-glass::before { content: ''; position: absolute; top: 7px; left: 10px; width: 6px; height: 6px; border-radius: 50%; background: #A1B7CE70; box-shadow: 10px 0 #A1B7CE4D, 20px 0 #A1B7CE4D; }
-    .journey .showcase-stage[data-layout="duo"] .phone-featured:not(.is-tablet) .phone-screen { border-radius: 4px 4px 9px 9px; }
-    .journey .showcase-stage[data-layout="duo"] .showcase-phone:not(.phone-left) .phone-caption small { display: block; }
+    .journey [data-device="desktop"] .phone-glass { padding: 20px 4px 4px; border-radius: 13px; }
+    .journey [data-device="desktop"] .phone-glass::before { content: ''; position: absolute; top: 7px; left: 10px; width: 6px; height: 6px; border-radius: 50%; background: #A1B7CE70; box-shadow: 10px 0 #A1B7CE4D, 20px 0 #A1B7CE4D; }
+    .journey [data-device="desktop"] .phone-screen { border-radius: 4px 4px 9px 9px; }
+    .journey .showcase-stage[data-layout] .showcase-phone:not(.phone-left) .phone-caption small { display: block; }
     .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-caption { padding-right: 20%; }
     .journey .phone-name { max-width: 100%; overflow-wrap: anywhere; }
     .showcase-explore { flex-wrap: wrap; justify-content: center; max-width: 100%; }
@@ -1211,8 +1211,8 @@
       .journey .showcase-phone { margin-top: 60px; }
       .journey .phone-featured { margin-top: 15px; }
       .journey .showcase-stage[data-layout="duo"] .phone-featured { margin-top: 40px; }
-      .journey .showcase-stage[data-layout="duo"] .phone-featured:not(.is-tablet) .phone-glass { padding: 16px 3px 3px; }
-      .journey .showcase-stage[data-layout="duo"] .phone-featured:not(.is-tablet) .phone-glass::before { top: 5px; left: 8px; }
+      .journey [data-device="desktop"] .phone-glass { padding: 16px 3px 3px; }
+      .journey [data-device="desktop"] .phone-glass::before { top: 5px; left: 8px; }
     }
     @media (max-width: 760px) {
       .journey .showcase-stage { min-height: 0; }
@@ -1227,9 +1227,9 @@
       .journey .showcase-phone { margin-top: 32px; }
       .journey .phone-featured { margin-top: 0; }
       .journey .showcase-stage[data-layout="duo"] .phone-featured { margin-top: 26px; }
-      .journey .showcase-stage[data-layout="duo"] .phone-featured:not(.is-tablet) .phone-glass { padding: 15px 3px 3px; border-radius: 11px; }
-      .journey .showcase-stage[data-layout="duo"] .phone-featured:not(.is-tablet) .phone-glass::before { top: 5px; left: 8px; width: 5px; height: 5px; box-shadow: 8px 0 #A1B7CE4D, 16px 0 #A1B7CE4D; }
-      .journey .showcase-stage[data-layout="duo"] .phone-featured:not(.is-tablet) .phone-screen { border-radius: 3px 3px 8px 8px; }
+      .journey [data-device="desktop"] .phone-glass { padding: 15px 3px 3px; border-radius: 11px; }
+      .journey [data-device="desktop"] .phone-glass::before { top: 5px; left: 8px; width: 5px; height: 5px; box-shadow: 8px 0 #A1B7CE4D, 16px 0 #A1B7CE4D; }
+      .journey [data-device="desktop"] .phone-screen { border-radius: 3px 3px 8px 8px; }
     }
     @media (max-width: 400px) {
       .showcase-controls { gap: 0; padding: 4px; }
@@ -1265,6 +1265,31 @@
     @container showcase (max-width: 11rem) {
       .journey .showcase-stage { min-height: calc(75cqw + 4.75rem); }
     }
+    /* Measure the gallery, since a tablet in split view can have less
+       space than a phone. Loading and switching use this same breakpoint. */
+    @container showcase (min-width: 31rem) {
+      .showcase-stage { --show-third: 1; }
+    }
+    .journey [data-layout="devices"] .showcase-phone:not(.phone-left) {
+      display: flex; flex-direction: column; justify-content: flex-end;
+      align-self: stretch; margin-top: 0; padding-bottom: 2cqw;
+    }
+    .journey [data-layout="devices"] .phone-glass { transform: none; }
+    .journey [data-layout="devices"] [data-device="desktop"] {
+      grid-column: 16 / span 79; z-index: 1;
+    }
+    .journey [data-layout="devices"] [data-device="desktop"] .phone-glass {
+      margin-bottom: 15cqw;
+    }
+    .journey [data-layout="devices"] [data-device="desktop"] .phone-caption { margin-inline: 24% 19%; }
+    .journey [data-layout="devices"] [data-device="ipad"] { grid-column: 1 / span 28; z-index: 2; }
+    .journey [data-layout="devices"] .phone-featured.is-tablet { grid-column: 1 / span 36; }
+    .journey [data-layout="devices"] [data-device="iphone"] { grid-column: 83 / -1; z-index: 3; }
+    .journey [data-layout="devices"] [data-device="iphone"] .phone-glass {
+      border-radius: 19% / 9%; padding: .6cqw;
+    }
+    .journey [data-layout="devices"] [data-device="iphone"] .phone-screen { border-radius: 17.5% / 8%; }
+    .journey [data-layout="devices"] [data-device="iphone"] .phone-caption { margin-left: -25%; }
     /* Blend only the two device groups, keeping the orbit and controls still.
        Plus-lighter preserves brightness where the two layouts overlap. */
     .showcase-art { position: relative; }
@@ -3045,9 +3070,9 @@
         {"name": "CryptoSage AI", "href": "https://cryptosageai.io/", "tagline": "See why your portfolio moved"},
         {"name": "Hexhunter", "href": "hexhunter/", "tagline": "Survive the horde. Draft your doom.", "companion": {"name": "Vess", "role": "The Huntress", "src": "assets/companions/vess-20261212.webp", "tint": "#ecbc81", "cutout": true}},
         {"name": "Gemburrow", "href": "gemburrow/", "tagline": "Dig gems, fill orders, feed the dragon", "companion": {"name": "Flint", "role": "Little dragon", "src": "assets/companions/flint-20261212.webp", "tint": "#ceb3ff", "cutout": true}},
-        {"name": "Waddleton", "href": "waddleton/", "tagline": "A snowy island, right in your browser"},
+        {"name": "Waddleton", "href": "waddleton/", "tagline": "A snowy island, free to play in your browser"},
         {"name": "Hoardling", "href": "hoardling/", "tagline": "Tower defense from the dragon’s side of the cave", "companion": {"name": "Wick", "role": "Young dragon", "src": "assets/companions/wick-20261212.webp", "tint": "#ffad80", "cutout": true}},
-        {"name": "Fleet", "href": "fleet-app/", "tagline": "Track downloads on Mac. Preview reports on iPad."},
+        {"name": "Fleet", "href": "fleet-app/", "tagline": "Track app downloads and releases"},
         {"name": "Quietoak", "href": "quietoak/", "tagline": "A little room to breathe", "companion": {"name": "Willow", "role": "AI companion", "src": "assets/companions/willow-20261212.webp", "tint": "#a8e1be", "voice": "willow", "cutout": true}},
         {"name": "Loam", "href": "loam/", "tagline": "Your notes, tidied with your OK", "companion": {"name": "Loam", "role": "Notes companion", "src": "assets/companions/loam-20261212.webp", "tint": "#efc08d", "cutout": true}},
         {"name": "Holohound", "href": "holohound/", "tagline": "From a card to a collection", "companion": {"name": "Hound", "role": "AI card companion", "src": "assets/companions/hound-20261212.webp", "tint": "#83d5ff", "cutout": true}},
@@ -3063,9 +3088,9 @@
         [{"name": "Follow the market", "href": "https://cryptosageai.io/", "src": "assets/showcase/cryptosage-journey-1.webp", "alt": "CryptoSage AI: demo Home with a portfolio chart, watchlist, and market movers", "caption": "", "width": 420, "height": 913, "app": "CryptoSage AI"}, {"name": "See your holdings", "href": "https://cryptosageai.io/", "src": "assets/showcase/cryptosage-journey-2.webp", "alt": "CryptoSage AI: portfolio allocation and holdings using demo data", "caption": "", "width": 420, "height": 913, "app": "CryptoSage AI"}, {"name": "Draft a trade to review", "href": "https://cryptosageai.io/", "src": "assets/showcase/cryptosage-journey-20261211-3.webp", "alt": "CryptoSage AI chat: asked how limit orders work, the assistant explains them; asked to prepare a limit sell draft for 0.25 SOL at $95.25, it says it cannot execute trades and shows a Sell SOL/USD limit card with a Set Up Trade button for review in the Trading tab", "caption": "", "width": 420, "height": 913, "app": "CryptoSage AI"}],
         [{"name": "Pick a hunter", "href": "hexhunter/", "src": "assets/showcase/hexhunter-journey-20261209-1.webp", "alt": "Hexhunter: choosing Silas the Pilgrim and the Ossuary arena before a hunt", "caption": "", "width": 420, "height": 912, "app": "Hexhunter"}, {"name": "Survive the horde", "href": "hexhunter/", "src": "assets/showcase/hexhunter-journey-20261209-2.webp", "alt": "Hexhunter: a level 13 hunt in the Ossuary, Vess surrounded by enemies, hexes and glowing enemy shots as a MASSACRE streak lands", "caption": "", "width": 420, "height": 912, "app": "Hexhunter"}, {"name": "Draft an upgrade", "href": "hexhunter/", "src": "assets/showcase/hexhunter-journey-20261209-3.webp", "alt": "Hexhunter: the level-up draft offers Quickened, Garlic Ring, Plague Rats and Runic Might, with Reroll and Banish controls", "caption": "", "width": 420, "height": 912, "app": "Hexhunter"}],
         [{"name": "Start a dig", "href": "gemburrow/", "src": "assets/showcase/gemburrow-journey-20261211-1.webp", "alt": "Gemburrow’s lantern-lit workshop and main menu, with Career, Daily Dig and Free Dig", "caption": "", "width": 420, "height": 913, "app": "Gemburrow"}, {"name": "Fill the orders", "href": "gemburrow/", "src": "assets/showcase/gemburrow-journey-20261211-2.webp", "alt": "A Free Dig in Gemburrow: customer orders, a seven-slot satchel, and a giant heartstone in a glass jar of gems and rocks", "caption": "", "width": 420, "height": 913, "app": "Gemburrow"}, {"name": "Keep a great gem", "href": "gemburrow/", "src": "assets/showcase/gemburrow-journey-20261211-3.webp", "alt": "A great amber offers Lift intact for two swings, Split for one swing, or Leave it for now", "caption": "", "width": 420, "height": 913, "app": "Gemburrow"}],
-        [{"name": "Web game on iPad", "href": "waddleton/", "src": "assets/showcase/waddleton-aurora-ipad-20261213.webp", "alt": "Waddleton in a tablet browser. Three penguins gather by the fountain in Aurora City beneath the northern lights.", "caption": "Play free", "width": 1100, "height": 825, "app": "Waddleton", "device": "ipad"}, {"name": "iPhone app", "href": "waddleton/", "src": "assets/showcase/waddleton-journey-20261212-phone.webp", "alt": "Waddleton on iPhone: a penguin named Pebble on the Town Square ice beside two resident penguins and the ice penguin statue, under a green-and-violet aurora, with the Island Guide and chat bar below", "caption": "Coming soon", "width": 420, "height": 913, "app": "Waddleton"}],
+        [{"name": "iPad browser", "href": "waddleton/", "src": "assets/showcase/waddleton-aurora-ipad-20261213.webp", "alt": "Waddleton in a tablet browser. Three penguins gather by the fountain in Aurora City beneath the northern lights.", "caption": "Aurora City", "width": 1100, "height": 825, "app": "Waddleton", "device": "ipad"}, {"name": "iPhone app", "href": "waddleton/", "src": "assets/showcase/waddleton-journey-20261212-phone.webp", "alt": "Waddleton on iPhone: a penguin named Pebble on the Town Square ice beside two resident penguins and the ice penguin statue, under a green-and-violet aurora, with the Island Guide and chat bar below", "caption": "Coming soon", "width": 420, "height": 913, "app": "Waddleton", "device": "iphone"}, {"name": "Desktop browser", "href": "waddleton/", "src": "assets/showcase/waddleton-journey-20261211-1.webp", "alt": "Waddleton in a desktop browser. Four penguins gather on the ice in Town Square under the northern lights.", "caption": "Town Square", "width": 1100, "height": 733, "app": "Waddleton", "device": "desktop", "wideOnly": true}],
         [{"name": "Meet Wick", "href": "hoardling/", "src": "assets/showcase/hoardling-journey-20261209-1.webp", "alt": "The Hoardling title screen: Wick, a small red dragon in goggles holding a wrench, on a heap of gold above the four campaign keeps", "caption": "", "width": 420, "height": 909, "app": "Hoardling"}, {"name": "Stop the getaway", "href": "hoardling/", "src": "assets/showcase/hoardling-journey-20261209-2.webp", "alt": "Hoardling, wave 10 of 20: a crowned raider carries 25 coins away from the castle’s pile while Wick crews a crossbow", "caption": "", "width": 420, "height": 909, "app": "Hoardling"}, {"name": "Duel a rival", "href": "hoardling/", "src": "assets/showcase/hoardling-journey-20261209-3.webp", "alt": "A Hoardling duel: two castles side by side, with raiders marching up both roads past rival machines", "caption": "", "width": 420, "height": 909, "app": "Hoardling"}],
-        [{"name": "Fleet for Mac", "href": "fleet-app/", "src": "assets/showcase/fleet-journey-20261211-mac.webp", "alt": "Fleet’s Portfolio overview on Mac with its Sample data banner: 280 first-time downloads, $39.20 proceeds, 5 active trials and 2 of 2 apps live for Oct 28 to Nov 24, 2026, with 1d, 7d, 28d and Dates controls, a Needs you item and $83.44 of Apple Ads spend. Demo workspace.", "caption": "Demo workspace", "width": 1200, "height": 750, "app": "Fleet"}, {"name": "Fleet for iPad", "href": "fleet-app/", "src": "assets/showcase/fleet-ipad-trends-20261213.webp", "alt": "Fleet for iPad in Dark Mode. The sample report shows 280 first-time downloads, a 28-day chart with a seven-day average, and downloads by app.", "caption": "Coming soon", "width": 840, "height": 1120, "app": "Fleet", "device": "ipad"}],
+        [{"name": "Mac app", "href": "fleet-app/", "src": "assets/showcase/fleet-journey-20261211-mac.webp", "alt": "Fleet’s Portfolio overview on Mac with its Sample data banner: 280 first-time downloads, $39.20 proceeds, 5 active trials and 2 of 2 apps live for Oct 28 to Nov 24, 2026, with 1d, 7d, 28d and Dates controls, a Needs you item and $83.44 of Apple Ads spend. Demo workspace.", "caption": "Free download", "width": 1200, "height": 750, "app": "Fleet", "device": "desktop"}, {"name": "iPad app", "href": "fleet-app/", "src": "assets/showcase/fleet-ipad-trends-20261213.webp", "alt": "Fleet for iPad in Dark Mode. The sample report shows 280 first-time downloads, a 28-day chart with a seven-day average, and downloads by app.", "caption": "Coming soon", "width": 840, "height": 1120, "app": "Fleet", "device": "ipad"}, {"name": "iPhone app", "href": "fleet-app/", "src": "fleet-app/shots/phone-activity-20261213.webp", "alt": "Fleet on iPhone. The sample activity feed shows Orbit Notes ready for release and Trail Journal waiting for review.", "caption": "Coming soon", "width": 660, "height": 1434, "app": "Fleet", "device": "iphone", "wideOnly": true}],
         [{"name": "Talk it through", "href": "quietoak/", "src": "assets/showcase/quietoak-journey-1-20261212.webp", "alt": "Quietoak: a conversation with Willow, labeled as an AI companion, and a STOP skill card", "caption": "", "width": 420, "height": 913, "app": "Quietoak"}, {"name": "Make a plan", "href": "quietoak/", "src": "assets/showcase/quietoak-journey-2-20261210.webp", "alt": "Quietoak: a saved practice plan with a cue, response, and rehearsal controls", "caption": "", "width": 420, "height": 913, "app": "Quietoak"}, {"name": "Try one small step", "href": "quietoak/", "src": "assets/showcase/quietoak-journey-3-20261210.webp", "alt": "Quietoak: guided STOP practice with Willow, with Next and Back controls", "caption": "", "width": 420, "height": 913, "app": "Quietoak"}],
         [{"name": "Keep your notes", "href": "loam/", "src": "assets/showcase/loam-journey-20261212-1.webp", "alt": "Loam Notes with pinned notes, collection filters, a digest of tended notes and a New note button.", "caption": "", "width": 420, "height": 913, "app": "Loam"}, {"name": "Review a tidy", "href": "loam/", "src": "assets/showcase/loam-journey-20261212-2.webp", "alt": "A Kitchen reno note with a Tidied by Loam banner, View original and Undo tidy controls, and commitment marks offering Remind me or Dismiss.", "caption": "", "width": 420, "height": 913, "app": "Loam"}, {"name": "Ask your notes", "href": "loam/", "src": "assets/showcase/loam-journey-20261212-3.webp", "alt": "Loam answering What did I promise Tom from the sample Kitchen reno note, with a source-note link, Copy, Ask again and Report controls.", "caption": "", "width": 420, "height": 913, "app": "Loam"}],
         [{"name": "Scan your cards", "href": "holohound/", "src": "assets/showcase/holohound-journey-20261211-1.webp", "alt": "Holohound’s demo viewfinder recognizing an Umbreon VMAX card, with search, capture and batch controls", "caption": "", "width": 420, "height": 913, "app": "Holohound"}, {"name": "Read the report", "href": "holohound/", "src": "assets/showcase/holohound-journey-20261211-2.webp", "alt": "Holohound’s Umbreon VMAX report, with card details, a cached quote with its source date, and separate US and European prices", "caption": "", "width": 420, "height": 913, "app": "Holohound"}, {"name": "Track your binder", "href": "holohound/", "src": "assets/showcase/holohound-journey-20261211-3.webp", "alt": "Holohound’s Home with sample cards, the Scan a card and Ask Hound buttons, and the binder’s value and biggest movers", "caption": "", "width": 420, "height": 913, "app": "Holohound"}],
@@ -3150,7 +3175,8 @@
       function loadScreen(item) {
         return new Promise(function (resolve, reject) {
           var image = new Image();
-          var deadline = setTimeout(function () { reject(new Error('Screen load timed out')); }, 12000);
+          // On a slow connection show the complete pair promptly.
+          var deadline = setTimeout(function () { reject(new Error('Screen load timed out')); }, item.wideOnly ? 900 : 12000);
           image.onload = function () {
             var decoded = image.decode ? image.decode() : Promise.resolve();
             decoded.then(function () { clearTimeout(deadline); resolve(image); }, function (error) { clearTimeout(deadline); reject(error); });
@@ -3166,9 +3192,20 @@
         var next = (from + direction + scenes.length) % scenes.length;
         return next === failed ? (next + direction + scenes.length) % scenes.length : next;
       }
-      // Pairs can place the tablet in either slot. Keep the same DOM order as the captions.
-      function layoutOf(index) { return scenes[index].length === 2 ? 'duo' : 'trio'; }
-      function slotsFor(index) { return layoutOf(index) === 'duo' ? [sides[1], sides[2]] : sides; }
+      // Mixed-device slides lead with a complete pair. Only the extra
+      // screen depends on the available width, including after rotation.
+      var extraSlot = sides[0].cloneNode(true);
+      extraSlot.className = 'showcase-phone phone-extra';
+      extraSlot.querySelector('.phone-screen').replaceChildren();
+      var extra = null;
+      function mixed(index) { return !!scenes[index][2].wideOnly; }
+      function hasRoom() {
+        return !(connection && connection.saveData) && getComputedStyle(stage).getPropertyValue('--show-third').trim() === '1';
+      }
+      function screensFor(index) {
+        var scene = scenes[index];
+        return mixed(index) && !hasRoom() ? scene.slice(0, 2) : scene;
+      }
       function dress(image, item) {
         image.alt = item.alt;
         image.width = item.width; image.height = item.height;
@@ -3202,22 +3239,63 @@
         explore.querySelector('.showcase-explore-arrow').textContent = leaves ? '↗' : '→';
         if (leaves) { explore.target = '_blank'; explore.rel = 'noopener'; } else { explore.removeAttribute('target'); explore.removeAttribute('rel'); }
       }
-      function place(index, images) {
-        var scene = scenes[index], duo = layoutOf(index) === 'duo';
-        if (duo) {
-          stage.setAttribute('data-layout', 'duo');
-          sides[0].querySelector('.phone-screen').replaceChildren();
-        } else stage.removeAttribute('data-layout');
-        slotsFor(index).forEach(function (slot, i) {
-          var screen = slot.querySelector('.phone-screen');
-          slot.classList.toggle('is-tablet', scene[i].device === 'ipad');
-          dress(images[i], scene[i]);
-          screen.textContent = '';
-          screen.appendChild(images[i]);
-          screen.style.aspectRatio = duo ? scene[i].width + ' / ' + scene[i].height : '';
-          label(slot, scene[i]);
-        });
+      function putScreen(slot, item, image) {
+        var screen = slot.querySelector('.phone-screen');
+        slot.classList.toggle('is-tablet', item.device === 'ipad');
+        slot.dataset.device = item.device || 'phone';
+        dress(image, item);
+        screen.replaceChildren(image);
+        screen.style.aspectRatio = item.device ? item.width + ' / ' + item.height : '';
+        label(slot, item);
       }
+      function fitScreens() {
+        var shot = extra;
+        if (!shot) return;
+        if (!hasRoom()) {
+          extraSlot.remove();
+          stage.dataset.layout = 'duo';
+        } else if (shot.image) {
+          putScreen(extraSlot, shot.item, shot.image);
+          stage.appendChild(extraSlot);
+          stage.dataset.layout = 'devices';
+        } else if (!shot.requested) {
+          // The pair may have loaded in a smaller window. Fetch only the
+          // missing view, and ignore it if another app has taken its place.
+          shot.requested = true;
+          loadScreen(shot.item).then(function (image) {
+            shot.image = image;
+            if (shot === extra) fitScreens();
+          }, function () { shot.requested = false; });
+        }
+      }
+      function place(index, images) {
+        extraSlot.remove();
+        extra = null;
+        var scene = scenes[index];
+        if (mixed(index)) {
+          stage.dataset.layout = 'duo';
+          sides[0].querySelector('.phone-screen').replaceChildren();
+          putScreen(sides[1], scene[0], images[0]);
+          putScreen(sides[2], scene[1], images[1]);
+          extra = {item: scene[2], image: images[2], requested: images.length === 3};
+          fitScreens();
+        } else {
+          stage.removeAttribute('data-layout');
+          sides.forEach(function (slot, i) { putScreen(slot, scene[i], images[i]); });
+        }
+      }
+      // At a breakpoint finish any old dissolve before moving the frames.
+      // Keep the selection, timer and user's pause state intact.
+      var wide = hasRoom();
+      function resizeScreens() {
+        var fits = hasRoom();
+        if (wide === fits) return;
+        wide = fits;
+        finalize();
+        fitScreens();
+      }
+      if (window.ResizeObserver) new ResizeObserver(resizeScreens).observe(figure);
+      else window.addEventListener('resize', resizeScreens);
       // The live DOM always describes one complete, decoded scene. Only the
       // outgoing pixels are temporary. Never change a link from an animation callback.
       function finalize() {
@@ -3229,7 +3307,7 @@
       function present(index, images, image) {
         finalize();
         var animate = current !== index && !restricted() && !document.hidden && !!stage.animate;
-        var sameFrames = layoutOf(current) === 'trio' && layoutOf(index) === 'trio';
+        var sameFrames = !mixed(current) && !mixed(index);
         var layers = [], animations = [];
         if (animate) {
           if (sameFrames) {
@@ -3238,7 +3316,7 @@
             // Change silhouettes as one composition, including their shadows.
             var ghost = stage.cloneNode(false);
             ghost.classList.add('showcase-ghost');
-            sides.forEach(function (slot) {
+            Array.from(stage.children).forEach(function (slot) {
               // Clone just the frame. Reuse the decoded pixels even on a cold cache.
               var old = slot.querySelector('.phone-screen img');
               if (old) old.remove();
@@ -3285,7 +3363,7 @@
       function prefetch(index) {
         if (fetched[index] || (connection && connection.saveData)) return;
         fetched[index] = true;
-        var items = scenes[index].slice();
+        var items = screensFor(index).slice();
         if (apps[index].companion) items.push(apps[index].companion);
         items.forEach(function (item) { var image = new Image(); image.decoding = 'async'; image.src = item.src; });
       }
@@ -3320,7 +3398,11 @@
         // A missing portrait must never prevent the product screens from loading.
         var person = apps[index].companion;
         var art = person ? loadScreen(person).catch(function () { return null; }) : null;
-        Promise.all([Promise.all(scenes[index].map(loadScreen)), art, transition && transition.ready]).then(function (loaded) {
+        var screens = screensFor(index).map(function (item) {
+          var ready = loadScreen(item);
+          return item.wideOnly ? ready.catch(function () { return null; }) : ready;
+        });
+        Promise.all([Promise.all(screens), art, transition && transition.ready]).then(function (loaded) {
           var images = loaded[0], image = loaded[1];
           if (token !== version || (!manual && !canRotate())) return;
           clearTimeout(slow);
@@ -3415,6 +3497,7 @@
         stopAutomatic(); schedule();
       }, {threshold:[0,.35]}).observe(figure.querySelector('.showcase-stage'));
       function preferencesChanged() {
+        resizeScreens();
         if (restricted()) {
           paused = true; explicitPlay = false;
           finalize();
