@@ -35,13 +35,14 @@
   }
   if (canPreview) {
     viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
-    for (const profile of document.querySelectorAll('.coach-preview, .platform-preview')) {
+    const profile = document.querySelector('.coach-preview');
+    if (profile) {
       profile.setAttribute('aria-haspopup', 'dialog');
       profile.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
         event.preventDefault();
         profile.focus({ preventScroll: true });
-        openPreview(profile.href, profile.dataset.alt || profile.querySelector('img').alt);
+        openPreview(profile.href, profile.dataset.alt);
       });
     }
   }
@@ -51,6 +52,7 @@
     const frames = buttons.map(b => document.getElementById(b.getAttribute('aria-controls')));
     const picker = group.querySelector('[role="group"]');
     const tour = group.classList.contains('tour');
+    const samples = group.querySelector('.samples');
     const feedback = document.createElement('span');
     feedback.className = 'sr-only';
     feedback.setAttribute('role', 'status');
@@ -111,7 +113,7 @@
       zoom.type = 'button';
       zoom.className = 'zoom';
       zoom.setAttribute('aria-haspopup', 'dialog');
-      if (tour) {
+      if (tour || samples) {
         zoom.textContent = 'Enlarge screenshot';
       } else {
         zoom.title = 'Enlarge keyboard';
@@ -119,12 +121,14 @@
         zoom.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.25"/><path d="m15.5 15.5 5.5 5.5M7 10h6m-3-3v6"/></svg>';
       }
       const show = () => {
+        // Safari does not always focus a tapped button. Return focus here on close.
+        zoom.focus({ preventScroll: true });
         const current = frames[requested];
         openPreview(current.src, current.alt);
       };
       frames.forEach(frame => frame.addEventListener('click', show));
       zoom.addEventListener('click', show);
-      group.querySelector(tour ? '.device' : 'figcaption').append(zoom);
+      (samples || group.querySelector(tour ? '.device' : 'figcaption')).append(zoom);
     }
     if (tour) {
       const narrow = matchMedia('(max-width: 760px)');
