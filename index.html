@@ -1362,7 +1362,7 @@
       #products .filter-chip[aria-pressed="true"] { background: Highlight; color: HighlightText; }
     }
     /* The portrait and its caption share the empty space below the introduction.
-       On narrow screens this becomes the heading immediately above the phones. */
+       On phones the same profile sits between the screenshots and the controls. */
     .hero-copy { container: introduction / inline-size; min-width: 0; }
     .showcase-summary {
       --tint: #efca89;
@@ -1430,7 +1430,7 @@
       color: var(--tint); cursor: pointer; display: grid; place-items: center; touch-action: manipulation;
     }
     .spotlight-sample svg { width: 21px; height: 21px; fill: currentColor; }
-    @container introduction (min-width: 20rem) {
+    @container (min-width: 19rem) {
       .spotlight-sample {
         display: flex; justify-content: center; align-items: center; gap: 6px;
         width: 88px; height: 44px; border-radius: 30px; padding: 0;
@@ -1523,6 +1523,70 @@
 
     @media (min-width: 961px) and (max-width: 1366px) and (orientation: landscape) {
       .hero .lede { text-wrap: balance; }
+    }
+    /* Phone layout. The whole caption opens the product, with a separate
+       voice button. Leave space for a wrapped role on the longest profiles. */
+    @media (max-width: 719px), (max-width: 760px) and (orientation: landscape) {
+      .product-universe { margin-top: 26px; }
+      .journey .showcase-stage::before { aspect-ratio: 1.01; }
+      @container showcase (max-width: 16rem) {
+        .journey .showcase-stage::before { aspect-ratio: .94; }
+      }
+    }
+    .journey .showcase-summary {
+      --diameter: 46px;
+      width: 100%; margin: 4px auto 16px; padding: 7px 11px;
+      gap: 12px; min-height: calc(3.6rem + 16px);
+      border-radius: 18px; background: #101625b3; border: 1px solid #a8b7d324;
+    }
+    .journey .showcase-summary:has(.spotlight-portrait:not([hidden]))::before { content: none; }
+    .journey .spotlight-portrait { margin-left: 2px; }
+    .journey .spotlight-portrait::before { inset: -4px; }
+    .journey .spotlight-copy { justify-content: center; min-height: 0; gap: .2rem; overflow-wrap: anywhere; }
+    .journey .spotlight-title { gap: .1rem 8px; align-items: baseline; }
+    .journey .spotlight-name { font-size: 1rem; }
+    .journey .spotlight-role { font-size: .76rem; }
+    .journey .spotlight-title:not([hidden]) + .showcase-tagline { display: none; }
+    .journey .spotlight-title[hidden] + .showcase-tagline { font-size: .9rem; margin: 0; line-height: 1.3; text-wrap: balance; }
+    .journey .showcase-explore { font-size: .81rem; min-height: 0; gap: .3em; line-height: 1.25; color: var(--brand-a); }
+    .journey .showcase-explore-name { white-space: normal; }
+    .journey .showcase-explore::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+    .journey .showcase-explore:focus-visible { outline: none; }
+    .journey .showcase-explore:focus-visible::after { outline: 2px solid var(--brand-a); outline-offset: 3px; }
+    .journey .spotlight-sample { position: relative; width: 44px; height: 44px; padding: 0; }
+    @container showcase (min-width: 19rem) {
+      .journey .spotlight-sample { width: 62px; gap: 2px; }
+      .journey .spotlight-sample::after { width: 26px; }
+    }
+    @container showcase (min-width: 17rem) {
+      .journey .showcase-summary:has(.spotlight-sample[hidden]) .showcase-explore-arrow {
+        position: absolute; top: 50%; right: 14px; transform: translateY(-50%); font-size: 1.12rem;
+      }
+      .journey .showcase-summary:has(.spotlight-sample[hidden]) { padding-right: calc(22px + 1.15rem); }
+    }
+    @container showcase (max-width: 20rem) {
+      .journey .showcase-summary { --diameter: 42px; gap: 9px; padding-inline: 8px; }
+      .journey .showcase-explore { font-size: .78rem; }
+    }
+    @container showcase (max-width: 17rem) {
+      .journey .showcase-summary:has(.spotlight-sample:not([hidden])) .showcase-explore-arrow { display: none; }
+    }
+    @container showcase (max-width: 15.5rem) {
+      .journey .showcase-summary {
+        display: grid; grid-template-columns: minmax(0,1fr) auto; padding-block: 12px;
+        min-height: calc(78px + 3.65rem);
+      }
+      .journey .spotlight-sample { grid-area: 1 / 2; }
+      .journey .showcase-explore { display: block; }
+      .journey .showcase-explore-arrow { display: none; }
+      .journey .spotlight-copy { grid-area: 2 / 1 / 3 / -1; }
+      .journey .spotlight-portrait[hidden] ~ .spotlight-copy { grid-row: 1 / 3; }
+    }
+    @container showcase (max-width: 11.5rem) {
+      .journey .showcase-summary { min-height: calc(78px + 4.7rem); }
+    }
+    @container showcase (max-width: 9.5rem) {
+      .journey .showcase-summary { min-height: calc(78px + 5.9rem); }
     }
     /* Give the screens their own row on portrait tablets. */
     @media (min-width: 720px) and (max-width: 1099px) and (orientation: portrait) {
@@ -1678,6 +1742,25 @@
             <option value="14">Alder</option>
             <option value="15">Mythkin</option>
           </select><span class="showcase-count sr-only" aria-label="App 1 of 16">1 / 16</span><button class="showcase-control" type="button" id="showcase-next" aria-label="Next app"><span aria-hidden="true">→</span></button><button class="showcase-control showcase-toggle" type="button" id="showcase-play" aria-label="Pause product rotation"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><span>Pause</span></button></div><span class="showcase-announcement sr-only" role="status" aria-live="polite"></span><figcaption class="showcase-note">Real screens. More to discover.</figcaption></figure>
+        <script>
+          (function () {
+            // Keep a single link and audio control in reading order when rotating.
+            var summary = document.getElementById('showcase-profile');
+            var intro = summary.parentNode;
+            var controls = document.querySelector('.showcase-controls');
+            var phoneLayout = matchMedia('(max-width: 719px), (max-width: 760px) and (orientation: landscape)');
+            function placeProfile() {
+              var parent = phoneLayout.matches ? controls.parentNode : intro;
+              if (parent === summary.parentNode) return;
+              var focus = summary.contains(document.activeElement) && document.activeElement;
+              parent.insertBefore(summary, phoneLayout.matches ? controls : null);
+              if (focus) focus.focus({preventScroll: true});
+            }
+            placeProfile();
+            if (phoneLayout.addEventListener) phoneLayout.addEventListener('change', placeProfile);
+            else phoneLayout.addListener(placeProfile);
+          })();
+        </script>
       </div>
     </div>
   </section>
@@ -3226,7 +3309,7 @@
         var focusHeld = focused && !(explicitPlay && document.activeElement === play);
         var hoverHeld = hovered && !(explicitPlay && pointerOnPlay);
         var reading = summary.contains(document.activeElement) || (matchMedia('(hover:hover)').matches && summary.matches(':hover'));
-        return !paused && !restricted() && visible && !hoverHeld && !focusHeld && !reading && !document.hidden;
+        return !paused && !swipe && !restricted() && visible && !hoverHeld && !focusHeld && !reading && !document.hidden;
       }
       function stopAutomatic() {
         clearTimeout(timer);
@@ -3506,7 +3589,9 @@
       var frames = figure.querySelector('.showcase-frames');
       var swipe = null;
       frames.addEventListener('touchstart', function (event) {
-        swipe = event.touches.length === 1 ? event.touches[0] : null;
+        var finger = event.touches[0];
+        swipe = event.touches.length === 1 ?
+          {id: finger.identifier, x: finger.clientX, y: finger.clientY, time: event.timeStamp} : null;
         if (swipe) stopAutomatic();
       }, { passive: true });
       frames.addEventListener('touchcancel', function () {
@@ -3518,8 +3603,10 @@
         swipe = null;
         if (!start || event.touches.length) { schedule(); return; }
         var end = event.changedTouches[0];
-        var dx = end.clientX - start.clientX, dy = end.clientY - start.clientY;
-        if (Math.abs(dx) > Math.max(44, Math.abs(dy) * 1.6)) step(dx < 0 ? 1 : -1);
+        var dx = end.clientX - start.x, dy = end.clientY - start.y;
+        // A brisk thumb flick covers less distance than a deliberate drag.
+        var distance = event.timeStamp - start.time <= 250 ? 28 : 44;
+        if (end.identifier === start.id && Math.abs(dx) > Math.max(distance, Math.abs(dy) * 1.6)) step(dx < 0 ? 1 : -1);
         else schedule();
       }, { passive: true });
       figure.querySelector('#showcase-prev').addEventListener('click', function () { step(-1); });
