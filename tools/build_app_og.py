@@ -405,23 +405,23 @@ CARDS = {
         "sub": "Tower defense from the dragon\u2019s side of the cave. Catch fleeing raiders to win back the gold they stole.",
     },
     "holohound": {
-        "art": "app-icon.png",
+        "art": "moonlit-hound.webp",
         "css": """
   /* Holographic collector palette and headline from holohound/style.css/index.html. */
   .og { background:
-        radial-gradient(ellipse at 80% 30%, rgba(177,163,255,.18), transparent 60%),
-        linear-gradient(150deg, #131829, #0A0D18 65%); }
+        radial-gradient(ellipse at 80% 30%, rgba(103,109,255,.32), transparent 60%),
+        linear-gradient(150deg, #161e36, #090e1d 65%); }
   .kicker { color: #B1A3FF; font-family: -apple-system, sans-serif; letter-spacing: .12em; }
   h1 { font-family: -apple-system, sans-serif; font-weight: 720; font-size: 74px;
-       letter-spacing: -.055em; color: #EEF1FA; }
+       letter-spacing: -.035em; color: #EEF1FA; }
   h1 .grad { background-image: linear-gradient(110deg,#9CE7ED,#B2A6FF 44%,#F0B7E4 78%,#F5DBA4); }
   .sub { color: #A8B0C8; font-family: -apple-system, sans-serif; max-width: 510px; font-size: 25px; }
-  .art { width: 340px; height: 340px; border-radius: 76px; transform: rotate(8deg);
-         box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 90px rgba(177,163,255,.18); }
+  .art { width: 350px; height: 490px; border: 4px solid #c4d5ff; border-radius: 23px; transform: rotate(8deg);
+         box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 90px rgba(103,109,255,.32); }
 """,
-        "kicker": "Holohound · For collectors",
+        "kicker": "Holohound · iPhone preview",
         "h1": 'Scan your cards.<br><span class="grad">Finish your sets.</span>',
-        "sub": "Keep five games in one binder. Ask Hound which cards you still need.",
+        "sub": "Keep five games in one binder. Find missing cards and compare offers.",
     },
     "fleet-app": {
         # The public product page lives at /fleet-app/ because /fleet/ is the

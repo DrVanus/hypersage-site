@@ -90,11 +90,11 @@
     }
 
     document.querySelectorAll('.screen-open, .feature-preview').forEach(link => {
-      const index = links.findIndex(item => item.href === link.href);
-      if (index < 0) return;
       link.setAttribute('aria-haspopup','dialog');
       link.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const index = links.findIndex(item => item.href === link.href);
+        if (index < 0) return;
         event.preventDefault();
         opener = link;
         tapped = event.detail > 0;
@@ -148,6 +148,42 @@
       if (opener) focusOn(opener);
     });
   }
+  // Decode the requested screen before replacing the visible one.
+  const selector = document.querySelector('.preview-switch');
+  const hero = document.querySelector('.hero-device');
+  const caption = document.querySelector('.preview-caption');
+  if (hero && selector && caption) {
+    const buttons = [...selector.querySelectorAll('[data-preview]')];
+    let revision = 0;
+    for (const button of buttons) {
+      const path = 'screenshots/' + button.dataset.preview + '.webp';
+      const link = links.find(item => item.getAttribute('href').split('?')[0] === path);
+      if (!link) { button.hidden = true; continue; }
+      button.addEventListener('click', async () => {
+        const ticket = ++revision;
+        const image = new Image(880, 1912);
+        image.src = link.href;
+        image.alt = link.querySelector('img').alt;
+        hero.setAttribute('aria-busy', 'true');
+        try {
+          await image.decode();
+        } catch {
+          if (ticket === revision) caption.textContent = 'Unable to load that screen. Tap to retry.';
+          return;
+        } finally {
+          if (ticket === revision) hero.removeAttribute('aria-busy');
+        }
+        if (ticket !== revision) return;
+        hero.href = link.href;
+        hero.dataset.title = link.dataset.title;
+        hero.setAttribute('aria-label', link.getAttribute('aria-label'));
+        hero.replaceChildren(image);
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        caption.textContent = (button.dataset.preview === 'scan' ? 'Illustrative scan' : 'Sample collection') + ' · Tap to enlarge';
+      });
+    }
+    selector.hidden = false;
+  }
   const rail = document.querySelector('.screens-rail');
   const arrows = [...document.querySelectorAll('.gallery-arrow')];
   if (rail && arrows.length) {
@@ -186,4 +222,73 @@
   menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.open = false; }));
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary').focus(); } });
   document.addEventListener('pointerdown', event => { if (menu?.open && !menu.contains(event.target)) menu.open = false; });
+})();
+
+(() => {
+  function init() {
+    const root = document.getElementById('compare');
+    if (!root) return;
+    const fields = [...root.querySelectorAll('input')];
+    const [totals, units] = root.querySelectorAll('tfoot tr');
+    const status = root.querySelector('[role="status"]');
+    const reset = root.querySelector('button');
+    const usd = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
+    const money = cents => usd.format(cents / 100);
+
+    function read(field) {
+      const text = field.value.trim();
+      if (field.inputMode === 'numeric') {
+        return /^\d+$/.test(text) && +text >= 1 && +text <= 9999 ? +text : null;
+      }
+      const match = /^\$?(\d{1,6}|\d{1,3},\d{3})(?:\.(\d{0,2}))?$|^\$?\.(\d{1,2})$/.exec(text);
+      if (!match) return null;
+      const dollars = Number((match[1] || '0').replace(',', ''));
+      return dollars * 100 + Number((match[2] || match[3] || '').padEnd(2, '0'));
+    }
+
+    function update() {
+      let error = '';
+      const values = fields.map(field => {
+        const value = read(field);
+        field.setAttribute('aria-invalid', String(value === null));
+        if (value === null && !error) {
+          error = field.inputMode === 'numeric'
+            ? 'Enter 1 to 9,999 whole copies, without commas.'
+            : 'Use $0 to $999,999.99 with up to two decimal places.';
+        }
+        return value;
+      });
+      const offers = [0, 1].map(i => {
+        const price = values[i], count = values[i + 2], extras = values[i + 4];
+        const total = price === null || extras === null ? null : price + extras;
+        // Integer cents, half-up. Round only after adding the full order costs.
+        const each = total === null || count === null ? null : Math.floor((2 * total + count) / (2 * count));
+        totals.cells[i+1].textContent = total === null ? '—' : money(total);
+        units.cells[i+1].textContent = each === null ? '—' : money(each);
+        return {total, count, each};
+      });
+      const [a, b] = offers;
+      let message = error;
+      if (!error) {
+        if (a.each !== b.each) message = 'Offer ' + (a.each < b.each ? 'A' : 'B') + ' costs less per copy.';
+        else if (a.total * b.count === b.total * a.count) message = 'Same cost per copy.';
+        else message = 'Both round to ' + money(a.each) + ' per copy.';
+      }
+      root.classList.toggle('compare-invalid', Boolean(error));
+      status.textContent = message;
+    }
+
+    fields.forEach(field => {
+      field.disabled = false;
+      field.addEventListener('input', update);
+    });
+    reset.hidden = false;
+    reset.addEventListener('click', () => {
+      fields.forEach(field => { field.value = field.defaultValue; });
+      update();
+    });
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+  else init();
 })();
