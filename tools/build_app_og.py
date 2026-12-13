@@ -210,32 +210,20 @@ CARDS = {
     "rowan": {
         "art": "art/rowan_welcome.png",
         "css": """
-  /* The page's dawn-garden artwork, system type, cream ground and violet ink.
-     This social crop uses the same portrait and oval atmosphere as the hero. */
-  .og { background: url('art/dawn-garden.svg') center 54% / cover no-repeat, #FBF4EF; }
-  .og-left { position: relative; z-index: 2; }
-  .kicker { font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, system-ui, sans-serif;
-            color: #5B49A8; font-size: 23px; letter-spacing: .10em; }
+  .og { background: linear-gradient(90deg, #fff8f1 0%, #fff8f1ee 26%, #fff8f1bb 48%, transparent 78%),
+        url('art/meadow.jpg') 70% center / cover no-repeat; }
+  .kicker { font-family: system-ui, sans-serif; color: #5B49A8; font-size: 23px; letter-spacing: .10em; }
   h1 { font-family: ui-serif, 'New York', Charter, Georgia, 'Times New Roman', serif;
-       font-weight: 700; font-size: 66px; letter-spacing: -0.025em;
-       background-image: none; color: #3B2D4F; }
-  h1 em { font-style: italic; color: #5B49A8; }
-  .sub { font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, system-ui, sans-serif;
-         color: #6E5E7C; font-size: 25px; max-width: 525px; }
-  .og-right { position: relative; isolation: isolate; height: 100%; }
-  .og-right::before { content: ''; position: absolute; z-index: -1;
-         width: 430px; height: 500px; border-radius: 49% 49% 42% 42%;
-         background: radial-gradient(ellipse at 38% 55%, #fff5df 0, #f7dfc9 28%, #e8dcf0 68%, #ebe2f2 100%);
-         border: 1px solid #fff9; box-shadow: inset 0 0 70px #ffffff90; }
-  .og-right::after { content: ''; position: absolute; z-index: -1;
-         width: 412px; height: 530px; border: 1px solid #b6a3cb45;
-         border-radius: 50%; transform: rotate(-22deg); }
-  .art { width: 432px; height: 486px; object-fit: contain; }
+       font-weight: 700; font-size: 65px; letter-spacing: -0.028em;
+       background-image: none; color: #3B2D4F; -webkit-text-fill-color: #3B2D4F; }
+  h1 em { font-style: italic; color: #5B49A8; -webkit-text-fill-color: #5B49A8; }
+  .sub { font-family: system-ui, sans-serif; color: #4c3c5b; font-size: 25px; max-width: 510px; }
+  .art { width: 420px; height: 472px; object-fit: contain; filter: drop-shadow(0 15px 25px #72305b2b); }
 """,
         "kicker_svg": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6l2.3 7.8 7.8 2.3-7.8 2.3-2.3 7.8-2.3-7.8L1.9 11.7l7.8-2.3z"/></svg>',
         "kicker": "Rowan · iOS",
         "h1": "Your symptoms,<br><em>in your words.</em>",
-        "sub": "Turn daily symptoms into a 30-day summary for your next appointment.",
+        "sub": "Track symptoms and medications. Bring your questions to your next appointment.",
     },
     "alder": {
         "art": "art/alder_steady.png",

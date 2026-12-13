@@ -1693,10 +1693,10 @@
             </div>
             <span class="status live">iOS · Available</span>
           </div>
-          <p class="desc">Tell Rowan how you feel. It logs your symptoms, how severe they are and any triggers you mention.</p>
+          <p class="desc">Log symptoms as they happen. See how your ratings change from week to week.</p>
           <ul role="list">
-            <li>Bring a 30-day summary and your questions to your next visit.</li>
-            <li>Set medication reminders and log each dose with a tap.</li>
+            <li>Bring a PDF of your questions and diary highlights to your next visit.</li>
+            <li>Set medication reminders and mark doses as taken.</li>
           </ul>
           <div class="foot">
             <a class="app-store" aria-label="Download on the App Store: Rowan (opens in a new tab)" href="https://apps.apple.com/app/id6797693737" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
@@ -1983,8 +1983,8 @@
           </li>
           <li class="proof-card" data-example="rowan">
             <a href="#product-rowan"><img src="icons/rowan.webp" width="26" height="26" alt="" loading="lazy"><span>Prepare for a visit</span></a>
-            <div class="proof-head"><span>In Rowan</span> <span class="availability">Live on iOS</span></div>
-            <p>Rowan builds the brief on your device. Share a draft and Rowan can help you phrase a question.</p>
+            <div class="proof-head"><span>In Rowan</span> <span class="availability">1.3 preview</span></div>
+            <p>Rowan builds a visit brief on your phone. Optional AI chat can help you turn a diary note into a question.</p>
           </li>
           <li class="proof-card" data-example="cryptosage">
             <a href="#product-cryptosage"><img src="icons/cryptosage.webp" width="26" height="26" alt="" loading="lazy"><span>Read a portfolio</span></a>
@@ -2505,8 +2505,8 @@
           "id": "rowan",
           "name": "Rowan",
           "color": "#B4A3F4",
-          "availability": "Live on iOS",
-          "prompt": "What should I bring up at my next visit?",
+          "availability": "Rowan 1.3 preview",
+          "prompt": "How can I ask about sleep and headaches?",
           "context": [
             [
               "Visit",
@@ -2514,23 +2514,24 @@
             ],
             [
               "Diary",
-              "22 days logged"
+              "21 days logged"
             ],
             [
-              "Selected",
+              "Highlights",
               "Two entries"
             ]
           ],
-          "result": "For your neurologist",
-          "detail": "“Do my headaches tend to follow a short night’s sleep?” Bring the two diary entries to discuss.",
+          "result": "A question for Dr. Reed",
+          "detail": "“Could we review the pattern between short nights and headache days?”",
           "url": "/rowan/",
           "icon": "icons/rowan.webp",
           "inputLabel": "You ask",
-          "screen": "assets/showcase/rowan-journey-20261212b-3.webp",
-          "alt": "Rowan: a sample neurology visit brief with the appointment, a patient question, and two entries chosen to discuss, knee pain and headache",
-          "height": 909,
+          "screen": "rowan/shots/v13/brief-dark.webp",
+          "alt": "Rowan visit brief for a sample appointment with Dr. Reed, with a question about sleep and highlighted entries for knee pain and headache.",
+          "height": 913,
           "actor": "Rowan",
-          "portrait": "assets/companions/rowan-20261212.webp"
+          "portrait": "assets/companions/rowan-20261212.webp",
+          "screenNote": "Rowan 1.3 preview · A sample visit brief with two diary entries selected for discussion."
         },
         {
           "id": "cryptosage",
@@ -3012,7 +3013,7 @@
         {"name": "Wingmate", "href": "wingmate/", "tagline": "Find the words that feel like you", "companion": {"name": "Ava", "role": "AI dating coach", "src": "assets/companions/ava-20261212.webp", "tint": "#ffbfc5", "voice": "wm-ava"}},
         {"name": "Saffra", "href": "saffra/", "tagline": "From what’s in the fridge to dinner", "companion": {"name": "Saffra", "role": "AI chef", "src": "assets/companions/saffra-20261212.webp", "tint": "#ffc296", "voice": "saffra", "cutout": true}},
         {"name": "StoryVault AI", "href": "storyvault/", "tagline": "Stories shaped by your choices", "companion": {"name": "Storyteller", "role": "AI narrator · Pro", "src": "assets/companions/storyteller-20261212.webp", "tint": "#dfbdff", "voice": "sv-storyteller"}},
-        {"name": "Rowan", "href": "rowan/", "tagline": "Your day, ready for your next visit", "companion": {"name": "Rowan", "role": "AI companion", "src": "assets/companions/rowan-20261212.webp", "tint": "#ffc6b5", "cutout": true}},
+        {"name": "Rowan", "href": "rowan/", "tagline": "From a daily log to a visit brief", "preview": "Rowan 1.3 preview", "companion": {"name": "Rowan", "role": "AI companion", "src": "assets/companions/rowan-20261212.webp", "tint": "#ffc6b5", "cutout": true}},
         {"name": "CryptoSage AI", "href": "https://cryptosageai.io/", "tagline": "See why your portfolio moved"},
         {"name": "Hexhunter", "href": "hexhunter/", "tagline": "Survive the horde. Draft your doom.", "companion": {"name": "Vess", "role": "The Huntress", "src": "assets/companions/vess-20261212.webp", "tint": "#ecbc81", "cutout": true}},
         {"name": "Gemburrow", "href": "gemburrow/", "tagline": "Dig gems, fill orders, feed the dragon", "companion": {"name": "Flint", "role": "Little dragon", "src": "assets/companions/flint-20261212.webp", "tint": "#ceb3ff", "cutout": true}},
@@ -3030,7 +3031,7 @@
         [{"name": "Keep the context", "href": "wingmate/", "src": "assets/showcase/wingmate-journey-1.webp", "alt": "Wingmate: Connections with example conversations for Olivia, Sophia, Emma, and Chloe", "caption": "", "width": 420, "height": 913, "app": "Wingmate"}, {"name": "Ask your coach", "href": "wingmate/", "src": "assets/showcase/wingmate-journey-20261212-2.webp", "alt": "Wingmate: Ava suggests a playful Sunday walk and coffee reply in an example conversation", "caption": "", "width": 420, "height": 913, "app": "Wingmate"}, {"name": "Save your favorites", "href": "wingmate/", "src": "assets/showcase/wingmate-journey-20261212-3.webp", "alt": "Wingmate: six saved openers with individual Copy controls", "caption": "", "width": 420, "height": 913, "app": "Wingmate"}],
         [{"name": "Find a recipe", "href": "saffra/", "src": "assets/showcase/saffra-journey-20261212-1.webp", "alt": "Saffra: Aglio e Olio and a row of quick dinner recipes", "caption": "", "width": 420, "height": 913, "app": "Saffra"}, {"name": "Ask your cook", "href": "saffra/", "src": "assets/showcase/saffra-journey-20261212-2.webp", "alt": "Saffra checks a sample pantry and suggests Aglio e Olio for a thirty-minute dinner", "caption": "", "width": 420, "height": 913, "app": "Saffra"}, {"name": "Cook step by step", "href": "saffra/", "src": "assets/showcase/saffra-journey-20261212-3.webp", "alt": "Saffra: Cooking Mode for Aglio e Olio, with voice controls and a suggested fifteen-minute timer", "caption": "", "width": 420, "height": 913, "app": "Saffra"}],
         [{"name": "Find a world", "href": "storyvault/", "src": "assets/showcase/storyvault-journey-20261212-1.webp", "alt": "StoryVault Original Worlds with painted covers for Beowulf at Heorot, The Scribes of the Veiled Mere, The Same Day at Vialdi and Veilkeep Manor.", "caption": "", "width": 420, "height": 912, "app": "StoryVault AI"}, {"name": "Choose your path", "href": "storyvault/", "src": "assets/showcase/storyvault-journey-20261212-2.webp", "alt": "An illustrated Dracula adventure with a castle scene, story passage, Listen control, three choices and a field for a custom response.", "caption": "", "width": 420, "height": 912, "app": "StoryVault AI"}, {"name": "Write your story", "href": "storyvault/", "src": "assets/showcase/storyvault-journey-20261212-3.webp", "alt": "StoryVault Write Your Own Story with an idea field, quick-start inspirations including Heist Caper and Haunted Mystery, Help build my brief and Begin Story controls.", "caption": "", "width": 420, "height": 912, "app": "StoryVault AI"}],
-        [{"name": "Check in today", "href": "rowan/", "src": "assets/showcase/rowan-journey-20261212b-1.webp", "alt": "Rowan Today with sample data: a morning greeting, How are you feeling today? with Doing okay and Rough day, today's record with one Fatigue entry, and a neurology appointment with Dr. Reed", "caption": "", "width": 420, "height": 909, "app": "Rowan"}, {"name": "Log a symptom", "href": "rowan/", "src": "assets/showcase/rowan-journey-20261212b-2.webp", "alt": "Rowan: Quick log with Headache selected and a sample severity rating of five out of ten", "caption": "", "width": 420, "height": 909, "app": "Rowan"}, {"name": "Prepare your visit", "href": "rowan/", "src": "assets/showcase/rowan-journey-20261212b-3.webp", "alt": "Rowan: a sample neurology visit brief with the appointment, a patient question, and two entries chosen to discuss, knee pain and headache", "caption": "", "width": 420, "height": 909, "app": "Rowan"}],
+        [{"name": "Log a symptom", "href": "rowan/", "src": "rowan/shots/v13/log-light.webp", "alt": "Rowan Quick log with illustrated symptom choices and a headache rated 7 out of 10.", "caption": "", "width": 880, "height": 1912, "app": "Rowan"}, {"name": "See patterns", "href": "rowan/", "src": "rowan/shots/v13/trends-dark.webp", "alt": "Rowan chart of daily headache ratings over 30 days, with 14 rated days and gaps for missing entries.", "caption": "", "width": 880, "height": 1912, "app": "Rowan"}, {"name": "Prepare for a visit", "href": "rowan/", "src": "rowan/shots/v13/brief-light.webp", "alt": "Rowan visit brief for a sample appointment with Dr. Reed, with a question about sleep and highlighted entries for knee pain and headache.", "caption": "", "width": 880, "height": 1912, "app": "Rowan"}],
         [{"name": "Follow the market", "href": "https://cryptosageai.io/", "src": "assets/showcase/cryptosage-journey-1.webp", "alt": "CryptoSage AI: demo Home with a portfolio chart, watchlist, and market movers", "caption": "", "width": 420, "height": 913, "app": "CryptoSage AI"}, {"name": "See your holdings", "href": "https://cryptosageai.io/", "src": "assets/showcase/cryptosage-journey-2.webp", "alt": "CryptoSage AI: portfolio allocation and holdings using demo data", "caption": "", "width": 420, "height": 913, "app": "CryptoSage AI"}, {"name": "Draft a trade to review", "href": "https://cryptosageai.io/", "src": "assets/showcase/cryptosage-journey-20261211-3.webp", "alt": "CryptoSage AI chat: asked how limit orders work, the assistant explains them; asked to prepare a limit sell draft for 0.25 SOL at $95.25, it says it cannot execute trades and shows a Sell SOL/USD limit card with a Set Up Trade button for review in the Trading tab", "caption": "", "width": 420, "height": 913, "app": "CryptoSage AI"}],
         [{"name": "Pick a hunter", "href": "hexhunter/", "src": "assets/showcase/hexhunter-journey-20261209-1.webp", "alt": "Hexhunter: choosing Silas the Pilgrim and the Ossuary arena before a hunt", "caption": "", "width": 420, "height": 912, "app": "Hexhunter"}, {"name": "Survive the horde", "href": "hexhunter/", "src": "assets/showcase/hexhunter-journey-20261209-2.webp", "alt": "Hexhunter: a level 13 hunt in the Ossuary, Vess surrounded by enemies, hexes and glowing enemy shots as a MASSACRE streak lands", "caption": "", "width": 420, "height": 912, "app": "Hexhunter"}, {"name": "Draft an upgrade", "href": "hexhunter/", "src": "assets/showcase/hexhunter-journey-20261209-3.webp", "alt": "Hexhunter: the level-up draft offers Quickened, Garlic Ring, Plague Rats and Runic Might, with Reroll and Banish controls", "caption": "", "width": 420, "height": 912, "app": "Hexhunter"}],
         [{"name": "Start a dig", "href": "gemburrow/", "src": "assets/showcase/gemburrow-journey-20261211-1.webp", "alt": "Gemburrow’s lantern-lit workshop and main menu, with Career, Daily Dig and Free Dig", "caption": "", "width": 420, "height": 913, "app": "Gemburrow"}, {"name": "Fill the orders", "href": "gemburrow/", "src": "assets/showcase/gemburrow-journey-20261211-2.webp", "alt": "A Free Dig in Gemburrow: customer orders, a seven-slot satchel, and a giant heartstone in a glass jar of gems and rocks", "caption": "", "width": 420, "height": 913, "app": "Gemburrow"}, {"name": "Keep a great gem", "href": "gemburrow/", "src": "assets/showcase/gemburrow-journey-20261211-3.webp", "alt": "A great amber offers Lift intact for two swings, Split for one swing, or Leave it for now", "caption": "", "width": 420, "height": 913, "app": "Gemburrow"}],
@@ -3263,14 +3264,14 @@
         current = requested = index;
         pendingManual = false;
         failed = -1;
-        restingNote = (index + 1) + ' of ' + apps.length + ' apps · Real screens';
+        restingNote = (index + 1) + ' of ' + apps.length + ' apps · ' + (apps[index].preview || 'Real screens');
         note.textContent = restingNote;
         menu.value = String(index);
         count.textContent = (index + 1) + ' / ' + scenes.length;
         count.setAttribute('aria-label', 'App ' + (index + 1) + ' of ' + scenes.length);
         if (manual) {
           var person = apps[index].companion;
-          announcement.textContent = apps[index].name + '. App ' + (index + 1) + ' of ' + scenes.length + '.' +
+          announcement.textContent = (apps[index].preview || apps[index].name) + '. App ' + (index + 1) + ' of ' + scenes.length + '.' +
             (person ? ' ' + person.name + ', ' + person.role + '.' : '');
         }
         prefetch((index + 1) % scenes.length);
