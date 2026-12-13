@@ -1,1304 +1,234 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="apple-itunes-app" content="app-id=6792772729">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#13151A">
-  <title>Wingmate — AI dating coach for Tinder, Hinge, Bumble &amp; more</title>
-  <meta name="description" content="Share a chat screenshot with one of four AI dating coaches. Get openers based on a profile, plan a date and edit suggested replies in the Wingmate keyboard.">
-  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#100f12">
+  <title>Wingmate | AI dating coach and reply keyboard for iPhone</title>
+  <meta name="description" content="Get dating replies in your iPhone keyboard with optional screen sharing. No screenshots to take. Ask four AI coaches for help with openers, drafts and date plans.">
   <link rel="canonical" href="https://hypersage.ai/wingmate/">
-
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Wingmate — Find your words. Keep your spark.">
-  <meta property="og:description" content="Share a chat screenshot with one of four AI dating coaches. Get openers based on a profile, plan a date and edit suggested replies in the Wingmate keyboard.">
-  <meta property="og:url" content="https://hypersage.ai/wingmate/">
   <meta property="og:site_name" content="Wingmate">
-  <meta property="og:image" content="https://hypersage.ai/wingmate/og-image.png?v=20261213a">
+  <meta property="og:url" content="https://hypersage.ai/wingmate/">
+  <meta property="og:title" content="Wingmate — AI dating replies in your keyboard">
+  <meta property="og:description" content="Stay in the chat. Turn on optional screen sharing to get replies in your iPhone keyboard. No screenshots to take.">
+  <meta property="og:image" content="https://hypersage.ai/wingmate/og-image.png?v=20261213wm">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Wingmate — Find your words. Keep your spark.">
+  <meta property="og:image:alt" content="Wingmate suggests two replies to a bookstore joke in an example chat.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Wingmate — Find your words. Keep your spark.">
-  <meta name="twitter:description" content="Share a chat screenshot with one of four AI dating coaches. Get openers based on a profile, plan a date and edit suggested replies in the Wingmate keyboard.">
-  <meta name="twitter:image" content="https://hypersage.ai/wingmate/og-image.png?v=20261213a">
-  <meta name="twitter:image:alt" content="Wingmate — Find your words. Keep your spark.">
-
-  <link rel="icon" type="image/png" href="app-icon-180.png">
-  <link rel="apple-touch-icon" href="app-icon-180.png">
-
+  <meta name="twitter:title" content="Wingmate — AI dating replies in your keyboard">
+  <meta name="twitter:description" content="Four AI coaches for iPhone. Get ideas in your keyboard with optional screen sharing, then make the reply your own.">
+  <meta name="twitter:image" content="https://hypersage.ai/wingmate/og-image.png?v=20261213wm">
+  <meta name="twitter:image:alt" content="Wingmate suggests two replies to a bookstore joke in an example chat.">
+  <link rel="icon" type="image/png" href="app-icon-180.png?v=20261213wm">
+  <link rel="apple-touch-icon" href="app-icon-180.png?v=20261213wm">
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css">
-
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --bg: #13151A;
-      --bg-2: #181B22;
-      --surface: #1E222B;
-      --card: #262B36;
-      --card-hover: #2E3440;
-      --fg: #F0ECF4;
-      --fg-strong: #FFFFFF;
-      --muted: #9CA3B4;
-      --faint: #8A93A6;
-      --line: rgba(255,255,255,0.07);
-      --line-strong: rgba(255,255,255,0.12);
-
-      --amber: #E8A838;
-      --amber-light: #F5CC6A;
-      --amber-deep: #D4912A;
-      --amber-glow: rgba(232,168,56,0.14);
-      --amber-glow-strong: rgba(232,168,56,0.24);
-
-      --marcus: #E8A838;
-      --jade: #34D399;
-      --eli: #38BDF8;
-      --ava: #A78BFA;
-
-      --radius: 18px;
-      --radius-sm: 12px;
-      --maxw: 1120px;
-    }
-
-    html { scroll-behavior: smooth; color-scheme: dark; background: var(--bg); }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: '';
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background:
-        radial-gradient(ellipse 60% 50% at 10% -8%, rgba(232,168,56,0.10), transparent 55%),
-        radial-gradient(ellipse 50% 40% at 95% 5%, rgba(167,139,250,0.07), transparent 55%),
-        radial-gradient(ellipse 70% 45% at 50% 110%, rgba(52,211,153,0.05), transparent 65%);
-      animation: meshDrift 36s ease-in-out infinite alternate;
-      will-change: transform;
-    }
-    @keyframes meshDrift {
-      from { transform: scale(1.04) translate(-1%, 0.8%); }
-      to   { transform: scale(1.08) translate(1%, -1%); }
-    }
-
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
-    h1, h2, h3, .display { font-family: 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.02em; }
-    h1, h2, h3 { text-wrap: balance; }
-    @media (min-width: 341px) { .sentence { display: inline-block; } }
-    .section-head.center p, .coach-card .desc, .screen-card figcaption p, .step p, .cta p, .pc-rule { text-wrap: balance; }
-    @media (max-width: 900px) { .fr-text p { text-wrap: balance; } }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.7rem; font-weight: 700;
-      letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--amber);
-      margin-bottom: 20px; padding: 7px 18px;
-      background: var(--amber-glow);
-      border: 1px solid rgba(232,168,56,0.22); border-radius: 999px;
-    }
-    .grad-text {
-      background: linear-gradient(135deg, var(--amber-light) 10%, var(--amber) 90%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      -webkit-box-decoration-break: clone; box-decoration-break: clone;
-      /* Safari clips gradient-text glyphs to the padding box — 0.2em keeps
-         g/y/p descenders inside it even at line-height 1.18. */
-      padding-bottom: 0.35em;
-    }
-
-    /* ===== BUTTONS ===== */
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-weight: 600; font-size: 0.96rem; border-radius: 999px;
-      padding: 15px 28px; transition: transform .18s ease, box-shadow .18s ease, background .2s;
-      cursor: pointer; max-width: 100%; text-align: center; border: none;
-    }
-    .btn-primary {
-      color: #13151A;
-      background: linear-gradient(135deg, var(--amber-light), var(--amber) 60%, var(--amber-deep));
-      box-shadow: 0 8px 28px rgba(232,168,56,0.28), inset 0 1px 0 rgba(255,255,255,0.20);
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(232,168,56,0.40), inset 0 1px 0 rgba(255,255,255,0.20); }
-    /* "Download on the App Store" is nowrap with 28px of side padding, so at
-       320px it ran 12px wider than its container and widened the page. Trim the
-       padding and the gap at that width only — the label still fits on one line. */
-    @media (max-width: 360px) {
-      .btn { padding-left: 16px; padding-right: 16px; gap: 8px; font-size: 0.92rem; }
-    }
-    .btn-ghost {
-      color: var(--fg); background: rgba(255,255,255,0.05);
-      border: 1px solid var(--line-strong);
-    }
-    .btn-ghost:hover { background: rgba(255,255,255,0.09); border-color: rgba(232,168,56,0.5); transform: translateY(-2px); }
-
-    /* Allow larger type to wrap without widening the device frame or the page. */
-    main, footer { overflow-wrap: anywhere; }
-    .hero-layout > *, #analyze-live .container > * { min-width: 0; }
-    .btn svg { flex: none; }
-    .mobile-menu { flex: none; }
-
-    /* ===== NAV ===== */
-    nav.site {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(19,21,26,0.96);
-      backdrop-filter: saturate(160%) blur(20px);
-      -webkit-backdrop-filter: saturate(160%) blur(20px);
-      border-bottom: 1px solid var(--line);
-    }
-    nav.site .container { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
-    .brand { display: flex; align-items: center; gap: 11px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.16rem; letter-spacing: -0.01em; }
-    .brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 0 20px var(--amber-glow); }
-    nav .links { display: flex; align-items: center; gap: 24px; }
-    nav .links a { color: var(--muted); font-weight: 500; font-size: 0.92rem; transition: color .2s; }
-    nav .links a:hover { color: var(--fg); }
-    nav .links .btn { padding: 9px 18px; font-size: 0.9rem; }
-
-    .mobile-menu { display: none; position: relative; }
-    .mobile-menu > summary {
-      list-style: none; cursor: pointer; padding: 7px 11px; line-height: 1.3;
-      border: 1px solid var(--line-strong); border-radius: 10px; color: var(--fg); font-size: 1.1rem;
-      min-width: 44px; min-height: 44px;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .mobile-menu > summary::-webkit-details-marker { display: none; }
-    .mobile-links {
-      position: absolute; right: 0; top: calc(100% + 10px); z-index: 60;
-      display: flex; flex-direction: column; gap: 2px; min-width: 200px;
-      background: var(--surface); border: 1px solid var(--line-strong);
-      border-radius: 14px; padding: 8px; box-shadow: 0 24px 56px rgba(0,0,0,0.55);
-      max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
-    }
-    .mobile-links a { color: var(--fg); font-weight: 500; padding: 12px 14px; border-radius: 10px; font-size: 0.94rem; }
-    .mobile-links a:hover { background: rgba(255,255,255,0.06); }
-    nav.site .container { container: header / inline-size; }
-    @container header (max-width: 54rem) {
-      nav .links { display: none; }
-      .mobile-menu { display: block; }
-    }
-
-    @container header (max-width: 12rem) {
-      .brand { font-size: 1rem; gap: 6px; }
-      .brand img { width: 30px; height: 30px; }
-      .mobile-menu > summary { padding-inline: 6px; }
-    }
-
-    /* ===== DEVICE FRAME (shared) ===== */
-    /* The first screen remains readable without scripts. */
-    .analyze-player-fig { max-width: 320px; margin: 0 auto; }
-    .analyze-player { position: relative; aspect-ratio: 828 / 1799; border-radius: 34px; overflow: hidden; isolation: isolate; }
-    .analyze-player img {
-      position: absolute; inset: 0; width: 100%; height: auto; display: block;
-      opacity: 0;
-    }
-    .analyze-player img[data-current] { opacity: 1; z-index: 1; }
-    .analyze-caption {
-      position: relative; z-index: 1; /* above the phone's drop shadow */
-      margin-top: 14px; text-align: center; color: var(--muted, #9aa0ae);
-      font-size: 0.92rem; min-height: 3.3em;
-    }
-    .device {
-      position: relative;
-      padding: 10px;
-      background: linear-gradient(160deg, #3A3E47, #18191F);
-      border-radius: 44px;
-      border: 1px solid rgba(255,255,255,0.10);
-      box-shadow:
-        0 40px 90px rgba(0,0,0,0.6),
-        0 0 0 1.5px rgba(0,0,0,0.7),
-        inset 0 1px 0 rgba(255,255,255,0.08),
-        inset 0 0 0 1px rgba(255,255,255,0.04);
-    }
-    .device .screen {
-      position: relative; overflow: hidden;
-      border-radius: 34px; aspect-ratio: 1320 / 2868;
-      background: #111318; display: block;
-    }
-    .device .screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    /* ===== HERO ===== */
-    section.hero { padding: 96px 0 88px; position: relative; overflow: hidden; }
-    .hero-layout {
-      display: grid; grid-template-columns: 1.08fr 0.92fr;
-      gap: 60px; align-items: center;
-    }
-    @media (max-width: 960px) {
-      .hero-layout { grid-template-columns: 1fr; gap: 48px; text-align: center; }
-    }
-    .hero-text h1 {
-      font-size: clamp(2.4rem, 5.6vw, 3.8rem); font-weight: 700;
-      line-height: 1.18; padding-bottom: 0.08em; margin-bottom: 22px; color: var(--fg-strong);
-    }
-    .hero-text .lede { font-size: 1.12rem; color: var(--muted); max-width: 500px; margin-bottom: 34px; line-height: 1.7; }
-    @media (max-width: 960px) { .hero-text .lede { margin-left: auto; margin-right: auto; } }
-    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 30px; }
-    @media (max-width: 960px) { .hero-cta { justify-content: center; } }
-    .hero-trust {
-      display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
-      color: var(--faint); font-size: 0.85rem;
-    }
-    @media (max-width: 960px) { .hero-trust { justify-content: center; } }
-    /* On the narrowest phones the row cannot fit: stack it, and drop the dots that would dangle. */
-    @media (max-width: 359px) { .hero-trust { flex-direction: column; gap: 6px; } .hero-trust .dot { display: none; } }
-    .hero-trust .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--faint); opacity: 0.7; }
-    .hero-trust b { color: var(--muted); font-weight: 600; }
-
-    .hero-art { position: relative; display: flex; justify-content: center; }
-    .hero-art .carousel-column { display: flex; flex-direction: column; align-items: center; width: 100%; }
-    .hero-art .device { width: 100%; max-width: 296px; }
-    .hero-art::after {
-      content: ''; position: absolute; inset: -40px -20px;
-      background: radial-gradient(ellipse at center, rgba(232,168,56,0.14), transparent 62%);
-      pointer-events: none; z-index: -1;
-    }
-
-    [data-walkthrough] { --step-color: var(--amber-light); --dot-width: 176px; }
-    .carousel { position: relative; isolation: isolate; }
-    .carousel img { position: absolute; inset: 0; opacity: 0; }
-    .carousel img[data-current] { opacity: 1; z-index: 1; }
-    .carousel-caption {
-      position: relative; z-index: 1; margin-top: 14px; font-size: .84rem;
-      color: var(--amber-light); font-weight: 550; text-align: center; text-wrap: balance;
-    }
-
-    /* ===== SECTION SCAFFOLD ===== */
-    section.block { padding: 96px 0; position: relative; }
-    .section-head { max-width: 640px; margin-bottom: 56px; }
-    .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
-    .section-head .eyebrow { display: block; margin-bottom: 18px; }
-    .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.18; padding-bottom: 0.06em; margin-bottom: 18px; color: var(--fg-strong); }
-    .section-head p { color: var(--muted); font-size: 1.06rem; line-height: 1.65; }
-
-    .panel { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-
-    /* ===== FEATURES ===== */
-    .features-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; --cols: 3; }
-    .features-grid > * { flex: 0 0 calc((100% - (var(--cols) - 1) * 18px) / var(--cols) - .05px); min-width: 0; }
-    @media (max-width: 1019px) { .features-grid { --cols: 2; } }
-    /* A last card without a partner takes the whole row. */
-    @media (min-width: 690px) and (max-width: 1019px) { .features-grid > :last-child:nth-child(odd) { flex-basis: 100%; } }
-    @media (max-width: 689px) { .features-grid { --cols: 1; } }
-    .feature-card {
-      padding: 32px 28px; background: var(--surface);
-      border: 1px solid var(--line); border-radius: var(--radius);
-      position: relative; overflow: hidden;
-      transition: transform .22s ease, border-color .22s, box-shadow .22s;
-    }
-    .feature-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, var(--amber), transparent 70%);
-      opacity: 0.5; transition: opacity .22s;
-    }
-    .feature-card:hover { transform: translateY(-6px); border-color: rgba(232,168,56,0.18); box-shadow: 0 24px 52px rgba(0,0,0,0.45); }
-    .feature-card:hover::before { opacity: 1; }
-    .feature-card .ic {
-      width: 48px; height: 48px; border-radius: 13px;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--amber-glow); border: 1px solid rgba(232,168,56,0.18);
-      margin-bottom: 20px; color: var(--amber);
-    }
-    .feature-card .ic svg { width: 24px; height: 24px; }
-    .feature-card h3 { font-size: 1.14rem; font-weight: 600; margin-bottom: 10px; color: var(--fg-strong); }
-    .feature-card p { color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
-
-    /* ===== SCREENS SHOWCASE ===== */
-    .screens-grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 218px));
-      justify-content: center; gap: 40px 30px;
-    }
-    @media (max-width: 900px) { .screens-grid { grid-template-columns: repeat(2, minmax(0, 240px)); } }
-    @media (max-width: 480px) { .screens-grid { grid-template-columns: minmax(0, 280px); } }
-    .screen-card { text-align: center; }
-    .screen-card .device {
-      transition: transform .28s ease, box-shadow .28s ease;
-      will-change: transform;
-    }
-    .screen-card:hover .device {
-      transform: translateY(-10px) scale(1.02);
-      box-shadow: 0 44px 90px rgba(0,0,0,0.6), 0 0 0 1.5px rgba(0,0,0,0.6), 0 0 50px rgba(232,168,56,0.12);
-    }
-    .screen-kind {
-      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--amber); margin: 22px 0 5px;
-    }
-    .screen-card[data-accent] .screen-kind { color: var(--accent); }
-    .screen-name { font-size: 1rem; font-weight: 600; color: var(--fg-strong); }
-    .screens-subhead {
-      text-align: center; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--faint); margin: 6px 0 30px;
-    }
-    .screens-grid + .screens-subhead { margin-top: 56px; }
-
-    /* ===== ALTERNATING FEATURE ROWS ===== */
-    #keyboard .fr-note { margin-top: 18px; font-size: 0.86rem; color: var(--muted); }
-    #keyboard .fr-art { display: flex; flex-direction: column; align-items: center; }
-    #keyboard .fr-art-label { text-align: center; margin-top: 12px; font-size: 0.8rem; opacity: 0.6; }
-    .feature-rows { display: flex; flex-direction: column; gap: 108px; margin-top: 12px; }
-    .feature-row { display: flex; align-items: center; gap: 72px; }
-    .feature-row:nth-child(even) { flex-direction: row-reverse; }
-    .fr-text { flex: 1 1 0; min-width: 0; }
-    .fr-art { flex: 0 0 300px; display: flex; justify-content: center; position: relative; }
-    .fr-art .device { width: 300px; }
-    .fr-art::after {
-      content: ''; position: absolute; inset: -30px;
-      background: radial-gradient(ellipse at center, var(--accent-glow, rgba(232,168,56,0.14)), transparent 66%);
-      z-index: -1; pointer-events: none;
-    }
-    .fr-eyebrow {
-      display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--accent, var(--amber));
-      padding: 6px 13px; border: 1px solid; border-color: color-mix(in srgb, var(--accent, var(--amber)) 32%, transparent);
-      border-radius: 999px; margin-bottom: 18px;
-    }
-    .fr-text h3 { font-size: clamp(1.55rem, 3vw, 2.15rem); font-weight: 700; line-height: 1.18; padding-bottom: 0.05em; color: var(--fg-strong); margin-bottom: 16px; }
-    .fr-text > p { color: var(--muted); font-size: 1.06rem; line-height: 1.72; max-width: 46ch; }
-    .fr-points { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
-    .fr-points li { display: flex; align-items: flex-start; gap: 11px; color: var(--fg); font-size: 0.98rem; line-height: 1.5; }
-    .fr-points svg { flex: 0 0 18px; width: 18px; height: 18px; color: var(--accent, var(--amber)); margin-top: 2px; }
-    @media (max-width: 860px) {
-      .feature-rows { gap: 72px; }
-      .feature-row, .feature-row:nth-child(even) { flex-direction: column; text-align: center; gap: 36px; }
-      .fr-art { flex: 0 0 auto; }
-      .fr-art .device { width: 260px; }
-      .fr-text > p { margin-left: auto; margin-right: auto; }
-      .fr-points { max-width: 420px; margin-left: auto; margin-right: auto; }
-      .fr-points li { text-align: left; }
-    }
-
-    /* ===== DARK + LIGHT SHOWCASE ===== */
-    /* Three-up, not four: the sixth card landed and 4+2 leaves a ragged second
-       row. 3+3 also puts the dark and light halves of the same screen one row
-       apart, in the same column. */
-    .theme-showcase { display: grid; grid-template-columns: repeat(3, minmax(0, 218px)); justify-content: center; gap: 40px 30px; }
-    @media (max-width: 900px) { .theme-showcase { grid-template-columns: repeat(2, minmax(0, 240px)); } }
-    @media (max-width: 480px) { .theme-showcase { grid-template-columns: minmax(0, 280px); } }
-    .theme-card { text-align: center; }
-    .connections-showcase { display: grid; grid-template-columns: repeat(3, minmax(0, 262px)); justify-content: center; gap: 40px 34px; }
-    @media (max-width: 900px) { .connections-showcase { grid-template-columns: repeat(2, minmax(0, 240px)); } }
-    @media (max-width: 480px) { .connections-showcase { grid-template-columns: minmax(0, 280px); } }
-
-    /* ===== CONTEXT STACK (one card per connection) ===== */
-    .ctx-c { animation-delay: -4.4s; }
-    /* ===== LIGHT / DARK PREVIEW TOGGLE (screens showcase) ===== */
-    .theme-toggle { display: inline-flex; position: relative; padding: 4px; margin: 6px auto 10px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 999px; -webkit-tap-highlight-color: transparent; }
-    .theme-toggle button { flex: 1 0 auto; min-width: 104px; appearance: none; -webkit-appearance: none; border: 0; background: transparent; cursor: pointer; font: inherit; font-weight: 600; font-size: 0.88rem; color: var(--muted); padding: 9px 18px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; position: relative; z-index: 1; transition: color .25s ease; }
-    .theme-toggle button svg { width: 15px; height: 15px; flex: none; }
-    .theme-toggle button[aria-pressed="true"] { color: #14161B; }
-    .theme-toggle button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
-    .theme-toggle .thumb { position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc(50% - 4px); border-radius: 999px; background: linear-gradient(135deg, var(--amber-light), var(--amber)); box-shadow: 0 6px 16px rgba(232,168,56,0.35); z-index: 0; transition: transform .3s cubic-bezier(.34,1.06,.42,1); }
-    .theme-toggle.is-dark .thumb { transform: translateX(100%); }
-    .shot-img { transition: opacity .25s ease; }
-
-    /* When Light is chosen the showcase brightens, selling the theme */
-    /* Decorative glows may bleed visually, but they must not widen the page.
-       The .fr-art::after glow sits at left/right: -30px, which pushed the document 6px past the
-       viewport at every width where the container is viewport-bound. This
-       section spans the full viewport, so `clip` removes only the part that
-       was already off-screen — nothing visible changes. `clip` (not `hidden`)
-       creates no scroll container, so sticky and inner scrollers still work. */
-    #screens { overflow-x: clip; }
-    #screens.theme-light { background: linear-gradient(180deg, #F8F4EC, #F3EDE2); border-color: rgba(20,20,25,0.08); }
-    #screens.theme-light .section-head h2 { color: #201E28; }
-    #screens.theme-light .section-head p { color: #5D5A66; }
-    #screens.theme-light .feature-row h3 { color: #201E28; }
-    #screens.theme-light .feature-row p { color: #5D5A66; }
-    #screens.theme-light .fr-points li { color: #3A3742; }
-    #screens.theme-light .theme-toggle { background: rgba(20,20,25,0.06); border-color: rgba(20,20,25,0.12); }
-    #screens.theme-light .theme-toggle button { color: #6B6875; }
-    #screens.theme-light .theme-toggle button[aria-pressed="true"] { color: #14161B; }
-    @media (prefers-reduced-motion: reduce) { .theme-toggle .thumb, .shot-img { transition: none; } }
-
-    .theme-card .device { transition: transform .28s ease; }
-    .theme-card:hover .device { transform: translateY(-8px); }
-    .theme-badge {
-      display: inline-flex; align-items: center; gap: 7px; margin-top: 20px;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--muted);
-    }
-    .theme-badge::before { content: ''; width: 9px; height: 9px; border-radius: 50%; }
-    .theme-card.dark .theme-badge::before { background: #14161c; border: 1px solid rgba(255,255,255,0.25); }
-    .theme-card.light .theme-badge::before { background: #f4ede0; border: 1px solid rgba(0,0,0,0.15); }
-    /* #connections carries no .dark/.light modifier on its cards any more — the
-       swatch is a claim about which appearance is on screen, and there the
-       toggle decides that, so it has to be driven by the same class the toggle
-       sets rather than baked into the markup. */
-    #connections .theme-card .theme-badge::before { background: #14161c; border: 1px solid rgba(255,255,255,0.25); }
-    #connections.theme-light .theme-card .theme-badge::before { background: #f4ede0; border: 1px solid rgba(0,0,0,0.15); }
-
-    /* ===== COACHES ===== */
-    .coaches-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    @media (max-width: 900px) { .coaches-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 480px) { .coaches-grid { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; } }
-    .coach-card {
-      --accent: var(--amber);
-      text-align: center; padding: 30px 20px 26px;
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: var(--radius);
-      position: relative; overflow: hidden;
-      transition: transform .22s ease, box-shadow .22s, border-color .22s;
-    }
-    .coach-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, var(--accent), transparent 75%);
-    }
-    .coach-card::after {
-      content: ''; position: absolute; top: -50px; left: 50%; transform: translateX(-50%); width: 200px; height: 200px; border-radius: 50%;
-      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 10%, transparent), transparent 65%);
-      pointer-events: none;
-    }
-    .coach-card:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--accent) 25%, transparent); box-shadow: 0 24px 52px rgba(0,0,0,0.45); }
-    .coach-card .portrait {
-      width: 110px; height: 110px; object-fit: cover; margin: 0 auto 16px; display: block;
-      border-radius: 50%;
-      border: 2.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
-      box-shadow: 0 8px 28px rgba(0,0,0,0.45), 0 0 32px color-mix(in srgb, var(--accent) 16%, transparent);
-      position: relative; z-index: 1;
-    }
-    .coach-card .name {
-      font-family: 'Space Grotesk', sans-serif; font-weight: 700;
-      font-size: 1.2rem; letter-spacing: -0.01em; position: relative; z-index: 1;
-      color: var(--fg-strong);
-    }
-    .coach-card .role {
-      font-size: 0.74rem; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.1em; color: var(--accent); margin: 5px 0 13px;
-      position: relative; z-index: 1;
-    }
-    .coach-card .desc { color: var(--muted); font-size: 0.9rem; line-height: 1.55; position: relative; z-index: 1; }
-
-    /* ===== HOW IT WORKS ===== */
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: step; }
-    @media (max-width: 720px) { .steps { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; } }
-    .step {
-      text-align: center; padding: 38px 26px;
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      position: relative;
-      transition: transform .22s ease, border-color .22s, box-shadow .22s;
-    }
-    .step:hover { transform: translateY(-5px); border-color: rgba(232,168,56,0.16); box-shadow: 0 20px 46px rgba(0,0,0,0.35); }
-    .step .num {
-      counter-increment: step;
-      display: flex; align-items: center; justify-content: center;
-      width: 50px; height: 50px; margin: 0 auto 20px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--amber-light), var(--amber), var(--amber-deep));
-      color: #13151A; font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700; font-size: 1.3rem;
-      box-shadow: 0 8px 24px rgba(232,168,56,0.22);
-    }
-    .step .num::after { content: counter(step); }
-    .step h3 { font-size: 1.14rem; font-weight: 600; margin-bottom: 10px; color: var(--fg-strong); }
-    .step p { color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
-
-    /* Connector arrows between steps */
-    @media (min-width: 721px) {
-      .step:not(:last-child)::after {
-        content: ''; position: absolute; top: 50%; right: -14px;
-        width: 0; height: 0;
-        border-top: 8px solid transparent; border-bottom: 8px solid transparent;
-        border-left: 10px solid var(--amber); opacity: 0.5;
-        transform: translateY(-50%); z-index: 2;
-      }
-    }
-
-    /* ===== PLATFORMS ===== */
-    .platform-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; --cols: 7; }
-    .platform-cards > * { flex: 0 0 calc((100% - (var(--cols) - 1) * 16px) / var(--cols) - .05px); min-width: 0; }
-    @media (max-width: 1100px) { .platform-cards { --cols: 4; } }
-    @media (max-width: 640px) { .platform-cards { --cols: 2; } }
-    @media (max-width: 420px) { .platform-cards { --cols: 1; max-width: 300px; margin: 0 auto; } }
-    .platform-card {
-      display: flex; flex-direction: column; align-items: center; text-align: center;
-      padding: 26px 14px 26px; background: var(--surface);
-      border: 1px solid var(--line); border-radius: var(--radius);
-      position: relative; overflow: hidden;
-      transition: transform .22s ease, border-color .22s, box-shadow .22s;
-    }
-    .platform-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, var(--amber), transparent 70%);
-      opacity: 0.35; transition: opacity .22s;
-    }
-    .platform-card:hover { transform: translateY(-5px); border-color: rgba(232,168,56,0.3); box-shadow: 0 20px 46px rgba(0,0,0,0.35); }
-    .platform-card:hover::before { opacity: 0.9; }
-    .pc-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--pc-hue);
-      box-shadow: 0 0 0 4px color-mix(in srgb, var(--pc-hue) 18%, transparent);
-      margin-bottom: 16px; flex: none; transition: transform .22s ease; }
-    .platform-card:hover .pc-dot { transform: scale(1.25); }
-    @media (prefers-reduced-motion: no-preference) {
-    }
-    .pc-name { font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 700; font-size: 1.02rem; letter-spacing: -0.01em; color: var(--fg-strong); }
-    .pc-rule { font-size: 0.8rem; color: var(--muted); margin-top: 4px; line-height: 1.45; }
-
-    /* ===== FAQ ===== */
-    .faq-list { max-width: 720px; margin: 0 auto; }
-    details.faq { padding: 18px 0; border-bottom: 1px solid var(--line); }
-    details.faq summary {
-      font-weight: 600; font-size: 1.04rem; cursor: pointer; list-style: none;
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      color: var(--fg-strong); text-wrap: balance;
-    }
-    details.faq summary::-webkit-details-marker { display: none; }
-    details.faq summary::after {
-      content: '+'; color: var(--amber); font-weight: 400; font-size: 1.4rem;
-      line-height: 1; flex: 0 0 auto; transition: transform .2s;
-    }
-    details.faq[open] summary::after { transform: rotate(45deg); }
-    details.faq p { margin-top: 12px; color: var(--muted); font-size: .97rem; line-height: 1.7; }
-    /* The whole row reacts to a tap, not only the words. */
-    details.faq summary { position: relative; }
-    details.faq summary::before { content: ''; position: absolute; inset: -18px 0; }
-    details.faq[open] summary::before { bottom: 0; }
-    /* ===== CTA ===== */
-    .cta {
-      text-align: center; padding: 100px 24px;
-      background:
-        radial-gradient(ellipse 55% 90% at 50% 0%, rgba(232,168,56,0.10), transparent 65%),
-        radial-gradient(ellipse 55% 90% at 50% 100%, rgba(167,139,250,0.06), transparent 65%);
-      border-top: 1px solid var(--line);
-    }
-    .cta h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; margin-bottom: 18px; line-height: 1.18; padding-bottom: 0.06em; color: var(--fg-strong); }
-    .cta p { color: var(--muted); font-size: 1.08rem; max-width: 500px; margin: 0 auto 34px; line-height: 1.65; }
-
-    /* ===== FOOTER ===== */
-    footer.site { border-top: 1px solid var(--line); padding: 56px 0 48px; }
-    footer.site .container { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
-    footer .f-brand { max-width: 300px; }
-    footer .f-brand .brand { margin-bottom: 14px; }
-    footer .f-brand p { color: var(--faint); font-size: 0.86rem; line-height: 1.55; }
-    footer .f-links { display: flex; gap: 52px; flex-wrap: wrap; }
-    footer .f-col h3 { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 16px; }
-    footer .f-col a { display: block; color: var(--muted); font-size: 0.9rem; padding: 5px 0; transition: color .2s; }
-    footer .f-col a:hover { color: var(--amber); }
-    footer .f-bottom { flex: 1 1 100%; border-top: 1px solid var(--line); margin-top: 42px; padding-top: 24px; color: var(--faint); font-size: 0.8rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-
-    /* ===== FOOTER: SIBLING PRODUCTS ===== */
-    footer .hs-more { flex: 1 1 100%; min-width: 0; border-top: 1px solid var(--line); margin-top: 42px; padding-top: 24px; }
-    footer .hs-more h3 { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 16px; }
-    footer .hs-more-grid { display: flex; flex-wrap: wrap; gap: 10px; }
-    footer .hs-more-grid a { max-width: 100%; color: var(--muted); font-size: 0.82rem; line-height: 1.45; padding: 7px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; transition: color .2s, border-color .2s, background .2s; }
-    footer .hs-more-grid a:hover { color: var(--amber); background: var(--card); border-color: rgba(232,168,56,0.4); }
-
-    /* ===== ACCESSIBILITY ===== */
-    .skip-link { position: fixed; top: 12px; left: 16px; z-index: 100; padding: 12px 18px; background: var(--amber-light); color: #13151A; border-radius: 10px; font-weight: 700; transform: translateY(-180%); }
-    .skip-link:focus { transform: none; }
-    section[id], #top { scroll-margin-top: 90px; }
-    .theme-toggle { display: none; }
-    .js .theme-toggle { display: inline-flex; }
-    @media (prefers-reduced-motion: reduce) {
-      .js-reveal .section-head, .js-reveal .feature-card, .js-reveal .screen-card,
-      .js-reveal .coach-card, .js-reveal .step, .js-reveal .cta .container { opacity: 1 !important; transform: none !important; }
-    }
-
-    a:focus-visible, summary:focus-visible, .btn:focus-visible, button:focus-visible {
-      outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 8px;
-    }
-
-    /* ===== SCROLL REVEAL ===== */
-    .js-reveal .section-head,
-    .js-reveal .feature-card,
-    .js-reveal .screen-card,
-    .js-reveal .coach-card,
-    .js-reveal .step,
-    .js-reveal .cta .container {
-      opacity: 0; transform: translateY(20px);
-      transition: opacity .6s cubic-bezier(.16,.8,.3,1), transform .6s cubic-bezier(.16,.8,.3,1);
-    }
-    .js-reveal .is-in { opacity: 1 !important; transform: none !important; }
-    .js-reveal .features-grid > *:nth-child(2n) { transition-delay: .07s; }
-    .js-reveal .screens-grid > *:nth-child(2) { transition-delay: .06s; }
-    .js-reveal .screens-grid > *:nth-child(3) { transition-delay: .12s; }
-    .js-reveal .screens-grid > *:nth-child(4) { transition-delay: .18s; }
-    .js-reveal .screens-grid > *:nth-child(5) { transition-delay: .24s; }
-    .js-reveal .coaches-grid > *:nth-child(2) { transition-delay: .06s; }
-    .js-reveal .coaches-grid > *:nth-child(3) { transition-delay: .12s; }
-    .js-reveal .coaches-grid > *:nth-child(4) { transition-delay: .18s; }
-    .js-reveal .steps > *:nth-child(2) { transition-delay: .08s; }
-    .js-reveal .steps > *:nth-child(3) { transition-delay: .16s; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-      .feature-card:hover, .coach-card:hover, .step:hover, .btn:hover, .screen-card:hover .device, .platform-card:hover { transform: none !important; }
-    }
-    /* Connection atlas: a quiet, static constellation built from the coach palette. */
-    body::before {
-      background: radial-gradient(ellipse at 90% 12%, rgba(167,139,250,.09), transparent 46%),
-        radial-gradient(ellipse at 10% 60%, rgba(232,168,56,.055), transparent 48%);
-      animation: none; will-change: auto;
-    }
-    section.hero { padding: 66px 0 70px; isolation: isolate; }
-    section.hero::before {
-      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-      background: url(assets/connection-atlas.svg) 50% 45% / cover no-repeat,
-        radial-gradient(ellipse 50% 75% at 76% 43%, rgba(232,168,56,.14), transparent 70%);
-    }
-    .hero-layout { grid-template-columns: 1.12fr .88fr; gap: 40px; }
-    .hero-text h1 { font-size: clamp(2.75rem, 5.3vw, 4.45rem); line-height: 1.08; letter-spacing: -.055em; margin-bottom: 24px; }
-    .hero-text h1 .grad-text { display: inline-block; padding-bottom: .13em; }
-    .hero-text .lede { max-width: 480px; font-size: 1.08rem; color: #B5B4BE; text-wrap: balance; }
-    .hero-text .eyebrow { font-size: .65rem; letter-spacing: .15em; margin-bottom: 24px; }
-    .hero-trust { gap: 12px; font-size: .78rem; color: var(--muted); }
-    .hero-art { padding: 10px 28px 0; }
-    .hero-art .device { max-width: 288px; border-color: rgba(245,204,106,.3); box-shadow: 0 40px 85px rgba(0,0,0,.6), 0 0 80px rgba(232,168,56,.08); }
-    .hero-art::after { inset: 15% -18%; background: radial-gradient(ellipse, rgba(232,168,56,.17), transparent 67%); }
-    .coach-orbit { position: absolute; z-index: 2; width: 56px; height: 56px; padding: 4px; border-radius: 50%; background: #181B22; border: 1px solid var(--orbit); box-shadow: 0 8px 30px #0006, 0 0 26px color-mix(in srgb, var(--orbit) 15%, transparent); }
-    .coach-orbit img { width: 100%; height: 100%; border-radius: 50%; display: block; object-fit: cover; }
-    .coach-orbit::after { content: ''; position: absolute; width: 5px; height: 5px; background: var(--orbit); border-radius: 50%; top: 2px; right: 4px; box-shadow: 0 0 10px var(--orbit); }
-    .orbit-marcus { --orbit: var(--marcus); left: 2%; top: 10%; }
-    .orbit-jade { --orbit: var(--jade); right: 0; top: 32%; }
-    .orbit-eli { --orbit: var(--eli); left: -2%; top: 64%; }
-    .orbit-ava { --orbit: var(--ava); right: 5%; top: 83%; }
-    section.block { padding: 78px 0; }
-    .section-head .eyebrow { display: inline-block; background: none; border: 0; padding: 0; letter-spacing: .2em; }
-    .section-head h2 { letter-spacing: -.04em; }
-    .panel { background: radial-gradient(ellipse at 100% 0, rgba(167,139,250,.045), transparent 55%), linear-gradient(180deg, #181B22, #13151A); }
-    #analyze-live { border-top: 1px solid rgba(245,204,106,.12); background: radial-gradient(ellipse at 15% 40%, rgba(232,168,56,.06), transparent 60%); }
-    #analyze-live .container { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 90px; }
-    #analyze-live .section-head { margin-bottom: 0; }
-    #analyze-live .analyze-player-fig { width: 100%; max-width: 270px; }
-    .moment-steps { list-style: none; display: grid; gap: 18px; margin-top: 32px; counter-reset: moment; }
-    .moment-steps li { display: flex; align-items: center; gap: 14px; font-size: .92rem; color: var(--fg); }
-    .moment-steps li::before { counter-increment: moment; content: '0' counter(moment); font-family: 'Space Grotesk', sans-serif; font-size: .75rem; color: var(--amber-light); width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid rgba(232,168,56,.25); border-radius: 50%; }
-    .feature-card, .step { background: linear-gradient(145deg, #262B36, #1E222B 65%); }
-    .feature-rows { gap: 82px; }
-    .coach-card { background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 8%, #1E222B), #181B22); }
-    .cta { position: relative; isolation: isolate; }
-    .cta::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .6; background: url(assets/connection-atlas.svg) center / cover no-repeat; pointer-events: none; }
-    @media (max-width: 960px) {
-      section.hero { padding: 40px 0 50px; }
-      .hero-layout { grid-template-columns: 1fr; gap: 40px; }
-      .hero-text h1 { font-size: clamp(2.75rem, 7.5vw, 4.5rem); }
-      .hero-text .lede { max-width: 520px; }
-      .hero-art { width: min(100%, 430px); margin-inline: auto; }
-      section.hero::before {
-        background-position: 64% 100%; background-size: auto 100%;
-        mask-image: linear-gradient(transparent 25%, #000 55%, #000 80%, transparent 97%);
-      }
-      #analyze-live .container { gap: 40px; }
-    }
-    @media (max-width: 700px) {
-      #analyze-live .container { grid-template-columns: 1fr; }
-      section.block { padding: 58px 0; }
-      .hero-text h1 { font-size: clamp(2rem, 10.8vw, clamp(2.6rem, 9vw, 3.5rem)); }
-      .hero-text .lede { font-size: 1rem; margin-bottom: 25px; }
-      .hero-cta { gap: 12px; margin-bottom: 24px; }
-      .hero-trust { gap: 9px; font-size: .72rem; }
-      .carousel-caption { min-height: 3em; }
-      .hero-art { padding-inline: 26px; }
-      .hero-art .device { max-width: 265px; }
-      .coach-orbit { width: 46px; height: 46px; }
-      .orbit-marcus { left: 0; } .orbit-eli { left: 0; } .orbit-jade { right: 0; } .orbit-ava { right: 0; }
-      .feature-rows { gap: 60px; }
-      .section-head { margin-bottom: 36px; }
-      section.cta { padding-left: 0; padding-right: 0; } /* the container inside has the margin */
-    }
-    @media (max-width: 400px) { .orbit-ava { top: 72%; } }
-    #keyboard, #connections { overflow-x: clip; }
-    .fresh-screens { display: grid; grid-template-columns: repeat(3, minmax(0, 270px)); justify-content: center; gap: 38px; }
-    .fresh-screens figcaption { margin-top: 24px; }
-    .fresh-screens h3 { font-size: 1.1rem; color: var(--fg-strong); margin-bottom: 8px; }
-    .fresh-screens p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
-    #connections h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2; margin-bottom: 22px; }
-    #connections .memory-note { margin-top: 18px; }
-    @media(max-width: 700px) { .fresh-screens { grid-template-columns: minmax(0, 270px); gap: 48px; } }
-    @media (prefers-reduced-motion: reduce) {
-      .js-reveal .section-head, .js-reveal .feature-card, .js-reveal .screen-card,
-      .js-reveal .coach-card, .js-reveal .step, .js-reveal .cta .container { opacity: 1 !important; transform: none !important; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
-  </style>
-  <script>
-    (function () {
-      try {
-        document.documentElement.classList.add('js');
-        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!reduce && 'IntersectionObserver' in window) {
-          document.documentElement.classList.add('js-reveal');
-        }
-      } catch (e) {}
-    })();
-  </script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Wingmate",
-  "applicationCategory": "LifestyleApplication",
-  "operatingSystem": "iOS",
-  "description": "Share a chat screenshot with one of four AI dating coaches. Get openers based on a profile, plan a date and edit suggested replies in the Wingmate keyboard.",
-  "url": "https://hypersage.ai/wingmate/",
-  "installUrl": "https://apps.apple.com/app/id6792772729",
-  "author": {
-    "@type": "Organization",
-    "name": "HyperSage AI Labs LLC"
+  <link rel="stylesheet" href="wingmate.css?v=20261213wm">
+  <noscript><style>.picker button { pointer-events:none; cursor:default; } .tour { align-items:start; } .tour .device { position:static; }</style></noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org", "@type": "SoftwareApplication",
+    "name": "Wingmate", "applicationCategory": "LifestyleApplication", "operatingSystem": "iOS 17 or later",
+    "description": "Get dating replies in your iPhone keyboard with optional screen sharing. Four AI dating coaches help with openers, drafts and date plans.",
+    "url": "https://hypersage.ai/wingmate/", "installUrl": "https://apps.apple.com/app/id6792772729",
+    "author": {"@type": "Organization", "name": "HyperSage AI Labs LLC"},
+    "screenshot": ["https://hypersage.ai/wingmate/assets/v16/keyboard-main-first.webp", "https://hypersage.ai/wingmate/assets/v16/coaches.webp"]
   }
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is Wingmate a chatbot I date?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Marcus, Jade, Eli and Ava are AI coaches. They help you think through conversations with people you’re dating and suggest replies you can edit or ignore."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I have to connect my dating apps?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Wingmate works independently of dating apps and has no affiliation with them. You can describe the situation, share a screenshot or use the optional keyboard features."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens to my screenshots and messages?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "They go to our server and on to the AI that writes your coaching. Our server doesn’t store your screenshots, screen images or messages. For keyboard and Share replies it keeps the suggested replies and a short summary for 30 minutes, so a retry doesn’t use another coaching message. Your connections, notes, openers, and chat history live on your phone, and you can clear your conversations in Settings. There's no account and no ads. The privacy policy has the full picture."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does the Wingmate keyboard read my chats?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Only what’s on your screen when replies are requested. The keyboard never sends what you type as text, and it can’t open profiles or earlier messages. After you turn on screen assist and confirm Apple’s sharing sheet, the keyboard normally opens on Replies by itself the next time it appears, so your first replies arrive without a tap; More replies or New reply asks for a fresh set, and Try again reuses the same request. Each fresh request sends one still picture of your whole screen — which can include notification banners and a visible draft — to our server and on to Anthropic to write suggestions. Your saved texting voice and About you facts, if any, go with it. The privacy policy explains exactly what’s sent and kept."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do the coaches remember the people I'm talking to?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The Connections tab keeps your notes, the app where you met and details from coaching sessions on your phone. All four coaches can use that history, so you can get a second opinion without starting over."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What's free, and what does Wingmate Plus add?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Each iPhone gets three free coaching requests in total. Openers, screenshot analysis, chat, Share and new sets of live keyboard replies all count. After that, Wingmate Plus gives you up to 60 coaching messages a day and a higher daily read-aloud allowance. Prices are shown in the app. You can still use coach introductions, saved openers, connections, saved replies and regular keyboard typing without Plus. Inserting a saved reply uses no coaching request."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Where do I get Wingmate?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "On the App Store, for iPhone running iOS 17 or later. Download Wingmate — it's free to download and starts with 3 free coaching requests. Wingmate Plus is a subscription with up to 60 coaching messages a day."
-      }
-    }
-  ]
-}
-</script>
+  </script>
   <script src="/v.js" defer></script>
-  <link rel="stylesheet" href="/assets/walkthrough.css?v=20261212b">
-  <script src="/assets/walkthrough.js?v=20261212b" defer></script>
+  <script src="wingmate.js?v=20261213wm" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <nav class="site" aria-label="Main navigation">
-    <div class="container">
-      <a class="brand" href="#top" aria-label="Wingmate home">
-        <img src="app-icon-180.png" alt="" width="38" height="38">
-        <span>Wingmate</span>
-      </a>
-      <div class="links">
-        <a href="#features">Features</a>
-        <a href="#keyboard">Keyboard</a>
-        <a href="#screens">Screens</a>
-        <a href="#coaches">Coaches</a>
-        <a href="#how">How it works</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://apps.apple.com/app/id6792772729" class="btn btn-ghost" target="_blank" rel="noopener" aria-label="Download Wingmate on the App Store">Download</a>
-      </div>
-      <details class="mobile-menu">
-        <summary aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></summary>
-        <div class="mobile-links">
-          <a href="#features">Features</a>
-          <a href="#keyboard">Keyboard</a>
-          <a href="#screens">Screens</a>
-          <a href="#coaches">Coaches</a>
-          <a href="#how">How it works</a>
-          <a href="#platforms">Platforms</a>
-          <a href="#faq">FAQ</a>
-          <a href="https://apps.apple.com/app/id6792772729" target="_blank" rel="noopener">Download</a>
+<body id="top">
+<a class="skip" href="#main-content">Skip to content</a>
+<header>
+  <nav class="wrap" aria-label="Main navigation">
+    <a href="#top" class="brand"><img src="app-icon-180.png?v=20261213wm" width="42" height="42" alt="">Wingmate</a>
+    <div class="links">
+      <a href="#keyboard">Keyboard</a><a href="#coaches">Coaches</a><a href="#screens">Inside the app</a><a href="#faq">FAQ</a>
+    </div>
+    <a class="get" href="https://apps.apple.com/app/id6792772729">Get Wingmate <span aria-hidden="true">↗</span></a>
+    <details class="menu">
+      <summary aria-label="Navigation menu"><svg viewBox="0 0 24 24" width="26" height="26" role="presentation"><path d="M3 7h18M3 17h18"/></svg></summary>
+      <div><a href="#keyboard">Keyboard</a><a href="#coaches">Coaches</a><a href="#screens">Inside the app</a><a href="#faq">FAQ</a><a href="support.html">Support</a></div>
+    </details>
+  </nav>
+</header>
+<main id="main-content" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap opening">
+      <div class="pitch">
+        <a href="#coaches" class="faces">
+          <span aria-hidden="true"><img src="assets/coaches/coach-marcus.webp" alt=""><img src="assets/coaches/coach-jade.webp" alt=""><img src="assets/coaches/coach-eli.webp" alt=""><img src="assets/coaches/coach-ava.webp" alt=""></span>
+          AI dating coaches for iPhone
+        </a>
+        <h1 id="hero-title">Stay in the chat.<br><em>Find your words.</em></h1>
+        <p class="lede">Turn on screen sharing to get reply ideas right in your iPhone keyboard. <strong>No screenshots to take.</strong></p>
+        <div class="actions">
+          <a class="badge" href="https://apps.apple.com/app/id6792772729"><img src="/badges/download-on-the-app-store.svg" width="168" height="56" alt="Download Wingmate on the App Store"></a>
+          <a class="demo-link" href="#keyboard">Try a reply <span aria-hidden="true">↓</span></a>
         </div>
+        <p class="fine">3 free requests per iPhone · No account</p>
+      </div>
+      <figure class="scene" data-switcher>
+        <div class="picture" id="keyboard-preview">
+          <img id="keys" data-detail="assets/v16/keyboard-main-typing.webp" hidden src="assets/v16/hero-typing.webp" width="990" height="1663" alt="In the example conversation with Sophia, Eli’s Get replies button sits above the letter keys." loading="lazy">
+          <img id="ideas" data-detail="assets/v16/keyboard-main-first.webp" src="assets/v16/hero-first.webp" width="990" height="1663" alt="Example chat with Sophia. After a bookstore joke, Wingmate Keyboard suggests two replies. You can insert one, ask for more or turn sharing off." fetchpriority="high">
+        </div>
+        <figcaption>
+          <div class="choices" role="group" aria-label="Preview the Wingmate keyboard" hidden>
+            <button type="button" aria-controls="keys" aria-pressed="false">Typing</button>
+            <button type="button" aria-controls="ideas" aria-pressed="true">Get replies</button>
+          </div>
+          <span>Example chat · Wingmate 1.6 preview</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section wrap duo" id="keyboard" aria-labelledby="keyboard-title">
+    <div>
+      <p class="label">Wingmate Keyboard</p>
+      <h2 id="keyboard-title">One invite.<br><em>Three replies.</em></h2>
+      <p class="intro">Pick a tone to try the same example you’ll find in Wingmate. Take a suggestion as a starting point, edit it or write your own.</p>
+      <p class="fine">This demo uses preset replies. Nothing is shared or sent.</p>
+    </div>
+    <div class="example" id="analyze-live">
+      <p class="from">They said</p>
+      <p class="incoming">Okay, you’ve sold me. Coffee date? ☕️</p>
+      <div aria-live="polite" aria-atomic="true">
+        <p class="from">Your draft</p>
+        <p class="outgoing" id="draft">Deal. You pick the café, I’ll pick the pastries.</p>
+      </div>
+      <div class="choices" role="group" aria-label="Change the example reply tone" id="tones" hidden>
+        <button type="button" aria-pressed="false" data-reply="Coffee date sounds good ☕️ What day works for you?">Warm</button>
+        <button type="button" aria-pressed="false" data-reply="I’m in. Saturday at 11?">Direct</button>
+        <button type="button" aria-pressed="true" data-reply="Deal. You pick the café, I’ll pick the pastries.">Playful</button>
+      </div>
+      <noscript><p>Two more ways to respond</p><p>“Coffee date sounds good ☕️ What day works for you?”</p><p>“I’m in. Saturday at 11?”</p></noscript>
+    </div>
+  </section>
+
+  <section id="how" class="section band" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="label">How it works</p>
+      <h2 id="how-title">From their message <em>to your draft.</em></h2>
+      <ol class="steps">
+        <li><h3>Set up the keyboard</h3><p>In Wingmate, open Settings → Wingmate Keyboard. For live replies, allow Full Access and Screen AI.</p></li>
+        <li><h3>Choose when to share</h3><p>Turn on screen assist and confirm Apple’s sharing prompt. Keep the conversation visible and switch to Wingmate with the globe key.</p></li>
+        <li><h3>Pick a reply</h3><p>The first set can appear automatically. If you see the keys or Saved, tap <strong>Get replies</strong> in 1.6 or <strong>Replies</strong> in earlier versions. Tap to insert, edit, then send it yourself.</p></li>
+      </ol>
+      <div class="privacy-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="26" height="26"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3M12 15v2"/></svg>
+        <div><h3>What screen sharing sends</h3>
+          <p>Each new set uses one coaching request and sends one still image of your <strong>whole screen</strong> to Wingmate and Anthropic. Notifications, drafts and other apps can be visible. No screen video or audio is uploaded. Stop anytime, or sharing ends within 15 minutes.</p>
+          <p>Prefer to keep sharing off? Save suggestions in Coach and use them from <strong>Saved</strong> for 30 minutes without Full Access. <a href="support.html#keyboard">Keyboard setup guide&nbsp;→</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="coaches" aria-labelledby="coaches-title">
+    <p class="label">Meet your coaches</p>
+    <h2 id="coaches-title">Whose take <em>do you want?</em></h2>
+    <p class="intro">Hear the four AI voices. Pick a coach, ask another for a second opinion or let Auto choose for a new conversation.</p>
+    <div class="team">
+      <article style="--tint:#ffb549">
+        <img src="assets/coaches/coach-marcus.webp" width="116" height="116" loading="lazy" alt="">
+        <h3>Marcus</h3><p>Turn a good conversation into a concrete plan for date two.</p>
+        <a class="listen" href="audio/20261114/marcus.mp3" aria-label="Hear Marcus">Hear Marcus</a>
+        <p class="transcript">“Hey, good to see you. Let's make some moves today.”</p>
+      </article>
+      <article style="--tint:#49dab0">
+        <img src="assets/coaches/coach-jade.webp" width="116" height="116" loading="lazy" alt="">
+        <h3>Jade</h3><p>Read your draft from the other side of the conversation.</p>
+        <a class="listen" href="audio/20261114/jade.mp3" aria-label="Hear Jade">Hear Jade</a>
+        <p class="transcript">“Hi! Great to see you — I've got your back.”</p>
+      </article>
+      <article style="--tint:#63caff">
+        <img src="assets/coaches/coach-eli.webp" width="116" height="116" loading="lazy" alt="">
+        <h3>Eli</h3><p>Find a playful comeback for the joke that got a laugh.</p>
+        <a class="listen" href="audio/20261114/eli.mp3" aria-label="Hear Eli">Hear Eli</a>
+        <p class="transcript">“Yo! What's good? Let's have some fun with this.”</p>
+      </article>
+      <article style="--tint:#b79cff">
+        <img src="assets/coaches/coach-ava.webp" width="116" height="116" loading="lazy" alt="">
+        <h3>Ava</h3><p>Talk through mixed signals and decide what to ask next.</p>
+        <a class="listen" href="audio/20261114/ava.mp3" aria-label="Hear Ava">Hear Ava</a>
+        <p class="transcript">“Hello again. Ready to break things down whenever you are.”</p>
+      </article>
+    </div>
+    <p class="fine" id="audio-status" role="status"></p>
+  </section>
+
+  <section id="screens" class="section band" aria-labelledby="screens-title">
+    <div class="wrap tour" data-switcher>
+      <div id="features">
+        <p class="label">Inside Wingmate · 1.6 preview</p>
+        <h2 id="screens-title">Beyond the <em>first text.</em></h2>
+        <div class="picker" role="group" aria-label="Explore app screenshots">
+          <button type="button" disabled aria-controls="date" aria-pressed="true"><strong>Plan the next date</strong><span>Talk through how the last one went. Get a text you can edit before you send.</span></button>
+          <button type="button" disabled aria-controls="opener" aria-pressed="false"><strong>Start with their profile</strong><span>Bring a detail from their bio. Save a few first lines and star your favorites.</span></button>
+          <button type="button" disabled aria-controls="check" aria-pressed="false"><strong>Check a draft</strong><span>See how a message might land. Ask for a shorter, warmer or more direct version.</span></button>
+          <button type="button" disabled aria-controls="shared" aria-pressed="false"><strong>Bring a screenshot</strong><span>Prefer to share one exchange? Choose a screenshot in Coach and ask what to say next.</span></button>
+          <button type="button" disabled aria-controls="people" aria-pressed="false" id="connections"><strong>Keep chats separate</strong><span>Find your last coaching session for each person in Connections.</span></button>
+          <button type="button" disabled aria-controls="notes" aria-pressed="false"><strong>Remember the details</strong><span>Save notes about a coffee spot, an inside joke or a plan you made together.</span></button>
+        </div>
+      </div>
+      <figure class="device">
+        <img id="date" src="assets/v16/coaches.webp" alt="Marcus suggests asking Sophia to see live music this weekend." width="828" height="1799" loading="lazy">
+        <img id="opener" src="assets/v16/openers.webp" alt="Six saved openers, with the bookstore joke starred." width="828" height="1799" loading="lazy">
+        <img id="check" src="assets/v16/perspective-jade.webp" alt="Jade suggests asking Olivia about her go-to brunch order." width="828" height="1799" loading="lazy">
+        <img id="shared" src="assets/v16/screenshot.webp" alt="An example shared screenshot. Marcus suggests asking whether this weekend or next is better for coffee." width="828" height="1799" loading="lazy">
+        <img id="people" src="assets/v16/connections.webp" alt="Four example connections, including Sophia and Olivia." width="828" height="1799" loading="lazy">
+        <img id="notes" src="assets/v16/memory.webp" alt="Olivia’s notes include half-marathon training and a love of coffee." width="828" height="1799" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap section questions" aria-labelledby="faq-title">
+    <div><p class="label">FAQ</p><h2 id="faq-title">Good to <em>know.</em></h2><a href="support.html">Visit Wingmate support&nbsp;→</a></div>
+    <div class="answers">
+      <details><summary>What’s free? What does Plus include?</summary>
+        <p>Each iPhone gets 3 free coaching requests, once. Chat, openers, screenshot reviews, Share and new sets of live replies use the same allowance.</p>
+        <p>For more coaching, Wingmate Plus offers up to 60 coaching messages a day. See monthly and annual pricing in the app. Typing, inserting saved suggestions, browsing saved openers and reviewing connections work without Plus.</p>
+      </details>
+      <details id="platforms"><summary>Where does the keyboard work?</summary>
+        <p>Use Wingmate on iPhone with iOS 17 or later. You don’t have to connect a dating account. Some apps and secure fields block third-party keyboards or screen sharing.</p>
+        <p>You can also type a question in Coach or share text or a screenshot for advice. Wingmate is independent of the dating and messaging apps you use.</p>
+      </details>
+      <details><summary>Does Wingmate send messages for me?</summary>
+        <p>No. Tapping a keyboard suggestion adds it to your draft. Change it, delete it or send it yourself in your messaging app.</p>
+      </details>
+      <details><summary>What can the keyboard see?</summary>
+        <p>Typing alone sends nothing to AI. When screen assist is on, the first suggestions can load automatically. Each new set shares a picture of everything visible, including notifications. Wingmate can’t open a profile or fetch hidden messages. You can stop from the keyboard, the app or the iPhone recording indicator.</p>
+        <p>Screen AI, Share and Coach have separate permissions. <a href="privacy.html#keyboard-and-share">Read about keyboard privacy</a>.</p>
+      </details>
+      <details><summary>How do I make a reply sound more like me?</summary>
+        <p>In Settings, add a few texts you’ve sent under Your texting voice. You can also add facts under About you. These go with coaching requests, so only include what you’re comfortable sharing. You can clear both in Settings.</p>
+      </details>
+      <details><summary>Where are my conversations stored?</summary>
+        <p>Wingmate keeps your chat history, connections and saved openers on your iPhone. Coaching requests share relevant context with Wingmate and Anthropic. For retries, Wingmate keeps keyboard and Share suggestions and a short summary for up to 30 minutes. <a href="privacy.html">See the privacy policy</a> for provider retention and deletion details.</p>
       </details>
     </div>
-  </nav>
-
-  <main id="main-content" tabindex="-1">
-  <span id="top"></span>
-
-  <section class="hero">
-    <div class="container">
-      <div class="hero-layout">
-        <div class="hero-text">
-          <span class="eyebrow">AI dating coach · iPhone</span>
-          <h1>Find your words.<br><span class="grad-text">Keep your spark.</span></h1>
-          <p class="lede">Share a screenshot of your chat. Pick one of four AI dating coaches to help you write a reply that sounds like you.</p>
-          <div class="hero-cta">
-            <a href="https://apps.apple.com/app/id6792772729" class="btn btn-primary" target="_blank" rel="noopener" aria-label="Download Wingmate on the App Store"><span>Download on the App Store</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a href="#screens" class="btn btn-ghost"><span>See it in action</span></a>
-          </div>
-          <div class="hero-trust">
-            <span><b>3</b> free requests</span>
-            <span class="dot" aria-hidden="true"></span>
-            <span>Keyboard replies</span>
-            <span class="dot" aria-hidden="true"></span>
-            <span>No account</span>
-          </div>
-        </div>
-        <div class="hero-art">
-          <span class="coach-orbit orbit-marcus" aria-hidden="true"><img src="assets/coaches/coach-marcus.webp" alt="" width="48" height="48"></span>
-          <span class="coach-orbit orbit-jade" aria-hidden="true"><img src="assets/coaches/coach-jade.webp" alt="" width="48" height="48"></span>
-          <span class="coach-orbit orbit-eli" aria-hidden="true"><img src="assets/coaches/coach-eli.webp" alt="" width="48" height="48"></span>
-          <span class="coach-orbit orbit-ava" aria-hidden="true"><img src="assets/coaches/coach-ava.webp" alt="" width="48" height="48"></span>
-          <div class="carousel-column" data-walkthrough="gallery">
-            <div class="device">
-              <div class="screen carousel" id="heroCarousel" data-frames role="group" aria-roledescription="carousel" aria-label="Wingmate app screenshots">
-                <img width="828" height="1799" src="assets/screens/screen-ava-20261212.webp" alt="Ava suggests a playful reply about a Sunday walk and finding a coffee spot." data-current fetchpriority="high" data-caption="Ava · Find a reply that feels like you">
-                <img width="828" height="1799" src="assets/screens/screen-jade-20261212.webp" alt="Jade explains why a generic question falls flat and suggests asking for Olivia's go-to brunch order." aria-hidden="true" loading="lazy" data-caption="Jade · See how your message lands">
-                <img width="828" height="1799" src="assets/screens/screen-coaches-20261212.webp" alt="Marcus suggests a live music date, with Auto, Marcus, Jade, Eli and Ava in the coach picker." aria-hidden="true" loading="lazy" data-caption="Four perspectives · One conversation">
-                <img width="828" height="1799" src="assets/screens/screen-openers-20261212.webp" alt="Six saved openers with Copy buttons, including a starred used-bookstore line." aria-hidden="true" loading="lazy" data-caption="Your favorite lines · Ready when you are">
-              </div>
-            </div>
-            <div data-controls role="group" aria-label="Choose a Wingmate screen" hidden>
-            <button type="button" data-prev aria-label="Previous screen" aria-controls="heroCarousel">←</button>
-            <div data-dots id="heroDots"></div>
-            <button type="button" data-next aria-label="Next screen" aria-controls="heroCarousel">→</button>
-          </div>
-          <div role="status"></div>
-            <div class="carousel-caption" id="heroCaption" data-legend aria-live="polite">Ava · Find a reply that feels like you</div>
-          </div>
-        </div>
-      </div>
-    </div>
   </section>
-
-  
-  <section class="block" id="analyze-live">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">One chat, two perspectives</span>
-        <h2>“What’s your<br><span class="grad-text">perfect Sunday?”</span></h2>
-        <p>Ava spots the pancake joke in your chat and works it into a reply. Want another take? Ask Jade about the same conversation.</p>
-        <ol class="moment-steps"><li>Find the words with Ava.</li><li>Get a second perspective from Jade.</li><li>Keep the details that matter.</li></ol>
-      </div>
-      <figure data-walkthrough="demo" class="analyze-player-fig">
-        <div class="device">
-          <div class="analyze-player" id="analyze-player" data-frames role="img" aria-label="Ava suggests a playful reply about coffee.">
-            <img data-current data-caption="Ava suggests a playful reply about coffee." data-hold="5200" width="828" height="1799" src="assets/screens/screen-ava-20261212.webp" alt="" decoding="async">
-            <img data-caption="Jade explains how your opener might land." data-hold="5200" width="828" height="1799" src="assets/screens/screen-jade-20261212.webp" alt="" loading="lazy" decoding="async">
-            <img data-caption="Keep notes and coaching history together." data-hold="5200" width="828" height="1799" src="assets/screens/screen-memory-20261016.webp" alt="" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div data-controls role="group" aria-label="Wingmate coaching demo" hidden>
-            <button type="button" data-prev aria-label="Previous screen" aria-controls="analyze-player">←</button>
-            <button type="button" data-play aria-controls="analyze-player" id="analyze-control">Play demo</button>
-            <button type="button" data-next aria-label="Next screen" aria-controls="analyze-player">→</button>
-          </div>
-          <div role="status"></div>
-          <figcaption class="analyze-caption" id="analyze-caption"><span data-position aria-hidden="true"></span><span data-legend aria-live="polite">Ava suggests a playful reply about coffee.</span></figcaption>
-        </figure>
-    </div>
+  <section class="closing" id="get">
+    <img width="84" height="84" src="app-icon-180.png?v=20261213wm" loading="lazy" alt="">
+    <h2>What would <em>you say?</em></h2>
+    <p>Try Wingmate with 3 free coaching requests on your iPhone.</p>
+    <a class="badge" href="https://apps.apple.com/app/id6792772729"><img src="/badges/download-on-the-app-store.svg" alt="Download Wingmate on the App Store" width="168" height="56" loading="lazy"></a>
   </section>
-
-  <section class="block" id="keyboard">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Right where you chat</span>
-        <h2>Your coach, <span class="grad-text">in your keyboard.</span></h2>
-        <p>See suggestions while you’re in the conversation. Tap one to insert it, edit it as much as you like and decide when to send it.</p>
-      </div>
-      <div class="feature-rows">
-        <div class="feature-row" style="--accent: var(--jade); --accent-glow: rgba(52,211,153,0.16);">
-          <div class="fr-text">
-            <span class="fr-eyebrow">Wingmate Keyboard</span>
-            <h3><span class="sentence">Open Replies.</span> <span class="sentence">Pick a line that fits.</span></h3>
-            <p>In the Wingmate keyboard, open <strong>Replies</strong>, tap <strong>Turn on</strong> and confirm Apple’s screen-sharing prompt. If Wingmate opens, return to your chat. The next time the keyboard appears, it opens Replies and requests suggestions automatically.</p>
-            <ul class="fr-points">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Each new set sends one still image of your screen, including any visible draft or notifications. Typing alone sends nothing. No video or audio is sent.</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tap More replies for new suggestions or switch coaches for another perspective. Try again reuses the same request.</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Screen assist stops within 15 minutes. You can turn it off sooner.</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>In the Wingmate app, tap Use in keyboard to add a reply to the Saved tab.</li>
-            </ul>
-            <p class="fr-note">Live replies require Allow Full Access, Screen AI permission and internet access. Each new set counts as a coaching request. The first three are free, then you’ll need Wingmate Plus.</p>
-            <p class="fr-note">Saved replies work without screen assist, Full Access or Plus. Some apps and secure fields block custom keyboards or screen sharing.</p>
-          </div>
-          <div class="fr-art"><div class="device"><div class="screen"><img width="828" height="1799" src="assets/screens/screen-keyboard-20261212.webp" alt="Wingmate keyboard below an example chat with Sophia, with Eli selected and Flirty and Playful suggestions." loading="lazy" decoding="async"></div></div><p class="fr-art-label">Wingmate Keyboard · Example conversation</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="features">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">What you get</span>
-        <h2>Stop guessing <span class="grad-text">what to&nbsp;say.</span></h2>
-        <p>Your coach can draw on the messages, profile details and notes you choose to share.</p>
-      </div>
-      <div class="features-grid">
-
-        <div class="feature-card">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
-          <h3>Screenshot Analysis</h3>
-          <p>Share a screenshot of the conversation. Your coach tells you what's working, what isn't, and what to send next.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div>
-          <h3>Voice Coaching</h3>
-          <p>Tap the mic and talk instead of typing. Tap Listen to hear a reply in your coach's own voice.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg></div>
-          <h3>Personalized Openers</h3>
-          <p>Mention a detail from their profile, like a favorite band, and get a few ways to start the conversation.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
-          <h3>Advice for Each App</h3>
-          <p>Tell your coach where you met. A reply to a Hinge prompt can take a different approach from a quick Tinder opener.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-          <h3>Date Planning</h3>
-          <p>Date ideas that fit what they're into, and a simple way to ask. Show up with a plan.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M12 19l2 2 4-4"/></svg></div>
-          <h3>Connection Profiles</h3>
-          <p>Save notes and plans for each match. All four coaches can pick up where the last one left off.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg></div>
-          <h3>Your Texting Voice</h3>
-          <p>Add a few texts to show your coach how you write. Wingmate saves them on your phone and sends them with coaching requests. You can clear them anytime.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-          <h3>Four Coaching Styles</h3>
-          <p>Compare a playful opener from Eli with a direct one from Marcus. Switch coaches in chat or in the keyboard.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
-          <h3>Share to Wingmate</h3>
-          <p>Use Share to send a screenshot or a few lines of text. Review what you’re sharing, then find the suggestions in the Wingmate keyboard.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="block panel" id="screens">
-    <div class="container">
-      <div class="section-head center">
-        <span class="eyebrow">A look inside</span>
-        <h2>Less in your head.<br><span class="grad-text">More in the moment.</span></h2>
-        <p>Real screens from the Wingmate app, with example conversations. A little structure for everything that happens between hello and the next date.</p>
-      </div>
-      <div class="fresh-screens">
-        <figure class="screen-card">
-          <div class="device"><div class="screen"><img width="828" height="1799" src="assets/screens/screen-openers-20261212.webp" alt="Six saved openers with a starred used-bookstore line and individual Copy buttons." loading="lazy" decoding="async"></div></div>
-          <figcaption><h3>Keep the good lines.</h3><p>Save, star, and copy your favorite openers.</p></figcaption>
-        </figure>
-        <figure class="screen-card">
-          <div class="device"><div class="screen"><img width="828" height="1799" src="assets/screens/screen-connections-20261016.webp" alt="Wingmate in light mode showing Olivia, Sophia, Emma and Chloe in Connections." loading="lazy" decoding="async"></div></div>
-          <figcaption><h3>Remember the little things.</h3><p>Keep the people, the plans, and the context together.</p></figcaption>
-        </figure>
-        <figure class="screen-card">
-          <div class="device"><div class="screen"><img width="828" height="1799" src="assets/screens/screen-coaches-20261212.webp" alt="The coach picker shows Auto, Marcus, Jade, Eli and Ava above a suggested live music date reply." loading="lazy" decoding="async"></div></div>
-          <figcaption><h3>A coach for your moment.</h3><p>Choose your perspective, or let Auto find a fit.</p></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-  <section class="block" id="connections">
-    <div class="container">
-      <div class="feature-row">
-        <div class="fr-text">
-          <span class="fr-eyebrow">Shared context</span>
-          <h2>Good advice remembers<br><span class="grad-text">the little things.</span></h2>
-          <p>Her favorite coffee spot. The half-marathon she is training for. The plans you already talked about. Keep those details with each connection so your next conversation starts with context.</p>
-          <p class="memory-note">Switch coaches for another perspective without retelling the whole story.</p>
-        </div>
-        <figure class="fr-art"><div class="device"><div class="screen"><img width="828" height="1799" src="assets/screens/screen-memory-20261016.webp" alt="Olivia’s profile includes notes, coach memory about running and coffee, and two coaching sessions." loading="lazy" decoding="async"></div></div></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="coaches">
-    <div class="container">
-      <div class="section-head center">
-        <span class="eyebrow">The team</span>
-        <h2>Meet your <span class="grad-text">coaches.</span></h2>
-        <p>Pick the coach who fits the moment, ask another for a second opinion, or turn on Auto and let Wingmate choose.</p>
-      </div>
-      <div class="coaches-grid">
-
-        <div class="coach-card" style="--accent: var(--marcus);">
-          <img class="portrait" width="240" height="240" src="assets/coaches/coach-marcus.webp?v=20260919a" alt="Marcus" loading="lazy">
-          <div class="name">Marcus</div>
-          <div class="role">Confident & Direct</div>
-          <p class="desc">Marcus cuts to the point. Ask him how to turn a good conversation into a date.</p>
-        </div>
-
-        <div class="coach-card" style="--accent: var(--jade);">
-          <img class="portrait" width="240" height="240" src="assets/coaches/coach-jade.webp?v=20260919a" alt="Jade" loading="lazy">
-          <div class="name">Jade</div>
-          <div class="role">The Female Perspective</div>
-          <p class="desc">Jade reads the tone of an exchange and helps you say what you mean without adding pressure.</p>
-        </div>
-
-        <div class="coach-card" style="--accent: var(--eli);">
-          <img class="portrait" width="240" height="240" src="assets/coaches/coach-eli.webp?v=20260919a" alt="Eli" loading="lazy">
-          <div class="name">Eli</div>
-          <div class="role">Chill & Funny</div>
-          <p class="desc">Eli turns a detail from a profile or a running joke into a playful opener.</p>
-        </div>
-
-        <div class="coach-card" style="--accent: var(--ava);">
-          <img class="portrait" width="240" height="240" src="assets/coaches/coach-ava.webp?v=20260919a" alt="Ava" loading="lazy">
-          <div class="name">Ava</div>
-          <div class="role">Strategic & Analytical</div>
-          <p class="desc">Ava helps you separate what was said from what you’re guessing, then suggests a next step.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="block panel" id="how">
-    <div class="container">
-      <div class="section-head center">
-        <span class="eyebrow">How it works</span>
-        <h2>Three steps to <span class="grad-text">better conversations.</span></h2>
-        <p>No quiz, no personality test. Just a coach and a conversation.</p>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div class="num"></div>
-          <h3>Pick your coach</h3>
-          <p>Choose Marcus, Jade, Eli, or Ava. Or let Auto pick for you.</p>
-        </div>
-        <div class="step">
-          <div class="num"></div>
-          <h3>Share your situation</h3>
-          <p>Share a screenshot or describe the moment. Add a note about the person or the app where you met.</p>
-        </div>
-        <div class="step">
-          <div class="num"></div>
-          <h3>Get coached</h3>
-          <p>Compare distinct replies, see why they fit and edit your favorite before sending.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="platforms">
-    <div class="container">
-      <div class="section-head center">
-        <span class="eyebrow">Works where you date</span>
-        <h2>Coaching that knows <span class="grad-text">the&nbsp;platform.</span></h2>
-        <p>Every app has its own rules. Your coach adjusts to each one.</p>
-      </div>
-      <div class="platform-cards">
-        
-        <div class="platform-card">
-          <span class="pc-dot" style="--pc-hue: #FF6B5A;" aria-hidden="true"></span>
-          <span class="pc-name">Tinder</span>
-          <span class="pc-rule">Short and punchy</span>
-        </div>
-        <div class="platform-card">
-          <span class="pc-dot" style="--pc-hue: #C8607A;" aria-hidden="true"></span>
-          <span class="pc-name">Hinge</span>
-          <span class="pc-rule">Prompt-based</span>
-        </div>
-        <div class="platform-card">
-          <span class="pc-dot" style="--pc-hue: #E8A838;" aria-hidden="true"></span>
-          <span class="pc-name">Bumble</span>
-          <span class="pc-rule">A first message</span>
-        </div>
-        <div class="platform-card">
-          <span class="pc-dot" style="--pc-hue: #B57BE8;" aria-hidden="true"></span>
-          <span class="pc-name">Instagram</span>
-          <span class="pc-rule">A story reply</span>
-        </div>
-        <div class="platform-card">
-          <span class="pc-dot" style="--pc-hue: #38BDF8;" aria-hidden="true"></span>
-          <span class="pc-name">Snapchat</span>
-          <span class="pc-rule">A playful caption</span>
-        </div>
-        <div class="platform-card">
-          <span class="pc-dot" style="--pc-hue: #4FC77F;" aria-hidden="true"></span>
-          <span class="pc-name">Messages</span>
-          <span class="pc-rule">Making plans</span>
-        </div>
-        <div class="platform-card">
-          <span class="pc-dot" style="--pc-hue: #9CA3B4;" aria-hidden="true"></span>
-          <span class="pc-name">Any app</span>
-          <span class="pc-rule">Wherever you're talking</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  
-  <section class="block panel" id="faq">
-    <div class="container">
-      <div class="section-head center">
-        <span class="eyebrow">Common questions</span>
-        <h2>Straight <span class="grad-text">answers.</span></h2>
-      </div>
-      <div class="faq-list">
-        <details class="faq">
-          <summary>Is Wingmate a chatbot I date?</summary>
-          <p>No. Marcus, Jade, Eli and Ava are AI coaches. They help you think through conversations with people you’re dating and suggest replies you can edit or ignore.</p>
-        </details>
-        <details class="faq">
-          <summary>Do I have to connect my dating apps?</summary>
-          <p>No. Wingmate works independently of dating apps and has no affiliation with them. You can describe the situation, share a screenshot or use the optional keyboard features.</p>
-        </details>
-        <details class="faq">
-          <summary>What happens to my screenshots and messages?</summary>
-          <p>They go to our server and on to the AI that writes your coaching. Our server doesn’t store your screenshots, screen images or messages. For keyboard and Share replies it keeps the suggested replies and a short summary for 30 minutes, so a retry doesn’t use another coaching message. Your connections, notes, openers, and chat history live on your phone, and you can clear your conversations in Settings. There's no account and no ads. The <a href="privacy.html">privacy policy</a> has the full picture.</p>
-        </details>
-        <details class="faq">
-          <summary>Does the Wingmate keyboard read my chats?</summary>
-          <p>Only what’s on your screen when replies are requested. The keyboard never sends what you type as text, and it can’t open profiles or earlier messages. After you turn on screen assist and confirm Apple’s sharing sheet, the keyboard normally opens on Replies by itself the next time it appears, so your first replies arrive without a tap; More replies or New reply asks for a fresh set, and Try again reuses the same request. Each fresh request sends one still picture of your whole screen — which can include notification banners and a visible draft — to our server and on to Anthropic to write suggestions. Your saved texting voice and About you facts, if any, go with it. The <a href="privacy.html">privacy policy</a> explains exactly what’s sent and kept.</p>
-        </details>
-        <details class="faq">
-          <summary>Do the coaches remember the people I'm talking to?</summary>
-          <p>Yes. The Connections tab keeps your notes, the app where you met and details from coaching sessions on your phone. All four coaches can use that history, so you can get a second opinion without starting over.</p>
-        </details>
-        <details class="faq">
-          <summary>What's free, and what does Wingmate Plus add?</summary>
-          <p>Each iPhone gets three free coaching requests in total. Openers, screenshot analysis, chat, Share and new sets of live keyboard replies all count. After that, Wingmate Plus gives you up to 60 coaching messages a day and a higher daily read-aloud allowance. Prices are shown in the app.</p>
-          <p>You can still use coach introductions, saved openers, connections, saved replies and regular keyboard typing without Plus. Inserting a saved reply uses no coaching request.</p>
-        </details>
-        <details class="faq">
-          <summary>Where do I get Wingmate?</summary>
-          <p>On the App Store, for iPhone running iOS 17 or later. <a href="https://apps.apple.com/app/id6792772729" target="_blank" rel="noopener">Download Wingmate</a> — it's free to download and starts with 3 free coaching requests. Wingmate Plus is a subscription with up to 60 coaching messages a day.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta" id="get">
-    <div class="container">
-      <span class="eyebrow">Available now</span>
-      <h2 style="margin-top: 18px;">Your next conversation<br>starts <span class="grad-text">here.</span></h2>
-      <p>Try any of the four coaches with three free requests. Continue with Wingmate Plus.</p>
-      <a href="https://apps.apple.com/app/id6792772729" class="btn btn-primary" target="_blank" rel="noopener" aria-label="Download Wingmate on the App Store"><span>Download on the App Store</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </section>
-
-  </main>
-
-  <footer class="site">
-    <div class="container">
-      <div class="f-brand">
-        <div class="brand">
-          <img src="app-icon-180.png" alt="" width="32" height="32">
-          <span>Wingmate</span>
-        </div>
-        <p>AI dating coaches for iPhone, built by HyperSage AI Labs.</p>
-      </div>
-      <div class="f-links">
-        <div class="f-col">
-          <h3>Product</h3>
-          <a href="#features">Features</a>
-          <a href="#screens">Screens</a>
-          <a href="#coaches">Coaches</a>
-          <a href="#how">How it works</a>
-          <a href="#platforms">Platforms</a>
-        </div>
-        <div class="f-col">
-          <h3>Studio</h3>
-          <a href="https://hypersage.ai/" target="_blank" rel="noopener">HyperSage AI Labs</a>
-          <a href="mailto:support@hypersage.ai">Contact</a>
-        </div>
-        <div class="f-col">
-          <h3>Legal</h3>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="terms.html">Terms of Service</a>
-          <a href="support.html">Support</a>
-        </div>
-      </div>
-    </div>
-    <div class="container">
-    </div>
-    <div class="container">
-      <div class="f-bottom">
-        <span>&copy; 2026 <a href="https://hypersage.ai/" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">HyperSage AI Labs LLC</a>. All rights reserved.</span>
-        <span>Four coaches. Your words.</span>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      if (!document.documentElement.classList.contains('js-reveal')) return;
-      var els = document.querySelectorAll(
-        '.section-head, .feature-card, .screen-card, .coach-card, .step, .cta .container'
-      );
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-      els.forEach(function (e) { io.observe(e); });
-    })();
-  </script>
-
-  <script>
-    (function () {
-      var menu = document.querySelector('.mobile-menu');
-      if (!menu) return;
-      menu.addEventListener('click', function (event) {
-        if (event.target.closest('a')) menu.open = false;
-      });
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && menu.open) {
-          menu.open = false;
-          menu.querySelector('summary').focus();
-        }
-      });
-      document.addEventListener('pointerdown', function (event) {
-        if (menu.open && !menu.contains(event.target)) menu.open = false;
-      });
-    })();
-  </script>
+  <dialog class="viewer" aria-label="Larger app screenshot">
+    <form method="dialog"><button type="submit">Close preview</button></form>
+  </dialog>
+</main>
+<footer class="wrap">
+  <a href="#top" class="brand"><img src="app-icon-180.png?v=20261213wm" width="36" height="36" loading="lazy" alt="">Wingmate</a>
+  <a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@hypersage.ai">Contact</a>
+  <small>© 2026 <a href="/">HyperSage AI Labs LLC</a></small>
+</footer>
 </body>
 </html>
