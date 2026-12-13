@@ -135,6 +135,7 @@
   </script>
 
   <link rel="stylesheet" href="/assets/preview.css?v=20261212a">
+  <link rel="stylesheet" href="/assets/device-gallery.css?v=20261213a">
   <script defer src="/assets/preview.js?v=20261212a"></script>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -318,46 +319,13 @@
     @keyframes snow-near { to { transform: translate3d(-260px, 260px, 0); } }
     @keyframes snow-far  { to { transform: translate3d(-200px, 200px, 0); } }
 
-    /* The browser game with the iPhone app standing in front of it. The phone
-       hangs off the painting's lower right corner, so it sits on .hero-devices
-       (which does not clip) rather than inside .hero-shot (which does). */
-    .hero-devices { position: relative; max-width: 980px; margin: 48px auto 0; }
-    .hero-shot {
-      border-radius: var(--radius-lg); overflow: hidden;
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 60px rgba(79,208,192,0.08);
+    .hero-devices { margin: 40px auto 0; }
+    .hero-devices .desktop-view .display { background: #172342; }
+    .browser-bar {
+      display: flex; align-items: center; gap: 5px; padding: 0 12px;
+      height: clamp(22px, 2.65cqw, 30px); border-bottom: 1px solid var(--border);
     }
-    /* height:auto is required now that the <img> carries width/height attributes —
-       without it the intrinsic 733px height would win and squash the painting. */
-    .hero-shot img { width: 100%; height: auto; display: block; }
-    .hero-phone {
-      position: absolute; right: -14px; bottom: -20px; width: 19.5%;
-      padding: 5px; border-radius: 30px;
-      background: linear-gradient(160deg, #323c66, #070b1a);
-      box-shadow: 0 0 0 1px var(--border-strong), 0 26px 60px rgba(0,0,0,0.7), -16px 10px 38px rgba(0,0,0,0.4);
-    }
-    .hero-phone img { width: 100%; height: auto; display: block; border-radius: 25px; }
-    .hero-phone figcaption {
-      position: absolute; right: 0; bottom: calc(100% + 10px);
-      max-width: 66vw; width: max-content; text-wrap: balance; padding: 6px 12px; border-radius: 999px;
-      font-size: 0.66rem; font-weight: 800; line-height: 1.35; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--aurora-teal); background: var(--bg); border: 1px solid var(--border-strong);
-      box-shadow: 0 8px 22px rgba(0,0,0,0.45);
-    }
-    .hero-phone figcaption span + span::before { content: '\00B7\00A0'; }
-    @media (min-width: 1200px) {
-      .hero-phone { right: -58px; }
-    }
-    @media print {
-      .hero-phone, .hero-phone figcaption { box-shadow: none; }
-    }
-    @media (max-width: 760px) {
-      .hero-phone { right: -8px; bottom: -16px; width: 24%; padding: 3px; border-radius: 15px; }
-      .hero-phone img { border-radius: 12px; }
-      .hero-phone figcaption { padding: 5px 9px; border-radius: 10px; font-size: 0.66rem; letter-spacing: 0.1em; text-align: center; }
-      .hero-phone figcaption span { display: block; }
-      .hero-phone figcaption span + span::before { content: none; }
-    }
+    .browser-bar i { width: clamp(6px, .75cqw, 8px); aspect-ratio: 1; border-radius: 50%; background: #a8bede80; }
 
     /* ===== STATS ===== */
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 900px; margin: 44px auto 0; }
@@ -578,10 +546,27 @@
       background: rgba(11,16,38,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6M7 10h6M10 7v6'/%3E%3C/svg%3E") center / 20px no-repeat;
     }
     a[data-preview]:is(:hover,:focus-visible)::after { background-color: var(--surface); border-color: var(--ice); }
-    .hero-phone a[data-preview]::after { content: none; }
 
     /* Reflow groups when larger text no longer fits in multiple columns. */
     main { container: island / inline-size; }
+    @container island (min-width: 72rem) {
+      .hero .container {
+        display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+        align-items: center; column-gap: 36px; max-width: 1416px; padding-inline: 48px;
+      }
+      .hero-intro { text-align: left; container-type: inline-size; }
+      .hero h1 { font-size: 10.6cqw; }
+      .hero h1 .grad { display: block; width: fit-content; }
+      .hero .lede, .hero-note { text-wrap: pretty; }
+      .hero-buttons { justify-content: start; gap: 12px; }
+      .hero-buttons a { padding-inline: 18px; font-size: 1rem; }
+      .hero-devices { margin: 0; }
+      .stats { grid-column: 1 / -1; margin-top: 64px; width: 100%; max-width: 1092px; }
+    }
+    @media (min-width: 72rem) {
+      nav.site .container { max-width: 1416px; padding-inline: 48px; }
+      .snow-toggle { right: max(48px, 50% - 660px); }
+    }
     @container island (max-width: 55rem) {
       .split { grid-template-columns: 1fr; gap: 32px; }
       .places, .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -599,8 +584,6 @@
       .hero-devices { margin-top: 32px; }
       .hero-buttons a { justify-content: center; min-width: min(100%, 15rem); padding-inline: 18px; }
       .stat { padding: 18px 10px; }
-      .hero-phone figcaption span { display: block; }
-      .hero-phone figcaption span + span::before { content: none; }
     }
     @container island (max-width: 18rem) {
       .stats { grid-template-columns: 1fr; }
@@ -649,35 +632,44 @@
     <div class="snowfall" aria-hidden="true"></div>
     <button type="button" class="snow-toggle" hidden>Pause snow</button>
     <div class="container">
-      <span class="eyebrow">Free browser game</span>
-      <h1>A snowy island to <span class="grad">waddle around.</span></h1>
-      
-      <p class="lede">Dress up your penguin and meet friends for a snowball fight. Play 17 arcade games, adopt a pet and turn an igloo into your own little hideaway.</p>
-      <div class="hero-buttons">
-        <a href="https://waddleton.pages.dev/" class="btn-play" target="_blank" rel="noopener">
-          <span>Play Waddleton free</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a href="#island" class="btn-ghost">Explore the island</a>
-      </div>
-      <p class="hero-note">Play on your phone, tablet or computer. No download needed.</p>
+      <div class="hero-intro">
+        <span class="eyebrow">Free browser game</span>
+        <h1>A snowy island to <span class="grad">waddle around.</span></h1>
 
-      <div class="hero-devices">
-        <div class="hero-shot">
-          <a href="rooms/plaza-2200.webp?v=20261211a" data-preview="Town Square" aria-label="Enlarge Town Square">
-            <img src="rooms/plaza.jpg?v=20261211a" srcset="rooms/plaza.jpg?v=20261211a 1100w, rooms/plaza-1650.webp?v=20261211a 1650w, rooms/plaza-2200.webp?v=20261211a 2200w" sizes="(min-width: 1028px) 980px, calc(100vw - 48px)" width="1100" height="733" fetchpriority="high" alt="Waddleton's Town Square in play: four penguins, two of them in beanies and red scarves, standing on the oval ice rink under a green-and-violet aurora, a glowing ice sculpture of a penguin behind them, lit signs reading COZY BEAK, SHOP and GOLDEN KRILL on the buildings around the square, wooden signposts pointing to the Slopes, the Shore and Snow Forts, an Island Guide button in the corner, and the game's own chat bar along the bottom of the screen">
+        <p class="lede">Dress up your penguin and meet friends for a snowball fight. Play 17 arcade games, adopt a pet and turn an igloo into your own little hideaway.</p>
+        <div class="hero-buttons">
+          <a href="https://waddleton.pages.dev/" class="btn-play" target="_blank" rel="noopener">
+            <span>Play Waddleton free</span>
+            <span aria-hidden="true">→</span>
           </a>
+          <a href="#island" class="btn-ghost">Island tour</a>
         </div>
-        <figure class="hero-phone">
-          <a href="shots/iphone-island-20261212.webp" data-preview="iPhone preview" aria-label="Enlarge the preview of the upcoming iPhone app">
-            <img src="shots/iphone-island-20261212.webp" srcset="shots/iphone-island-20261212-300.webp 300w, shots/iphone-island-20261212-400.webp 400w, shots/iphone-island-20261212.webp 600w" sizes="(min-width: 1028px) 181px, (max-width: 760px) calc(24vw - 18px), calc(19.5vw - 19px)" width="600" height="1304" alt="Waddleton on iPhone: a penguin named Pebble on the Town Square ice beside two resident penguins and the ice penguin statue, under a green-and-violet aurora, with the Island Guide and chat bar below">
-          </a>
-          <figcaption><span>iPhone app</span> <span>Coming soon</span></figcaption>
-        </figure>
+        <p class="hero-note">Play on a computer, tablet or phone. No download needed.</p>
+      </div>
+
+      <div class="hero-devices device-gallery landscape" role="group" aria-label="Waddleton screenshots">
+        <a class="desktop-view" href="rooms/plaza-2200.webp?v=20261211a" data-preview="Town Square on desktop" aria-label="Enlarge Town Square in a desktop browser">
+          <span class="display">
+            <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+            <img src="rooms/plaza.jpg?v=20261211a" srcset="rooms/plaza.jpg?v=20261211a 1100w, rooms/plaza-1650.webp?v=20261211a 1650w, rooms/plaza-2200.webp?v=20261211a 2200w" sizes="(min-width: 1416px) 604px, (min-width: 1152px) calc(47vw - 62px), (min-width: 664px) calc(77vw - 37px), calc(100vw - 48px)" width="1100" height="733" fetchpriority="high" alt="Waddleton's Town Square in play: four penguins, two of them in beanies and red scarves, standing on the oval ice rink under a green-and-violet aurora, a glowing ice sculpture of a penguin behind them, lit signs reading COZY BEAK, SHOP and GOLDEN KRILL on the buildings around the square, wooden signposts pointing to the Slopes, the Shore and Snow Forts, an Island Guide button in the corner, and the game's own chat bar along the bottom of the screen">
+          </span>
+          <span class="screen-label">Desktop browser<small>Town Square</small></span>
+        </a>
+        <a class="tablet-view" href="shots/ipad-aurora-20261213.webp" data-preview="Aurora City on iPad" aria-label="Enlarge Aurora City in the iPad browser">
+          <span class="display">
+            <img src="shots/ipad-aurora-small-20261213.webp" srcset="shots/ipad-aurora-small-20261213.webp 560w, /assets/showcase/waddleton-aurora-ipad-20261213.webp 1100w" sizes="(min-width: 1416px) 270px, (min-width: 1152px) 20vw, (min-width: 664px) 35vw, 67vw" width="560" height="420" alt="Three penguins by the fountain under the northern lights in Aurora City, with the browser game’s chat controls below.">
+          </span>
+          <span class="screen-label">iPad browser<small>Aurora City</small></span>
+        </a>
+        <a class="phone-view" href="shots/iphone-island-20261212.webp" data-preview="iPhone app preview" aria-label="Enlarge the upcoming iPhone app preview">
+          <span class="display">
+            <img src="shots/iphone-island-20261212.webp" srcset="shots/iphone-island-20261212-300.webp 300w, shots/iphone-island-20261212-400.webp 400w, shots/iphone-island-20261212.webp 600w" sizes="(min-width: 1152px) 107px, (min-width: 664px) 14vw, 23vw" width="600" height="1304" alt="Waddleton on iPhone: a penguin named Pebble on the Town Square ice beside two resident penguins and the ice penguin statue, under a green-and-violet aurora, with the Island Guide and chat bar below">
+          </span>
+          <span class="screen-label">iPhone app<small>Coming soon</small></span>
+        </a>
       </div>
 
       <div class="stats">
-        
         <div class="stat"><div class="n">17</div><div class="l">arcade games</div></div>
         <div class="stat"><div class="n">7</div><div class="l">island areas</div></div>
         <div class="stat"><div class="n">154</div><div class="l">things to wear &amp; place</div></div>

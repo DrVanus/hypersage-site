@@ -158,32 +158,15 @@ main { overflow-wrap: anywhere; }
 .fine svg { width: 15px; height: 15px; color: var(--accent); }
 
 .hero-visual { position: relative; margin: 44px auto 0; width: min(100% - 48px, 1120px); }
-.window { position: relative; border-radius: 14px; overflow: hidden; background: var(--paper); box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 50px 140px -30px rgba(0,0,0,.85), 0 30px 60px -30px rgba(32,147,142,.35); }
-.window-bar { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; background: #eceff2; border-bottom: 1px solid #dde2e6; }
-.window-bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; box-shadow: 0 0 0 .5px rgba(0,0,0,.12) inset; }
+.window-bar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; background: #eceff2; border-bottom: 1px solid #dde2e6; }
+.window-bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; box-shadow: 0 0 0 .5px rgba(0,0,0,.12) inset; }
 .window-bar i:nth-child(2) { background: #febc2e; }
 .window-bar i:nth-child(3) { background: #28c840; }
-.window-bar span { flex: 1; text-align: center; color: #6a747c; font: 600 .78rem/1 var(--font); margin-right: 52px; }
-.float { display: block; position: absolute; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(16,38,34,.06), 0 24px 60px -18px rgba(0,0,0,.6), 0 8px 24px -8px rgba(0,0,0,.35); background: #fff; }
-.float-changes { width: 360px; right: -56px; bottom: 64px; }
-/* Fleet for iPhone, standing in front of the Mac window's sidebar. It hangs
-   off .hero-devices, which wraps only the window, so the caption underneath
-   never moves it. Reuses the #devices phone at hero scale. */
-.hero-devices { position: relative; }
-.hero-phone { position: absolute; z-index: 2; left: -46px; bottom: -36px; width: 16.6%; max-width: 186px; }
-.hero-visual .hero-phone .phone { width: 100%; margin-top: 0; padding: 6px; border-radius: 33px; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 30px 70px -20px rgba(0,0,0,.85), 0 12px 30px -10px rgba(0,0,0,.5); }
-.hero-phone .phone-screen { border-radius: 27px; }
-.hero-phone-tag { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(max(-50%, -96px)); white-space: nowrap; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(136,213,201,.3); background: var(--bg); color: var(--accent); font: 600 .74rem/1.3 var(--font); box-shadow: 0 8px 22px -6px rgba(0,0,0,.6); }
+.window-bar span { flex: 1; text-align: center; color: #6a747c; font: 600 .78rem/1 var(--font); margin-right: 45px; }
 .download-notice { margin: 14px auto 0; max-width: 40rem; color: var(--muted); font-size: .875rem; line-height: 1.6; text-align: center; }
 .download-notice a { display: inline-flex; align-items: center; min-height: 24px; }
 .download .download-notice { margin-top: 14px; max-width: 40rem; font-size: .875rem; }
-.hero-caption { position: relative; z-index: 3; margin-top: 18px; color: var(--faint); font-size: .875rem; text-align: center; }
-.hero-caption a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; }
-@media (min-width: 1021px) {
-  .hero-caption { margin-top: 44px; }
-  .float-changes { bottom: 90px; }
-  .hero-phone { bottom: -10px; }
-}
+.hero-caption { margin: 24px auto 0; color: var(--muted); font-size: .9rem; text-wrap: balance; }
 
 /* ---------- Proof strip ---------- */
 .proof { padding: 72px 0 24px; }
@@ -341,27 +324,35 @@ main { overflow-wrap: anywhere; }
   .hero .cta-row { margin-top: 18px; }
   .hero .fine { margin-top: 12px; }
 }
+/* On wider screens the download stays beside the full set of previews. */
+.hero { container: fleet-hero / inline-size; }
+@container fleet-hero (min-width: 72rem) {
+  .hero-grid {
+    display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+    align-items: center; column-gap: 36px; max-width: 1416px;
+    margin: 0 auto; padding-inline: 48px;
+  }
+  .hero .container { width: 100%; text-align: left; }
+  .hero h1 { margin-inline: 0; font-size: min(4.4vw, 4rem); }
+  .hero h1 .accent { display: block; margin: 0; }
+  .hero .cta-row, .hero .fine { justify-content: start; }
+  .hero .fine { font-size: .81rem; column-gap: 12px; color: var(--muted); }
+  .hero .download-notice, .hero .lede { text-align: left; text-wrap: pretty; }
+  .hero .download-notice a { display: inline; white-space: nowrap; }
+  .hero-visual { width: 100%; margin: 0; }
+}
+@media (min-width: 72rem) {
+  .nav-inner { width: min(100% - 96px, 1320px); }
+  .hero { padding-top: clamp(48px, 6vw, 88px); }
+}
 @media (max-width: 360px) {
   .hero .pill { padding-inline: 5px 9px; gap: 6px; font-size: .82rem; }
 }
 
-@media (max-width: 1240px) {
-  .float-changes { right: -20px; }
-  .hero-phone { left: -14px; }
-  .hero-phone-tag { left: 0; transform: none; }
-}
 @media (max-width: 1020px) {
   .nav-links { display: none; }
   .menu { display: block; }
   .nav-cta { margin-left: 0; }
-  .float { display: none; }
-  /* With the Latest changes card gone, the phone moves to the right and
-     stands in front of the window; its label drops underneath it. */
-  .hero-phone { left: auto; right: -10px; bottom: -16px; width: 19%; max-width: none; }
-  .hero-visual .hero-phone .phone { padding: 5px; border-radius: 27px; }
-  .hero-phone .phone-screen { border-radius: 22px; }
-  .hero-phone-tag { left: auto; right: 0; bottom: auto; top: calc(100% + 10px); }
-  .hero-caption { margin-top: max(64px, 2.75rem); }
   .feature, .feature.flip, .devices, .split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .feature.flip .feature-copy, .devices.flip .feature-copy { order: 0; }
   .devices + .devices { margin-top: 88px; }
@@ -377,15 +368,9 @@ main { overflow-wrap: anywhere; }
   .container { width: calc(100% - 32px); }
   .hero { padding-top: 32px; }
   .hero-visual { width: calc(100% - 32px); margin-top: 30px; }
-  .window { border-radius: 10px; }
   .window-bar { height: 24px; gap: 6px; padding: 0 10px; }
   .window-bar i { width: 8px; height: 8px; }
   .window-bar span { display: none; }
-  .hero-phone { right: -6px; bottom: -14px; width: 25%; }
-  .hero-visual .hero-phone .phone { padding: 3px; border-radius: 15px; }
-  .hero-phone .phone-screen { border-radius: 12px; }
-  .hero-phone-tag { padding: 6px 10px; font-size: .7rem; max-width: calc(100vw - 32px); white-space: normal; width: max-content; }
-  .hero-caption { margin-top: max(60px, 3.8rem); }
   .cta-row .btn { width: 100%; }
   .hero .cta-row { gap: 10px; margin-top: 18px; }
   .hero .btn-ghost { min-height: 44px; }
@@ -427,13 +412,13 @@ main { overflow-wrap: anywhere; }
   .btn-primary { border: 1px solid ButtonText; }
 }
 @media print {
-  .nav, .hero::before, .hero::after, .float, .hero-phone, .download .cta-row { display: none; }
+  .nav, .hero::before, .hero::after, .download .cta-row { display: none; }
   .hero-caption { margin-top: 18px; }
   body { background: #fff; color: #111; }
 }
 
 /* A link always opens the original capture, even without dialog support. */
-.shot-link:not(.float) { display: block; }
+.shot-link { display: block; }
 main a.shot-link:focus-visible { outline: 3px solid #0e7774; outline-offset: -4px; }
 .phone-screen .shot-link:focus-visible { outline-color: var(--accent); }
 .phone-island { pointer-events: none; }
@@ -445,11 +430,10 @@ main a.shot-link:focus-visible { outline: 3px solid #0e7774; outline-offset: -4p
     opacity: 0;
   }
   .shot-link:is(:hover, :focus-visible)::after { opacity: 1; }
-  .window .shot-link::after { top: 10px; bottom: auto; }
-  .window .shot-link { position: relative; }
 }
 </style>
 <link rel="stylesheet" href="/assets/preview.css?v=20261212a">
+<link rel="stylesheet" href="/assets/device-gallery.css?v=20261213a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -482,44 +466,51 @@ main a.shot-link:focus-visible { outline: 3px solid #0e7774; outline-offset: -4p
 <main id="main" tabindex="-1">
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="container">
-    <a class="pill" href="#download"><span class="pill-tag">New</span>Fleet 1.4 for Mac · Free download</a>
-    <h1 id="hero-title">Every app. <span class="accent">One dashboard.</span></h1>
-    <p class="lede">Compare downloads, estimated proceeds and App Review status across your apps. Fleet brings your App Store Connect reports together on your Mac.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://hypersage.ai/fleet/downloads/Fleet-1.4-19-arm64.zip" download="Fleet-1.4-19-arm64.zip">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
-        Download for Mac
-      </a>
-      <a class="btn btn-ghost" href="#how">See how it works</a>
+  <div class="hero-grid">
+    <div class="container">
+      <a class="pill" href="#download"><span class="pill-tag">New</span>Fleet 1.4 for Mac · Free download</a>
+      <h1 id="hero-title">Every app. <span class="accent">One dashboard.</span></h1>
+      <p class="lede">Compare downloads, estimated proceeds and App Review status across your apps. Fleet brings your App Store Connect reports together on your Mac.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://hypersage.ai/fleet/downloads/Fleet-1.4-19-arm64.zip" download="Fleet-1.4-19-arm64.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+          Download for Mac
+        </a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <p class="download-notice">By downloading Fleet, you agree to the <a href="/fleet/terms.html#license">Mac license terms</a>. <a href="/fleet/privacy.html">Privacy guide</a></p>
+      <p class="fine">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No subscription</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Apple silicon · macOS 14+</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Signed and notarized</span>
+      </p>
     </div>
-    <p class="download-notice">By downloading Fleet, you agree to the <a href="/fleet/terms.html#license">Mac license terms</a>. <a href="/fleet/privacy.html">Privacy guide</a></p>
-    <p class="fine">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No subscription</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Apple silicon · macOS 14+</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Signed and notarized</span>
-    </p>
-  </div>
 
-  <figure class="hero-visual">
-    <div class="hero-devices">
-      <div class="window">
-        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Fleet</span></div>
-        <a class="shot-link" href="shots/mac-overview.webp" data-preview="Mac overview" aria-label="Enlarge screenshot of Mac overview"><img src="shots/mac-overview.webp" width="2200" height="1375" alt="Fleet&rsquo;s Portfolio overview on Mac with its Sample data banner: 280 first-time downloads, $39.20 proceeds, 5 active trials and 2 of 2 apps live for Oct 28 to Nov 24, 2026, with 1d, 7d, 28d and Dates controls, a Needs you item and $83.44 of Apple Ads spend. Demo workspace." fetchpriority="high"></a>
+    <figure class="hero-visual">
+      <div class="device-gallery">
+        <a class="desktop-view" href="shots/mac-overview.webp" data-preview="Portfolio on Mac" aria-label="Enlarge the portfolio overview on Mac">
+          <span class="display">
+            <span class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Fleet</span></span>
+            <img src="shots/mac-overview.webp" width="2200" height="1375" alt="Fleet&rsquo;s Portfolio overview on Mac with its Sample data banner: 280 first-time downloads, $39.20 proceeds, 5 active trials and 2 of 2 apps live for Oct 28 to Nov 24, 2026, with 1d, 7d, 28d and Dates controls, a Needs you item and $83.44 of Apple Ads spend. Demo workspace." fetchpriority="high">
+          </span>
+          <span class="screen-label">Mac<small>Portfolio overview</small></span>
+        </a>
+        <a class="tablet-view" href="shots/ipad-trends-20261213.webp" data-preview="Downloads on iPad" aria-label="Enlarge the iPad preview of download trends">
+          <span class="display">
+            <img src="/assets/showcase/fleet-ipad-trends-20261213.webp" srcset="/assets/showcase/fleet-ipad-trends-20261213.webp 840w, shots/ipad-trends-20261213.webp 1536w" sizes="(min-width: 1152px) 200px, (min-width: 664px) 26vw, 57vw" width="840" height="1120" alt="Fleet’s sample report in Dark Mode on iPad shows 280 first-time downloads over 28 days with a seven-day average and a breakdown by app.">
+          </span>
+          <span class="screen-label">iPad<small>Download trends</small></span>
+        </a>
+        <a class="phone-view" href="shots/phone-activity-20261213.webp" data-preview="Activity on iPhone" aria-label="Enlarge the iPhone preview of release activity">
+          <span class="display">
+            <img src="shots/phone-activity-20261213.webp" width="660" height="1434" alt="The sample activity feed on iPhone shows Orbit Notes ready for release and Trail Journal waiting for review.">
+          </span>
+          <span class="screen-label">iPhone<small>Release activity</small></span>
+        </a>
       </div>
-      <div class="hero-phone">
-        <span class="hero-phone-tag">iPhone &amp; iPad · coming soon</span>
-        <div class="phone">
-          <div class="phone-screen">
-            <span class="phone-island" aria-hidden="true"></span>
-            <a class="shot-link" href="shots/phone-trends-dark.webp?v=14120p" data-preview="Download trends" aria-label="Enlarge screenshot of Download trends"><img src="shots/phone-trends-dark.webp?v=14120p" width="786" height="1708" alt="Fleet in Dark Mode showing a 28-day downloads chart with the 7-day average and release changes enabled. Sample data." fetchpriority="high"></a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <a class="shot-link float float-changes" href="shots/card-changes.webp" data-preview="Latest changes" aria-label="Enlarge screenshot of Latest changes"><img src="shots/card-changes.webp" width="832" height="580" alt="Latest changes card: Orbit Notes moved from In review to Ready to release on Nov 24, and Trail Journal from Being prepared to Waiting for review on Nov 23."></a>
-    <figcaption class="hero-caption">Preview Fleet with sample data. Select a screen to enlarge it.<br><a href="/fleet-app/shots/mac-overview.webp">View the full-size Mac screenshot</a></figcaption>
-  </figure>
+      <figcaption class="hero-caption">Screens show sample data. Fleet for iPhone and iPad is coming soon.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section class="proof" aria-label="Why developers trust Fleet">
