@@ -350,6 +350,8 @@
       animation: fade-in-up 0.8s ease 0.3s both;
       position: relative;
     }
+    .hero .chef-link { padding: 5px 16px 5px 10px; min-height: 49px; }
+    .chef-link img { object-fit: contain; }
     .hero-screenshot {
       width: min(100%, 348px);
       margin-top: 56px; display: flex; justify-content: center;
@@ -418,6 +420,24 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
     }
+    .cooking-sample { margin-top: 16px; font-size: .85rem; }
+    .cooking-sample [data-sample] {
+      display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; padding: 10px 12px;
+      border: 1px solid var(--border); border-radius: 12px; font: inherit; color: var(--fg); cursor: pointer;
+      background: linear-gradient(var(--primary-light) 0 0) left bottom / var(--elapsed, 0%) 3px no-repeat, var(--primary-glow);
+    }
+    .cooking-sample [data-sample]:hover { border-color: var(--primary-light); }
+    .cooking-sample [data-sample]::before {
+      content: ''; flex: none; width: 13px; height: 16px; margin: 9px 8px; background: var(--primary-light);
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+    .cooking-sample :is([data-state=playing], [data-state=loading])::before {
+      border-inline: 4px solid var(--primary-light); background: transparent; clip-path: none;
+    }
+    .cooking-sample [data-state=loading]::before { opacity: .65; }
+    .cooking-sample small { color: var(--primary-light); margin-left: auto; white-space: nowrap; }
+    .cooking-sample summary { cursor: pointer; width: fit-content; padding: 12px 0; color: var(--primary-light); }
+    .cooking-sample p, .cooking-sample [role=status] { color: #C7B9AA; }
     .chat-label {
       font-size: 0.65rem; color: var(--muted-fg); text-transform: uppercase;
       letter-spacing: 0.12em; margin-bottom: 16px; font-weight: 600;
@@ -1098,6 +1118,7 @@
   <script src="/v.js" defer></script>
   <link rel="stylesheet" href="/assets/walkthrough.css?v=20261212b">
   <script src="/assets/walkthrough.js?v=20261212b" defer></script>
+  <script src="/assets/voice-preview.js?v=20261213" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -1134,7 +1155,10 @@
         <p class="subtitle">Snap a photo of your fridge and tell Saffra how much time you have. She finds recipes that fit and talks you through each step, hands-free.</p>
         <div class="hero-buttons">
           <a href="https://apps.apple.com/app/id6792760857" class="btn-warm" target="_blank" rel="noopener">Download on the App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-          <a href="#how-it-works" class="btn-outline">See how it works</a>
+          <a href="#kitchen-chat" class="btn-outline chef-link">
+            <img src="audio-art/saffra-20261031.webp" width="36" height="36" alt="">
+            Hear Saffra <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </div>
       <div class="hero-screenshot">
@@ -1230,12 +1254,20 @@
           <div><h3>Allergies come first</h3><p>Tell her once. She names the swap or passes on the recipe.</p></div>
         </div>
       </div>
-      <div class="chat-preview anim">
+      <div class="chat-preview" id="kitchen-chat">
         <div class="chat-label">A chat with Saffra</div>
         <div class="chat-bubble chat-user">What can I make tonight? I have maybe 30 minutes.</div>
         <div class="chat-tool">Checking your pantry · 9 items</div>
         <div class="chat-bubble chat-chef">You’ve got chicken thighs, tomatoes and cilantro. How about skillet chicken in a cilantro and tomato sauce?</div>
         <div class="chat-bubble chat-chef" style="margin-bottom:0">It takes about 30 minutes. Want me to walk you through it hands-free?</div>
+        <div class="cooking-sample" data-voice-preview>
+          <a href="audio/20261031/saffra.mp3" data-sample="Saffra’s voice">Saffra’s voice <small>0:13</small></a>
+          <div role="status"></div>
+          <details>
+            <summary>Read the step</summary>
+            <p>Hi, I'm Saffra. Warm two tablespoons of olive oil over medium heat. Add the shallots and a pinch of salt, then stir for three minutes. You're looking for a gentle sizzle. Ready for the next step?</p>
+          </details>
+        </div>
       </div>
     </div>
     

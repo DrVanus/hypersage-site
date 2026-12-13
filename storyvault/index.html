@@ -733,6 +733,40 @@
       padding-bottom: 0.08em;
     }
 
+    .narration { max-width: 620px; margin: 40px auto 0; text-align: center; }
+    .narration figcaption { color: var(--fg); font-size: 1rem; text-wrap: balance; }
+    .narrators { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .narrators [data-sample] {
+      flex: 1 1 0; display: flex; justify-content: center; align-items: center; gap: 10px;
+      padding: 10px; color: var(--fg); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      background: linear-gradient(var(--accent) 0 0) left bottom / var(--elapsed, 0%) 3px no-repeat, var(--card);
+      cursor: pointer; font: inherit; font-size: .9rem;
+    }
+    .narrators :is([data-sample]:hover, [data-state=playing], [data-state=loading]) {
+      border-color: var(--border-strong); color: var(--accent-light); background-color: var(--accent-glow);
+    }
+    .narrators span { position: relative; }
+    .narrators img { display: block; border-radius: 50%; }
+    .narrators span::after {
+      content: ''; position: absolute; right: -2px; bottom: 0; width: 20px; height: 20px;
+      border-radius: 50%; background: var(--accent-light); box-shadow: 0 0 0 2px var(--card);
+    }
+    .narrators span::before {
+      content: ''; position: absolute; z-index: 1; right: 4px; bottom: 5px; width: 7px; height: 10px;
+      background: var(--bg-deeper); clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+    .narrators :is([data-state=playing], [data-state=loading]) span::before {
+      right: 5px; width: 6px; background: transparent; border-inline: 2px solid var(--bg-deeper); clip-path: none;
+    }
+    .narration summary { cursor: pointer; width: fit-content; margin: auto; padding: 12px; color: var(--accent-light); font-size: .9rem; }
+    .narration p { font-family: 'Playfair Display', Georgia, serif; text-align: left; line-height: 1.85; }
+    .narration [role=status] { font-size: .85rem; color: var(--muted-fg); }
+    @media (max-width: 600px) {
+      .narrators { gap: 6px; }
+      .narrators [data-sample] { flex-direction: column; gap: 6px; font-size: .82rem; padding: 10px 3px; }
+      .narrators img { width: 54px; height: 54px; }
+    }
+
     /* ===== LIBRARY CHIPS ===== */
     .library-tape {
       display: flex; gap: 13px; flex-wrap: wrap;
@@ -1235,7 +1269,7 @@
     }
     .skip-link { position: fixed; left: 16px; top: 12px; transform: translateY(calc(-100% - 24px)); max-width: calc(100% - 32px); z-index: 100; padding: 12px 18px; background: var(--accent-light); color: var(--bg-deeper); border-radius: 8px; }
     .skip-link:focus { transform: none; color: var(--bg-deeper); }
-    section[id], #main { scroll-margin-top: calc(var(--nav-height, 5rem) + 24px); }
+    section[id], #main, #narration { scroll-margin-top: calc(var(--nav-height, 5rem) + 24px); }
     nav.site { background: rgba(16,10,33,.92); }
     nav.site .links { gap: 20px; font-size: .84rem; }
     .mobile-menu > summary { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
@@ -1427,6 +1461,7 @@
 </script>
   <link rel="stylesheet" href="/assets/walkthrough.css?v=20261212b">
   <script src="/assets/walkthrough.js?v=20261212b" defer></script>
+  <script src="/assets/voice-preview.js?v=20261213" defer></script>
   <script src="/v.js" defer></script>
 </head>
 <body>
@@ -1782,6 +1817,19 @@
           </div>
         </div>
       </div>
+      <figure class="narration" id="narration" data-voice-preview>
+        <figcaption>Hear the same scene in three StoryVault Pro voices.</figcaption>
+        <div class="narrators" role="group" aria-label="Narrator previews">
+          <a href="audio/20261031/storyteller.mp3" data-sample="Storyteller"><span><img src="audio-art/storyteller.webp" width="48" height="48" loading="lazy" alt=""></span>Storyteller</a>
+          <a href="audio/20261031/adventurer.mp3" data-sample="Adventurer"><span><img src="audio-art/adventurer.webp" width="48" height="48" loading="lazy" alt=""></span>Adventurer</a>
+          <a href="audio/20261031/mystery.mp3" data-sample="Mystery"><span><img src="audio-art/mystery.webp" width="48" height="48" loading="lazy" alt=""></span>Mystery</a>
+        </div>
+        <div role="status"></div>
+        <details>
+          <summary>Read the scene</summary>
+          <p>Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. "We have until sunrise," she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. "Welcome home," whispered a voice neither of them knew.</p>
+        </details>
+      </figure>
     </div>
   </section>
 
@@ -1981,6 +2029,17 @@
       const sizeNav = () => document.documentElement.style.setProperty('--nav-height', `${nav.getBoundingClientRect().height}px`);
       sizeNav();
       if ('ResizeObserver' in window) new ResizeObserver(sizeNav).observe(nav);
+      // Late web fonts can shift the narrator heading under the fixed nav.
+      if (location.hash === '#narration') {
+        window.addEventListener('load', async () => {
+          await document.fonts.ready;
+          const samples = document.querySelector('#narration');
+          const top = samples.getBoundingClientRect().top;
+          if (samples.matches(':target') && top > -100 && top < nav.offsetHeight) {
+            samples.scrollIntoView({ block: 'start', behavior: 'instant' });
+          }
+        }, { once: true });
+      }
       document.querySelectorAll('.mobile-links a').forEach(link => {
         link.addEventListener('click', () => { document.querySelector('.mobile-menu').open = false; });
       });

@@ -219,6 +219,18 @@ section{padding:3.1rem 0}
 .lit-frame{position:relative;border-radius:var(--r-l);overflow:hidden;
   aspect-ratio:1;box-shadow:var(--shadow-lift);background:var(--surface2)}
 
+.lit-controls:not([hidden]){position:relative;display:flex;align-items:center;justify-content:center;
+  gap:clamp(4px,3cqi,14px);margin-top:10px;color:var(--dim);
+  font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums}
+.lit-controls button{display:grid;place-items:center;width:44px;height:44px;
+  border:1px solid var(--border);border-radius:50%;padding:0;
+  background:var(--surface);color:var(--tintText);cursor:pointer}
+.lit-controls svg{fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.lit-position{min-width:4em;text-align:center;white-space:nowrap}
+.lit-controls button:active{background:var(--surface2)}
+@media(hover:hover){.lit-controls button:hover{border-color:currentColor}}
+
 /* THE HERO IS A STACK NOW, not one portrait. Every slide is in the DOM and the
    first one carries `.on` from the builder, so a reader with no JS gets exactly
    the page that shipped before — one face, fully composed — and hero.js only

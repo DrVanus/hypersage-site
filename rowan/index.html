@@ -292,7 +292,8 @@
     .tour:hover { text-decoration: underline; text-underline-offset: 4px; }
     .tour span { font-size: 1.28em; }
     .hero-note { color: #5c4e67; font-size: .875rem; line-height: 1.4; text-align: center; }
-    .scene { position: relative; display: grid; justify-items: center; padding-left: 12%; }
+    .scene { display: flex; flex-direction: row-reverse; justify-content: center; align-items: flex-end; gap: 10px; margin-inline: -3%; }
+    .scene .phone { flex: none; max-width: 70%; }
     .phone, .screen-frame {
       display: block; background: #fff; padding: 6px; border-radius: 34px;
       box-shadow: 0 2px 5px #2111381e, 0 20px 50px #2c134938;
@@ -300,7 +301,7 @@
     .phone { width: min(100%,clamp(239px,21vw,294px)); }
     .phone img, .screen-frame img { display: block; width: 100%; height: auto; border-radius: 28px; }
     .companion {
-      width: 38%; height: auto; position: absolute; left: -7%; bottom: 10%;
+      width: 36%; min-width: 0; height: auto; margin-bottom: 10%;
       filter: drop-shadow(0 18px 22px #72305b2b); pointer-events: none;
     }
     .section-block { padding-block: clamp(60px,7vw,96px); }
@@ -375,10 +376,9 @@
       .screen-card { flex-basis: calc((100% - 2 * var(--gap)) / 3); }
       .diary-steps { gap: 25px; }
     }
-    @media (min-width: 901px) and (max-width: 1100px) { .companion { width: 32%; left: -7%; } }
     @media (max-width: 900px) {
       .hero-layout { grid-template-columns: 1.25fr 1fr; gap: 2%; }
-      .companion { width: 32%; left: -9%; bottom: 4%; }
+      .companion { margin-bottom: 6%; }
       .hero h1 { font-size: 3rem; }
       .hero .section-eyebrow { letter-spacing: .1em; }
     }
@@ -394,9 +394,9 @@
       .hero .lede { margin: auto; font-size: 1.04rem; }
       .hero-note { font-size: .82rem; }
       .hero-text .lede { text-wrap: balance; }
-      .scene { padding-left: 27%; width: min(100%,410px); justify-self: center; }
-      .scene .phone { width: min(90%,247px); }
-      .companion { left: -4%; bottom: auto; top: 23%; width: 36%; }
+      .scene { width: min(100%,410px); margin-inline: auto; gap: 6px; }
+      .scene .phone { width: min(66%,247px); }
+      .companion { align-self: center; margin-bottom: 30%; }
       .diary-steps { grid-template-columns: 1fr; gap: 32px; margin-top: 36px; }
       .diary-steps article { text-align: left; display: grid; grid-template-columns: 54px 1fr; gap: 5px 15px; }
       .diary-steps h3 { margin: 0; align-self: center; }
