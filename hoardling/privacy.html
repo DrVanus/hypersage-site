@@ -25,7 +25,7 @@
 </head>
 <body>
   <a class="reading-skip" href="#main">Skip to content</a>
-<header class="site"><span class="mark"></span><a class="brand" href="./">Hoardling</a><a class="play" id="back-to-game" href="play/" hidden><span aria-hidden="true">←</span> Back to the game</a></header>
+<header class="site"><span class="mark"></span><a class="brand" href="./">Hoardling</a><a class="play" id="back-to-game" href="play/?v=dbe0544096" hidden><span aria-hidden="true">←</span> Back to the game</a></header>
 <script>
 /* Offered only on a trip that started in the game, and never as a second copy of it. An in-app browser opens
    this page with no referrer; a home-screen copy opens it in a window of its own (or hands it to the browser).
@@ -82,28 +82,30 @@ on your device. You can play against computer rivals without going online.</p>
   under Privacy &amp; Security in Settings.</li>
 </ul>
 
-<h2>Playing with friends on iPhone</h2>
-<p>If <em>Friends</em> appears on your title screen, tap it to play together.
+<h2>Playing with friends on the web and iPhone</h2>
+<p>Choose <em>Friends</em> in either version to play live, exchange scores or take turns.
 Hoardling has no in-game chat and keeps no friends list.</p>
 <ul>
-  <li><strong>Pass &amp; play.</strong> Two people can take turns offline. The app keeps the first
-  result on the phone for the second turn. Finishing the second turn clears the pending
+  <li><strong>Pass &amp; play.</strong> Two people can take turns on one device. The game keeps
+  the first result in the app or browser for the second turn. Finishing the second turn clears the pending
   match. To clear it yourself, choose <em>Discard match</em>, then <em>Discard result</em>.
-  If storage is unavailable, closing the app can lose the pending turn.</li>
+  If storage is unavailable, closing the app or tab can lose the pending turn.</li>
   <li><strong>Score codes.</strong> A code starting with <code>HK1-</code> contains the number
   that recreates the match and your result. Anyone with it can see your score, play the same
-  waves and send back their own code. The app creates and reads score codes on your phone.
-  When storage is available, Hoardling keeps your latest score code on this phone.
+  waves and send back their own code. The game creates and reads score codes on your device.
+  When storage is available, the app or browser keeps your latest score code.
   This includes your result when you finish a live match, even if your opponent has
   not finished yet.</li>
-  <li><strong>Sharing.</strong> Sharing a room or score code opens the iPhone share sheet.
-  The service you choose handles delivery. Deleting the game cannot erase copies you sent.</li>
+  <li><strong>Sharing.</strong> When you choose to share a room or score code, the iPhone app
+  opens the share sheet. Depending on your browser, the game opens a share menu, copies the
+  code to your clipboard or lets you copy it yourself. The service you choose handles delivery.
+  Deleting the app or clearing browser data cannot erase copies you sent.</li>
 </ul>
 <h3>Live matches</h3>
 <p>Both players exchange ready signals, a number that generates the same waves, progress
 and results. Your opponent can see waves cleared and treasure remaining. Final scores also
 include enemies defeated and unspent build gold. Live matches require an internet connection.</p>
-<p><strong>Room codes.</strong> When you create or join a room, our relay on
+<p><strong>Room codes.</strong> When you create or join a room in the browser or app, our relay on
 <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a> uses a
 six-character code in the connection address to pair the players. The relay passes the
 match messages between them. Anyone with the code can take the open spot. There is no
@@ -114,7 +116,7 @@ last up to 30 minutes. The relay tracks room status, expiry, the two connections
 rates and whether each player finished. When a room closes, the relay schedules removal
 of its closed-room marker after one minute. The relay keeps no score archive or match
 history. Cloudflare handles its own service records under its privacy policy.</p>
-<p><strong>Game Center.</strong> Apple handles friend requests, invitations and matchmaking.
+<p><strong>Game Center (iPhone app only).</strong> Apple handles friend requests, invitations and matchmaking.
 When you choose a Game Center option, Apple may ask you to sign in. If you’re already
 signed in and multiplayer is allowed, Hoardling can listen for invitations.</p>
 <p>When you open Apple’s matchmaking or friend request screen, Hoardling remembers on
@@ -130,6 +132,7 @@ for details and controls.</p>
 <h2>Playing in a browser</h2>
 <p>The browser game keeps its own save in local storage. It includes your campaign progress,
 checkpoint, Daily Siege records, unlocks, equipment, raider encounters and preferences.
+A pending Pass &amp; play turn and your last score code are also stored in that browser.
 Clearing site data erases this save. Switching browsers or devices can give you a different
 save. Neither the website nor a leaderboard account can restore your game.</p>
 <p><strong>Hoardling 3D</strong> is a separate experimental browser version. It has its own
@@ -139,9 +142,9 @@ only after you agree to post scores.</p>
 
 <h2>The optional browser leaderboard</h2>
 <p><strong>Posting is off until you choose <em>Post my waves</em>.</strong> The browser asks
-before your first Daily Siege. Choose <em>Don't post</em> to keep playing offline, or tap outside
+before your first Daily Siege. Choose <em>Don't post</em> to keep your Daily scores private, or tap outside
 the question to return to the title without answering. The browser remembers your choice.
-Campaign, trial and Duel scores stay on your device.</p>
+Campaign, Trial and AI Duel scores stay on your device. Friend matches never post to the leaderboard.</p>
 <p>If you agree, the game contacts Supabase, our leaderboard provider, when you call the first
 wave. If you join from the results screen, it can contact Supabase immediately to load the board.
 Posting then starts with your next run. If you played before 13 September 2026, the game asks
@@ -196,10 +199,9 @@ the game’s own screens will be updated on the same day, before the change ship
 
 <h2>Children</h2>
 <p>Hoardling is a fantasy strategy game with cartoon combat, and it is not directed at children
-under 13. On iPhone there is no in-game chat. Game Center handles invitations and friend
-requests, subject to Apple’s account restrictions. Share room codes only with people you trust.</p>
-<p>In the browser game there is no chat, messaging or other way for players to contact one another.
-The optional browser leaderboard displays only generated names and scores.</p>
+under 13. Neither version has in-game chat. Share room codes only with people you trust.
+Game Center handles invitations and friend requests in the iPhone app, subject to Apple’s
+account restrictions. The optional browser leaderboard displays only generated names and scores.</p>
 
 <h2>Changes</h2>
 <p>We update this page when our privacy practices change. The date above shows the latest revision.</p>
