@@ -152,16 +152,29 @@ assert.doesNotMatch(html, /(?:free shelf includes|Browse|Start with)[^<.]*Origin
 assert.match(freePlan, /On-device narration/i);
 assert.match(proPlan, /Nightshelf Pro[^]*AI narrators[^]*AI-written bedtime stories/i);
 assert.match(html, /which choices are free and which are included with Pro/i);
-assert.match(html, /Some features require Nightshelf Pro/i);
+assert.match(html, /class="hero-note">[^<]*AI narrators[^<]*Nightshelf(?:&nbsp;| )Pro/i);
 assert.match(html, /Availability follows your installed version/i);
 assert.match(html, /More options → About this book/);
-// The 1.9.38 reader shows on-device playback with rain and an active sleep timer.
+// The 1.9.38 Pro reader shows Mira reading with rain and an active sleep timer.
 // The other 1.9.36 screens and the first frames of their living covers stay together.
-for (const asset of ['reader-small.webp', 'reader.webp', 'reader.jpg']) {
+const reader = html.match(/<div class="device device-back">([^]*?)<\/picture>/)?.[1];
+assert.match(reader, /Nightshelf Pro.*Mira reads The Wind in the Willows/);
+for (const asset of ['reader-mira-small.webp', 'reader-mira.webp', 'reader-mira.jpg']) {
   const file = 'shots/20261213/' + asset;
-  assert.ok(html.includes(file), 'Reader must use the in-progress capture for ' + asset);
+  assert.ok(reader.includes(file), 'Reader must use the in-progress capture for ' + asset);
   assert.ok(fs.existsSync(path.join(root, file)), file + ' must exist');
 }
+// Swiping back to Nightshelf must restore the same Pro screen as the initial render.
+const studio = fs.readFileSync(path.join(root, '..', 'index.html'), 'utf8');
+const showcase = 'assets/showcase/nightshelf-mira-20261213.webp';
+assert.ok(studio.includes('src="' + showcase + '"'), 'Initial showcase must use the Mira capture');
+const scenes = JSON.parse(studio.match(/var scenes = (\[[^]*?\]);/)?.[1]);
+const player = scenes.find(group => group[0]?.app === 'Nightshelf')?.[1];
+assert.equal(player?.src, showcase);
+assert.match(player.alt, /Nightshelf Pro.*Mira reads The Wind in the Willows/);
+assert.ok(fs.readFileSync(path.join(root, '..', showcase)).equals(
+  fs.readFileSync(path.join(root, 'shots/20261213/reader-mira-small.webp'))
+), 'Both sites must show the same Pro reader');
 for (const shot of ['home', 'familiar-tales', 'fantasy', 'peter-pan-cover', 'book-details',
                     'narrators', 'sounds', 'story', 'up-next', 'find-place', 'myths']) {
   const imagePath = 'shots/20261211/' + shot + '.jpg';
