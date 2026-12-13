@@ -33,6 +33,8 @@
     feedback.setAttribute('role', 'status');
     group.append(feedback);
     let selection = buttons.findIndex(b => b.getAttribute('aria-pressed') === 'true');
+    // Keep rapid navigation and zoom in sync while the next preview decodes.
+    let requested = selection;
     let pending = 0;
     let count;
     function reveal(index, announce) {
@@ -45,6 +47,7 @@
       if (announce) feedback.textContent = frames[index].alt;
     }
     async function choose(index) {
+      requested = index;
       const ticket = ++pending;
       const frame = frames[index];
       frame.loading = 'eager';
@@ -52,7 +55,9 @@
         if (frame.decode) await frame.decode();
         if (ticket === pending) reveal(index, true);
       } catch {
-        if (ticket === pending) feedback.textContent = 'The image could not be loaded. Try again.';
+        if (ticket !== pending) return;
+        requested = selection;
+        feedback.textContent = 'The image could not be loaded. Try again.';
       }
     }
     if (tour) {
@@ -60,8 +65,8 @@
       nav.className = 'pagination';
       nav.innerHTML = '<button type="button" aria-label="Previous app screen">←</button><span></span><button type="button" aria-label="Next app screen">→</button>';
       count = nav.querySelector('span');
-      nav.firstElementChild.onclick = () => choose((selection + buttons.length - 1) % buttons.length);
-      nav.lastElementChild.onclick = () => choose((selection + 1) % buttons.length);
+      nav.firstElementChild.onclick = () => choose((requested + buttons.length - 1) % buttons.length);
+      nav.lastElementChild.onclick = () => choose((requested + 1) % buttons.length);
       picker.before(nav);
       const phone = group.querySelector('.device');
       let touch;
@@ -71,7 +76,7 @@
         const dx = e.changedTouches[0].clientX - touch.clientX;
         const dy = e.changedTouches[0].clientY - touch.clientY;
         if (Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.5)) {
-          choose((selection + (dx > 0 ? -1 : 1) + buttons.length) % buttons.length);
+          choose((requested + (dx > 0 ? -1 : 1) + buttons.length) % buttons.length);
         }
       }, {passive:true});
     }
@@ -85,10 +90,12 @@
       zoom.className = 'zoom';
       zoom.textContent = tour ? 'Enlarge screenshot' : 'Enlarge keyboard';
       const show = () => {
-        const image = viewer.querySelector('img') || viewer.appendChild(new Image());
-        const current = frames[selection];
+        const current = frames[requested];
+        const image = new Image();
         image.alt = current.alt;
         image.src = current.dataset.detail || current.src;
+        viewer.querySelector('img')?.remove();
+        viewer.append(image);
         viewer.showModal();
       };
       frames.forEach(frame => frame.addEventListener('click', show));
