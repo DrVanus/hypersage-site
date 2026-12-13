@@ -1,0 +1,163 @@
+(() => {
+  'use strict';
+  const menu = document.querySelector('.menu');
+  document.addEventListener('click', event => {
+    if (menu.open && (!menu.contains(event.target) || event.target.closest('a'))) menu.open = false;
+  });
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (menu.open && event.key === 'Escape') {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+
+  const tones = document.getElementById('tones');
+  tones.hidden = false;
+  tones.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    tones.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(button === b)));
+    document.getElementById('draft').textContent = button.dataset.reply;
+  });
+
+  for (const group of document.querySelectorAll('[data-switcher]')) {
+    const buttons = Array.from(group.querySelectorAll('[aria-controls]'));
+    const frames = buttons.map(b => document.getElementById(b.getAttribute('aria-controls')));
+    const picker = group.querySelector('[role="group"]');
+    const tour = group.classList.contains('tour');
+    const feedback = document.createElement('span');
+    feedback.className = 'sr-only';
+    feedback.setAttribute('role', 'status');
+    group.append(feedback);
+    let selection = buttons.findIndex(b => b.getAttribute('aria-pressed') === 'true');
+    let pending = 0;
+    let count;
+    function reveal(index, announce) {
+      selection = index;
+      buttons.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(index === i));
+        frames[i].hidden = index !== i;
+      });
+      if (count) count.textContent = (index + 1) + ' / ' + buttons.length;
+      if (announce) feedback.textContent = frames[index].alt;
+    }
+    async function choose(index) {
+      const ticket = ++pending;
+      const frame = frames[index];
+      frame.loading = 'eager';
+      try {
+        if (frame.decode) await frame.decode();
+        if (ticket === pending) reveal(index, true);
+      } catch {
+        if (ticket === pending) feedback.textContent = 'The image could not be loaded. Try again.';
+      }
+    }
+    if (tour) {
+      const nav = document.createElement('div');
+      nav.className = 'pagination';
+      nav.innerHTML = '<button type="button" aria-label="Previous app screen">←</button><span></span><button type="button" aria-label="Next app screen">→</button>';
+      count = nav.querySelector('span');
+      nav.firstElementChild.onclick = () => choose((selection + buttons.length - 1) % buttons.length);
+      nav.lastElementChild.onclick = () => choose((selection + 1) % buttons.length);
+      picker.before(nav);
+      const phone = group.querySelector('.device');
+      let touch;
+      phone.addEventListener('touchstart', e => { touch = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+      phone.addEventListener('touchend', e => {
+        if (!touch) return;
+        const dx = e.changedTouches[0].clientX - touch.clientX;
+        const dy = e.changedTouches[0].clientY - touch.clientY;
+        if (Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.5)) {
+          choose((selection + (dx > 0 ? -1 : 1) + buttons.length) % buttons.length);
+        }
+      }, {passive:true});
+    }
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => choose(index));
+    });
+    const viewer = document.querySelector('.viewer');
+    if (typeof viewer.showModal === 'function') {
+      const zoom = document.createElement('button');
+      zoom.type = 'button';
+      zoom.className = 'zoom';
+      zoom.textContent = tour ? 'Enlarge screenshot' : 'Enlarge keyboard';
+      const show = () => {
+        const image = viewer.querySelector('img') || viewer.appendChild(new Image());
+        const current = frames[selection];
+        image.alt = current.alt;
+        image.src = current.dataset.detail || current.src;
+        viewer.showModal();
+      };
+      frames.forEach(frame => frame.addEventListener('click', show));
+      zoom.addEventListener('click', show);
+      viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+      group.querySelector(tour ? '.device' : 'figcaption').append(zoom);
+    }
+    if (tour) {
+      const narrow = matchMedia('(max-width: 760px)');
+      const reflectWidth = () => {
+        buttons.forEach(button => { button.disabled = narrow.matches; });
+      };
+      narrow.addEventListener('change', reflectWidth);
+      reflectWidth();
+    }
+    group.classList.add('ready');
+    picker.hidden = false;
+    reveal(selection, false);
+    if (tour) {
+      const showLinkedScreen = () => {
+        if (location.hash === '#connections') {
+          choose(buttons.findIndex(b => b.id === 'connections'));
+          group.scrollIntoView();
+        }
+      };
+      window.addEventListener('hashchange', showLinkedScreen);
+      showLinkedScreen();
+    }
+  }
+
+  // A single player keeps the four bundled coach introductions mutually exclusive.
+  const audio = new Audio();
+  const status = document.getElementById('audio-status');
+  let active;
+  function reset() {
+    if (!active) return;
+    active.setAttribute('aria-pressed', 'false');
+    active.textContent = active.dataset.title;
+    active = null;
+  }
+  audio.addEventListener('ended', reset);
+  audio.addEventListener('error', () => {
+    reset();
+    status.textContent = 'Audio is unavailable. The introductions are written below each play button.';
+  });
+  document.querySelectorAll('a.listen').forEach(link => {
+    const button = document.createElement('button');
+    button.className = 'listen';
+    button.type = 'button';
+    button.textContent = button.dataset.title = link.textContent;
+    button.setAttribute('aria-pressed', 'false');
+    link.replaceWith(button);
+    button.onclick = async () => {
+      const stop = active === button;
+      audio.pause();
+      reset();
+      status.textContent = '';
+      if (stop) return;
+      active = button;
+      button.textContent = 'Stop ' + button.dataset.title.slice(5);
+      button.setAttribute('aria-pressed','true');
+      audio.src = link.href;
+      try { await audio.play(); }
+      catch (error) {
+        if (active !== button || error.name === 'AbortError') return;
+        reset();
+        status.textContent = 'Audio could not start. Read the introduction below the button.';
+      }
+    };
+  });
+  window.addEventListener('pagehide', () => { audio.pause(); reset(); });
+})();

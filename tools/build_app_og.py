@@ -262,25 +262,25 @@ CARDS = {
         "sub": "Track sober days for each habit. Open SOS for your plan, a timer and trusted contacts.",
     },
     "wingmate": {
-        "art": "assets/screens/screen-ava-20261212.webp",
+        "art": "assets/v16/keyboard-main-first.webp",
         "css": """
   @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 300 700; src: url('../fonts/space-grotesk.woff2') format('woff2'); }
   @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; src: url('../fonts/inter.woff2') format('woff2'); }
   .og { background: url('assets/connection-atlas.svg') center / cover,
-       radial-gradient(ellipse 50% 75% at 76% 43%, rgba(232,168,56,.14), transparent 70%), #13151A; }
-  .kicker { color: #E8A838; }
+       radial-gradient(ellipse 50% 75% at 76% 43%, rgba(232,168,56,.14), transparent 70%), #100f12; }
+  .kicker { color: #ffbf51; }
   h1 { font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 700; font-size: 65px;
        line-height: 1.1; letter-spacing: -0.04em; background-image: linear-gradient(#FFFFFF, #FFFFFF); }
   h1 em { font-style: normal; -webkit-background-clip: text; background-clip: text; color: transparent;
-       background-image: linear-gradient(135deg, #F5CC6A 10%, #E8A838 90%); }
-  .sub { color: #B5B4BE; }
-  .art { width: 250px; height: auto; border-radius: 34px; border: 8px solid #262B36;
+       background-image: linear-gradient(135deg, #ffe1a8 10%, #ffbf51 90%); }
+  .sub { color: #c2bdc4; }
+  .art { width: 250px; height: auto; border-radius: 34px; border: 8px solid #343339;
        box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 90px rgba(232,168,56,.14); }
 """,
         "kicker_svg": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
         "kicker": "Wingmate · AI dating coaches · iOS",
-        "h1": 'Find your words.<br><em>Keep your spark.</em>',
-        "sub": "Share a chat screenshot with one of four AI dating coaches. Find a reply that sounds like you.",
+        "h1": 'Stay in the chat.<br><em>Find your words.</em>',
+        "sub": "Turn on screen sharing to get reply ideas right in your iPhone keyboard. No screenshots to take.",
     },
     "waddleton": {
         "art": "waddleton-icon.png",

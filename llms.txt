@@ -13,7 +13,7 @@ CryptoSage AI provides market information, not investment advice. Rowan, Quietoa
 ## Products
 
 - [Nightshelf](https://hypersage.ai/nightshelf/): bedtime-story app that reads complete classics aloud over ambient sound, with a sleep timer; Nightshelf Pro adds new AI-written stories (iOS, live — [App Store](https://apps.apple.com/app/id6792761643))
-- [Wingmate](https://hypersage.ai/wingmate/): four AI dating coaches that remember the people you're talking to and turn a screenshot of your chat into suggested replies (iOS, live — [App Store](https://apps.apple.com/app/id6792772729))
+- [Wingmate](https://hypersage.ai/wingmate/): four AI dating coaches for iPhone. With optional screen sharing, Wingmate Keyboard suggests replies you can edit in your chat. No screenshots to take. Saved replies work without screen sharing (iOS — [App Store](https://apps.apple.com/app/id6792772729))
 - [Saffra](https://hypersage.ai/saffra/): AI recipe app whose recipes arrive complete, then adapt to your pantry, allergies, and time (iOS, live — [App Store](https://apps.apple.com/app/id6792760857))
 - [StoryVault AI](https://hypersage.ai/storyvault/): branching interactive fiction written with AI; step into classics such as Beowulf and Dracula, or start your own world from a single line (iOS, live — [App Store](https://apps.apple.com/app/id6792759454))
 - [Rowan](https://hypersage.ai/rowan/): Symptom diary, medication reminders and visit briefs for adults living with chronic conditions. AI chat is optional (iOS, live — [App Store](https://apps.apple.com/app/id6797693737))
