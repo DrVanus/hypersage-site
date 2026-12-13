@@ -66,14 +66,39 @@ nav a, footer a, .faces, .demo-link, .listen { text-decoration: none; }
 .demo-link { gap: 10px; font-weight: 620; padding: 12px 4px; }
 .demo-link span { font-size: 1.2em; }
 .fine, .scene figcaption > span { font-size: .88rem; color: var(--dim); margin-top: 18px; }
-.scene { display: grid; justify-items: center; align-self: end; position: relative; padding-top: 12px; }
-.scene::before { content: ""; position: absolute; inset: 12% -8% 22%; z-index: -1; background: url("assets/v16/hero-first.webp?v=20261213match") left center/600% 100%; filter: blur(55px) saturate(1.45); opacity: .34; }
-.picture { width: min(100%, clamp(338px, 43vh, 408px)); position: relative; aspect-ratio: 990/1663; mask-image: linear-gradient(to right, transparent, black 11% 90%, transparent),linear-gradient(transparent,black 10% 98%,transparent); mask-composite: intersect; }
-.ready img[data-detail], .ready .device img { cursor: zoom-in; }
-.picture img { width: 100%; height: auto; display: block; }
-.scene figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 10px; padding: 12px 0 24px; }
+.scene { position: relative; display: grid; justify-items: center; padding-top: 44px; }
+/* Keep the fine gold lines behind the phone, away from the headline. */
+@media (min-width: 981px), (max-width: 719px) {
+  .scene::before {
+    content: ""; position: absolute; width: 126%; aspect-ratio: 1; left: 50%; top: 45%;
+    transform: translate(-50%, -50%) rotate(-27deg); pointer-events: none; z-index: -1;
+    background:
+      radial-gradient(ellipse 50% 30%, transparent 72%, #fec3774d 72.2%, transparent 72.6% 83%,
+        #fec37730 83.2%, transparent 83.6% 95%, #f9b97c23 95.2%, transparent 95.6%),
+      radial-gradient(ellipse 50% 37%, #94411b77 22%, transparent);
+  }
+}
+/* Frame the unmodified keyboard screens at their native aspect ratio. */
+.picture {
+  width: min(88%, clamp(202px, calc(46svh - 123px), 300px));
+  aspect-ratio: 828/1799;
+  border-radius: 14% / 6.45%;
+  background: #0a090b;
+  box-shadow: 0 0 0 6px #09090c, 0 0 0 7px #a48a6b, 0 0 0 9px #292427, 0 22px 54px #06040780;
+}
+.ready .picture img, .ready .device img { cursor: zoom-in; }
+.picture img { width: 100%; height: auto; display: block; border-radius: inherit; }
+.scene figcaption {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 9px 10px; padding: 26px 0 28px; width: 100%;
+}
 .scene figcaption .choices { max-width: 100%; }
-.scene figcaption > span { display: block; flex-basis: 100%; text-align: center; margin: 0; font-size: .78rem; }
+.scene figcaption > span { order: 1; flex-basis: 100%; text-align: center; margin: 0; font-size: .8rem; }
+.scene .zoom {
+  display: grid; place-items: center; width: 46px; height: 46px;
+  border: 1px solid #ffca833d; background: #211b1c; color: var(--gold); border-radius: 50%;
+}
+.scene .zoom:hover { border-color: var(--gold); color: var(--ink); }
 .choices { display: flex; flex-wrap: wrap; border-radius: 16px; border: 1px solid var(--line); background: #0e0d11; padding: 4px; gap: 2px; }
 .choices button { flex: 1 0 auto; min-height: 44px; padding: 9px 18px; border-radius: 12px; font-weight: 640; font-size: .95rem; color: var(--muted); }
 .choices button:hover { background: #ffffff0d; color: var(--ink); }
@@ -150,8 +175,8 @@ footer small a:not(.brand) { font-size: inherit; }
 }
 /* Keep keyboard choices and enlargement in view on short tablet screens. */
 @media(min-width: 720px) and (max-height: 860px) {
-  .picture { width: min(100%, clamp(260px, calc(59svh - 146px), 374px)); }
-  .scene figcaption { padding-block: 8px 14px; }
+  .scene { padding-top: 36px; }
+  .scene figcaption { padding-block: 23px 18px; }
   .pitch { padding-block: 40px; }
 }
 @media(max-width: 760px) {
@@ -174,11 +199,11 @@ footer small a:not(.brand) { font-size: inherit; }
   .actions { gap: 12px; margin-top: 24px; justify-content: center; }
   .fine { font-size: .78rem; }
   .actions + .fine { margin-top: 13px; }
-  .scene { margin: 0 auto; padding: 0; width: min(100%,375px); }
-  .scene::before { inset-inline: -15%; }
-  .picture { width: min(100%,350px); }
+  .scene { margin: 0 auto; padding-top: 38px; width: min(100%,375px); }
+  .hero { background: radial-gradient(ellipse 84% 45% at 50% 66%, #4a2c21, transparent), #111014; }
+  .scene::before { width: 164%; }
+  .picture { width: min(88%, 280px); }
   .scene figcaption { padding-bottom: 22px; }
-  .scene figcaption .zoom { padding-inline: 0; font-size: .75rem; }
 }
 @media(max-width: 760px) {
   .section { padding-block: 58px; }

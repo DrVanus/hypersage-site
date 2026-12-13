@@ -112,10 +112,16 @@
       zoom.type = 'button';
       zoom.className = 'zoom';
       zoom.setAttribute('aria-haspopup', 'dialog');
-      zoom.textContent = tour ? 'Enlarge screenshot' : 'Enlarge keyboard';
+      if (tour) {
+        zoom.textContent = 'Enlarge screenshot';
+      } else {
+        zoom.title = 'Enlarge keyboard';
+        zoom.setAttribute('aria-label', zoom.title);
+        zoom.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.25"/><path d="m15.5 15.5 5.5 5.5M7 10h6m-3-3v6"/></svg>';
+      }
       const show = () => {
         const current = frames[requested];
-        openPreview(current.dataset.detail || current.src, current.alt);
+        openPreview(current.src, current.alt);
       };
       frames.forEach(frame => frame.addEventListener('click', show));
       zoom.addEventListener('click', show);
