@@ -392,6 +392,18 @@
     .product .top, .product .foot { container: portfolio-card / inline-size; }
     @media (max-width: 740px) { .product { --card-padding: 20px; } }
 
+    /* Reserve 264px inside the card at 320px (badge, gap, link). At 744px,
+       two columns each have 314px for the three Gemburrow actions.
+       Restore outer gutters first, then card padding as space allows. */
+    @media (max-width: 359px) {
+      #products .container { padding-inline: clamp(12px, 50vw - 148px, 24px); }
+      .product { --card-padding: clamp(15px, 50vw - 157px, 20px); }
+    }
+    @media (min-width: 701px) and (max-width: 795px) {
+      #products .container { padding-inline: clamp(16px, 50vw - 356px, 24px); }
+      .product { --card-padding: clamp(15px, 25vw - 175px, 24px); }
+    }
+
     /* Within a row, line up the identity, summary, features and actions.
        Each row sizes itself to its own content, including at large text sizes. */
     @supports (grid-template-rows: subgrid) and selector(:nth-child(1 of :not([hidden]))) {
@@ -1599,10 +1611,10 @@
             </div>
             <span class="status live">iOS · Available</span>
           </div>
-          <p class="desc">Listen to a classic with rain or a crackling fire in the background. A sleep timer fades the story out.</p>
+          <p class="desc">Drift off to a classic with rain or a crackling fire in the background. A sleep timer fades the story out.</p>
           <ul role="list">
-            <li>Listen offline with an installed iPhone voice.</li>
-            <li>With Pro, create bedtime stories and choose from ten English AI narrators.</li>
+            <li>Listen offline with the voices built into your iPhone.</li>
+            <li>With Pro, create bedtime stories and pick from ten AI narrators.</li>
           </ul>
           <div class="foot">
             <a class="app-store" aria-label="Download on the App Store: Nightshelf (opens in a new tab)" href="https://apps.apple.com/app/id6792761643" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
@@ -1619,10 +1631,10 @@
             </div>
             <span class="status live">iOS · Available</span>
           </div>
-          <p class="desc">Share a screenshot of a chat. Four AI dating coaches offer different takes on what to say next.</p>
+          <p class="desc">Share a screenshot of your chat. One of four AI coaches helps you write a reply that sounds like you.</p>
           <ul role="list">
-            <li>Get an opening line based on something in their profile.</li>
-            <li>Switch coaches without retelling the story of each match.</li>
+            <li>Get an opening line inspired by your match’s profile.</li>
+            <li>See suggested replies right in the Wingmate keyboard.</li>
           </ul>
           <div class="foot">
             <a class="app-store" aria-label="Download on the App Store: Wingmate (opens in a new tab)" href="https://apps.apple.com/app/id6792772729" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
@@ -1640,10 +1652,10 @@
             <span class="status live">iOS · Available</span>
           </div>
 
-          <p class="desc">Tell Saffra what’s in your kitchen. She builds a recipe around your ingredients, allergies and equipment.</p>
+          <p class="desc">Snap a photo of your fridge and tell Saffra how much time you have. She’ll suggest what to cook.</p>
           <ul role="list">
-            <li>Get exact amounts and prep notes tailored to the time you have.</li>
-            <li>Set timers by voice while you cook.</li>
+            <li>Adapt recipes to your equipment, allergies and skill level.</li>
+            <li>Listen to each step and set timers with your voice.</li>
           </ul>
           <div class="foot">
             <a class="app-store" aria-label="Download on the App Store: Saffra (opens in a new tab)" href="https://apps.apple.com/app/id6792760857" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
@@ -1661,10 +1673,10 @@
             </div>
             <span class="status live">iOS · Available</span>
           </div>
-          <p class="desc">Take a classic in a new direction or start a world from a single line. Every choice changes the story.</p>
+          <p class="desc">You’re at Dracula’s castle. Do you step inside? Type your move and the AI writes the next scene.</p>
           <ul role="list">
-            <li>Read 84 complete classics offline.</li>
-            <li>Step into a custom scenario for each classic and type your own next move.</li>
+            <li>Choose from 250+ scenarios or invent your own world.</li>
+            <li>Read all 84 classics offline and save your place for later.</li>
           </ul>
           <div class="foot">
             <a class="app-store" aria-label="Download on the App Store: StoryVault AI (opens in a new tab)" href="https://apps.apple.com/app/id6792759454" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
@@ -1681,10 +1693,10 @@
             </div>
             <span class="status live">iOS · Available</span>
           </div>
-          <p class="desc">Describe your day in your own words. Rowan turns the last 30 days of your diary into a visit brief.</p>
+          <p class="desc">Tell Rowan how you feel. It logs your symptoms, how severe they are and any triggers you mention.</p>
           <ul role="list">
-            <li>Set medication reminders and bring your questions to your appointment.</li>
-            <li>Keep your diary without an account, ads or trackers.</li>
+            <li>Bring a 30-day summary and your questions to your next visit.</li>
+            <li>Set medication reminders and log each dose with a tap.</li>
           </ul>
           <div class="foot">
             <a class="app-store" aria-label="Download on the App Store: Rowan (opens in a new tab)" href="https://apps.apple.com/app/id6797693737" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
@@ -1702,10 +1714,10 @@
             <span class="status live">iOS · Available</span>
           </div>
 
-          <p class="desc">Track your holdings in one place. With portfolio sharing on, ask AI which coins drove your gains or losses.</p>
+          <p class="desc">Track your portfolio. With your permission, AI explains which coins drove your gains or losses.</p>
           <ul role="list">
-            <li>Describe a price alert in your own words and review it before it’s set.</li>
-            <li>Follow live prices, watchlists and market heat maps.</li>
+            <li>Describe a price alert in your own words and confirm the details.</li>
+            <li>Follow live prices on your watchlist or explore a market heat map.</li>
           </ul>
           <div class="foot">
             <a class="app-store" aria-label="Download on the App Store: CryptoSage AI (opens in a new tab)" href="https://apps.apple.com/app/id6792761331" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
@@ -1718,14 +1730,14 @@
             <img class="app-icon" src="icons/hexhunter.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="hexhunter/">Hexhunter</a></h3>
-              <div class="cat">Gothic Horde-Survivor</div>
+              <div class="cat">Gothic Horde Survival</div>
             </div>
             <span class="status live">iOS · Available</span>
           </div>
-          <p class="desc">Survive the horde. Pick a hunter, draft an upgrade at each level and evolve your weapons.</p>
+          <p class="desc">Can you survive a 15-minute hunt? Dodge the horde and choose a new upgrade at every level.</p>
           <ul role="list">
-            <li>Mix 9 hunters and 18 weapons across 3 dark arenas.</li>
-            <li>Try the Daily Challenge with the same hunter and arena as everyone else.</li>
+            <li>Choose from 9 hunters and evolve 18 weapons across 3 arenas.</li>
+            <li>Play offline and take on a fresh challenge every day.</li>
           </ul>
           <div class="foot">
             <a class="app-store" aria-label="Download on the App Store: Hexhunter (opens in a new tab)" href="https://apps.apple.com/app/id6792798732" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
@@ -1744,8 +1756,8 @@
           </div>
           <p class="desc">Dig through a jar of gems to fill orders. With only seven slots in your satchel, every pick counts.</p>
           <ul role="list">
-            <li>Play 40 Career levels, the Daily Dig and Free Dig in your browser.</li>
-            <li>Split a find or save it for Flint on an optional excavation.</li>
+            <li>Play all 40 Career levels and the Daily Dig for free in your browser.</li>
+            <li>On special digs, split a gem or save it whole for Flint the dragon.</li>
           </ul>
           <div class="foot dual-platform">
             <a class="app-store" aria-label="Download on the App Store: Gemburrow (opens in a new tab)" href="https://apps.apple.com/app/id6811351944" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
@@ -1759,15 +1771,15 @@
             <img class="app-icon" src="icons/waddleton.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="waddleton/">Waddleton</a></h3>
-              <div class="cat">Social World · Arcade</div>
+              <div class="cat">Social World &amp; Arcade</div>
             </div>
             <span class="status live">Web · Available</span>
           </div>
 
-          <p class="desc">Make a penguin, start a snowball fight and explore a snowy island with friends in your browser.</p>
+          <p class="desc">Dress up your penguin, explore a snowy island with friends and start a snowball fight in your browser.</p>
           <ul role="list">
-            <li>Play 17 arcade games for free, from mountain climbs to river rides.</li>
-            <li>Join parties and chat. Players under 13 use preset phrases.</li>
+            <li>Invite friends to a party and play 17 free arcade games.</li>
+            <li>Earn Snowflakes for outfits, pets and furniture for your igloo.</li>
           </ul>
           <div class="foot">
             <a class="btn-store" aria-label="Play free: Waddleton (opens in a new tab)" href="https://waddleton.pages.dev/" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"><path d="M5 3 17 10 5 17Z"/></svg>Play free</a>
@@ -1780,15 +1792,15 @@
             <img class="app-icon" src="icons/hoardling.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="hoardling/">Hoardling</a></h3>
-              <div class="cat">Hoard Defense</div>
+              <div class="cat">Tower Defense</div>
             </div>
             <span class="status live">Web · Available</span>
           </div>
 
-          <p class="desc">Wick is too young for dragonfire, so he built his own. Stop fleeing raiders to win back his gold.</p>
+          <p class="desc">Help Wick the dragon guard his hoard. Catch raiders on their way out to recover the gold they stole.</p>
           <ul role="list">
-            <li>Defend four keeps or see how long you can last in the endless Daily Siege.</li>
-            <li>Face one of four computer rivals in a duel.</li>
+            <li>Upgrade eight types of machines as you defend four keeps.</li>
+            <li>See how many waves you can survive in the endless Daily Siege.</li>
           </ul>
           <div class="foot">
             <a class="btn-store" aria-label="Play free: Hoardling (opens in a new tab)" href="hoardling/play/" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"><path d="M5 3 17 10 5 17Z"/></svg>Play free</a>
@@ -1801,14 +1813,14 @@
             <img class="app-icon" src="icons/fleet.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="fleet-app/">Fleet</a></h3>
-              <div class="cat">App Store Portfolio for Mac</div>
+              <div class="cat">App Store Analytics</div>
             </div>
             <span class="status live">Mac · Available</span>
           </div>
-          <p class="desc">See every app you ship in one Mac workspace. Fleet reads App Store Connect with your own API key.</p>
+          <p class="desc">See all your apps side by side. Track daily downloads, estimated proceeds and App Review status.</p>
           <ul role="list">
-            <li>Follow releases and chart daily downloads and estimated proceeds.</li>
-            <li>Your key stays in your Mac’s Keychain. Fleet never publishes changes.</li>
+            <li>Compare spending and installs across Apple Ads campaigns.</li>
+            <li>Try the demo with sample data before you connect your account.</li>
           </ul>
           <div class="foot">
             <a class="btn-store" aria-label="Free for Mac, download Fleet" href="fleet-app/#download"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"><path d="M9 3h2v8.2l3.3-3.3 1.4 1.4L10 15 4.3 9.3l1.4-1.4L9 11.2V3zM4 16.4h12v1.8H4z"/></svg>Free for Mac</a>
@@ -1821,14 +1833,14 @@
             <img class="app-icon" src="icons/quietoak.webp?v=20260908a" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="quietoak/">Quietoak</a></h3>
-              <div class="cat">AI Companions, Skills &amp; Diary</div>
+              <div class="cat">AI Companions &amp; Mood Diary</div>
             </div>
             <span class="status">iOS · Coming soon</span>
           </div>
-          <p class="desc">Talk through an everyday moment with an AI companion, then write down what you’d like to try next.</p>
+          <p class="desc">Talk through a hard day with one of six AI companions, each with a different voice and style.</p>
           <ul role="list">
-            <li>Choose from six companions, each with a different temperament.</li>
-            <li>Practice reflection skills and keep a daily diary of what you tried.</li>
+            <li>Listen to a guided breathing exercise or body scan.</li>
+            <li>Keep a one-minute diary of your mood and what helped.</li>
           </ul>
           <div class="foot">
             <a class="link" aria-label="Learn more about Quietoak" href="quietoak/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
@@ -1844,10 +1856,10 @@
             </div>
             <span class="status">iOS · Coming soon</span>
           </div>
-          <p class="desc">Jot down a thought or record it. Loam suggests edits, links and reminders for you to review.</p>
+          <p class="desc">“What did I promise Tom?” Loam finds the answer in your notes and links straight to the source.</p>
           <ul role="list">
-            <li>Choose Off, Ask first or Auto for each of six tools.</li>
-            <li>Check the Ledger to see what changed and undo edits where supported.</li>
+            <li>Type, dictate or sketch an idea as it comes to you.</li>
+            <li>Review suggested edits, links and reminders or let Loam handle them.</li>
           </ul>
           <div class="foot">
             <a class="link" aria-label="Learn more about Loam" href="loam/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
@@ -1863,10 +1875,10 @@
             </div>
             <span class="status">iOS · Coming soon</span>
           </div>
-          <p class="desc">Organize Pokémon, Magic: The Gathering, Yu-Gi-Oh!, Lorcana and Gundam cards in one digital binder.</p>
+          <p class="desc">Organize Pokémon, Magic: The Gathering, Yu-Gi-Oh!, Lorcana and Gundam cards in one binder.</p>
           <ul role="list">
-            <li>Scan 131,507 Pokémon and Magic cards on your phone. Add the others by search.</li>
-            <li>Ask Hound about your collection or check prices and their sources.</li>
+            <li>The scanner recognizes 131,507 cards right on your iPhone.</li>
+            <li>Ask Hound what a card is worth or what’s missing from a set.</li>
           </ul>
           <div class="foot">
             <a class="link" aria-label="Learn more about Holohound" href="holohound/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
@@ -1882,10 +1894,10 @@
             </div>
             <span class="status">iOS · Coming soon</span>
           </div>
-          <p class="desc">For 11 p.m. on day nine. Keep your reasons close, count your sober days and plan for a craving.</p>
+          <p class="desc">When a craving hits, open SOS for your personal plan, a timer and a way to reach someone you trust.</p>
           <ul role="list">
-            <li>Track each habit on its own clock.</li>
-            <li>Open SOS to find your plan, trusted contacts and free crisis resources.</li>
+            <li>Track sober days for each habit, even across restarts.</li>
+            <li>Talk to Alder about your goals and why you started.</li>
           </ul>
           <div class="foot">
             <a class="link" aria-label="Learn more about Alder" href="alder/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
@@ -1897,14 +1909,14 @@
             <img class="app-icon" src="icons/mythkin.webp" alt="" width="64" height="64" loading="lazy">
             <div class="titleblock">
               <h3><a class="product-title" href="mythkin/">Mythkin</a></h3>
-              <div class="cat">AI Characters &amp; Legends</div>
+              <div class="cat">AI Character Chat</div>
             </div>
             <span class="status">iOS · Coming soon</span>
           </div>
-          <p class="desc">Talk with 470 characters from history, myth, literature and scripture, or create your own.</p>
+          <p class="desc">What would Sherlock Holmes ask Cleopatra? Start a group chat with the two of them and find out.</p>
           <ul role="list">
-            <li>Bring two or three characters together in a shared conversation.</li>
-            <li>Follow one of 44 stories, chapter by chapter.</li>
+            <li>Choose from 470 AI characters or create your own.</li>
+            <li>Step into one of 44 stories that unfold chapter by chapter.</li>
           </ul>
           <div class="foot">
             <a class="link" aria-label="Learn more about Mythkin" href="mythkin/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
