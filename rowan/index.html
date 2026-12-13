@@ -8,13 +8,13 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#FBF4EF">
   <title>Rowan — Symptom diary and visit planner for iPhone</title>
-  <meta name="description" content="Track symptoms and medications, explore patterns and prepare questions for your next visit. Free on iPhone, with optional AI chat.">
+  <meta name="description" content="Use Rowan’s free iPhone diary to track symptoms and medications, spot patterns and bring a clear summary to your next appointment.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hypersage.ai/rowan/">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rowan — Your symptoms, in your words">
-  <meta property="og:description" content="Track symptoms and medications, explore patterns and prepare questions for your next visit. Free on iPhone, with optional AI chat.">
+  <meta property="og:description" content="Use Rowan’s free iPhone diary to track symptoms and medications, spot patterns and bring a clear summary to your next appointment.">
   <meta property="og:url" content="https://hypersage.ai/rowan/">
   <meta property="og:site_name" content="Rowan">
   <meta property="og:image" content="https://hypersage.ai/rowan/og-image.png?v=20261213b">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Rowan — Your symptoms, in your words">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Rowan — Your symptoms, in your words">
-  <meta name="twitter:description" content="Track symptoms and medications, explore patterns and prepare questions for your next visit. Free on iPhone, with optional AI chat.">
+  <meta name="twitter:description" content="Use Rowan’s free iPhone diary to track symptoms and medications, spot patterns and bring a clear summary to your next appointment.">
   <meta name="twitter:image" content="https://hypersage.ai/rowan/og-image.png?v=20261213b">
   <meta name="twitter:image:alt" content="Rowan — Your symptoms, in your words">
 
@@ -281,16 +281,17 @@
     .hero h1 em, .section-block h2 em { color: var(--primary-dark); font-style: italic; }
     .hero h1 em { display: block; }
     .hero .lede { font-size: clamp(1.08rem,1.47vw,1.27rem); line-height: 1.55; max-width: 27em; color: #4c3c5b; }
-    .hero-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 26px; margin: 30px 0 12px; }
+    .hero-buttons { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px 26px; margin-top: 30px; }
+    .hero-download { display: grid; justify-items: center; gap: 6px; }
     .download { display: inline-block; border-radius: 10px; }
     .download img { display: block; width: 166px; height: auto; }
     .tour {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 55px;
       font-size: 1rem; font-weight: 650; line-height: 1.3; color: #503f88;
     }
     .tour:hover { text-decoration: underline; text-underline-offset: 4px; }
     .tour span { font-size: 1.28em; }
-    .hero-note { color: #5c4e67; font-size: .91rem; text-wrap: balance; }
+    .hero-note { color: #5c4e67; font-size: .875rem; line-height: 1.4; text-align: center; }
     .scene { position: relative; display: grid; justify-items: center; padding-left: 12%; }
     .phone, .screen-frame {
       display: block; background: #fff; padding: 6px; border-radius: 34px;
@@ -301,10 +302,6 @@
     .companion {
       width: 38%; height: auto; position: absolute; left: -7%; bottom: 10%;
       filter: drop-shadow(0 18px 22px #72305b2b); pointer-events: none;
-    }
-    .scene figcaption {
-      margin-top: 15px; padding: 5px 15px; font-size: .78rem; font-weight: 650;
-      color: #4b345b; background: #fff8f1ef; border-radius: 30px; text-align: center;
     }
     .section-block { padding-block: clamp(60px,7vw,96px); }
     .section-block h2, .cta-strip h2 {
@@ -338,8 +335,7 @@
     .gallery-heading, .gallery-controls, .move { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
     .gallery-heading { justify-content: space-between; }
     .gallery-heading h2, .gallery-heading .theme-toggle { margin: 0; }
-    .gallery-heading .section-eyebrow { margin-bottom: 8px; }
-    .screens-help { color: var(--muted-fg); font-size: .95rem; margin: 12px 0 0; }
+    .screens-help { color: var(--muted-fg); font-size: .95rem; margin: 12px 0 0; text-wrap: pretty; }
     .move { gap: 7px; }
     .move button {
       width: 50px; height: 50px; border: 1px solid #9f90bb; font-size: 24px;
@@ -419,11 +415,10 @@
       .gallery-controls .theme-toggle button { min-width: 0; padding-inline: 10px; gap: 5px; }
       .gallery-controls .move button { width: 44px; height: 44px; }
       .hero-buttons .download img { width: 143px; }
-      .hero-buttons .tour { font-size: .94rem; }
+      .hero-buttons .tour { min-height: 48px; font-size: .94rem; }
     }
     @media (max-width: 360px) {
       .hero-layout { padding-top: 32px; }
-      .scene figcaption { font-size: .72rem; margin-left: 18%; }
       .gallery-controls .theme-toggle svg { display: none; }
       .hero h1 { font-size: 1.98rem; }
     }
@@ -444,7 +439,7 @@
   "name": "Rowan",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "iOS",
-  "description": "Track symptoms and medications, explore patterns and prepare questions for your next visit. Free on iPhone, with optional AI chat.",
+  "description": "Use Rowan’s free iPhone diary to track symptoms and medications, spot patterns and bring a clear summary to your next appointment.",
   "url": "https://hypersage.ai/rowan/",
   "installUrl": "https://apps.apple.com/app/id6797693737",
   "offers": {
@@ -484,7 +479,7 @@
       "name": "How do I get the report to my doctor?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In Rowan 1.3, go to You, open Visit brief and tap Review & share. Check the report and open What’s included to leave out optional sections. Tap Share PDF to use the iPhone share sheet, or choose Save to Files and attach the report in your patient portal. Check the recipient before sending. Rowan never sends it to your clinic automatically."
+        "text": "Open You → Visit brief and choose 7, 30 or 90 days. Tap Review & share, then Share PDF. If you see Export PDF instead, tap that. To use a patient portal, choose Save to Files and attach the PDF in the portal. Check the recipient before sending. Rowan never sends your report automatically."
       }
     },
     {
@@ -492,7 +487,7 @@
       "name": "Can I keep notes out of a report?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. In the 1.3 preview, leaving out optional sections changes the report and keeps your diary intact. Check your own questions, highlights and visit purpose for details you prefer to keep private. Photo files stay out of the report."
+        "text": "If you see Review & share, open What’s included and uncheck the sections you want to leave out. This won’t change your diary. Check your questions, highlights and visit purpose for private details before sharing. Photo files stay out of the report."
       }
     },
     {
@@ -575,17 +570,18 @@
         <h1 id="welcome">Your symptoms, <em>in your words.</em></h1>
         <p class="lede">Log symptoms in a few taps or describe them in optional AI chat. Bring your notes, medications and questions to your next appointment.</p>
         <div class="hero-buttons">
-          <a class="download" href="https://apps.apple.com/app/id6797693737" target="_blank" rel="noopener"><img src="/badges/download-on-the-app-store.svg" width="168" height="56" alt="Download Rowan on the App Store"></a>
+          <div class="hero-download">
+            <a class="download" href="https://apps.apple.com/app/id6797693737" target="_blank" rel="noopener"><img src="/badges/download-on-the-app-store.svg" width="168" height="56" alt="Download Rowan on the App Store"></a>
+            <p class="hero-note">Free to download</p>
+          </div>
           <a href="#screens" class="tour">See inside Rowan <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="hero-note">Free on iPhone &nbsp;·&nbsp; Optional Rowan Plus &nbsp;·&nbsp; 18+</p>
       </div>
       <figure class="scene">
-        <a class="phone" href="#screens" aria-label="Explore the Rowan 1.3 preview">
+        <a class="phone" href="#screens" aria-label="Explore Rowan’s screens">
           <img data-allow-duplicate="true" src="shots/v13/home-light.webp" alt="Today in Rowan with a sample visit to Dr. Reed and the symptom log" width="880" height="1912" fetchpriority="high">
         </a>
         <img class="companion" src="art/rowan_welcome-20261212.webp" alt="" width="712" height="800" fetchpriority="high">
-        <figcaption>Rowan 1.3 preview</figcaption>
       </figure>
     </div>
   </section>
@@ -620,11 +616,11 @@
   <section class="section-block" id="brief" aria-labelledby="visit">
     <div class="container spotlight">
       <div class="visit-copy">
-        <div class="section-eyebrow">The visit brief &nbsp; / &nbsp; 1.3 preview</div>
+        <div class="section-eyebrow">The visit brief</div>
         <h2 id="visit">What did you want <em>to ask?</em></h2>
         <p class="lede">“Could we review the pattern between short nights and headache days?”</p>
         <p>Put your first question at the top. Pick 7, 30 or 90 days of diary entries and highlight the moments you want to discuss.</p>
-        <p>Review the report and choose which sections to include. Show it on your phone, share a PDF or text, or save the file to attach in your patient portal.</p>
+        <p>Show your doctor the brief on your phone, share it as a PDF or text, or attach the PDF in your patient portal.</p>
         <a class="sample" href="sample-visit-brief.pdf" target="_blank" rel="noopener">View a sample report <span>PDF <span aria-hidden="true">↗</span></span></a>
         <small>One page of fictional data. Opens in a new tab.</small>
       </div>
@@ -637,10 +633,7 @@
   <section class="section-block" id="screens" aria-labelledby="look">
     <div class="container">
       <div class="gallery-heading">
-        <div>
-          <div class="section-eyebrow">Rowan 1.3 preview</div>
-          <h2 id="look">Inside <em>Rowan</em></h2>
-        </div>
+        <h2 id="look">Inside <em>Rowan</em></h2>
         <div class="gallery-controls">
           <div class="theme-toggle" hidden role="group" aria-label="Preview appearance">
         <span class="thumb" aria-hidden="true"></span>
@@ -659,7 +652,7 @@
           </div>
         </div>
       </div>
-      <p class="screens-help" role="status">Shown with fictional data. Your installed version may look different.</p>
+      <p class="screens-help" role="status">A look at the next update with fictional diary entries.</p>
       <div class="screens-grid" id="screenshots" tabindex="0" role="region" aria-label="Rowan app screenshots, scroll horizontally">
         <div class="screen-card">
           <div class="screen-frame"><img class="shot-img" src="shots/v13/log-light.webp" data-light="shots/v13/log-light.webp" data-dark="shots/v13/log-dark.webp" alt="Headache selected at 7 out of 10, with Highlight in visit brief turned on" width="880" height="1912" loading="lazy" decoding="async"></div>
@@ -724,11 +717,11 @@
         </details>
         <details class="faq">
           <summary>How do I get the report to my doctor?</summary>
-          <p>In Rowan 1.3, go to You, open Visit brief and tap Review &amp; share. Check the report and open What’s included to leave out optional sections. Tap Share PDF to use the iPhone share sheet, or choose Save to Files and attach the report in your patient portal. Check the recipient before sending. Rowan never sends it to your clinic automatically.</p>
+          <p>Open You → Visit brief and choose 7, 30 or 90 days. Tap Review &amp; share, then Share PDF. If you see Export PDF instead, tap that. To use a patient portal, choose Save to Files and attach the PDF in the portal. Check the recipient before sending. Rowan never sends your report automatically.</p>
         </details>
         <details class="faq">
           <summary>Can I keep notes out of a report?</summary>
-          <p>Yes. In the 1.3 preview, leaving out optional sections changes the report and keeps your diary intact. Check your own questions, highlights and visit purpose for details you prefer to keep private. Photo files stay out of the report.</p>
+          <p>If you see Review &amp; share, open What’s included and uncheck the sections you want to leave out. This won’t change your diary. Check your questions, highlights and visit purpose for private details before sharing. Photo files stay out of the report.</p>
         </details>
         <details class="faq">
           <summary>Do I need to use AI?</summary>
