@@ -1142,9 +1142,6 @@
     /* Shared, readable app journeys; one timer owns the whole composition. */
     .showcase-select { min-width: 0; max-width: 140px; width: 140px; min-height: 44px; height: 44px; padding: 0 8px; border: 0; border-radius: 6px; color: var(--fg); background: #101625; font: 500 .8rem/1.3 'Inter',sans-serif; cursor: pointer; }
     .showcase-select:focus-visible { outline: 2px solid var(--brand-a); outline-offset: 1px; }
-    .showcase-explore { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; font-size: .85rem; color: var(--fg); }
-    .showcase-explore:hover { color: var(--brand-a); }
-    .showcase-explore:focus-visible { outline: 2px solid var(--brand-a); outline-offset: 3px; }
     .journey .phone-caption { white-space: normal; line-height: 1.4; min-height: 2.8em; margin-inline: -2px; text-wrap: balance; }
     .journey .phone-caption small { display: none; }
     .showcase-stage { height: 550px; }
@@ -1207,7 +1204,6 @@
     .journey .showcase-stage[data-layout] .showcase-phone:not(.phone-left) .phone-caption small { display: block; }
     .journey .showcase-stage[data-layout="duo"] .phone-featured .phone-caption { padding-right: 20%; }
     .journey .phone-name { max-width: 100%; overflow-wrap: anywhere; }
-    .showcase-explore { flex-wrap: wrap; justify-content: center; max-width: 100%; }
     .showcase-explore-name { white-space: nowrap; }
     .product-universe { container-name: showcase; container-type: inline-size; }
     .showcase-controls { flex-wrap: wrap; justify-content: center; }
@@ -1361,29 +1357,25 @@
       .product li::before { background: CanvasText; }
       #products .filter-chip[aria-pressed="true"] { background: Highlight; color: HighlightText; }
     }
-    /* The portrait and its caption share the empty space below the introduction.
-       On phones the same profile sits between the screenshots and the controls. */
+    /* Keep the profile beside the preview in two columns. On stacked
+       layouts it sits between the screenshot captions and controls. */
     .hero-copy { container: introduction / inline-size; min-width: 0; }
     .showcase-summary {
       --tint: #efca89;
-      --diameter: 116px;
-      display: flex;
-      gap: 24px;
-      align-items: center;
-      text-align: left;
-      margin: 42px 0 0;
-      min-height: max(132px, 8.5rem);
+      --diameter: 88px;
       position: relative;
       isolation: isolate;
-      max-width: 542px;
-      padding-inline-end: 18px;
-    }
-    .showcase-summary:has(.spotlight-portrait:not([hidden]))::before {
-      content: ""; position: absolute; inset: 3px 0; z-index: -1;
-      border-radius: 80px 24px 24px 80px;
-      background: linear-gradient(92deg, transparent 6%, color-mix(in srgb, var(--tint) 7%, #0b101de8) 42%, color-mix(in srgb, var(--tint) 3%, #0b101d80));
-      mask: linear-gradient(to right, transparent, #000 22%);
-      border: 1px solid color-mix(in srgb, var(--tint) 18%, transparent);
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      text-align: left;
+      margin: 36px 0 0;
+      width: 100%; max-width: 29.5rem;
+      min-height: max(116px, 7.5rem);
+      padding: 10px 16px 10px 12px;
+      border-radius: 22px;
+      background: linear-gradient(108deg, color-mix(in srgb, var(--tint) 7%, #101625e8), #10162599);
+      border: 1px solid color-mix(in srgb, var(--tint) 17%, transparent);
     }
     .showcase-summary [hidden] { display: none; }
     .spotlight-portrait {
@@ -1413,19 +1405,36 @@
       width: 109%; max-width: none; height: 109%; bottom: -1%; border-radius: 0;
       filter: drop-shadow(0 6px 8px #0004);
     }
+    .spotlight-portrait[data-icon], .spotlight-portrait[data-icon] img { border-radius: 23%; }
+    .spotlight-portrait[data-icon]::before, .spotlight-portrait[data-icon]::after { content: none; }
     .spotlight-copy {
       flex: 1; min-width: 0; display: flex; flex-direction: column;
-      justify-content: end; align-items: start; min-height: calc(3.6rem + 44px);
+      justify-content: center; align-items: start; gap: .26rem; overflow-wrap: anywhere;
     }
     .spotlight-title { display: flex; gap: 3px 12px; align-items: baseline; flex-wrap: wrap; line-height: 1.3; }
-    .spotlight-name { font-size: 1.5rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; }
+    .spotlight-name { font-size: 1.32rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; }
     .spotlight-role { color: var(--tint); font-size: .83rem; font-weight: 500; }
-    .showcase-tagline { font-size: .85rem; color: var(--muted); line-height: 1.5; margin: 6px 0 0; text-wrap: pretty; }
-    .showcase-explore { justify-content: start; font-weight: 550; }
-    .spotlight-title[hidden] + .showcase-tagline { font-size: 1.12rem; font-weight: 550; color: var(--fg); }
-    .spotlight-title[hidden] ~ .showcase-explore { color: var(--brand-a); }
+    .showcase-tagline { font-size: .85rem; color: var(--muted); line-height: 1.4; margin: 0; text-wrap: pretty; }
+    .spotlight-title[hidden] + .showcase-tagline { font-size: 1.04rem; font-weight: 550; color: var(--fg); }
+    /* Stretch only the product link. The sample button stays above it. */
+    .showcase-explore {
+      display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3em; max-width: 100%;
+      font-size: .85rem; font-weight: 550; color: var(--brand-a); line-height: 1.35;
+    }
+    .showcase-explore::after { content: ""; position: absolute; inset: 0; border-radius: var(--profile-radius, 22px); }
+    .showcase-explore:focus-visible { outline: none; }
+    .showcase-explore:focus-visible::after { outline: 2px solid var(--brand-a); outline-offset: 3px; }
+    @media (hover: hover) {
+      .showcase-summary:has(.showcase-explore:hover) { border-color: color-mix(in srgb, var(--brand-a) 46%, transparent); }
+    }
+    @container (min-width: 17rem) {
+      .showcase-summary:has(.spotlight-sample[hidden]) .showcase-explore-arrow {
+        position: absolute; top: 50%; right: 16px; transform: translateY(-50%); font-size: 1.16rem;
+      }
+      .showcase-summary:has(.spotlight-sample[hidden]) { padding-right: calc(24px + 1.2rem); }
+    }
     .spotlight-sample {
-      flex: none; width: 48px; height: 48px; border: 1px solid color-mix(in srgb, var(--tint) 54%, transparent);
+      position: relative; flex: none; width: 48px; height: 48px; border: 1px solid color-mix(in srgb, var(--tint) 54%, transparent);
       border-radius: 50%; background: color-mix(in srgb, var(--tint) 12%, #0e1421);
       color: var(--tint); cursor: pointer; display: grid; place-items: center; touch-action: manipulation;
     }
@@ -1433,7 +1442,7 @@
     @container (min-width: 19rem) {
       .spotlight-sample {
         display: flex; justify-content: center; align-items: center; gap: 6px;
-        width: 88px; height: 44px; border-radius: 30px; padding: 0;
+        width: 78px; height: 44px; border-radius: 30px; padding: 0;
       }
       .spotlight-sample::after {
         content: ""; display: block; width: 36px; height: 24px; background: currentColor;
@@ -1444,12 +1453,10 @@
     .spotlight-sample:focus-visible { outline: 3px solid var(--brand-a); outline-offset: 4px; }
     .spotlight-sample[data-state="loading"] svg { fill: none; stroke: currentColor; stroke-width: 2; }
     @container introduction (max-width: 34rem) {
-      .showcase-summary:has(.spotlight-portrait:not([hidden]))::before { inset: 0 0 0 -12px; }
-      .showcase-summary { --diameter: 76px; gap: 16px; margin-top: 30px; min-height: 110px; width: calc(100% + 12px); max-width: none; padding-inline-end: 12px; }
+      .showcase-summary { --diameter: 72px; gap: 16px; margin-top: 30px; min-height: max(100px, 6.5rem); max-width: 27.25rem; padding-inline: 12px; }
       .spotlight-title { flex-direction: column; }
       .spotlight-name { font-size: 1.19rem; }
       .spotlight-role { font-size: .79rem; }
-      .spotlight-copy { min-height: calc(2.65rem + 44px); }
       .spotlight-title[hidden] + .showcase-tagline { font-size: .95rem; line-height: 1.35; margin-top: 0; }
       .showcase-summary:has(.spotlight-title:not([hidden])) .showcase-tagline { display: none; }
     }
@@ -1524,8 +1531,7 @@
     @media (min-width: 961px) and (max-width: 1366px) and (orientation: landscape) {
       .hero .lede { text-wrap: balance; }
     }
-    /* Phone layout. The whole caption opens the product, with a separate
-       voice button. Leave space for a wrapped role on the longest profiles. */
+    /* Compact caption for stacked layouts. */
     @media (max-width: 719px), (max-width: 760px) and (orientation: landscape) {
       .product-universe { margin-top: 26px; }
       .journey .showcase-stage::before { aspect-ratio: 1.01; }
@@ -1535,34 +1541,24 @@
     }
     .journey .showcase-summary {
       --diameter: 46px;
-      width: 100%; margin: 4px auto 16px; padding: 7px 11px;
+      --profile-radius: 18px; max-width: 100%; margin: 4px auto 16px; padding: 7px 11px;
       gap: 12px; min-height: calc(3.6rem + 16px);
-      border-radius: 18px; background: #101625b3; border: 1px solid #a8b7d324;
+      border-radius: var(--profile-radius); background: #101625b3; border-color: #a8b7d324;
     }
-    .journey .showcase-summary:has(.spotlight-portrait:not([hidden]))::before { content: none; }
     .journey .spotlight-portrait { margin-left: 2px; }
     .journey .spotlight-portrait::before { inset: -4px; }
-    .journey .spotlight-copy { justify-content: center; min-height: 0; gap: .2rem; overflow-wrap: anywhere; }
+    .journey .spotlight-copy { gap: .2rem; }
     .journey .spotlight-title { gap: .1rem 8px; align-items: baseline; }
     .journey .spotlight-name { font-size: 1rem; }
     .journey .spotlight-role { font-size: .76rem; }
     .journey .spotlight-title:not([hidden]) + .showcase-tagline { display: none; }
     .journey .spotlight-title[hidden] + .showcase-tagline { font-size: .9rem; margin: 0; line-height: 1.3; text-wrap: balance; }
-    .journey .showcase-explore { font-size: .81rem; min-height: 0; gap: .3em; line-height: 1.25; color: var(--brand-a); }
+    .journey .showcase-explore { font-size: .81rem; line-height: 1.25; }
     .journey .showcase-explore-name { white-space: normal; }
-    .journey .showcase-explore::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
-    .journey .showcase-explore:focus-visible { outline: none; }
-    .journey .showcase-explore:focus-visible::after { outline: 2px solid var(--brand-a); outline-offset: 3px; }
-    .journey .spotlight-sample { position: relative; width: 44px; height: 44px; padding: 0; }
+    .journey .spotlight-sample { width: 44px; height: 44px; padding: 0; }
     @container showcase (min-width: 19rem) {
       .journey .spotlight-sample { width: 62px; gap: 2px; }
       .journey .spotlight-sample::after { width: 26px; }
-    }
-    @container showcase (min-width: 17rem) {
-      .journey .showcase-summary:has(.spotlight-sample[hidden]) .showcase-explore-arrow {
-        position: absolute; top: 50%; right: 14px; transform: translateY(-50%); font-size: 1.12rem;
-      }
-      .journey .showcase-summary:has(.spotlight-sample[hidden]) { padding-right: calc(22px + 1.15rem); }
     }
     @container showcase (max-width: 20rem) {
       .journey .showcase-summary { --diameter: 42px; gap: 9px; padding-inline: 8px; }
@@ -1588,6 +1584,11 @@
     @container showcase (max-width: 9.5rem) {
       .journey .showcase-summary { min-height: calc(78px + 5.9rem); }
     }
+    /* Keep the controls in view on shorter laptops. */
+    @media (min-width: 1100px) and (max-height: 800px) {
+      section.hero { padding-top: 4svh; }
+      .hero-stage .product-universe { max-width: clamp(504px, 77svh, 620px); }
+    }
     /* Give the screens their own row on portrait tablets. */
     @media (min-width: 720px) and (max-width: 1099px) and (orientation: portrait) {
       section.hero { padding: clamp(26px, 3.5svh, 48px) 0 36px; }
@@ -1603,6 +1604,14 @@
       .hero .lede { margin: 0 auto 16px; line-height: 1.55; max-width: 41em; text-wrap: balance; }
       .hero-cta { justify-content: center; }
       .showcase-summary { margin: 16px auto 0; }
+      .journey .showcase-summary { max-width: min(100%, 28rem); margin: 0 auto 12px; }
+      @container showcase (min-width: 26rem) {
+        .journey .showcase-summary { --diameter: 54px; gap: 15px; padding-block: 9px; min-height: 4.9rem; }
+        .journey .spotlight-name { font-size: 1.12rem; }
+        .journey .spotlight-role, .journey .showcase-explore { font-size: .86rem; }
+        .journey .spotlight-sample { width: 72px; }
+        .journey .spotlight-sample::after { width: 32px; }
+      }
       .product-universe { width: 85%; max-width: clamp(504px, 51svh, 620px); margin-top: 18px; }
       .journey .showcase-stage::before { content: none; }
       .journey .showcase-phone { margin-top: 44px; }
@@ -1613,24 +1622,6 @@
       /* Keep the two-device fallback inside the same height at larger text sizes. */
       .journey .showcase-frames .showcase-stage[data-layout="duo"] .phone-right { margin-top: 17cqw; }
       .aurora-ribbon circle:nth-child(3) { display: none; }
-      @container introduction (min-width: 34rem) and (max-width: 41rem) {
-        .showcase-summary { min-height: 8.7rem; }
-      }
-      @container introduction (min-width: 41rem) {
-        .hero-copy > .lede { margin-bottom: 20px; }
-        .hero-cta, .showcase-summary { display: inline-flex; vertical-align: middle; }
-        .hero-cta { gap: 14px; }
-        .hero-cta .btn { padding-inline: 18px; }
-        .showcase-summary { --diameter: 72px; width: 45%; gap: 13px; margin: 0 0 0 4%; min-height: 100px; padding-right: 12px; }
-        .spotlight-title { flex-direction: column; }
-        .spotlight-title:not([hidden]) + .showcase-tagline { display: none; }
-        .spotlight-copy { min-height: calc(2.65rem + 44px); justify-content: center; }
-        .spotlight-name { font-size: 1.18rem; }
-        .spotlight-role, .showcase-explore { font-size: .8rem; }
-        .spotlight-sample { width: 44px; }
-        .spotlight-sample::after { display: none; }
-        .spotlight-title[hidden] + .showcase-tagline { margin-top: 0; font-size: 1rem; }
-      }
     }
   </style>
   <link rel="stylesheet" href="assets/voice-sampler.css?v=20261212d">
@@ -1748,17 +1739,17 @@
             var summary = document.getElementById('showcase-profile');
             var intro = summary.parentNode;
             var controls = document.querySelector('.showcase-controls');
-            var phoneLayout = matchMedia('(max-width: 719px), (max-width: 760px) and (orientation: landscape)');
+            var stacked = matchMedia('(max-width: 760px), (max-width: 1099px) and (orientation: portrait)');
             function placeProfile() {
-              var parent = phoneLayout.matches ? controls.parentNode : intro;
+              var parent = stacked.matches ? controls.parentNode : intro;
               if (parent === summary.parentNode) return;
               var focus = summary.contains(document.activeElement) && document.activeElement;
-              parent.insertBefore(summary, phoneLayout.matches ? controls : null);
+              parent.insertBefore(summary, stacked.matches ? controls : null);
               if (focus) focus.focus({preventScroll: true});
             }
             placeProfile();
-            if (phoneLayout.addEventListener) phoneLayout.addEventListener('change', placeProfile);
-            else phoneLayout.addListener(placeProfile);
+            if (stacked.addEventListener) stacked.addEventListener('change', placeProfile);
+            else stacked.addListener(placeProfile);
           })();
         </script>
       </div>
@@ -3370,20 +3361,24 @@
         slot.querySelector('.phone-name').textContent = item.name;
         slot.querySelector('small').textContent = item.caption;
       }
+      // Products without a companion use their existing catalog artwork.
+      var icons = document.querySelectorAll('article.product .app-icon');
+      function profileArt(index) { return apps[index].companion || icons[index]; }
       function describe(index, image) {
         var person = apps[index].companion;
         portrait.hidden = !image;
         portrait.textContent = '';
         title.hidden = !person;
+        summary.style.setProperty('--tint', person ? person.tint : 'var(--brand-a)');
+        portrait.toggleAttribute('data-cutout', !!(person && person.cutout));
+        portrait.toggleAttribute('data-icon', !person);
         if (person) {
-          summary.style.setProperty('--tint', person.tint);
-          portrait.toggleAttribute('data-cutout', !!person.cutout);
           title.querySelector('.spotlight-name').textContent = person.name;
           title.querySelector('.spotlight-role').textContent = person.role;
-          if (image) {
-            image.alt = ''; // The visible name and role label the portrait.
-            portrait.appendChild(image);
-          }
+        }
+        if (image) {
+          image.alt = '';
+          portrait.appendChild(image);
         }
         sample.dataset.sample = person && person.voice || '';
         sample.dispatchEvent(new Event('samplechange'));
@@ -3519,7 +3514,8 @@
         if (fetched[index] || (connection && connection.saveData)) return;
         fetched[index] = true;
         var items = screensFor(index).slice();
-        if (apps[index].companion) items.push(apps[index].companion);
+        var art = profileArt(index);
+        if (art) items.push(art);
         items.forEach(function (item) { var image = new Image(); image.decoding = 'async'; image.src = item.src; });
       }
       function settle(index, manual) {
@@ -3551,8 +3547,8 @@
           slow = setTimeout(function () { if (token === version) note.textContent = 'Loading the next view…'; }, 400);
         }
         // A missing portrait must never prevent the product screens from loading.
-        var person = apps[index].companion;
-        var art = person ? loadScreen(person).catch(function () { return null; }) : null;
+        var profile = profileArt(index);
+        var art = profile ? loadScreen(profile).catch(function () { return null; }) : null;
         var screens = screensFor(index).map(function (item) {
           var ready = loadScreen(item);
           return item.wideOnly ? ready.catch(function () { return null; }) : ready;

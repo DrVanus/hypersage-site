@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the homepage's phone gestures, profile and rotation in Playwright WebKit."""
+"""Check the homepage gestures, responsive profiles and rotation in Playwright WebKit."""
 
 from playwright.sync_api import sync_playwright
 
@@ -52,28 +52,49 @@ def check(page, url):
     drag(-96)
     expect(0)
 
-    for width, scale in [(320, 100), (375, 100), (402, 100), (393, 200)]:
-        page.set_viewport_size({"width": width, "height": 852})
+    # A portrait tablet stacks the profile below the previews. Rotating it
+    # should keep the same link, selection and focus in the left column.
+    selection = 0
+    for width, height, scale, stacked in [
+        (320, 568, 100, True), (375, 667, 100, True), (402, 874, 100, True),
+        (393, 852, 200, True), (768, 1024, 125, True), (820, 1180, 100, True),
+        (1180, 820, 100, False), (1280, 720, 100, False), (1440, 900, 200, False),
+    ]:
+        page.set_viewport_size({"width": width, "height": height})
         page.evaluate("z => document.documentElement.style.fontSize = z + '%'", scale)
+        parent = "figure" if stacked else ".hero-copy"
+        page.locator(parent + " #showcase-profile").wait_for()
+        assert profile.count() == 1
+        expect(selection)
         positions = []
         for i in range(count):
             menu.select_option(str(i))
             expect(i)
-            positions.append(profile.evaluate("""row => {
-                const controls = row.nextElementSibling;
+            selection = i
+            positions.append(profile.evaluate("""(row, stacked) => {
+                const controls = document.querySelector('.showcase-controls').getBoundingClientRect();
+                const stage = document.querySelector('.showcase-frames').getBoundingClientRect();
                 const box = row.getBoundingClientRect();
-                const stage = document.querySelector('.showcase-frames');
-                if (box.top < stage.getBoundingClientRect().bottom ||
-                    !controls.matches('.showcase-controls') ||
-                    box.bottom > controls.getBoundingClientRect().top ||
-                    row.scrollWidth > row.clientWidth + 1) throw Error('profile layout');
-                return controls.getBoundingClientRect().top + scrollY;
-            }"""))
+                if (stacked ? box.top < stage.bottom || box.bottom > controls.top : box.right > stage.left)
+                    throw Error('profile overlaps preview or controls');
+                if (row.scrollWidth > row.clientWidth + 1) throw Error('profile overflow');
+                const image = row.querySelector('img');
+                if (!image?.naturalWidth) throw Error('missing profile image');
+                if (image.closest('[data-icon]')) {
+                    const index = document.querySelector('#showcase-app').selectedIndex;
+                    if (image.src !== document.querySelectorAll('article.product .app-icon')[index].src)
+                        throw Error('wrong app icon');
+                }
+                return controls.top + scrollY;
+            }""", stacked))
         assert max(positions) - min(positions) < 1, (width, scale, positions)
+        if height == 720:
+            assert positions[0] + page.locator(".showcase-controls").bounding_box()["height"] <= height
 
+    page.locator(".showcase-explore").focus()
     page.set_viewport_size({"width": 820, "height": 1180})
-    page.locator(".hero-copy #showcase-profile").wait_for()
-    assert profile.count() == 1
+    page.locator("figure #showcase-profile").wait_for()
+    assert page.evaluate("document.activeElement.matches('.showcase-explore')")
     expect(count - 1)
 
 
