@@ -27,7 +27,7 @@ CryptoSage AI provides market information, not investment advice. Rowan, Quietoa
 - [Loam](https://hypersage.ai/loam/): AI notes companion that asks before it acts, tidies slips in place, and records its changes in a Ledger with undo and redo where supported (iOS, coming soon)
 - [Holohound](https://hypersage.ai/holohound/): trading-card scanner and binder for Pokémon, Magic: The Gathering, Yu-Gi-Oh!, Lorcana and Gundam; the prices it shows name their source, and an AI called Hound knows your binder (iOS, in development)
 - [Alder](https://hypersage.ai/alder/): private AI companion for sobriety and recovery that keeps your sober count, helps with cravings, and walks you through a slip without erasing what you've built (iOS, coming soon)
-- [Mythkin](https://hypersage.ai/mythkin/): AI character app for adults; talk to 470 figures from history, myth, literature and scripture, or write your own (iOS, coming soon)
+- [Mythkin](https://hypersage.ai/mythkin/): AI chat for adults. Choose from 470 characters, including historical figures, legends and originals, or create your own (iOS, coming soon)
 
 ## Studio
 

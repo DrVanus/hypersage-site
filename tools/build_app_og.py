@@ -339,7 +339,7 @@ CARDS = {
         # which appears on the page any more.
         "kicker": "AI characters · 18+",
         "h1": "Every conversation<br><em>you never got to have.</em>",
-        "sub": "Invite Sherlock Holmes and Cleopatra into a group chat. Choose from 470 AI characters or create your own.",
+        "sub": "Debate Cleopatra and Socrates. Solve a case with Sherlock Holmes. Meet 470 AI characters or create your own.",
     },
     "gemburrow": {
         "art": "shots/shot-20261211-career.webp",

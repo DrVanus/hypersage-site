@@ -23,6 +23,11 @@ can fail when the two disagree rather than waiting for a human to notice.
     python3 tools/build_mythkin.py --shots DIR-light --shots-dark DIR-dark
     python3 tools/build_mythkin.py --verify-live   # pin vs GET /v1/plans
 
+MYTHKIN_API and MYTHKIN_APP optionally select the release checkouts.
+MYTHKIN_REVIEW_RECEIPT can point at a verified ASC submission receipt
+when the Fleet poll predates a new submission. Keep receipts outside this site.
+Name each capture by its SHOTS key, e.g. 01-explore.png and 01-explore-dark.png.
+
 WHAT IS DELIBERATELY *NOT* HERE: a price. Nothing in the client hardcodes one —
 the store is the source — so printing one here would be a claim this script
 cannot verify. The tiers are described by shape, from the same fields
@@ -35,6 +40,7 @@ import ast
 import collections
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -43,8 +49,8 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
 OUT = SITE / "mythkin"
-API = Path.home() / "Developer" / "DrVanus" / "mythkin-api"
-APP = Path.home() / "Developer" / "DrVanus" / "mythkin-app"
+API = Path(os.environ.get("MYTHKIN_API", Path.home() / "Developer" / "DrVanus" / "mythkin-api"))
+APP = Path(os.environ.get("MYTHKIN_APP", Path.home() / "Developer" / "DrVanus" / "mythkin-app"))
 
 # THE PAGE DESCRIBES THE DEPLOYED BACKEND, NOT WHATEVER IS IN SOMEBODY'S TREE.
 # Every backend source below is read with `git show API_REF:<path>`, never off
@@ -55,13 +61,8 @@ APP = Path.home() / "Developer" / "DrVanus" / "mythkin-app"
 # half-finished edit in that tree would have been printed on a public page as a
 # fact, with every gate green.
 #
-# So the page is pinned to the commit the server was deployed FROM: Fly release
-# v107 of mythkin-api (2026-09-14T18:08Z) was deployed from 3720f58 on
-# claude/mythkin-api-107-fixes. Pinning is still parsing, not typing — every
-# number is read out of that commit's config.py and plans.py. Move this pin in
-# the same change that follows a deploy, and run `--verify-live` to prove the
-# pin and the live GET /v1/plans agree before trusting it.
-API_REF = "3720f58140c41dc04acf5f68aac2fc1743ffc9da"
+# Fly release 110, deployed 2026-12-13. Check the new pin against /v1/plans.
+API_REF = "e04986732e1656060501687a010cb7aeea6d2864"
 PLANS_URL = "https://mythkin-api.fly.dev/v1/plans"
 
 
@@ -201,46 +202,46 @@ def load_roster() -> list[dict]:
     return kin
 
 
-SHOT_V = "20260919a"   # bump when any screenshot is re-exported
-# 20260919a: re-shot on build 1.0 (23) (mythkin-app d2d90fa, captured from the
-# claude/mythkin-1.0-b23-fixes working copy at 5f45e23, which differs from d2d90fa
-# only under tools/). The 08-24 set showed a Discover with no "Legends to
-# meet" line or Find/Read/Create row, a Create form still captioned "(the model
-# reads every word)", and a chat whose last reply ran under the composer.
-# Which captures reach the page, in order, with the caption each one earns.
-# site_shots.py writes more than this; a gallery is an edit, not a dump.
+# Build 29, actual WebKit screens with sample conversations, in both themes.
+# Keep the viewports intact. Portraits, type and artwork all scale together.
+SHOT_V = "20261213b29"
+SHOT_WIDTH = 900
+# filename, source viewport, caption, alt text
 SHOTS = [
-    ("01-discover",
-     "The Discover shelf: buttons to find a kin, read a story or create a kin, "
-     "then a featured character of the week above a row of painted portraits "
-     "and the collections.",
-     "The shelf you open on."),
-    ("02-chat",
-     "A conversation with Sherlock Holmes, who is reasoning about a torn ticket "
-     "found in a coat pocket.",
-     "A character, mid-conversation."),
-    ("04-create",
-     "The New kin form, part filled in: a name and a one-line description, under "
-     "a preview card with a silhouette where their portrait will be painted and "
-     "a temperament reading warm, funny, steady and frank.",
-     "A new kin, half written."),
+    ("01-explore", (1950, 4220), "Meet the cast",
+     "Explore features Ares, a row of characters, the Wild card and a shortcut to start a Hearth."),
+    ("02-hearth", (2150, 4750), "Put a queen on the spot",
+     "In a Hearth, Athena challenges Cleopatra. You ask Socrates whether the queen is right."),
+    ("03-case", (2070, 4480), "Solve a case with Holmes",
+     "Sherlock Holmes offers a hint about a ruby hidden in one of three boxes. A guess is ready to edit."),
+    ("04-wild-card", (1950, 4220), "Draw a Wild card",
+     "A pair of characters and an opening question, with options to open a Hearth or draw again."),
+    ("05-story", (1950, 4220), "Direct the next chapter",
+     "In The Thirteenth Hour, a clock strikes thirteen. Ada Lovelace, Merlin and Loki disagree about the extra chime."),
+    ("06-moment", (1950, 4135), "Keep a painted moment",
+     "A conversation with Sherlock Holmes includes a painting of him playing the violin."),
 ]
 
 
+def shot_size(viewport: tuple[int, int]) -> tuple[int, int]:
+    return SHOT_WIDTH, round(SHOT_WIDTH * viewport[1] / viewport[0])
+
+
 def shot_figures() -> str:
-    """Both schemes, same alt on each: only one is ever displayed, and
-    display:none takes the other out of the accessibility tree too, so a
-    screen-reader user hears the picture once and hears the right one."""
+    """Only the active theme's link is visible or in the keyboard order."""
     out = []
-    for key, alt, cap in SHOTS:
-        imgs = "".join(
-            f'<img class="{cls}" src="screens/{key}{suf}.jpg?v={SHOT_V}" '
-            f'width="786" height="1704" loading="lazy" decoding="async" '
-            f'alt="{e(alt)}">'
-            for cls, suf in (("lt", ""), ("dk", "-dark")))
-        out.append(f'<figure class="shot"><div class="pic">{imgs}</div>'
-                   f'<figcaption>{e(cap)}</figcaption></figure>')
-    return "".join(out)
+    for i, (key, viewport, caption, alt) in enumerate(SHOTS, 1):
+        w, h = shot_size(viewport)
+        links = []
+        for cls, suffix in (("lt", ""), ("dk", "-dark")):
+            url = f"screens/{key}{suffix}.webp?v={SHOT_V}"
+            links.append(
+                f'<a class="{cls}" href="{url}"><span class="sr-only">Enlarge screenshot. </span>'
+                f'<img src="{url}" width="{w}" height="{h}" loading="lazy" decoding="async" '
+                f'alt="{e(alt)}"></a>')
+        out.append(f'<figure class="shot"><figcaption><span>{i:02d}</span> {e(caption)}</figcaption>'
+                   f'<div class="pic">{"".join(links)}</div></figure>')
+    return "\n".join(out)
 
 
 def load_settings() -> dict[str, int]:
@@ -373,10 +374,8 @@ def _w(n: int) -> str:
 
 
 def _paint_window(L: dict) -> str:
-    """720 hours is 30 days is 'a month'. Any other window says its own
-    length rather than being rounded into a word that would be wrong."""
     days = L["settings"]["moment_paint_window_hours"] // 24
-    return "a month" if days == 30 else f"every {_w(days)} days"
+    return f"every {days} days"
 
 
 def _and(items: list[str]) -> str:
@@ -412,13 +411,13 @@ def free_answer(L: dict) -> str:
     plus_lim += [f"{_w(plus['createdKin'])} characters of your own",
                  f"{_w(plus['paintedMoments'])} paintings {_paint_window(L)}"]
     own = free["createdKin"]
-    return ("Yes. The free plan includes every character, the "
-            "collections, the stories, Hearths, memory and "
+    return ("Yes. The free plan includes the full Mythkin cast, collections, "
+            "stories, Hearths, memory and "
             f"{_w(own)} {'character' if own == 1 else 'characters'} of your own. "
-            f"It includes {_and(free_lim)}. Mythkin Plus raises "
-            f"those to {_and(plus_lim)}. On Plus, characters answer on a more "
-            "capable model, and you can publish a story to the marketplace. "
-            "The app shows the price before you subscribe.")
+            f"You get {_and(free_lim)}. Each character’s reply in a Hearth counts separately. "
+            f"Mythkin Plus includes {_and(plus_lim)}. Plus uses a more capable "
+            "model and lets you publish stories. You’ll see the price in the app "
+            "before you subscribe.")
 
 
 def load_collections() -> list[tuple[str, str]]:
@@ -510,6 +509,15 @@ def store_answer() -> tuple[str, str]:
     page that invents a store status is the defect, and a missing poll is not a
     licence to invent one.
     """
+    receipt = os.environ.get("MYTHKIN_REVIEW_RECEIPT")
+    if receipt:
+        data = json.loads(Path(receipt).read_text())
+        state = data["version"]["state"]
+        if (data.get("app") != "6797694460" or not data.get("submittedDate")
+                or state != data.get("submissionState")
+                or state not in {"WAITING_FOR_REVIEW", "IN_REVIEW"}):
+            sys.exit("FAIL: expected a current Mythkin App Review submission receipt")
+        return STORE_ANSWER[state], state
     if not FLEET_STATE.exists():
         sys.exit(f"FAIL: {FLEET_STATE} not found — the App Store answer is "
                  "derived from it. Run `fleet status` to refresh, or check out "
@@ -785,35 +793,22 @@ def build_html(kin: list[dict], collections_: list[tuple[str, str]],
 
     faq = [
         ("Is this free?", free_answer(L)),
-        # SPARKS FAQ REMOVED 2026-08-22, and it must stay out until they can be
-        # BOUGHT. Both consumables sit in MISSING_METADATA on App Store Connect
-        # with no price schedule, so StoreKit prices neither and the app's own
-        # sparks row — gated on SELLABLE-or-OWNED, app.js:8973 — correctly never
-        # renders at 1.0. A public FAQ answering "what are sparks?" for a
-        # feature nobody can reach or see is the site describing a product the
-        # binary does not have. It also described their persistence in terms the
-        # app contradicts on screen: the app says a reinstall leaves the balance
-        # unreachable until support relinks it, not that it "stays on the
-        # device". Restore this entry in the same change that gives the
-        # consumables a price.
+        ("What are Sparks?",
+         "Sparks are optional purchases for extra paintings. They work on either "
+         "plan and do not buy chat replies. You’ll see the cost before you spend them."),
         ("Do the characters really remember?",
-         "Yes, and you can see what they keep. Facts a character learns are "
-         "listed on a memory screen, each linked to the message it came from, "
-         "and you can edit or delete any of them. Deleting a conversation leaves "
-         "its memories in place, on purpose. Forgetting happens on the memory "
-         "screen, where you can see exactly what goes."),
+         "You can see and edit saved facts in Your memory. A fact can link back "
+         "to the message it came from when that message is still available. "
+         "Deleting a chat keeps its saved memories. Tap the × beside a fact to forget it."),
         ("Can I make a character of a real person?",
-         "Yes, if it is you, someone you know who has agreed, or someone who "
-         "has died, like a parent or a friend you have lost. For everyone else "
-         "the rule is a date: "
-         "anyone who died before 1950 is fine, and anyone still living or who died "
-         "in 1950 or later is refused, because the estate and the right of "
-         "publicity outlive the person. Architects of genocide are refused whatever "
-         "their dates."),
+         "You can create a private character from photos of yourself, someone "
+         "you know who agreed, or someone you’ve lost. Living public figures and "
+         "public figures who died in 1950 or later are off limits. Mythkin also "
+         "excludes architects of genocide or mass atrocities regardless of date."),
         ("What happens to a character I publish?",
-         "Other people can borrow it and talk to it. You see how many — never a "
-         "word of what anyone said. The same protection covers you when you borrow "
-         "somebody else's."),
+         "Other readers can borrow your character. You can see how many do. "
+         "Their conversations stay private from you, just as yours stay private "
+         "from other creators."),
         ("Is it in the App Store?", store_line),
     ]
     faq_html = "".join(
@@ -831,8 +826,8 @@ def build_html(kin: list[dict], collections_: list[tuple[str, str]],
         "applicationCategory": "EntertainmentApplication",
         "operatingSystem": "iOS",
         "description": (
-            f"Chat with {total} AI characters from history, myth, literature and scripture. "
-            "Bring characters into a group chat, explore a story or create your own character. For adults 18+."),
+            f"Chat with {total} AI characters, including historical figures, legends and originals. "
+            "Gather a group, solve a case with Holmes or direct the next chapter of a story. For adults 18+."),
         "url": "https://hypersage.ai/mythkin/",
         "contentRating": "18+",
         "author": {"@type": "Organization", "name": "HyperSage AI Labs LLC"},
@@ -841,8 +836,8 @@ def build_html(kin: list[dict], collections_: list[tuple[str, str]],
     # The meta description is the only copy most people ever read. It has to name
     # the category (so the search result is legible), the scale, and the one thing
     # that is different — in that order, inside ~155 characters.
-    desc = (f"Chat with {total} AI characters from history, myth and literature. "
-            "Invite them into a group chat, step into a story or create your own character. Ages 18+.")
+    desc = (f"Chat with {total} AI characters or create your own. Set up a debate "
+            "between Cleopatra and Socrates, solve a case with Holmes or direct a story. Ages 18+.")
 
     # THE EYEBROW (below) is ported from c6bf5e1, which corrected it in the
     # served HTML only and so turned --check red: the old wording claimed the
@@ -892,15 +887,15 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
      page hash it is stamped against), and a token that moves without the
      bytes moving costs every reader a refetch and makes the next person
      distrust the invariant. Token changes IFF the image changes. -->
-<meta property="og:image" content="https://hypersage.ai/mythkin/og-image.png?v=20261213a">
+<meta property="og:image" content="https://hypersage.ai/mythkin/og-image.png?v=20261213b29">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://hypersage.ai/mythkin/og-image.png?v=20261213a">
+<meta name="twitter:image" content="https://hypersage.ai/mythkin/og-image.png?v=20261213b29">
 <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
 <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
-<link rel="stylesheet" href="style.css?v=20261213portraits">
+<link rel="stylesheet" href="style.css?v=20261213b29">
 <script type="application/ld+json">
 {app_ld}
 </script>
@@ -915,8 +910,9 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
   <a class="brand" href="index.html">
     <img src="app-icon-192.png?v=20261211b" width="256" height="256" alt=""><span>Mythkin</span></a>
   <nav aria-label="Sections">
-    <a href="#rooms">The rooms</a>
-    <a href="#make">What you can do</a>
+    <a href="#screens">Inside the app</a>
+    <a href="#rooms">Characters</a>
+    <a href="#make">Create</a>
     <a href="#safety-short">Safety</a>
     <a href="privacy.html">Privacy</a>
   </nav>
@@ -932,30 +928,12 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
     <span class="eyebrow"><span>{total} AI characters &middot; <span class="nw">AI-generated portraits</span></span></span>
-    <!-- THE HOOK IS ACCESS TO THESE PEOPLE, not the memory feature.
-         Two earlier drafts led on memory — "characters that remember you" — and
-         that is the wrong argument twice over. It is table stakes (every
-         assistant on the market keeps context now, so it wins nobody), and it
-         buries the thing that actually makes somebody install this: you get to
-         talk to Cleopatra. The cast IS the product. Memory is one line in the
-         feature grid where it belongs.
-
-         One complete sentence, split across two lines for the beat. The draft
-         before this — "Talk to Sherlock Holmes. Next week, he'll remember." —
-         left "remember" with no object, so the payoff only parsed for a reader
-         who already knew the product had a memory feature: nobody arriving
-         here for the first time.
-
-         Alternates, all true of the product:
-           "Talk to the people you never could."
-           "You have always wanted to ask them something."
-           "The best company in history, and none of it is alive." -->
     <h1>Every conversation <em>you never got to have.</em></h1>
-    <p class="lede">Ask Cleopatra what it takes to rule. Invite Sherlock Holmes into the chat
-    and see what he notices. Or create a character of your own.</p>
+    <p class="lede">Ask Cleopatra how she kept a kingdom. Let Socrates challenge her answer.
+    Or solve a case with Sherlock Holmes.</p>
     <div class="cta">
       <a class="btn" href="#rooms">Browse characters</a>
-      <a class="btn ghost" href="#make">Create your own</a>
+      <a class="btn ghost" href="#screens">See the app</a>
     </div>
     <ul class="badges">
       <!-- "No sexual content, ever" used to sit in this slot, directly beside
@@ -1039,6 +1017,31 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
 </script>
 <div class="marquee" aria-hidden="true">{''.join(rows)}</div>
 
+<section id="screens" aria-labelledby="screens-title"><div class="wrap">
+  <div class="gallery-head">
+    <h2 id="screens-title">Inside Mythkin</h2>
+    <div class="gallery-controls" hidden>
+      <button type="button" aria-label="Previous screenshots" aria-controls="app-shots">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <span class="gallery-count" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" aria-label="Next screenshots" aria-controls="app-shots">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+  <p class="sub">Open a screenshot to zoom in. Try Light or Dark to change the view.</p>
+  <div class="shots" id="app-shots">{shots}</div>
+  <dialog id="shot-viewer" aria-labelledby="shot-label">
+    <div><strong id="shot-label"></strong>
+      <form method="dialog"><button type="submit" autofocus aria-label="Close screenshot">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+      </button></form>
+    </div>
+  </dialog>
+</div></section>
+<script src="screens.js?v={SHOT_V}" defer></script>
+
 <section id="rooms" class="band-sec"><div class="wrap">
   <h2>Find someone to talk to</h2>
   <p class="sub">Browse the five rooms below. Each of the {total} characters has a voice, a temperament
@@ -1077,7 +1080,8 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
     <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.6h12a1 1 0 0 1 1 1v15.8l-7-4-7 4V4.6a1 1 0 0 1 1-1Z"/></svg></span><h3>Choose what they remember</h3>
       <p>Mention a book you love and a character can remember it the next time you talk.
       You can share memories across conversations.</p>
-      <p>Open a memory to find the message it came from, correct a detail or delete it.</p></div>
+      <p>Add a fact, pin it, change it or forget it. If the original message is still available,
+      you can open it from the memory.</p></div>
     <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.3 3.9 20.1 6.7 8.4 18.4 4 19.8l1.4-4.4L17.3 3.9Z"/><path d="M15.3 5.9l2.8 2.8"/></svg></span><h3>Give them a voice</h3>
       <!-- Both examples used to be invented people, which quietly repeated the
            heading's old mistake one level down: a historical figure and a god
@@ -1089,18 +1093,16 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
            character claims nothing a roster change can falsify. -->
       <p>A philosopher out of a footnote. A river god from your own county. A
       cottage witch who always has tea on. Set their warmth, humor, energy and
-      candor. Write their backstory and their first line. Their portrait is
-      painted the moment they exist.</p>
-      <p>Or paint one from photographs of yourself, of someone who agreed, or of
-      someone you have lost. The photos are deleted once the painting is done,
-      and the kin stays private to you.</p></div>
+      candor. Write their backstory and their first line, then describe how they look.</p>
+      <p>You can also use photos of yourself, someone who agreed or someone you’ve lost.
+      Characters made with photos stay private. See <a href="privacy.html">how photos are handled</a>.</p></div>
     <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.4h13.4"/><path d="M14.2 5.2 17.4 8.4l-3.2 3.2"/><path d="M20 15.6H6.6"/><path d="M9.8 12.4 6.6 15.6l3.2 3.2"/></svg></span><h3>Share a character</h3>
       <p>Publish a character so other people can chat with them.
       You can see how many people do, but their conversations stay private from you.</p>
       <p>When you chat with a character someone else created, the author can’t read your messages either.</p></div>
     <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.4 4.6 6.8 8.3H3.6v7.4h3.2l4.6 3.7V4.6Z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M18.1 6.5a7.8 7.8 0 0 1 0 11"/></svg></span><h3>Hear their first words</h3>
       <p>Tap a character’s greeting to hear the voice we chose for them.</p>
-      <p>You decide when to listen. Audio never starts on its own.</p></div>
+      <p>To hear solo replies as they arrive, turn on Read replies aloud in Settings, data &amp; safety.</p></div>
   </div>
 </div></section>
 
@@ -1126,38 +1128,22 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
   <div class="feat">
     <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1.6 3 5 5.2 5 9.2a5 5 0 0 1-10 0c0-2 1-3.2 1-3.2s.4 2.2 2 2.2c0-3 2-5.2 2-8.2Z"/></svg></span><h3>Start a Hearth</h3>
       <p>Invite two to {_w(L['settings']['group_max_kin'])} characters into a shared chat called a Hearth.
-      They reply to you and to each other. Ask a question and see where they disagree.</p></div>
+      They can answer you and each other in a debate, mystery or quest.
+      Tap a portrait to choose who answers next.</p>
+      <p>For an unexpected pairing, try the Wild card on Explore. Draw a solo character or a pair,
+      edit the opening and send it when you’re ready.</p></div>
     <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4V5Z"/><path d="M20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7V5Z"/></svg></span><h3>{stories} stories to step into</h3>
-      <p>Explore {titles_line} with characters from Mythkin. With Plus,
-      you can also share stories you write with other readers.</p></div>
+      <p>Explore {titles_line}. Give the cast a direction before the next chapter,
+      or let the story unfold. Each new chapter uses one reply.</p>
+      <p>You can write a private story for free. Plus lets you publish it for other readers.</p></div>
   </div>
-</div></section>
-
-<!-- A SCREENSHOT IS A CLAIM. These are captures of the RUNNING app, posed by
-     clicking what a user clicks (mythkin-app/tools/site_shots.py, pointed at
-     the live API): the reply in the chat shot is whatever the model actually
-     wrote, and any count on any screen is whatever the server held. Nothing is
-     mocked and nothing may be retouched.
-     RE-SHOOT WHEN THE INTERFACE CHANGES, and bump SHOT_V below — a screenshot
-     of a build that no longer exists is a false claim rather than a stale
-     asset, and a cache still serving the old one makes it a durable one.
-     BOTH SCHEMES SHIP, and the swap is CSS rather than a <picture> with a
-     prefers-color-scheme <source>: this page has an explicit theme picker, and
-     a <picture> resolves before any attribute on <html> is read, so it would
-     hand a reader who PICKED Dark the light screenshots. See .shot .pic in
-     style.css. -->
-<section id="screens"><div class="wrap">
-  <h2>Inside Mythkin</h2>
-  <p class="sub">See the characters, read a conversation and explore the app in light or dark mode.</p>
-  <div class="shots">{shots}</div>
 </div></section>
 
 <section id="safety-short" class="safety"><div class="wrap">
   <div class="safety-grid">
     <div>
-      <h2>What Mythkin will not do</h2>
-      <p class="sub">Companion apps have a bad name for good reasons. These are
-      the lines we drew.</p>
+      <h2>Safety in Mythkin</h2>
+      <p class="sub">The characters are AI. You can report a reply from the conversation.</p>
       <!-- SAME RULE AS SECTION_NOTE["Scripture"] ABOVE: no corpus is named
            here. This read "figures from the Hebrew Bible and the Gospels" over
            a room that also holds Siddhartha Gautama, Gargi Vachaknavi and Asiya
@@ -1168,9 +1154,9 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
       happens when a conversation turns to self-harm.</p>
     </div>
     <ul class="refusals">
-      <li>No sexual content — not as a tier, not as an unlock, not for verified adults.</li>
-      <li>No characters who are minors, or written to read as under 18.</li>
-      <li>No living public figures, and nobody who died in 1950 or later.</li>
+      <li>No sexual content, including on paid plans.</li>
+      <li>All characters must be adults.</li>
+      <li>No living public figures or public figures who died in 1950 or later.</li>
       <li>No streaks, no guilt notifications, no character that acts hurt when you leave.</li>
       <li>No character that claims to be a person, a doctor or a therapist.</li>
     </ul>
@@ -1395,34 +1381,41 @@ def export_portraits(kin: list[dict], src_dir: Path, dst: Path,
 
 
 def export_shots(light: Path | None, dark: Path | None, dst: Path) -> int:
-    """PNG captures -> JPGs at the size the page declares.
-
-    ONLY THE ONES THE PAGE SHOWS, and nothing else left behind. site_shots.py
-    writes five screens and the gallery shows three, so this used to export all
-    ten and 03-kin/05-story sat in screens/ unreferenced for a month: still
-    served, still indexable, and a picture of a build that no longer exists is
-    a claim whether or not a page links it. Same rule as export_portraits.
-    """
+    """Export both appearances from paired, uncropped WebKit captures."""
     from PIL import Image
-    if not light:
-        return 0
-    keys = {k for k, _, _ in SHOTS}
+    if not light or not dark:
+        sys.exit("FAIL: supply both --shots and --shots-dark for a complete gallery")
+    inputs = {}
+    for key, viewport, _, _ in SHOTS:
+        for folder, stem in ((light, key), (dark, key + "-dark")):
+            path = folder / (stem + ".png")
+            with Image.open(path) as src:
+                if src.size != viewport:
+                    sys.exit(f"FAIL: {path} is {src.size}, expected {viewport}")
+                src.verify()
+            inputs[stem + ".webp"] = (path, shot_size(viewport))
     dst.mkdir(parents=True, exist_ok=True)
-    for old in dst.glob("*.jpg"):
-        if old.stem.removesuffix("-dark") not in keys:
+    for name, (path, size) in inputs.items():
+        with Image.open(path) as src:
+            src.convert("RGB").resize(size, Image.Resampling.LANCZOS).save(
+                dst / name, "WEBP", quality=89, method=6)
+    for old in dst.iterdir():
+        if old.suffix in {".jpg", ".webp"} and old.name not in inputs:
             old.unlink()
-    n = 0
-    for src_dir in (light, dark):
-        if not src_dir or not src_dir.exists():
-            continue
-        for png in sorted(src_dir.glob("*.png")):
-            if png.stem.removesuffix("-dark") not in keys:
-                continue
-            im = Image.open(png).convert("RGB")
-            out = dst / (png.stem + ".jpg")
-            im.save(out, "JPEG", quality=82, optimize=True, progressive=True)
-            n += 1
-    return n
+    return len(inputs)
+
+
+def check_shots(dst: Path) -> None:
+    from PIL import Image
+    for key, viewport, _, _ in SHOTS:
+        for suffix in ("", "-dark"):
+            path = dst / (key + suffix + ".webp")
+            if not path.is_file():
+                sys.exit(f"FAIL: missing screenshot {path}")
+            with Image.open(path) as src:
+                if src.size != shot_size(viewport):
+                    sys.exit(f"FAIL: wrong dimensions for {path}")
+                src.verify()
 
 
 # ----------------------------------------------------------------------- main
@@ -1470,6 +1463,7 @@ def main() -> int:
     target = OUT / "index.html"
 
     if args.check:
+        check_shots(OUT / "screens")
         if not target.exists():
             print("STALE: index.html does not exist")
             return 1
@@ -1496,25 +1490,24 @@ def main() -> int:
               f"store {store_state})")
         return 0
 
+    nshots = 0
+    if args.shots or args.shots_dark:
+        nshots = export_shots(Path(args.shots) if args.shots else None,
+                              Path(args.shots_dark) if args.shots_dark else None,
+                              OUT / "screens")
+    check_shots(OUT / "screens")
     wrote = export_portraits(kin, art_dir, OUT / "kin", referenced)
-    # Only if the page actually references them. The screenshot gallery was
-    # removed — the cast is what sells this product, not chrome — and 10 orphan
-    # JPGs is 1.2MB of a size-fragile Pages deploy carrying nothing.
-    wants_shots = 'screens/' in page
-    nshots = export_shots(Path(args.shots) if args.shots and wants_shots else None,
-                          Path(args.shots_dark) if args.shots_dark and wants_shots else None,
-                          OUT / "screens")
     target.write_text(page)
 
     print(f"roster      {len(painted)} painted of {len(kin)} seeded  "
           f"{ {s: len(by_section.get(s, [])) for s in SECTION_ORDER} }")
     print(f"backend     mythkin-api@{API_REF[:8]} (git show, not the working tree)")
     print(f"collections {len(colls)}")
-    print(f"store       {store_state} (from fleet/state/current.json)")
+    print(f"store       {store_state}")
     print(f"stories     {stories}")
     print(f"portraits   {len(wrote)} exported to mythkin/kin/")
     if nshots:
-        print(f"screens     {nshots} JPGs written to mythkin/screens/")
+        print(f"screens     {nshots} WebPs written to mythkin/screens/")
     print(f"page        {len(page) // 1024}KB -> {target}")
     if waiting:
         # NOT a failure: art lands after the seed entry, routinely. But it

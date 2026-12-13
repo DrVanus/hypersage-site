@@ -140,7 +140,7 @@ header.site nav a:hover,header.site nav a:focus{color:var(--tintText);
   header.site .brand img{width:28px;height:28px}
   header.site .themepick button{padding-inline:.45rem}}
 /* In-page links stop with the section's heading clear of the sticky header. */
-html{scroll-padding-top:60px}
+html{scroll-padding-top:4.5rem}
 
 footer.site{border-top:1px solid var(--border);margin-top:3.5rem;
   padding:1.6rem 0 3rem;color:var(--dim);font-size:.86rem}
@@ -447,21 +447,62 @@ section{padding:3.1rem 0}
 .note{margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid var(--border);
   font-size:.9rem;color:var(--dim);line-height:1.6;max-width:var(--prose)}
 
-/* Screenshot gallery */
-.shots{display:grid;gap:1.6rem 1.1rem;margin:0;
-  grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
-.shot{margin:0}
-.shot picture{display:block;border-radius:26px;padding:7px;background:var(--surface);
-  border:1px solid var(--border);box-shadow:var(--shadow-soft)}
-.shot img{width:100%;height:auto;display:block;border-radius:20px}
-.shot figcaption{margin-top:.7rem;color:var(--dim);font-size:.86rem;line-height:1.45}
-/* THREE ACROSS ON A PHONE TOO. Two columns put Discover and Chat side by side
-   and left Create alone on a row of its own, under the shots it is the answer
-   to. Three narrow phones read as one set of screens, as they do on desktop. */
-@media(max-width:520px){
-  .shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem .55rem}
-  .shot figcaption{font-size:.76rem;line-height:1.35}
+/* Capture rail. The image link opens the full WebP without scripting. */
+#screens{background:linear-gradient(to bottom,var(--bg),var(--surface2) 62%,var(--bg))}
+.gallery-head,.gallery-controls:not([hidden]),#shot-viewer>div{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.gallery-head{margin-bottom:.6rem}
+.gallery-head h2,.shot figcaption{margin:0}
+.gallery-count{font-size:.85rem;font-weight:600;min-width:4em;text-align:center;
+  color:var(--dim);font-variant-numeric:tabular-nums}
+#screens button{display:grid;place-items:center;width:44px;height:44px;padding:0;
+  border-radius:50%;color:var(--tintText);background:var(--surface);
+  border:1px solid var(--border);cursor:pointer}
+#screens button[aria-disabled=true]{color:var(--dim);opacity:.56;cursor:default}
+#screens button:not([aria-disabled=true]):hover{border-color:currentColor}
+#screens svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#screens .sub{max-width:none;margin-bottom:1.25rem}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3rem)/3);
+  gap:1.5rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  padding:.3rem .5rem 1.65rem;margin:0 -.5rem;scroll-padding-inline:.5rem;
+  scrollbar-width:thin;scrollbar-color:var(--tintText) var(--border)}
+.shot{position:relative;margin:0;min-width:0;scroll-snap-align:start}
+.shot figcaption{font:700 1.19rem/1.28 var(--serif);margin-bottom:.8rem;text-wrap:balance}
+.shot figcaption span{font:700 .78rem/1 var(--sans);color:var(--goldText);
+  letter-spacing:.08em;margin-right:.3rem;font-variant-numeric:tabular-nums}
+.shot .pic a{display:block;background:var(--surface);padding:5px;border-radius:24px;
+  border:1px solid var(--border);box-shadow:0 8px 16px rgba(36,12,6,.13);cursor:zoom-in}
+.shot .pic a:hover{border-color:var(--tint)}
+.shot .pic img{display:block;width:100%;height:auto;border-radius:19px}
+@media(max-width:850px){.shots{grid-auto-columns:calc((100% - 1.5rem)/2)}}
+@media(max-width:580px){
+  .shots{grid-auto-columns:88%;gap:1rem;margin-right:calc(-1 * var(--gutter));
+    padding-right:var(--gutter);scroll-padding-right:var(--gutter)}
+  .gallery-controls:not([hidden]){gap:.2rem}
+  .gallery-count{min-width:3.2em}
+  #screens .sub{font-size:.94rem;line-height:1.45}
 }
+@media(max-width:365px){
+  .gallery-controls:not([hidden]){margin-left:auto}
+}
+/* Only one accessible link per screen, including for an explicit theme
+   that overrides the system preference. */
+.shot .pic a.dk{display:none}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .shot .pic a.lt{display:none}
+  :root:not([data-theme="light"]) .shot .pic a.dk{display:block}
+}
+html[data-theme="dark"] .shot .pic a.lt{display:none}
+html[data-theme="dark"] .shot .pic a.dk{display:block}
+#shot-viewer{width:min(30rem,96vw,max(22rem,41dvh));max-width:96vw;max-height:96vh;
+  max-height:96dvh;overscroll-behavior:contain;scrollbar-width:thin;padding:0;
+  border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--text)}
+#shot-viewer:not([open]){display:none}
+#shot-viewer::backdrop{background:rgba(16,7,12,.82)}
+#shot-viewer>div{position:sticky;top:0;background:var(--surface);padding:.4rem .6rem .4rem 1rem}
+#shot-label{flex:1;font:700 1.1rem/1.18 var(--serif)}
+#shot-viewer img{display:block;width:100%;height:auto}
+html:has(#shot-viewer[open]){overflow:hidden}
 
 /* Feature cards / collections / refusals */
 .feat{display:grid;grid-template-columns:1fr;gap:1.05rem}
@@ -576,10 +617,11 @@ section{padding:3.1rem 0}
 /* Preserve the theme choices and section headings as text size increases. */
 header.site{container:site-header / inline-size}
 header.site .wrap{flex-wrap:wrap;row-gap:.35rem}
-@container site-header (max-width:43rem){
+@container site-header (max-width:53rem){
   header.site nav{display:none}
   header.site .themepick{margin-left:auto}
 }
+@media(max-width:21rem){html{scroll-padding-top:6rem}}
 @container site-header (max-width:18rem){
   header.site .wrap{justify-content:center;padding-block:.35rem}
   header.site .themepick{margin-inline:auto;max-width:100%;flex-wrap:wrap;justify-content:center}
@@ -627,43 +669,4 @@ ul.plain li{padding:.35rem 0;border-bottom:1px solid var(--border)}
 @media (forced-colors:active){
   .card,.memcard,.phone,.phone-screen,.band-strip img,.mrow img{
     background:Canvas;border-color:CanvasText}
-}
-
-/* Screenshot gallery — the THEMED PAIR variant.
-   `.shot picture` above styles the frame and assumes one <picture> whose dark
-   twin arrives via <source media="(prefers-color-scheme:dark)">. That is right
-   on a page whose scheme is only ever the OS preference, and wrong on THIS one:
-   it has an explicit theme picker, so the media query alone fails in both
-   directions — a reader on a light OS who picks Dark gets light screenshots on
-   a dark page, and one on a dark OS who picks Light gets dark shots on a light
-   page. A <picture> cannot help, because it resolves before any class on <html>
-   is consulted.
-   So the frame is repeated verbatim on a plain box, both images ship, and the
-   swap uses THIS FILE'S OWN tri-state selectors — the same shape as the palette
-   block at the top. The hidden twin is display:none, so it also leaves the
-   accessibility tree and is never announced twice. */
-.shot .pic{display:block;border-radius:26px;padding:7px;background:var(--surface);
-  border:1px solid var(--border);box-shadow:var(--shadow-soft)}
-.shot .pic img{width:100%;height:auto;display:block;border-radius:20px}
-/* EVERY SWAP RULE CARRIES `img`, and it has to. Written as `.shot .dk` the hide
-   is (0,2,0) and loses to `.shot .pic img` at (0,2,1) directly above — so in
-   the DEFAULT state (light OS, no explicit pick, which is most readers) BOTH
-   screenshots rendered, stacked, one above the other. The themed states all
-   worked, because `:root:not([data-theme="light"]) .shot .dk` is (0,4,0) and
-   outranks it; only the one state with no attribute on <html> was broken, which
-   is exactly the state a quick look in dark mode would not show you. */
-.shot .pic img.dk{display:none}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .shot .pic img.lt{display:none}
-  :root:not([data-theme="light"]) .shot .pic img.dk{display:block}
-}
-html[data-theme="dark"] .shot .pic img.lt{display:none}
-html[data-theme="dark"] .shot .pic img.dk{display:block}
-html[data-theme="light"] .shot .pic img.lt{display:block}
-html[data-theme="light"] .shot .pic img.dk{display:none}
-/* The narrow frame of the three-across phone layout above; here, after the
-   .shot .pic rules, so it is not overridden by them. */
-@media(max-width:520px){
-  .shot .pic{border-radius:13px;padding:3px}
-  .shot .pic img{border-radius:9px}
 }

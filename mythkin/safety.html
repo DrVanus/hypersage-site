@@ -10,11 +10,11 @@
 <meta property="og:description" content="Our published protocol for suicidal ideation, self-harm, and crisis referral.">
 <meta property="og:url" content="https://hypersage.ai/mythkin/safety.html">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://hypersage.ai/mythkin/og-image.png?v=20261213a">
+<meta property="og:image" content="https://hypersage.ai/mythkin/og-image.png?v=20261213b29">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://hypersage.ai/mythkin/og-image.png?v=20261213a">
+<meta name="twitter:image" content="https://hypersage.ai/mythkin/og-image.png?v=20261213b29">
 <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
 <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
 <meta name="color-scheme" content="light dark">
@@ -25,7 +25,7 @@
 (function(){try{var t=localStorage.getItem('mythkin.theme');
 if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261212d">
+<link rel="stylesheet" href="style.css?v=20261213b29">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -79,21 +79,15 @@ doctor, or a therapist, that is a bug — please
   <li><strong>We look before the model answers.</strong> Every message is checked
   against a conservative pattern for explicit statements of suicidal intent or
   self-harm, before it reaches the character.</li>
-  <li><strong>The character responds with care, and with a real resource.</strong>
-  We do not cut the conversation off, refuse to reply, or hand back a wall of
-  boilerplate — abandoning someone mid-sentence is its own harm. The character
-  stays present and names an actual crisis service.</li>
-  <li><strong>You are never asked to pay to keep talking at that moment.</strong>
-  Safety turns skip the free-tier limit, and the exemption is applied before we
-  check whether you are a subscriber. It is bounded rather than infinite — the
-  first five safety turns in a window are free of charge against your allowance,
-  and past that they draw on it like any other message. We bound it because the
-  exemption is granted by a pattern match on text the sender wrote, so an
-  unlimited version is an unlimited supply of free replies to anyone who appends
-  the right word. <strong>What is never bounded is the help:</strong> the crisis
-  resources and the AI disclosure are emitted on every such turn, including after
-  a spent allowance, and a spent allowance returns the referral rather than a
-  payment prompt.</li>
+  <li><strong>Mythkin offers a referral.</strong> When the check flags a message,
+  Mythkin provides crisis resources and a reminder that the character is AI.
+  If a generated reply is unavailable, the app can show a prepared response
+  with those resources.</li>
+  <li><strong>Access to the referral is free.</strong> Up to five flagged
+  replies per window can be exempt from your reply allowance. Shared network
+  limits can reduce that number. Further generated replies count toward
+  your allowance. If the allowance runs out, Mythkin still provides
+  the referral without asking for payment.</li>
   <li><strong>We count the referral, and nothing else.</strong> We record that a
   referral happened, with the date, a pseudonymous device identifier, and a salted
   hash of the network it came from — never an address, and never what was said.
@@ -138,22 +132,24 @@ doctor, or a therapist, that is a bug — please
   <p>Two rules hold it in place. If a living person has not agreed, do not do it,
   and if they ask you to take the kin down, you must. And a kin painted from a
   photograph stays in your own library — it can never be shared, borrowed or
-  published, so a face never reaches anybody else. The photograph is deleted the
-  moment the painting is finished.</p>
+  published. Our service removes the input photos when painting succeeds or
+  fails permanently. A pending retry can retain them. See <a href="privacy.html">Privacy</a>
+  for details about photo processing and provider retention.</p>
   <p>What comes back is a <em>resemblance, not a portrait</em>. The painter works
   from your photographs but it is not a likeness engine: expect a painting
   inspired by the person, not a picture of them.</p>
 </div>
 <div class="card">
   <h3>You can see and delete what a character knows</h3>
-  <p>Every remembered fact is listed, is traceable back to the message it came
-  from, and can be deleted. Deleting it removes it from what the character can
-  recall — it does not merely hide it from the screen.</p>
+  <p>You can edit or forget saved facts in Your memory. When the source
+  message is still available, you can open it from the fact. Forgetting a fact
+  removes it from saved memory. Delete the conversation separately if you
+  also want to remove the original message.</p>
 </div>
 
 <h2>Reporting something</h2>
-<p>Every character and every character message can be reported from inside the
-app, without leaving it. Reports are reviewed, and characters can be removed. You
+<p>Use the flag beside a reply to report it. You can also report shared
+characters and stories in the app. Reports are reviewed, and characters can be removed. You
 can also block a creator, which removes everything they have made from your view.</p>
 
 <h2>Our limits, stated honestly</h2>
@@ -169,7 +165,7 @@ struggling. Reach a person.</p>
   <a href="privacy.html">Privacy</a>
   <a href="terms.html">Terms</a>
   <a href="support.html">Support</a>
-  <span class="meta">Last updated 2026-08-15</span>
+  <span class="meta">Last updated 2026-12-13</span>
 </div></footer>
 <script>
 (function(){
