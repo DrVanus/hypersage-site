@@ -28,6 +28,9 @@ device's own background. Three assertions, because one is not enough:
      which is the one moment the hero has to land. This one caught a second,
      separate defect after the keyframes were already fixed.
 
+For manual galleries, advance through every frame and back to the first.
+This reveals lazy images before checking them and verifies the visible caption.
+
 The server is started here rather than assumed, so the gate cannot silently
 measure a stale build someone else happens to be serving.
 """
@@ -57,7 +60,10 @@ def sites_with_carousel(names: list[str]) -> list[str]:
         if d.name.startswith((".", "_")):
             continue
         index = d / "index.html"
-        if index.exists() and "hero-carousel" in index.read_text(errors="replace"):
+        if not index.is_file():
+            continue
+        html = index.read_text(errors="replace")
+        if "hero-carousel" in html or 'data-walkthrough="gallery"' in html:
             found.append(d.name)
     return [n for n in found if n in names] if names else found
 
@@ -71,6 +77,7 @@ def serve(root: pathlib.Path):
 
     class Quiet(socketserver.TCPServer):
         allow_reuse_address = True
+        request_queue_size = 128
 
     httpd = Quiet(("127.0.0.1", port), handler)
     httpd.RequestHandlerClass.log_message = lambda *a, **k: None
@@ -79,6 +86,25 @@ def serve(root: pathlib.Path):
 
 
 def check(page, name: str) -> list[str]:
+    gallery = page.locator('[data-walkthrough="gallery"]')
+    if gallery.count():
+        total = gallery.locator("[data-frames] img").count()
+        if total < 2:
+            return ["expected at least two gallery frames"]
+        for step in range(total + 1):
+            if step:
+                gallery.locator("[data-next]").click()
+            page.wait_for_function("""index => {
+                const root = document.querySelector('[data-walkthrough="gallery"]');
+                const img = root.querySelectorAll('[data-frames] img')[index];
+                return img.hasAttribute('data-current') && img.naturalWidth > 0
+                    && img.getBoundingClientRect().width > 0
+                    && getComputedStyle(img).opacity >= 0.95
+                    && root.querySelector('[data-legend]').textContent.trim() === img.dataset.caption;
+            }""", arg=step % total, timeout=6500)
+        print(f"     {total} screenshots and captions, including wraparound")
+        return []
+
     page.wait_for_function(
         "Array.from(document.querySelectorAll('.hero-carousel img'))"
         ".every(i => i.complete && i.naturalWidth > 0)", timeout=20000)

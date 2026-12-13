@@ -139,7 +139,7 @@
     }
   }
 
-  links.forEach((link, i) => {
+  function bindPreview(link, i) {
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
       if (event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -153,6 +153,13 @@
       document.documentElement.classList.add('preview-open');
       show(i);
     });
+  }
+  links.forEach(bindPreview);
+  // A second link to the same shot opens the gallery at that frame.
+  // Keep the link as the focus target without repeating the image.
+  document.querySelectorAll('a[data-preview-ref]').forEach(link => {
+    const i = links.findIndex(item => item.href === link.href);
+    if (i >= 0) bindPreview(link, i);
   });
   prev.addEventListener('click', () => show(requested - 1));
   next.addEventListener('click', () => show(requested + 1));
