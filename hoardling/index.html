@@ -16,23 +16,23 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#17100e">
   <title>Hoardling: dragon tower defense</title>
-  <meta name="description" content="Free tower defense in your browser. Wick, a young dragon, builds machines to guard the hoard: raiders grab coins and run, and a fallen carrier's coins fly home.">
+  <meta name="description" content="Defend Wick the dragon’s gold in a free browser tower defense game. Build eight kinds of machines and stop raiders on the way out to win back stolen coins.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hypersage.ai/hoardling/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HyperSage">
   <meta property="og:title" content="Hoardling: Too young for dragonfire, so he built his own.">
-  <meta property="og:description" content="Tower defense from the dragon's side of the cave. Raiders grab the hoard and run; kill the carrier and the coins fly home. Free in your browser.">
+  <meta property="og:description" content="Defend Wick the dragon’s gold in a free browser tower defense game. Build eight kinds of machines and stop raiders on the way out to win back stolen coins.">
   <meta property="og:url" content="https://hypersage.ai/hoardling/">
-  <meta property="og:image" content="https://hypersage.ai/hoardling/og-image.png?v=20260915b">
+  <meta property="og:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Hoardling: Wick, a young red dragon in brass goggles holding a wrench, beside the line Too young for dragonfire, so he built his own.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hoardling: Too young for dragonfire, so he built his own.">
-  <meta name="twitter:description" content="Tower defense from the dragon's side of the cave. Raiders grab the hoard and run; kill the carrier and the coins fly home.">
-  <meta name="twitter:image" content="https://hypersage.ai/hoardling/og-image.png?v=20260915b">
+  <meta name="twitter:description" content="Defend Wick the dragon’s gold in a free browser tower defense game. Build eight kinds of machines and stop raiders on the way out to win back stolen coins.">
+  <meta name="twitter:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213a">
   <meta name="twitter:image:alt" content="Hoardling: Wick, a young red dragon in brass goggles holding a wrench, beside the line Too young for dragonfire, so he built his own.">
 
   <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20260915a">
@@ -215,11 +215,12 @@
       border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 15px; margin-bottom: 22px;
     }
     .eyebrow svg { flex: 0 0 auto; }
-    /* THREE LINES, SO PLAY STAYS ON THE FIRST SCREEN. "so he built his own." is
-       the long line; at the page-wide h1 size it wrapped to a fourth line and
-       pushed "Play Hoardling free" below the fold at 360x640 and 1280x720.
-       8.6vw lets it fit its column on phones; 3.35rem does on desktop. */
-    .hero h1 { font-size: min(14vw, clamp(2rem, 8.6vw, 3.35rem)); }
+    /* Let the long second clause fit across one line on small phones
+       and in the narrower two-column layout before the desktop cap. */
+    .hero h1 { font-size: min(14vw, clamp(1.65rem, 8.4vw, 3.35rem)); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    @media (min-width: 981px) and (max-width: 1120px) {
+      .hero h1 { font-size: clamp(2.5rem, 4.75vw, 3.35rem); }
+    }
     .hero h1 .hl {
       background: linear-gradient(100deg, #ffd75e, #ffb43c 60%, #ff9a3c);
       -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -227,7 +228,7 @@
     .lede { font-size: 1.13rem; color: var(--muted); margin: 22px 0 30px; max-width: 35rem; }
     .lede strong { color: var(--ink); font-weight: 600; }
     .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-    .hero-note { font-size: 0.86rem; color: var(--tertiary); margin-top: 18px; letter-spacing: 0.01em; }
+    .hero-note { font-size: 0.86rem; color: var(--muted); margin-top: 18px; letter-spacing: 0.01em; }
 
     .hero-stage { position: relative; display: flex; justify-content: center; padding-left: 40px; }
     .phone {
@@ -565,9 +566,9 @@
     "operatingSystem": "Web",
     "playMode": "SinglePlayer",
     "isAccessibleForFree": true,
-    "description": "A tower defense game played from the dragon's side of the cave. Wick, a young dragon who builds his own machines, defends the hoard from raiders who grab coins and run; killing a carrier sends its coins home. Free in your browser, with nothing to buy.",
+    "description": "Defend Wick the dragon’s gold in a free browser tower defense game. Build eight kinds of machines and stop raiders on the way out to win back stolen coins.",
     "url": "https://hypersage.ai/hoardling/",
-    "image": "https://hypersage.ai/hoardling/og-image.png?v=20260915b",
+    "image": "https://hypersage.ai/hoardling/og-image.png?v=20261213a",
     "author": {
       "@type": "Organization",
       "name": "HyperSage AI Labs LLC",
@@ -671,19 +672,17 @@
         <span class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="14" r="4.2"/><path d="M12 2c1.7 2.2 2.6 4.1 2.6 5.9A2.7 2.7 0 0 1 12 10.5a2.7 2.7 0 0 1-2.6-2.6C9.4 6.1 10.3 4.2 12 2z"/></svg>Tower defense &middot; in your browser</span>
         <h1 id="hero-title">Too young for dragonfire,<br><span class="hl">so he built his&nbsp;own.</span></h1>
         <p class="lede">
-          Wick is a young dragon with a wrench, a workshop and a hoard to keep.
-          Raiders march in, grab the treasure and run for the cave mouth.
-          Stop them with the machines he built himself.
-          <strong>Kill a carrier before it gets out, and its coins fly home.</strong>
+          Help Wick the dragon line the road to his gold with homemade machines. If raiders get through, you have a second chance.
+          <strong>Catch them on the way out and the gold flies home.</strong>
         </p>
         <div class="hero-cta">
           <a class="btn-primary" href="play/">
             <span>Play Hoardling free</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn-ghost" href="#getaway">How the getaway works</a>
+          <a class="btn-ghost" href="#getaway">See how it works</a>
         </div>
-        <p class="hero-note">Free &middot; no ads &middot; nothing to buy &middot; no sign-up</p>
+        <p class="hero-note">No ads &middot; No purchases &middot; No sign-up</p>
       </div>
       <div class="hero-stage">
         <div class="phone">
@@ -701,9 +700,7 @@
           <div class="section-eyebrow">The getaway</div>
           <h2><span class="sentence">They grab the gold.</span> <span class="sentence">Then they have to get it out.</span></h2>
           <p class="section-lede">
-            Your treasure, sixty coins in the keep, is your life. Lose it all and
-            the defense ends. You build from a separate purse of gold, so
-            machines never cost you treasure.
+            You start with 60 coins in the keep. Lose the last one and the run ends. Build and upgrade machines with a separate purse of gold.
           </p>
           <ol class="steps">
             <li class="step plate reveal">
@@ -711,7 +708,7 @@
               <div>
                 <div class="kind">Grab</div>
                 <h3>They reach the pile</h3>
-                <p>A raider that makes it to the hoard takes coins: one for a Scrapling, up to twenty-five for the Hoard King. Then it turns for the cave mouth.</p>
+                <p>A Scrapling grabs one coin. The Hoard King can carry off 25. Both have to make it back to the cave mouth.</p>
               </div>
             </li>
             <li class="step plate reveal">
@@ -726,12 +723,12 @@
               <div class="art"><img src="img/hoard-coin-bank.webp" width="180" height="125" alt="" loading="lazy"></div>
               <div>
                 <div class="kind">Home</div>
-                <h3>Kill the carrier</h3>
-                <p>Every coin a carrier is still holding when it falls flies back to the pile. Coins that reach the cave mouth are gone for good, and your stars count them.</p>
+                <h3>Win back your coins</h3>
+                <p>Defeat a fleeing raider and every coin it carries flies back to the pile. Only coins that reach the exit are gone for good.</p>
               </div>
             </li>
           </ol>
-          <p class="fine"><b>Wick can win coins back without a kill, too.</b> Stand him in a fleeing thief's path and he shakes its coins loose, one at a time.</p>
+          <p class="fine"><b>Wick can help on the road, too.</b> Stand him in a fleeing thief's path and he shakes its coins loose, one at a time.</p>
         </div>
         <figure class="shot-figure reveal">
           <div class="phone">
@@ -749,7 +746,7 @@
         <h2>Small dragon. Clever defenses.</h2>
         <p class="section-lede">
           Pick a machine from the bar, set it down beside the road, and upgrade it
-          as the waves get worse. Then decide where Wick himself should stand.
+          as the waves grow tougher. Then decide where Wick himself should stand.
         </p>
         <div class="grid-3">
           <article class="card plate reveal">
@@ -800,7 +797,7 @@
             <div class="art"><img src="img/machine-gemsinger.webp" width="300" height="324" alt="A brass-banded drum topped by a ring cage around a glowing teal crystal" loading="lazy"></div>
             <div class="head"><h3 class="plate-name">Gemsinger</h3><span class="price"><span aria-hidden="true">50g</span><span class="sr-only">50 gold</span></span></div>
             <div class="chips"><span class="chip air">Ground + air</span></div>
-            <p class="quote">“Chills raiders slow. Hits flyers. Low damage.”</p>
+            <p class="quote">Chills and slows raiders, even in the air. Deals light damage.</p>
             <p class="forms">Final forms: <b>Deepchill Coil</b> or <b>Tuning Fork</b></p>
             <p class="unlock">Campaign: from the start</p>
           </article>
@@ -808,7 +805,7 @@
             <div class="art"><img src="img/machine-kobold-crossbow.webp" width="413" height="324" alt="A wooden crossbow on a round turntable, worked by a small crewman" loading="lazy"></div>
             <div class="head"><h3 class="plate-name">Kobold Crossbow</h3><span class="price"><span aria-hidden="true">70g</span><span class="sr-only">70 gold</span></span></div>
             <div class="chips"><span class="chip air">Ground + air</span></div>
-            <p class="quote">“Fast bolts, long reach. Hits flyers.”</p>
+            <p class="quote">Fires fast bolts at distant raiders on the ground or in the air.</p>
             <p class="forms">Final forms: <b>Overwinder</b> or <b>Windlass Rig</b></p>
             <p class="unlock">Campaign: from the start</p>
           </article>
@@ -816,7 +813,7 @@
             <div class="art"><img src="img/machine-latch-mimic.webp" width="233" height="324" alt="A toothed treasure chest full of coins" loading="lazy"></div>
             <div class="head"><h3 class="plate-name">Latch Mimic</h3><span class="price"><span aria-hidden="true">80g</span><span class="sr-only">80 gold</span></span></div>
             <div class="chips"><span class="chip ground">Ground only</span></div>
-            <p class="quote">“Hard bite, short reach. Ground only.”</p>
+            <p class="quote">Bites hard when a ground raider gets close.</p>
             <p class="forms">Final forms: <b>Gearjaw</b> or <b>Magnet Jaws</b></p>
             <p class="unlock">Campaign: from the start</p>
           </article>
@@ -824,7 +821,7 @@
             <div class="art"><img src="img/machine-gargoyle-roost.webp" width="193" height="324" alt="A winged stone gargoyle crouched on a spring-loaded pedestal" loading="lazy"></div>
             <div class="head"><h3 class="plate-name">Gargoyle Roost</h3><span class="price"><span aria-hidden="true">90g</span><span class="sr-only">90 gold</span></span></div>
             <div class="chips"><span class="chip air">Ground + air</span></div>
-            <p class="quote">“Longest reach. Best vs air. Ground pierce only.”</p>
+            <p class="quote">Has the longest reach. Excels against flyers and pierces ground targets.</p>
             <p class="forms">Final forms: <b>Drillbolt</b> or <b>Netcaster</b></p>
             <p class="unlock">Campaign: unlocks at 1 star</p>
           </article>
@@ -832,7 +829,7 @@
             <div class="art"><img src="img/machine-whirlyjack.webp" width="272" height="324" alt="A four-bladed rotor on a brass post, wound by a small crewman" loading="lazy"></div>
             <div class="head"><h3 class="plate-name">Whirlyjack</h3><span class="price"><span aria-hidden="true">110g</span><span class="sr-only">110 gold</span></span></div>
             <div class="chips"><span class="chip air">Ground + air</span></div>
-            <p class="quote">“Spinning blades cut a whole ring. Hits flyers.”</p>
+            <p class="quote">Spins in a full circle, catching raiders on the ground and in the air.</p>
             <p class="forms">Final forms: <b>Updraft Rotor</b> or <b>Threshing Rotor</b></p>
             <p class="unlock">Campaign: unlocks at 3 stars</p>
           </article>
@@ -840,7 +837,7 @@
             <div class="art"><img src="img/machine-soot-brazier.webp" width="235" height="324" alt="An iron furnace pot full of flame, stoked by a small helper" loading="lazy"></div>
             <div class="head"><h3 class="plate-name">Soot Brazier</h3><span class="price"><span aria-hidden="true">100g</span><span class="sr-only">100 gold</span></span></div>
             <div class="chips"><span class="chip ground">Ground only</span></div>
-            <p class="quote">“Lobs fire — splashes a crowd. Ground only.”</p>
+            <p class="quote">Scatters fire across groups of ground raiders.</p>
             <p class="forms">Final forms: <b>Whistlepot</b> or <b>Tar Boiler</b></p>
             <p class="unlock">Campaign: unlocks at 2 stars</p>
           </article>
@@ -848,7 +845,7 @@
             <div class="art"><img src="img/machine-bellows-post.webp" width="337" height="324" alt="A brass bellows with a fan on top and two small helpers on a seesaw" loading="lazy"></div>
             <div class="head"><h3 class="plate-name">Bellows Post</h3><span class="price"><span aria-hidden="true">120g</span><span class="sr-only">120 gold</span></span></div>
             <div class="chips"><span class="chip support">Support</span></div>
-            <p class="quote">“NOT A WEAPON — machines near it fire +15%.”</p>
+            <p class="quote">Makes nearby machines fire 15% faster.</p>
             <p class="forms">Final forms: <b>Gale Bellows</b> or <b>Tempering Post</b></p>
             <p class="unlock">Campaign: unlocks at 4 stars</p>
           </article>
@@ -856,7 +853,7 @@
             <div class="art"><img src="img/machine-coin-press.webp" width="252" height="324" alt="A brass screw press with trays of fresh coins" loading="lazy"></div>
             <div class="head"><h3 class="plate-name">Coin Press</h3><span class="price"><span aria-hidden="true">140g</span><span class="sr-only">140 gold</span></span></div>
             <div class="chips"><span class="chip support">Support</span></div>
-            <p class="quote">“NOT A WEAPON — mints 26g when a wave ends.”</p>
+            <p class="quote">Mints 26 gold at the end of each wave.</p>
             <p class="forms">Final forms: <b>Royal Mint</b> or <b>Tithe Press</b></p>
             <p class="unlock">Campaign: unlocks at 6 stars</p>
           </article>
@@ -867,7 +864,7 @@
     <section class="section-block panel" id="raiders">
       <div class="container">
         <div class="section-eyebrow">The raiders</div>
-        <h2>Ten kinds of thief.</h2>
+        <h2>Meet the ten raiders.</h2>
         <p class="section-lede">
           <em>“The Guild wants your treasure. Make them work for it.”</em> Every
           raider needs a different answer. The first time each one turns up, a
@@ -936,10 +933,10 @@
           <article class="mode plate reveal" style="--accent: var(--red-hi); --accent-ink: var(--ember-soft);">
             <div class="kind">Campaign</div>
             <h3>Four keeps, twenty waves each</h3>
-            <p>Hold The Long Sleep, The Undergallery, The Coldroot Stair and The Twin Throats, each ending with the Hoard King. Win with treasure left, and your stars count the coins that got away.</p>
+            <p>Defend four keeps, from The Long Sleep to The Twin Throats. Each ends with the Hoard King. The more treasure you save, the more stars you earn.</p>
             <ul>
               <li>Three stars if five coins or fewer escape</li>
-              <li>Stars unlock machines and buy lasting upgrades in the Forge, with a free respec</li>
+              <li>Spend stars in the Forge and reset upgrades for free</li>
               <li>Six trials remix a keep you've already won</li>
               <li>A checkpoint saves at the start of every wave</li>
             </ul>
@@ -952,7 +949,7 @@
               <li>Everyone starts equal: 120 gold, all eight machines, no Forge upgrades</li>
               <li>A Hoard King every tenth wave</li>
               <li>Restart as often as you like; your best wave stands</li>
-              <li>An all-time ladder of the deepest sieges, if you say yes</li>
+              <li>Choose whether to post your best wave to the leaderboard</li>
             </ul>
           </article>
           <article class="mode plate reveal" style="--accent: var(--steel); --accent-ink: var(--steel);">
@@ -960,18 +957,18 @@
             <h3>One cavern, two dragons</h3>
             <p>Face a computer rival in The Split Cavern. The same raiders march down both roads for twelve waves. Keep more treasure than your rival, or sack their hoard outright.</p>
             <ul>
-              <li>Four rivals, Tallow, Flint, Ember and Cinder, each with their own way of building</li>
+              <li>Tallow, Flint, Ember and Cinder each build differently</li>
               <li>No Forge upgrades, and all eight machines on your bar</li>
               <li>Your first win against each rival pays Hoard Marks</li>
             </ul>
           </article>
           <article class="mode plate reveal" style="--accent: var(--gold); --accent-ink: var(--gold);">
             <div class="kind">Your Cavern</div>
-            <h3>New looks are earned, not bought</h3>
+            <h3>Give your cavern a new look</h3>
             <p>Spend Hoard Marks across six shelves: recolor Wick, re-mint your coins, swap the keep, repave the road. Preview any look free before you unlock it.</p>
             <ul>
               <li>Marks come from new stars, first trial badges, first rival wins and deeper Daily Sieges</li>
-              <li>Looks never change a single number</li>
+              <li>Cosmetic changes leave gameplay untouched</li>
             </ul>
           </article>
         </div>
@@ -998,7 +995,7 @@
           </figure>
           <figure class="screen-card reveal">
             <div class="screen-frame"><a href="shots/cavern.webp?v=20260919a" data-preview="Your Cavern" aria-label="Enlarge screenshot of Your Cavern"><img src="shots/cavern.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="The Your Cavern sign hangs over a preview of Cobalt, a blue coat for Wick, with a button reading Unlock, 200 marks, above a grid of eight dragon colors, Ember equipped and the other seven priced in marks, and tabs for Wick, Coin, Hoard, Keep, Road and Works."></a></div>
-            <figcaption><div class="screen-kind">Your Cavern</div><div class="screen-name">Paid for in earned marks</div></figcaption>
+            <figcaption><div class="screen-kind">Your Cavern</div><div class="screen-name">Spend your Hoard Marks</div></figcaption>
           </figure>
           <figure class="screen-card reveal">
             <div class="screen-frame"><a href="shots/guide.webp" data-preview="Field guide" aria-label="Enlarge screenshot of Field guide"><img src="shots/guide.webp" width="640" height="1385" loading="lazy" alt="Wick's field guide open on its Machines tab, listing Gemsinger, Kobold Crossbow, Latch Mimic, Gargoyle Roost, Whirlyjack and Soot Brazier with their prices and short roles."></a></div>
@@ -1023,11 +1020,11 @@
         </p>
         <div class="honest">
           <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>Nothing to buy</h3><p>No purchases, no subscriptions, no coin packs. Hoard Marks are earned in play and can't be bought.</p></div></div>
-          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>No ads</h3><p>Not before a wave, not after a loss, not anywhere in the game.</p></div></div>
+          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>No ads</h3><p>Play from the first wave to the last without an ad break.</p></div></div>
           <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>No sign-up</h3><p>There's no account to make and nothing to type in: no name, no email, no password.</p></div></div>
-          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>The ladder asks first</h3><p>Daily Siege posts your best wave to a public all-time ladder only if you say yes, under a random WICK-XXXX name. <a href="privacy.html">The details</a>.</p></div></div>
+          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>Optional leaderboard</h3><p>Daily Siege posts your best wave to a public all-time ladder only if you say yes, under a random WICK-XXXX name. <a href="privacy.html">The details</a>.</p></div></div>
           <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>Saved on your device</h3><p>Progress lives in your browser, with no copy on our servers.</p></div></div>
-          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>A fair Daily</h3><p>Everyone starts a Daily Siege on 120 gold with all eight machines and no Forge upgrades. Looks never change a number.</p></div></div>
+          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>An even start</h3><p>Everyone starts the Daily Siege with 120 gold, all eight machines and no Forge upgrades.</p></div></div>
         </div>
       </div>
     </section>

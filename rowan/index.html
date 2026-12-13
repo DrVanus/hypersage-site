@@ -8,24 +8,24 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#FBF4EF">
   <title>Rowan — AI symptom tracker for chronic conditions</title>
-  <meta name="description" content="An AI companion for chronic conditions. Tell Rowan how your day went. It keeps the record and puts together a brief for your next appointment.">
+  <meta name="description" content="Track symptoms in your own words with Rowan, an AI companion for chronic conditions. Bring a 30-day summary, medications and questions to your next visit.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hypersage.ai/rowan/">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Rowan — your health story, held with care.">
-  <meta property="og:description" content="An AI companion for life with a chronic condition. Turn the details of your day into a record for your next appointment.">
+  <meta property="og:title" content="Rowan — Your symptoms, in your words.">
+  <meta property="og:description" content="Tell Rowan how you feel. Keep a symptom log, track changes and bring a 30-day summary to your next appointment.">
   <meta property="og:url" content="https://hypersage.ai/rowan/">
   <meta property="og:site_name" content="Rowan">
-  <meta property="og:image" content="https://hypersage.ai/rowan/og-image.png?v=20261030a">
+  <meta property="og:image" content="https://hypersage.ai/rowan/og-image.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Rowan — your health story, held with care">
+  <meta property="og:image:alt" content="Rowan — Your symptoms, in your words">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Rowan — your health story, held with care.">
-  <meta name="twitter:description" content="An AI companion for life with a chronic condition. Turn the details of your day into a record for your next appointment.">
-  <meta name="twitter:image" content="https://hypersage.ai/rowan/og-image.png?v=20261030a">
-  <meta name="twitter:image:alt" content="Rowan — your health story, held with care">
+  <meta name="twitter:title" content="Rowan — Your symptoms, in your words.">
+  <meta name="twitter:description" content="Tell Rowan how you feel. Keep a symptom log, track changes and bring a 30-day summary to your next appointment.">
+  <meta name="twitter:image" content="https://hypersage.ai/rowan/og-image.png?v=20261213a">
+  <meta name="twitter:image:alt" content="Rowan — Your symptoms, in your words">
 
   <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
   <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
@@ -723,6 +723,11 @@
     @container site-header (max-width: 18rem) {
       nav.site .btn-nav { display: none; }
     }
+    .hero-text .lede, .hero-note, .hero-flow p, .feature-card p { text-wrap: pretty; }
+    @media (max-width: 540px) {
+      .hero-text .lede, .hero-note { text-wrap: balance; }
+      .hero-text h1 { font-size: clamp(2.25rem, 10.6vw, 3.5rem); }
+    }
     .safety-band > div, .spotlight-grid > div { min-width: 0; max-width: 100%; }
     .safety-flow { container: checks / inline-size; }
     @container checks (max-width: 36rem) {
@@ -741,7 +746,7 @@
   "name": "Rowan",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "iOS",
-  "description": "An AI companion for living with a chronic condition. Talk about your day in plain words. Rowan keeps the record and turns it into a brief for your doctor. It is not a medical device and does not diagnose or treat.",
+  "description": "An AI companion for living with a chronic condition. Record symptoms as they happen. Rowan keeps the record and turns it into a brief for your doctor. It is not a medical device and does not diagnose or treat.",
   "url": "https://hypersage.ai/rowan/",
   "installUrl": "https://apps.apple.com/app/id6797693737",
   "offers": {
@@ -887,17 +892,17 @@
     <div class="container">
       <div class="hero-layout">
         <div class="hero-text">
-          <span class="eyebrow"><span aria-hidden="true">✦</span> A little support for the everyday</span>
-          <h1>Your health story,<br><span class="soft">held with care.</span></h1>
-          <p class="lede">An AI companion for life with a chronic condition. Tell Rowan about your day; turn the details into a record you can bring to your next appointment.</p>
+          <span class="eyebrow"><span aria-hidden="true">✦</span> Chronic illness diary</span>
+          <h1>Your symptoms,<br><span class="soft">in your words.</span></h1>
+          <p class="lede">Tell Rowan how you feel. This AI companion turns your words into a symptom log and a 30-day summary for your next appointment.</p>
           <div class="hero-buttons">
             <a href="https://apps.apple.com/app/id6797693737" class="btn-warm" target="_blank" rel="noopener" aria-label="Download Rowan on the App Store">
               <span>Download on the App Store</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a href="#screens" class="btn-outline">Take a look inside <span aria-hidden="true">↓</span></a>
+            <a href="#screens" class="btn-outline">See the app <span aria-hidden="true">↓</span></a>
           </div>
-          <p class="hero-note">For iPhone · Free to download · No account, no ads.</p>
+          <p class="hero-note">Free on iPhone · Optional Rowan Plus</p>
         </div>
         <div class="hero-image">
           <div class="dawn-arch" aria-hidden="true"><span></span></div>
@@ -916,17 +921,17 @@
         <li>
           <div class="flow-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
           <strong class="flow-name">A conversation</strong>
-          <p>Say how the day went, in ordinary words.</p>
+          <p>Describe a symptom, when it started and how it felt.</p>
         </li>
         <li>
           <div class="flow-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h9"/></svg></div>
           <strong class="flow-name">A log entry</strong>
-          <p>The symptom, how bad it was, and what you think set it off.</p>
+          <p>Rowan records the symptom, its severity and any triggers you mention.</p>
         </li>
         <li>
           <div class="flow-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div>
           <strong class="flow-name">A visit brief</strong>
-          <p>Your last thirty days, your medication list, and the questions worth asking.</p>
+          <p>Bring 30 days of entries, your medications and questions to your doctor.</p>
         </li>
       </ol>
     </div>
@@ -938,20 +943,20 @@
         <div>
           <div class="section-eyebrow">How it works</div>
           <h2><span class="sentence">You talk.</span> <span class="sentence">Rowan keeps <em>the record.</em></span></h2>
-          <p class="lede">Rowan uses AI to turn your own words into a symptom log. You can look back at each entry or add it to your visit brief.</p>
+          <p class="lede">Use chat to describe how you feel, or tap Quick Log to record a symptom without starting a conversation.</p>
           
           <ol class="how-steps" role="list">
             <li>
-              <h3>Tell Rowan what you live with</h3>
+              <h3>Set up your health profile</h3>
               <p>Add your conditions, medications, and allergies. Mark each condition as diagnosed or suspected, and change it any time.</p>
             </li>
             <li>
-              <h3>Talk about your day in plain words</h3>
-              <p>"Knee was rough after the long drive, maybe a 7." That's enough for Rowan to log the symptom, the severity, and the drive.</p>
+              <h3>Record symptoms as they happen</h3>
+              <p>A quick note about your knee after a long drive can be enough. Include a pain rating or other details you want to remember.</p>
             </li>
             <li>
-              <h3>Walk into your appointment prepared</h3>
-              <p>Rowan builds a brief on your phone from the past thirty days of entries, your medications and the questions you choose.</p>
+              <h3>Prepare for your next visit</h3>
+              <p>Rowan puts the last 30 days of entries, your medication list and the questions you choose into a brief on your phone.</p>
             </li>
           </ol>
         </div>
@@ -982,8 +987,8 @@
   <section class="section-block" id="features" style="background: rgba(255,255,255,0.5);">
     <div class="container">
       <div class="section-eyebrow" style="text-align:center;">Features</div>
-      <h2 style="text-align:center;">Built for the long <em>middle</em> of an illness.</h2>
-      <p class="lede" style="text-align:center; margin-left:auto; margin-right:auto;">The years after the diagnosis, when the details start to blur between appointments.</p>
+      <h2 style="text-align:center;">Between <em>appointments.</em></h2>
+      <p class="lede" style="text-align:center; margin-left:auto; margin-right:auto;">How often did that headache come back? Was this week easier than last week? Look back at the details you logged.</p>
       <div class="features-grid">
 
         <div class="feature-card">
@@ -1001,14 +1006,14 @@
 
         <div class="feature-card">
           <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 4-7 5 5"/><path d="M3 21h18"/></svg></div>
-          <h3>Trends you can raise</h3>
-          <p>Daily ratings, averages, and the patterns Rowan notices over the weeks, ready to bring up at your next appointment.</p>
+          <h3>Trends over time</h3>
+          <p>Compare daily ratings and weekly patterns. Bring changes you notice to your care team.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
           <h3>Medication reminders</h3>
-          <p>Reminders on the schedule you set, with one tap to mark a dose taken.</p>
+          <p>Set a reminder schedule and tap once to mark a dose as taken.</p>
         </div>
 
         <div class="feature-card">
@@ -1020,8 +1025,8 @@
         <div class="feature-card">
           <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h9"/><circle cx="18.5" cy="17" r="2.5"/></svg></div>
           
-          <h3>See what Rowan knows</h3>
-          <p>The notes Rowan keeps about you sit in a plain list, and you can remove any of them. Export or delete your data, on your phone and on our server.</p>
+          <h3>Review Rowan’s notes</h3>
+          <p>Read or remove individual notes about you. You can also export your data or request deletion from your phone and our server.</p>
         </div>
 
       </div>
@@ -1031,8 +1036,8 @@
   <section class="section-block" id="screens">
     <div class="container" style="text-align:center;">
       <div class="section-eyebrow">The app</div>
-      <h2>Warm, and quiet about it.</h2>
-      <p class="lede" style="margin-left:auto; margin-right:auto;">Soft colors and plain words. Rowan is designed to be opened on a bad day.</p>
+      <h2>A day with Rowan.</h2>
+      <p class="lede" style="margin-left:auto; margin-right:auto;">Explore a check-in, a quick symptom entry and a monthly recap. Switch between light and dark mode to see both.</p>
 
       <div class="theme-toggle" hidden role="group" aria-label="Preview appearance">
         <span class="thumb" aria-hidden="true"></span>
@@ -1087,9 +1092,9 @@
         <div>
           <div class="section-eyebrow">The visit brief</div>
           <h2>Fifteen minutes is not <em>long enough</em> to remember a month.</h2>
-          <p style="color: var(--muted-fg); font-size: 1.05rem;">The appointment is short, and it may fall on one of your harder days. The brief has the month written down before you walk in.</p>
+          <p style="color: var(--muted-fg); font-size: 1.05rem;">When your doctor asks how the last month went, you can open a single page with the details you chose to record.</p>
           <ul class="spotlight-points" role="list">
-            <li><strong>Your symptom summary.</strong> How often each symptom came up and how rough it was, counted from your own entries.</li>
+            <li><strong>Your symptom summary.</strong> See how often you logged each symptom and how severe it felt.</li>
             <li><strong>Your medication list.</strong> Exactly as you entered it, with your own notes.</li>
             <li><strong>Questions to ask.</strong> Tap “Discuss with Rowan” to review a draft. Edit it before sending, or keep it on your phone.</li>
             <li><strong>Yours to share.</strong> Export it, or just hold up your phone.</li>
@@ -1250,8 +1255,8 @@
   </section>
 
   <section class="cta-strip">
-    <h2>Stop starting from scratch at every appointment.</h2>
-    <p>Free to download on iPhone.</p>
+    <h2>Bring the past month to your next visit.</h2>
+    <p>Symptom tracking, reminders and the visit brief are free. The free plan also includes five chat messages a day.</p>
     <a href="https://apps.apple.com/app/id6797693737" class="btn-warm" target="_blank" rel="noopener" aria-label="Download Rowan on the App Store">
       <span>Download on the App Store</span>
       <span aria-hidden="true">↗</span>
