@@ -155,10 +155,14 @@ assert.match(html, /which choices are free and which are included with Pro/i);
 assert.match(html, /Some features require Nightshelf Pro/i);
 assert.match(html, /Availability follows your installed version/i);
 assert.match(html, /More options → About this book/);
-// 2026-12-11: the 1.9.36 (119) set — native captures with StoreKit Pro, a paused Mira
-// timer, Mira's real preview, no free-tier locks, and living-cover loops whose stills are
-// their first frames (shots/20261211/).
-for (const shot of ['home', 'familiar-tales', 'fantasy', 'peter-pan-cover', 'book-details', 'reader',
+// The 1.9.38 reader shows on-device playback with rain and an active sleep timer.
+// The other 1.9.36 screens and the first frames of their living covers stay together.
+for (const asset of ['reader-small.webp', 'reader.webp', 'reader.jpg']) {
+  const file = 'shots/20261213/' + asset;
+  assert.ok(html.includes(file), 'Reader must use the in-progress capture for ' + asset);
+  assert.ok(fs.existsSync(path.join(root, file)), file + ' must exist');
+}
+for (const shot of ['home', 'familiar-tales', 'fantasy', 'peter-pan-cover', 'book-details',
                     'narrators', 'sounds', 'story', 'up-next', 'find-place', 'myths']) {
   const imagePath = 'shots/20261211/' + shot + '.jpg';
   const imageURL = imagePath;
