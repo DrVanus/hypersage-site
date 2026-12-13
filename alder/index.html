@@ -7,24 +7,24 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#171310">
   <title>Alder Recovery Journal — sober days &amp; craving plans</title>
-  <meta name="description" content="A recovery journal for your sober days, daily check-ins and craving plans. Keep your own words close in SOS, with optional AI replies. No account. 18+.">
+  <meta name="description" content="Track sober days, write a plan for cravings and keep your trusted contacts close in SOS. Optional AI replies. Coming to iPhone for adults 18+.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hypersage.ai/alder/">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Alder Recovery Journal — your own plan for a craving.">
-  <meta property="og:description" content="Track sober days, save a plan in your own words and find it again in SOS. Your recovery journal, with optional AI replies. No account.">
+  <meta property="og:title" content="Alder Recovery Journal — Your recovery, day by day.">
+  <meta property="og:description" content="Track each habit separately. Keep your plan for cravings, a timer and trusted contacts in SOS. Optional AI replies. Coming to iPhone for adults 18+.">
   <meta property="og:url" content="https://hypersage.ai/alder/">
   <meta property="og:site_name" content="Alder">
-  <meta property="og:image" content="https://hypersage.ai/alder/og-image.png?v=20261210a">
+  <meta property="og:image" content="https://hypersage.ai/alder/og-image.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Alder — your own plan for a craving">
+  <meta property="og:image:alt" content="Alder — your recovery, day by day">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Alder Recovery Journal — your own plan for a craving.">
-  <meta name="twitter:description" content="Track sober days, save a plan in your own words and find it again in SOS. Your recovery journal, with optional AI replies. No account.">
-  <meta name="twitter:image" content="https://hypersage.ai/alder/og-image.png?v=20261210a">
-  <meta name="twitter:image:alt" content="Alder — your own plan for a craving">
+  <meta name="twitter:title" content="Alder Recovery Journal — Your recovery, day by day.">
+  <meta name="twitter:description" content="Track each habit separately. Keep your plan for cravings, a timer and trusted contacts in SOS. Optional AI replies. Coming to iPhone for adults 18+.">
+  <meta name="twitter:image" content="https://hypersage.ai/alder/og-image.png?v=20261213a">
+  <meta name="twitter:image:alt" content="Alder — your recovery, day by day">
 
   <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
   <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
@@ -185,6 +185,18 @@
       mask-image: radial-gradient(closest-side, #000 58%, transparent 92%);
     }
 
+    .hero-text .lede, .hero-note, .feature-card p { text-wrap: pretty; }
+    @media (max-width: 900px) {
+      section.hero { padding: 40px 0; }
+      .hero-layout { gap: 12px; }
+      .hero-text .lede, .hero-note { text-wrap: balance; }
+    }
+    @media (max-width: 480px) {
+      .hero-buttons { gap: 10px; }
+      .hero-buttons a { width: min(100%, 19rem); justify-content: center; padding-block: 12px; }
+      .hero-text h1 { font-size: clamp(2.1rem, 10vw, 2.8rem); }
+      .hero-text .lede { font-size: 1.05rem; margin-bottom: 22px; }
+    }
     .hero-image { position: relative; }
     .hero-image img { width: 100%; height: auto; max-width: 380px; display: block; margin: 0 auto; object-fit: contain; }
     .hero-image::after {
@@ -222,7 +234,7 @@
 
     /* ===== CLOCKS (signature visual) =====
        Illustrates only what the page already states: one clock per target
-       (how-steps 1, "A clock for each thing"), targets named in how-steps 1
+       (how-steps 1, "Track each habit"), targets named in how-steps 1
        and the FAQ, day counts already on this page (the 90-day Today shot,
        the 30-day chip, the 87 days of the lapse section), against the
        day-one-to-a-year chip ladder. Quiet one-tick-per-second hand; no
@@ -532,7 +544,7 @@
   "name": "Alder",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "iOS",
-  "description": "A recovery journal for your sober days, daily check-ins and craving plans. Keep your own words close in SOS, with optional AI replies. No account. 18+.",
+  "description": "Track sober days, write a plan for cravings and keep your trusted contacts close in SOS. Optional AI replies. Coming to iPhone for adults 18+.",
   "url": "https://hypersage.ai/alder/",
   "author": {
     "@type": "Organization",
@@ -649,7 +661,7 @@
         <a href="support.html">Support</a>
       </div>
       <details class="mobile-menu">
-        <summary aria-label="Open menu">☰</summary>
+        <summary aria-label="Navigation menu">☰</summary>
         <div class="mobile-links">
           <a href="#how">How it works</a>
           <a href="#features">Features</a>
@@ -668,9 +680,9 @@
     <div class="container">
       <div class="hero-layout">
         <div class="hero-text">
-          <span class="eyebrow"><span style="text-transform:none">iOS</span> · 18+</span>
-          <h1>Your own plan <span class="soft">for a craving.</span></h1>
-          <p class="lede">Open SOS for your plan, a timer and the people you trust. Track each habit separately, even across restarts. AI replies are optional.</p>
+          <span class="eyebrow">Coming to <span style="text-transform:none">iPhone</span> · 18+</span>
+          <h1>Your recovery, <span class="soft">day by day.</span></h1>
+          <p class="lede">Track sober days for each habit. When a craving hits, open SOS for the plan you wrote, a 20-minute timer and your trusted contacts.</p>
           <div class="hero-buttons">
             <a href="mailto:support@hypersage.ai?subject=Notify%20me%20when%20Alder%20launches" class="btn-warm">
               <span>Email me at launch</span>
@@ -678,7 +690,7 @@
             </a>
             <a href="#how" class="btn-outline">See how it works</a>
           </div>
-          <p class="hero-note">Works alongside meetings, medication, and professional care.</p>
+          <p class="hero-note">Free journal and SOS · Optional AI chat</p>
         </div>
         <div class="hero-image">
           <img class="companion-art" src="art/alder_steady-20261212.webp" alt="Alder, a warm barn-owl companion lit like a candle in the dark" width="760" height="760" fetchpriority="high">
@@ -716,20 +728,20 @@
       <div class="how-grid">
         <div>
           <div class="section-eyebrow">How it works</div>
-          <h2>Your recovery, <em>in your own words.</em></h2>
-          <p class="lede">Prepare for a familiar trigger, check in, and keep a record of the days you've built.</p>
+          <h2>Make a plan <em>in your own words.</em></h2>
+          <p class="lede">Write down what you want to do when a familiar urge returns. You can come back to that plan in a tap.</p>
           <ol class="how-steps" role="list">
             <li>
-              <h3>Say what you're stepping away from</h3>
-              <p>Alcohol, a substance, vaping, gambling, whatever it is. Pick one or several, and each gets its own clock.</p>
+              <h3>Choose what to track</h3>
+              <p>Track alcohol, vaping, gambling or other habits. Each has its own clock, so you can start them on different days.</p>
             </li>
             <li>
-              <h3>Make a plan before you need it</h3>
-              <p>Save a next-time plan in your own words. When an urge hits, find it in SOS alongside your people and the ride-it-out timer.</p>
+              <h3>Fill in your SOS plan</h3>
+              <p>Save the steps you want to take and the people you’d like to reach. SOS keeps them together with the timer.</p>
             </li>
             <li>
-              <h3>If it breaks, you get back up</h3>
-              <p>A lapse opens a debrief: what happened, what came before it, what you'd want next time. Your count keeps running unless you choose to count from today, and every day you kept stays in your total.</p>
+              <h3>Keep your progress</h3>
+              <p>After a lapse, you can write down what happened and adjust your plan. You decide whether to restart that clock. Your total keeps the days you’ve earned.</p>
             </li>
           </ol>
         </div>
@@ -743,7 +755,7 @@
 
   <section class="section-block tight" id="clocks">
     <div class="container">
-      <div class="section-eyebrow" style="text-align:center;">One clock each</div>
+      <div class="section-eyebrow" style="text-align:center;">A clock for each habit</div>
       <div class="clock-strip">
         <div class="clock-card">
           <svg class="clock-dial" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
@@ -776,7 +788,7 @@
           <span class="clock-count">87<small> days</small></span>
         </div>
       </div>
-      <p class="clock-note">Each thing you're stepping away from keeps its own quiet clock. A hard week with one doesn't erase what you've built with another.</p>
+      <p class="clock-note">Restart one clock and the others keep counting. You can still see your total time across every attempt.</p>
     </div>
   </section>
 
@@ -784,13 +796,13 @@
     <div class="container">
       <div class="section-eyebrow" style="text-align:center;">Features</div>
       <h2 style="text-align:center;">Ready for the <em>hard hours.</em></h2>
-      <p class="lede" style="text-align:center; margin-left:auto; margin-right:auto;">Everything is made to be used one-handed, in the dark, by someone who isn't at their best.</p>
+      <p class="lede" style="text-align:center; margin-left:auto; margin-right:auto;">Open your plan, log an urge or check in at the end of the day. The tools are within reach with one hand.</p>
       <div class="features-grid">
 
         <div class="feature-card">
           <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <h3>A clock for each thing</h3>
-          <p>A separate count for each, plus a running total across every attempt. A restart never zeroes out your history.</p>
+          <h3>Separate day counts</h3>
+          <p>See your current count and your total sober days across every attempt, separately for each habit.</p>
         </div>
 
         <div class="feature-card">
@@ -802,20 +814,20 @@
         <div class="feature-card">
           <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 22l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
           <h3>SOS, one tap from anywhere</h3>
-          <p>A ride-it-out timer for when an urge peaks, plus your people and the crisis numbers. Always reachable, and never behind a payment.</p>
+          <p>Your saved plan, a 20-minute timer, trusted contacts and crisis numbers are always available for free.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v5H4zM4 13h7v7H4zM15 13h5v7h-5z"/></svg></div>
-          <h3>A toolbox to reach for</h3>
-          <p>Short, practical things to do when waiting it out isn't enough. Urge surfing, playing the tape forward, SOBER breathing, and more.</p>
+          <h3>Short exercises</h3>
+          <p>Explore urge surfing, playing the tape forward and SOBER breathing. See how long each exercise takes before you start.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 4-7 5 5"/><path d="M3 21h18"/></svg></div>
-          <h3>Progress worth looking at</h3>
+          <h3>See your milestones</h3>
           
-          <p>The urges you rode out and the milestone chips you've earned, in one quiet record.</p>
+          <p>Look back at the urges you got through and the milestone chips you’ve earned.</p>
         </div>
 
         <div class="feature-card">
@@ -827,8 +839,8 @@
 
         <div class="feature-card">
           <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
-          <h3>Points outward, on purpose</h3>
-          <p>Alder steers you toward people: the ones you listed, a helpline, or professional care.</p>
+          <h3>Reach someone you trust</h3>
+          <p>Find your saved contacts and helplines when you want to talk to a person. Alder works alongside meetings, medication and professional care.</p>
         </div>
 
       </div>
@@ -838,8 +850,8 @@
   <section class="section-block" id="screens">
     <div class="container" style="text-align:center;">
       <div class="section-eyebrow">The app</div>
-      <h2>Warm, dim, and quiet.</h2>
-      <p class="lede" style="margin-left:auto; margin-right:auto; margin-bottom:28px;">Every screen below was shot at 3:12 in the morning, the hour Alder was made for. No sirens, no red alarms, no cheerful shouting. It switches between light and dark with your phone.</p>
+      <h2>Inside your journal.</h2>
+      <p class="lede" style="margin-left:auto; margin-right:auto; margin-bottom:28px;">See a daily check-in, a plan for a craving and a record of your progress. Switch between light and dark to see how Alder looks on your phone.</p>
 
       <div class="scheme-toggle" hidden role="group" aria-label="App appearance">
         <button type="button" data-scheme="dark" aria-pressed="true">Dark</button>
@@ -850,28 +862,28 @@
       <div class="screens-grid" id="screens-grid">
         <div class="screen-card">
           <div class="screen-frame"><img data-shot="home" src="shots/home-dark.webp?v=20261211a" alt="Alder's Today screen late at night: a young tree under a dark sky, 90 days and 3 hours off alcohol, 127 days sober across all attempts, separate counts of 90 for Alcohol and 12 for Vaping, the daily recovery check-in with a Check in button, and Ride out a craving and Talk to Alder underneath" width="780" height="1688" loading="lazy"></div>
-          <div class="screen-label"><strong>Today</strong>Your clocks, and one check-in</div>
+          <div class="screen-label"><strong>Today</strong>Today’s counts and check-in</div>
         </div>
         <div class="screen-card">
           <div class="screen-frame"><img data-shot="chat" src="shots/chat-dark.webp?v=20261211a" alt="A conversation with Alder, with AI replies turned off so the answer comes from the phone: the user says they are having a craving right now, Alder answers that cravings crest and break, usually within about 20 minutes, and a Ride this one out card offers a 20-minute urge timer, guided urge surfing and your support contacts" width="780" height="1688" loading="lazy"></div>
-          <div class="screen-label"><strong>Alder</strong>Awake when you are</div>
+          <div class="screen-label"><strong>Alder</strong>A reply with cloud AI turned off</div>
         </div>
         
         <div class="screen-card">
           <div class="screen-frame"><img data-shot="sos" src="shots/sos-dark.webp?v=20261211a" alt="Alder's SOS screen: Call or text 988 at the top, a 20-minute timer counting down from 19:58 with a Stop the timer link, and the saved next-time plan, If I feel an urge after dinner, I'll step outside and call Sam, above Your people" width="780" height="1688" loading="lazy"></div>
-          <div class="screen-label"><strong>SOS</strong>The 20 minutes, and your plan</div>
+          <div class="screen-label"><strong>SOS</strong>Your plan and a 20-minute timer</div>
         </div>
         <div class="screen-card">
           <div class="screen-frame"><img data-shot="toolbox" src="shots/toolbox-dark.webp?v=20261211a" alt="Alder's toolbox: urge surfing, playing the tape forward, DEADS and SOBER breathing, each labeled with how long it takes, then HALT check and A lapse is data under Understand, and If-then plans and Your reasons under Plan ahead" width="780" height="1688" loading="lazy"></div>
-          <div class="screen-label"><strong>Toolbox</strong>Something to do with your hands</div>
+          <div class="screen-label"><strong>Toolbox</strong>Exercises and how long they take</div>
         </div>
         <div class="screen-card">
           <div class="screen-frame"><img data-shot="progress" src="shots/progress-dark.webp?v=20261211a" alt="Alder's progress screen: the bronze chip ladder with everything from 24 hours to 90 days earned, a note that 37 earlier days are part of the story, and a seven-day craving chart" width="780" height="1688" loading="lazy"></div>
-          <div class="screen-label"><strong>Progress</strong>A record of what you've done</div>
+          <div class="screen-label"><strong>Progress</strong>Milestones you’ve reached</div>
         </div>
         <div class="screen-card">
           <div class="screen-frame"><img data-shot="checkin" src="shots/checkin-dark.webp?v=20261211a" alt="Alder's daily check-in, filled in: how the day went, a craving level for Alcohol and for Vaping, what's underneath it, one line to remember, and the Save check-in button" width="780" height="1688" loading="lazy"></div>
-          <div class="screen-label"><strong>Check in</strong>One honest minute</div>
+          <div class="screen-label"><strong>Check in</strong>How you felt today</div>
         </div>
       </div>
     </div>
@@ -884,14 +896,13 @@
           <div class="screen-frame"><img src="shots/debrief-dark.webp?v=20261211a" alt="Alder's relapse debrief, headed &quot;What happened&quot;: a note that this isn't a post-mortem or a confession but a search for the link in the chain, then questions about what set it off and what made the day harder, with A feeling and Tired selected" width="780" height="1688" loading="lazy"></div>
         </div>
         <div>
-          <div class="section-eyebrow">The part most apps get wrong</div>
-          <h2>A lapse is information, <em>not a verdict.</em></h2>
-          <p style="color: var(--muted-fg); font-size: 1.04rem;">Most trackers treat the day you slip as the day you failed. The number goes to zero, the confetti stops, and the app becomes something you avoid. That's the day you need it most.</p>
+          <div class="section-eyebrow">After a lapse</div>
+          <h2>The days you earned <em>still count.</em></h2>
+          <p style="color: var(--muted-fg); font-size: 1.04rem;">If you reach 87 days and then have a lapse, all 87 days stay in your total. You decide whether to restart your current clock.</p>
           <ul class="spotlight-points" role="list">
-            <li><strong>Alder never shames a lapse.</strong> It's a rule, and we test for it.</li>
-            <li><strong>The debrief asks useful questions.</strong> What led up to it, what it cost, what you'd want next time.</li>
-            <li><strong>Your total time keeps counting across every attempt.</strong> Eighty-seven days happened whether or not day eighty-eight did.</li>
-            <li><strong>Then it points outward.</strong> To the people you listed, or to help that isn't an app.</li>
+            <li><strong>Look back without judgment.</strong> Record what happened and what led up to it.</li>
+            <li><strong>Update your plan.</strong> Write down what you’d like to try next time.</li>
+            <li><strong>Find support.</strong> Open SOS to reach someone you trust or find a helpline.</li>
           </ul>
         </div>
       </div>
@@ -936,8 +947,7 @@
             <div class="chip-item"><img class="companion-art" src="art/chip_y1.png?v=20260731a" alt="One-year milestone chip" width="200" height="200" loading="lazy"><span>One year</span></div>
           </div>
           <ul class="spotlight-points" role="list">
-            <li><strong>No confetti, no coins, no jackpot.</strong> Slot-machine rewards have no place in recovery.</li>
-            <li><strong>They arrive quietly.</strong> Share one as a card, or keep it to yourself.</li>
+            <li><strong>Share it your way.</strong> Send a milestone card to someone who’s been there for you, or keep it for yourself.</li>
           </ul>
         </div>
         <div class="spotlight-phone">
@@ -949,15 +959,15 @@
 
   <section class="section-block" id="boundary">
     <div class="container">
-      <div class="section-eyebrow" style="text-align:center;">Being straight with you</div>
-      <h2 style="text-align:center;">What Alder is, and <em>what it isn't.</em></h2>
-      <p class="lede" style="text-align:center; margin-left:auto; margin-right:auto;">Clear lines matter in recovery. Here are Alder's.</p>
+      <div class="section-eyebrow" style="text-align:center;">What to expect</div>
+      <h2 style="text-align:center;">Where Alder <em>fits in.</em></h2>
+      <p class="lede" style="text-align:center; margin-left:auto; margin-right:auto;">Alder is a recovery journal with optional AI conversations. You can keep using your journal with cloud AI turned off.</p>
       <div class="boundary">
         <div class="boundary-col is">
           <h3>Alder does</h3>
           <ul role="list">
-            <li>Keep your sober time, across one thing or several</li>
-            <li>Talk with you when an urge hits, at 3am if that's when it comes</li>
+            <li>Track sober time for one habit or several</li>
+            <li>Respond when you open the app, even at 3 a.m.</li>
             <li>Sit with you while a craving crests and passes, with a timer and something to do</li>
             <li>Give you a place to log what happened, without judgment</li>
             <li>Help you get back up after a lapse and keep going</li>
@@ -1053,7 +1063,7 @@
   </section>
 
   <section class="cta-strip">
-    <h2>For the hours nobody else is up.</h2>
+    <h2>Keep your plan close.</h2>
     <p>Alder is coming to iPhone. Send us a note and we'll email you the day it launches.</p>
     <a href="mailto:support@hypersage.ai?subject=Notify%20me%20when%20Alder%20launches" class="btn-warm">
       <span>Email me at launch</span>

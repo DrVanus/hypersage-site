@@ -7,24 +7,24 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#F7F5EC">
   <title>Quietoak — AI companions, skills &amp; diary</title>
-  <meta name="description" content="Talk through everyday moments with an AI companion, practice reflection skills, and record what you try. Local skills, diary and plans work with AI off.">
+  <meta name="description" content="Choose from six AI companions. Follow a guided breathing exercise, rehearse a reply or log your mood in a one-minute diary. Coming to iPhone for adults 18+.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hypersage.ai/quietoak/">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Quietoak — Talk it through. Find a next step.">
-  <meta property="og:description" content="Six AI companions, guided skills practice, a personal diary and plans to try. Choose what to share; local tools work with AI off.">
+  <meta property="og:title" content="Quietoak — Talk it through. Find your next step.">
+  <meta property="og:description" content="Six AI companions, guided exercises and a one-minute mood diary. Use the diary, skills and written plans with AI turned off.">
   <meta property="og:url" content="https://hypersage.ai/quietoak/">
   <meta property="og:site_name" content="Quietoak">
-  <meta property="og:image" content="https://hypersage.ai/quietoak/og-image.png?v=20261210a">
+  <meta property="og:image" content="https://hypersage.ai/quietoak/og-image.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Quietoak — talk it through and find a next step">
+  <meta property="og:image:alt" content="Quietoak — Talk it through. Find your next step.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Quietoak — Talk it through. Find a next step.">
-  <meta name="twitter:description" content="Six AI companions, guided skills practice, a personal diary and plans to try. Choose what to share; local tools work with AI off.">
-  <meta name="twitter:image" content="https://hypersage.ai/quietoak/og-image.png?v=20261210a">
-  <meta name="twitter:image:alt" content="Quietoak — talk it through and find a next step">
+  <meta name="twitter:title" content="Quietoak — Talk it through. Find your next step.">
+  <meta name="twitter:description" content="Six AI companions, guided exercises and a one-minute mood diary. Use the diary, skills and written plans with AI turned off.">
+  <meta name="twitter:image" content="https://hypersage.ai/quietoak/og-image.png?v=20261213a">
+  <meta name="twitter:image:alt" content="Quietoak — Talk it through. Find your next step.">
 
   <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
   <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
@@ -663,6 +663,15 @@
     .hero-image { min-height: 550px; display: flex; align-items: center; justify-content: flex-end; padding-right: 24px; }
     .hero-app { width: 246px; flex: none; position: relative; z-index: 1; border-radius: 28px; }
     .hero-companions { display: block; position: absolute; width: 230px; bottom: 0; left: -30px; z-index: 2; filter: drop-shadow(0 14px 18px rgba(33,53,59,.12)); pointer-events: none; }
+    .practice-path p, .feature-card p { text-wrap: pretty; }
+    section.hero .hero-text .lede, section.hero .hero-text .hero-note { text-wrap: balance; }
+    section.hero .hero-text h1 { font-size: clamp(2.9rem, 5.3vw, 4.35rem); }
+    @media (max-width: 880px) {
+      section.hero .hero-text h1 { font-size: clamp(2rem, 10vw, 4rem); }
+    }
+    @media (max-width: 880px) {
+      section.hero .hero-text .hero-note { font-size: .8rem; line-height: 1.6; }
+    }
     .hero-note { color: var(--muted-fg); font-size: .875rem; margin-top: 20px; line-height: 1.6; }
     .how-app { max-width: 268px; margin: 0 auto; border-radius: 26px; }
     section[id] { scroll-margin-top: 90px; }
@@ -728,7 +737,7 @@
   "name": "Quietoak",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "iOS",
-  "description": "Six AI companions, guided skills practice, a personal diary and plans to try. Choose what to share; local tools work with AI off.",
+  "description": "Six AI companions, guided exercises and a one-minute mood diary. Use the diary, skills and written plans with AI turned off.",
   "url": "https://hypersage.ai/quietoak/",
   "author": {
     "@type": "Organization",
@@ -822,7 +831,7 @@
         <span class="wordmark">Quiet<span class="wm-oak">oak</span></span>
       </a>
       <div class="links">
-        <a href="#how">The little steps</a>
+        <a href="#how">How it works</a>
         <a href="#companions">Companions</a>
                 <a href="#screens">Inside the app</a>
         <a href="#pricing">Pricing</a>
@@ -832,7 +841,7 @@
       <details class="mobile-menu">
         <summary aria-label="Navigation menu">☰</summary>
         <div class="mobile-links">
-          <a href="#how">The little steps</a>
+          <a href="#how">How it works</a>
           <a href="#companions">Companions</a>
                     <a href="#screens">Inside the app</a>
           <a href="#pricing">Pricing</a>
@@ -849,8 +858,8 @@
       <div class="hero-layout">
         <div class="hero-text">
           <span class="eyebrow">AI companions · Skills &amp; diary</span>
-          <h1 id="hero-title">Talk it through.<br><span class="soft">Find a next step.</span></h1>
-          <p class="lede">Talk through a difficult moment with an AI companion. Pick a skill to try, then write down what helped.</p>
+          <h1 id="hero-title">Talk it through.<br><span class="soft">Find your next step.</span></h1>
+          <p class="lede">Choose from six AI companions. Try a breathing exercise, rehearse a difficult reply or log your mood in a one-minute diary.</p>
           <div class="hero-buttons">
             <a href="mailto:support@hypersage.ai?subject=Notify%20me%20when%20Quietoak%20launches" class="btn-warm">
               <span>Email me at launch</span>
@@ -858,7 +867,7 @@
             </a>
             <a href="#screens" class="btn-outline">See the app</a>
           </div>
-          <p class="hero-note">Coming to iPhone · Free skills, diary &amp; crisis kit<br>For adults 18+ · Self-help, not therapy</p>
+          <p class="hero-note">Coming to iPhone for adults 18+<br>Free skills, diary &amp; crisis kit · Self-help only</p>
         </div>
         <div class="hero-image"><span class="hero-preview-label">A moment with Willow</span>
           <div class="hero-app screen-frame"><a href="screenshots/release-20261212/01-companion-chat.webp" target="_blank" rel="noopener" aria-label="Enlarge screenshot: Quietoak conversation with Willow, labelled as an AI companion, and a STOP skill card"><img data-allow-duplicate="true" src="screenshots/release-20261212/01-companion-chat.webp" width="1080" height="2347" alt="Quietoak conversation with Willow, labelled as an AI companion, with a reply about pausing and a STOP skill card." fetchpriority="high" srcset="screenshots/release-20261212/01-companion-chat-720.webp 720w, screenshots/release-20261212/01-companion-chat.webp 1080w" sizes="(max-width: 600px) 230px, 260px"></a></div>
@@ -871,18 +880,18 @@
 
   <section class="section-block" id="how">
     <div class="container">
-      <div class="section-heading"><div><div class="section-eyebrow">Small steps, at your pace</div><h2>You do not have to figure it<br><em>all out at once.</em></h2></div><p class="lede">A conversation when you want one. Practical tools when you need them. Room to come back and try again.</p></div>
+      <div class="section-heading"><div><div class="section-eyebrow">How it works</div><h2>Before you<br><em>hit send.</em></h2></div><p class="lede">Imagine you’ve just read a message that upset you. Here’s one way to use Quietoak before you reply.</p></div>
       <ol class="practice-path">
-        <li><span class="path-number" aria-hidden="true">01</span><h3>Make a little room</h3><p>Talk with a companion about what is on your mind, or start with a guided skill on your own.</p></li>
-        <li><span class="path-number" aria-hidden="true">02</span><h3>Find one next step</h3><p>Trace a hard moment, choose a turning point, and make a response you would like to try.</p></li>
-        <li><span class="path-number" aria-hidden="true">03</span><h3>Come back to yourself</h3><p>Record what you tried. Keep a daily diary of emotions, urges and skills, with space for your own words.</p></li>
+        <li><span class="path-number" aria-hidden="true">01</span><h3>Take a pause</h3><p>Tell Willow what happened or open the STOP exercise on your own. Follow the prompts at your pace.</p></li>
+        <li><span class="path-number" aria-hidden="true">02</span><h3>Try out the words</h3><p>Look at what prompted the urge to reply. Rehearse what you’d like to say and edit the draft until it sounds like you.</p></li>
+        <li><span class="path-number" aria-hidden="true">03</span><h3>Note what helped</h3><p>Record how you felt and what you tried. The next time this happens, you can look back at what worked.</p></li>
       </ol>
-      <p class="path-note">Your diary, skills, written chains and practice plans work with AI sharing off. No account required.</p>
+      <p class="path-note">Your diary, exercises and written plans work with AI turned off. No account required.</p>
     </div>
   </section>
 
   <section class="section-block woodland-gallery" id="screens" aria-labelledby="screens-title"><div class="container">
-    <div class="section-heading"><div><div class="section-eyebrow">A look inside</div><h2 id="screens-title">A calm place.<br><em>Something you can actually do.</em></h2></div><div><p class="lede">Real screens from Quietoak. Explore the small steps from a conversation to a response you can try.</p><div class="gallery-controls" hidden><button type="button" id="gallery-prev" aria-label="Show previous app screens" aria-controls="screen-gallery">←</button><button type="button" id="gallery-next" aria-label="Show next app screens" aria-controls="screen-gallery">→</button></div></div></div>
+    <div class="section-heading"><div><div class="section-eyebrow">Inside Quietoak</div><h2 id="screens-title">From a conversation<br><em>to a plan.</em></h2></div><div><p class="lede">Explore seven screens from Quietoak, including Willow’s chat, the guided STOP exercise and a diary entry.</p><div class="gallery-controls" hidden><button type="button" id="gallery-prev" aria-label="Show previous app screens" aria-controls="screen-gallery">←</button><button type="button" id="gallery-next" aria-label="Show next app screens" aria-controls="screen-gallery">→</button></div></div></div>
     <div class="screen-gallery" id="screen-gallery" role="region" tabindex="0" aria-label="App screenshot gallery. Scroll horizontally to explore seven screens."><figure class="gallery-card"><a class="screen-frame" href="screenshots/release-20261212/01-companion-chat.webp" data-caption="Talk it through — A conversation with Willow and a STOP skill card." aria-label="Enlarge screenshot: Talk it through"><img src="screenshots/release-20261212/01-companion-chat.webp" srcset="screenshots/release-20261212/01-companion-chat-720.webp 720w, screenshots/release-20261212/01-companion-chat.webp 1080w" sizes="240px" width="1080" height="2347" loading="lazy" decoding="async" data-allow-duplicate="true" alt="Quietoak conversation with Willow, labelled as an AI companion, with a reply about pausing and a STOP skill card."></a><figcaption><span class="gallery-number">01</span><div><h3>Talk it through</h3><p>A conversation with Willow and a STOP skill card.</p></div></figcaption></figure><figure class="gallery-card"><a class="screen-frame" href="screenshots/release-20261210/02-companions.webp" data-caption="Find your companion — Six different companions. Choose the one who feels right today." aria-label="Enlarge screenshot: Find your companion"><img src="screenshots/release-20261210/02-companions.webp" srcset="screenshots/release-20261210/02-companions-720.webp 720w, screenshots/release-20261210/02-companions.webp 1080w" sizes="240px" width="1080" height="2347" loading="lazy" decoding="async" data-allow-duplicate="true" alt="Quietoak companion picker showing Willow, Sage, River and Sol with personality descriptions and voice previews."></a><figcaption><span class="gallery-number">02</span><div><h3>Find your companion</h3><p>Six different companions. Choose the one who feels right today.</p></div></figcaption></figure><figure class="gallery-card"><a class="screen-frame" href="screenshots/release-20261210/05-guided-practice.webp" data-caption="Take it one step at a time — Follow a guided STOP practice, one gentle cue at a time." aria-label="Enlarge screenshot: Take it one step at a time"><img src="screenshots/release-20261210/05-guided-practice.webp" srcset="screenshots/release-20261210/05-guided-practice-720.webp 720w, screenshots/release-20261210/05-guided-practice.webp 1080w" sizes="240px" width="1080" height="2347" loading="lazy" decoding="async" data-allow-duplicate="true" alt="Quietoak guided STOP practice with Willow, a breathing cue, and Back and Next controls."></a><figcaption><span class="gallery-number">03</span><div><h3>Take it one step at a time</h3><p>Follow a guided STOP practice, one gentle cue at a time.</p></div></figcaption></figure><figure class="gallery-card"><a class="screen-frame" href="screenshots/release-20261212/06-diary.webp" data-caption="Give the day a little space — Record your mood, emotions, urges and the skills you tried." aria-label="Enlarge screenshot: Give the day a little space"><img src="screenshots/release-20261212/06-diary.webp" srcset="screenshots/release-20261212/06-diary-720.webp 720w, screenshots/release-20261212/06-diary.webp 1080w" sizes="240px" width="1080" height="2347" loading="lazy" decoding="async" data-allow-duplicate="true" alt="Quietoak diary with personal mood and emotion ratings and a reminder that these are not health measurements or an assessment."></a><figcaption><span class="gallery-number">04</span><div><h3>Give the day a little space</h3><p>Record your mood, emotions, urges and the skills you tried.</p></div></figcaption></figure><figure class="gallery-card"><a class="screen-frame" href="screenshots/release-20261210/03-practice-plan.webp" data-caption="Choose a response to try — Turn a written chain into a cue, a skill and a practical next step." aria-label="Enlarge screenshot: Choose a response to try"><img src="screenshots/release-20261210/03-practice-plan.webp" srcset="screenshots/release-20261210/03-practice-plan-720.webp 720w, screenshots/release-20261210/03-practice-plan.webp 1080w" sizes="240px" width="1080" height="2347" loading="lazy" decoding="async" data-allow-duplicate="true" alt="A saved Quietoak practice plan with a thought, a cue to notice, a response to try, and optional rehearsal."></a><figcaption><span class="gallery-number">05</span><div><h3>Choose a response to try</h3><p>Turn a written chain into a cue, a skill and a practical next step.</p></div></figcaption></figure><figure class="gallery-card"><a class="screen-frame" href="screenshots/release-20261210/04-rehearsal.webp" data-caption="Practice what to say — Review an editable rehearsal draft before choosing to send it." aria-label="Enlarge screenshot: Practice what to say"><img src="screenshots/release-20261210/04-rehearsal.webp" srcset="screenshots/release-20261210/04-rehearsal-720.webp 720w, screenshots/release-20261210/04-rehearsal.webp 1080w" sizes="240px" width="1080" height="2347" loading="lazy" decoding="async" data-allow-duplicate="true" alt="An editable rehearsal message with an Add to message button and a disclosure that nothing is sent from this screen."></a><figcaption><span class="gallery-number">06</span><div><h3>Practice what to say</h3><p>Review an editable rehearsal draft before choosing to send it.</p></div></figcaption></figure><figure class="gallery-card"><a class="screen-frame" href="screenshots/release-20261212/07-record-attempt.webp" data-caption="Notice what you tried — Record a real-life attempt yourself, with room for a note." aria-label="Enlarge screenshot: Notice what you tried"><img src="screenshots/release-20261212/07-record-attempt.webp" srcset="screenshots/release-20261212/07-record-attempt-720.webp 720w, screenshots/release-20261212/07-record-attempt.webp 1080w" sizes="240px" width="1080" height="2347" loading="lazy" decoding="async" data-allow-duplicate="true" alt="A personally recorded practice attempt marked Tried it and Helpful, with the user’s own note."></a><figcaption><span class="gallery-number">07</span><div><h3>Notice what you tried</h3><p>Record a real-life attempt yourself, with room for a note.</p></div></figcaption></figure></div><p class="gallery-hint">Scroll to explore · Select any screen for a closer look</p>
   </div></section>
 
@@ -890,7 +899,7 @@
     <div class="container">
       <div class="section-eyebrow" style="text-align:center;">The companions</div>
       <h2 style="text-align:center;">Choose the one who <em>fits you.</em></h2>
-      <p class="lede" style="text-align:center; margin-left:auto; margin-right:auto;">Six AI companions, each with a different voice. Try a few introductions and choose the pace and tone that feel right today.</p>
+      <p class="lede" style="text-align:center; margin-left:auto; margin-right:auto;">Willow starts with a breath. River asks questions. Stone gives you room to talk. Hear how each of the six companions sounds.</p>
       
       <div class="motion-controls"><p>Listen to a sample or read the introduction.</p><button id="motion-toggle" type="button" aria-pressed="false">Pause companion animation</button></div>
       <div class="companions-grid">
@@ -953,7 +962,7 @@
         <p class="lede">Put the phone down and follow along. Your companion guides you through STOP, Gentle Grounding, paced breathing, and a body scan, one cue at a time.</p>
         <ul class="listening-notes">
           <li><span aria-hidden="true">01</span><div><strong>Six voices. Your choice.</strong><p>Recorded practices use each companion’s own voice; other cues can use on-device speech.</p></div></li>
-          <li><span aria-hidden="true">02</span><div><strong>A little practice, freely available.</strong><p>Guided audio is included for everyone, with or without Plus.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><strong>No subscription needed.</strong><p>Guided audio is included on the free plan.</p></div></li>
           <li><span aria-hidden="true">03</span><div><strong>Ready when you need it.</strong><p>Bundled recordings are stored in the app, so you can listen without a signal.</p></div></li>
         </ul>
       </div>
@@ -983,8 +992,8 @@
   <section class="section-block" id="features">
     <div class="container">
       <div class="section-eyebrow">What's inside</div>
-      <h2>Everyday skills, <em>made gentle.</em></h2>
-      <p class="lede">Explore eighteen educational skills for mindfulness, handling everyday emotions, navigating difficult moments and communicating with others. Some draw on DBT skills literature; Quietoak offers personal practice, not a course of treatment.</p>
+      <h2>Skills for <em>everyday moments.</em></h2>
+      <p class="lede">Explore 18 skills for mindfulness, difficult emotions and conversations. Some draw on skills taught in dialectical behavior therapy (DBT). Quietoak is for personal practice and education.</p>
 
 
 
@@ -992,17 +1001,17 @@
         <div class="feature-card">
           <div class="icon-box"><img src="icons/feat-companion.png?v=20260810w" width="192" height="192" loading="lazy" alt=""></div>
           <h3>Six companions</h3>
-          <p>Grounding, clear, flowing, hopeful, steady, or tender. Pick the one that suits you and give it a name. Your AI guide for daily practice and the hard days.</p>
+          <p>Choose a voice and a name, then start a conversation. Each AI companion has its own chat history.</p>
         </div>
         <div class="feature-card">
           <div class="icon-box"><img src="icons/feat-skills.png?v=20260810w" width="192" height="192" loading="lazy" alt=""></div>
-          <h3>Skills in everyday words</h3>
-          <p>Wise Mind, Radical Acceptance, DEAR MAN, and the rest, each explained in plain, everyday words.</p>
+          <h3>Plain-language guides</h3>
+          <p>Learn about Wise Mind or Radical Acceptance, then decide when you might try it.</p>
         </div>
         <div class="feature-card">
           <div class="icon-box"><img src="icons/feat-diary.png?v=20260810w" width="192" height="192" loading="lazy" alt=""></div>
           <h3>A one-minute diary card</h3>
-          <p>Your own record of the day. Note your mood, emotions and urges, log the skills you reached for, and type or dictate a note.</p>
+          <p>Log your mood, emotions, urges and the skills you tried. Type or dictate a note about your day.</p>
         </div>
         <div class="feature-card">
           <div class="icon-box"><img src="icons/feat-breathing.png?v=20260810w" width="192" height="192" loading="lazy" alt=""></div>
@@ -1018,13 +1027,13 @@
           <div class="icon-box"><img src="icons/feat-privacy.png?v=20260810w" width="192" height="192" loading="lazy" alt=""></div>
           <h3>Your diary, your space</h3>
           
-          <p>Your diary and practice are stored on your device. You choose what to share with your companion, and you can clear saved conversations anytime.</p>
+          <p>Your diary is stored on your device. If you use AI chat, a recap of recent diary entries can also go to the AI provider. You can clear saved conversations anytime.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="choice-band"><div class="container"><div class="section-eyebrow">You set the pace</div><h2>AI is a choice.<br><em>Your practice is still&nbsp;yours.</em></h2><p>The diary, skills and written plans work with AI sharing off. When you turn it on, your companion can draw on the skills you tried and how you felt. Your messages and context, which can include a recap of your last seven logged diary days, go to our service and an AI provider.</p><a href="privacy.html">Read how your information is used <span aria-hidden="true">↗</span></a></div></section>
+  <section class="choice-band"><div class="container"><div class="section-eyebrow">You set the pace</div><h2>Choose whether<br><em>to use AI.</em></h2><p>The diary, skills and written plans work with AI off. If you use AI chat, our service and an AI provider receive your messages and context. This can include a recap of your last seven logged diary days so your companion can refer to the skills you tried and how you felt.</p><a href="privacy.html">Read how your information is used <span aria-hidden="true">↗</span></a></div></section>
 
   <section class="section-block tight">
     <div class="container">
@@ -1041,7 +1050,7 @@
   <section class="section-block" id="pricing" style="background: rgba(255,255,255,0.45);">
     <div class="container">
       <div class="section-eyebrow" style="text-align:center;">Pricing</div>
-      <h2 style="text-align:center;"><span class="sentence">A generous free plan.</span> <em class="sentence">Plus when you want more.</em></h2>
+      <h2 style="text-align:center;"><span class="sentence">Start for free.</span> <em class="sentence">Plus when you want more.</em></h2>
       <p class="lede" style="text-align:center; margin-left:auto; margin-right:auto;">The skills, the diary card, all six companions, and the crisis kit are free. Plus adds more messages, a premium voice, and a personal PDF you can save or share.</p>
       <div class="plans">
         <div class="plan">
@@ -1121,8 +1130,8 @@
   </section>
 
   <section class="cta-strip">
-    <h2>A quieter moment starts <br>with one small step.</h2>
-    <p>Quietoak is coming to iPhone. Ask us to let you know when it is ready.</p>
+    <h2>Get a note when <br>Quietoak launches.</h2>
+    <p>Coming to iPhone for adults 18 and over. Email us for a launch reminder.</p>
     <a href="mailto:support@hypersage.ai?subject=Notify%20me%20when%20Quietoak%20launches" class="btn-warm">
       <span>Email me at launch</span>
       <span aria-hidden="true">→</span>

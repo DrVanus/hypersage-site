@@ -8,23 +8,23 @@
   <meta name="apple-itunes-app" content="app-id=6792759454">
   <title>StoryVault — Branching AI adventures and 84 classics</title>
   
-  <meta name="description" content="Step into Beowulf, Dracula, or a world only you and the AI know. Every choice rewrites the next page. Eighty-four classics built in. Free to try.">
+  <meta name="description" content="Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read all 84 classics offline and try 10 adventure turns free.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hypersage.ai/storyvault/">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="StoryVault — AI Adventures">
-  <meta property="og:description" content="Write a world from a single line and the AI builds it out. Or step inside one of eighty-four complete classics and change where it goes.">
+  <meta property="og:description" content="Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read all 84 classics offline and try 10 adventure turns free.">
   <meta property="og:url" content="https://hypersage.ai/storyvault/">
   <meta property="og:site_name" content="StoryVault">
-  <meta property="og:image" content="https://hypersage.ai/storyvault/og-image.png?v=20261212b">
+  <meta property="og:image" content="https://hypersage.ai/storyvault/og-image.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="StoryVault — branching tales, written with you, beside a glowing doorway in an enchanted library.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="StoryVault — AI Adventures">
-  <meta name="twitter:description" content="Write your own world and the AI builds it out. Or step inside one of eighty-four complete classics.">
-  <meta name="twitter:image" content="https://hypersage.ai/storyvault/og-image.png?v=20261212b">
+  <meta name="twitter:description" content="Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read all 84 classics offline and try 10 adventure turns free.">
+  <meta name="twitter:image" content="https://hypersage.ai/storyvault/og-image.png?v=20261213a">
   <meta name="twitter:image:alt" content="StoryVault — branching tales, written with you, beside a glowing doorway in an enchanted library.">
 
   <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
@@ -137,7 +137,7 @@
 
     h1, h2, h3, h4 { text-wrap: balance; }
     .section-block > .container > .lede, .cta-strip p, .adv-more, .screen-label, .section-eyebrow { text-wrap: balance; }
-    @media (max-width: 900px) { .hero-text .lede { text-wrap: balance; } }
+    .hero-text .lede { text-wrap: balance; }
 
     /* ===== Ornament divider ===== */
     .ornament {
@@ -1289,7 +1289,7 @@
     @media (max-width: 560px) {
       :root { --hero-art: url("art/vault-hero-20261030-mobile.webp"); }
       .container { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
-      .hero-text h1 { font-size: min(2.6rem, calc(1rem + 8vw)); }
+      .hero-text h1 { font-size: clamp(2rem, 10.8vw, 2.6rem); }
       .hero-text .lede { font-size: 1rem; line-height: 1.7; }
       .hero-buttons { gap: 10px; }
       .btn-warm, .btn-outline { padding: 14px 18px; font-size: .9rem; }
@@ -1332,7 +1332,7 @@
   "alternateName": "StoryVault: AI Adventures",
   "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "iOS",
-  "description": "Step into Beowulf, Dracula, or a world only you and the AI know. Every choice rewrites the next page. Eighty-four classics built in. Free to try.",
+  "description": "Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read all 84 classics offline and try 10 adventure turns free.",
   "url": "https://hypersage.ai/storyvault/",
   "author": {
     "@type": "Organization",
@@ -1351,7 +1351,7 @@
       "name": "Is the AI just rewriting the original book?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The AI borrows the book's world and voice, but your adventure goes its own way. You're not reading Dracula. You're at Castle Dracula, making choices Jonathan Harker never had."
+        "text": "No. The original book stays available to read. AI Adventure starts in the same world and lets you make choices the author never gave the characters. At Castle Dracula, for instance, you can turn back at the door."
       }
     },
     {
@@ -1359,7 +1359,7 @@
       "name": "What if the AI says something off?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It happens. Choose Undo last turn from the menu at the top right to take the turn back and pick again, or type a different move to steer the story. It's tuned to stay in period and on tone, but it can still miss."
+        "text": "Open the menu at the top right and choose Undo last turn. Pick a different action or type your own to change the direction of the scene. The AI can make mistakes, including details that don’t fit the period."
       }
     },
     {
@@ -1391,7 +1391,7 @@
       "name": "How is this different from AI Dungeon?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "StoryVault starts with literature: hand-tuned scenarios, prose true to its period, and a real reader for the source books. The AI keeps you in the source's voice, so Dracula still sounds like Dracula."
+        "text": "StoryVault pairs each of its 84 classics with a playable adventure. You can read the original chapter, step into a character’s shoes and explore how a different decision changes the story."
       }
     },
     {
@@ -1456,9 +1456,9 @@
     <div class="container">
       <div class="hero-layout">
         <div class="hero-text">
-          <span class="hero-eyebrow">Available now</span>
+          <span class="hero-eyebrow">AI adventures for iPhone</span>
           <h1>Branching tales,<br><span class="italic-anything grad">written with you.</span></h1>
-          <p class="lede">Step into Beowulf, Dracula, or a world only you and the AI know. Pick a branch or type your own move. Every choice rewrites the next page.</p>
+          <p class="lede">Dracula invites you into his castle. Take his hand, search for a way out or type your own move. The AI writes the next scene around your choice.</p>
           <div class="hero-buttons">
             <a href="https://apps.apple.com/app/id6792759454" class="btn-warm" target="_blank" rel="noopener" aria-label="Download StoryVault: AI Adventures on the App Store">
               <span>Download on the App Store</span>
@@ -1467,9 +1467,9 @@
             <a href="#adventure" class="btn-outline">Step inside <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hero-trust">
-            <span>84 classics built in</span>
+            <span>84 free classics</span>
             <span>No account needed</span>
-            <span>Free to try</span>
+            <span>10 free AI turns</span>
           </div>
         </div>
         <div class="hero-image">
@@ -1530,9 +1530,9 @@
         <h2 id="adventure-heading">Your choice writes<br><em class="grad">the next page.</em></h2>
       </div>
       <ol class="journey-steps reveal" aria-label="How AI Adventure works">
-        <li><span class="journey-number" aria-hidden="true">01</span><div><h3>Pick a world</h3><p>A classic, a scenario, or your own idea.</p></div></li>
-        <li><span class="journey-number" aria-hidden="true">02</span><div><h3>Read the scene</h3><p>The AI sets the next moment in motion.</p></div></li>
-        <li><span class="journey-number" aria-hidden="true">03</span><div><h3>Make your move</h3><p>Choose a branch or write your own.</p></div></li>
+        <li><span class="journey-number" aria-hidden="true">01</span><div><h3>Pick a world</h3><p>Start with a classic, a scenario or your own idea.</p></div></li>
+        <li><span class="journey-number" aria-hidden="true">02</span><div><h3>Read the scene</h3><p>Meet the characters and see what’s at stake.</p></div></li>
+        <li><span class="journey-number" aria-hidden="true">03</span><div><h3>Make your move</h3><p>Pick a suggested action or type your own.</p></div></li>
       </ol>
 
       <div class="adv-hero-grid">
@@ -1565,7 +1565,7 @@
     <div class="container">
       <div class="section-eyebrow center">250+ doors, one vault</div>
       <h2 id="worlds-heading" style="text-align:center;" class="reveal">Pick a world. <em class="grad">Any world.</em></h2>
-      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Six of the worlds waiting inside. Each opens under its own painted cover and branches, turn by turn, from the premise on its card.</p>
+      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Inherit a haunted house, plan a heist or board a deserted ship. These six adventures show where the story starts. You decide where it goes.</p>
 
       <div class="adv-worlds-grid reveal-stagger">
         <div class="world-card">
@@ -1617,7 +1617,7 @@
           </div>
         </div>
       </div>
-      <p class="adv-more reveal">Plus <strong>84 classics</strong> with scenarios in the source's own voice, and whole shelves of <strong>myth, folklore, history, stage &amp; screen, and epic poetry</strong> — 250+ scenarios in all.</p>
+      <p class="adv-more reveal">Explore <strong>250+ scenarios</strong> across myth, folklore, history, stage, screen and epic poetry, including an adventure for each of the <strong>84 classics</strong>.</p>
     </div>
   </section>
 
@@ -1635,17 +1635,17 @@
         </div>
         <div class="feature-card">
           <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.4L12 17l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></div>
-          <h3>Or a world only you know</h3>
-          <p>Sketch a premise with a title, a genre, characters, and a plot seed. The AI grows a branching tale from it and keeps the story straight, turn after turn.</p>
+          <h3>Invent your own world</h3>
+          <p>Give the AI a title, a cast and a starting point. Review the outline, then play through the story one decision at a time.</p>
         </div>
         <div class="feature-card">
           <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5l6 6-9 9c-1.3 1.3-3.2 1.6-4.4.4-1.2-1.2-.9-3.1.4-4.4z"/><path d="M11 7l6 6"/><path d="M7 15.5c-1.6.4-2.5 1.6-3 3.5 1.9-.5 3.1-1.4 3.5-3"/></svg></div>
-          <h3>Painted, not printed</h3>
-          <p>Every book has a painted cover, part Victorian engraving and part illuminated manuscript. Each story you start gets one of its own. With Pro, AI Adventure paints the scene as you play.</p>
+          <h3>See your story take shape</h3>
+          <p>Every book and new adventure gets its own cover. With Pro, you can watch scenes unfold in four styles, from Ink &amp; Watercolor to Cinematic Noir.</p>
         </div>
         <div class="feature-card">
           <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="4.5" height="15" rx="1"/><rect x="9.5" y="4.5" width="4.5" height="15" rx="1"/><path d="M15.4 5.6l3.8 1 .9 13.4-4.2-1.1z" transform="rotate(-6 17 12)"/></svg></div>
-          <h3>A reader, too</h3>
+          <h3>Read at your own pace</h3>
           
           <p>Saved books open in a clean reader. Set the text size, pick serif or sans, go sepia or dark, and have the chapter read aloud. It remembers where you left off.</p>
         </div>
@@ -1656,7 +1656,7 @@
         </div>
         <div class="feature-card">
           <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5v5.2c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V5.5z"/><rect x="9.3" y="10.8" width="5.4" height="4.5" rx="1"/><path d="M10.4 10.8V9.6a1.6 1.6 0 0 1 3.2 0v1.2"/></svg></div>
-          <h3>Yours alone</h3>
+          <h3>Save on your device</h3>
           
           <p>Your saved adventures and reading progress live on your device. No account is needed to read or play. AI sharing is optional, and ElevenLabs narration needs a separate permission. See our <a href="privacy.html">privacy policy</a>.</p>
         </div>
@@ -1667,8 +1667,8 @@
   <section class="section-block" id="screens">
     <div class="container">
       <div class="section-eyebrow center">A look inside</div>
-      <h2 style="text-align:center;" class="reveal">Crafted, top to <em class="grad">bottom.</em></h2>
-      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Real screens from StoryVault. A library to return to, and worlds to get lost in.</p>
+      <h2 style="text-align:center;" class="reveal">From page to <em class="grad">play.</em></h2>
+      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Browse the library, choose an adventure and follow along in the reader. These are real StoryVault screens.</p>
       <div class="screens-grid reveal-stagger" tabindex="0" role="region" aria-label="App screenshots">
         <div class="screen-card">
           <div class="device-stage">
@@ -1802,7 +1802,7 @@
       <div class="section-eyebrow center">StoryVault Pro</div>
       <h2 style="text-align:center;" class="reveal">Free to read. <em class="grad">Pro to keep playing.</em></h2>
       
-      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">All 84 classics are free, with 10 AI Adventure turns to start. Pro carries on from there.</p>
+      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Read all 84 classics for free. Try 10 turns in AI Adventure, then continue with 3,000 turns a month on Pro.</p>
 
       <div class="plans reveal-stagger">
         <div class="plan">
@@ -1814,7 +1814,7 @@
             <li>Unlimited custom premises</li>
             <li>Unlimited saved adventures</li>
             
-            <li>Original cloud narrators, around 80 minutes a day; optional ElevenLabs narrators have a separate, smaller allowance</li>
+            <li>About 80 minutes a day with the original cloud voices, plus a separate, smaller allowance for optional ElevenLabs voices</li>
             <li>AI-painted scene art as you play</li>
             
             <li>All four illustration styles: Painterly Classic, Ink &amp; Watercolor, Cinematic Noir, Modern Illustrated</li>
@@ -1843,11 +1843,11 @@
       <div class="faq-list reveal">
         <details class="faq">
           <summary>Is the AI just rewriting the original book?</summary>
-          <p>No. The AI borrows the book's world and voice, but your adventure goes its own way. You're not reading Dracula. You're at Castle Dracula, making choices Jonathan Harker never had.</p>
+          <p>No. The original book stays available to read. AI Adventure starts in the same world and lets you make choices the author never gave the characters. At Castle Dracula, for instance, you can turn back at the door.</p>
         </details>
         <details class="faq">
           <summary>What if the AI says something off?</summary>
-          <p>It happens. Choose Undo last turn from the menu at the top right to take the turn back and pick again, or type a different move to steer the story. It's tuned to stay in period and on tone, but it can still miss.</p>
+          <p>Open the menu at the top right and choose Undo last turn. Pick a different action or type your own to change the direction of the scene. The AI can make mistakes, including details that don’t fit the period.</p>
         </details>
         <details class="faq">
           <summary>Does the AI train on my stories?</summary>
@@ -1900,7 +1900,7 @@
         </details>
         <details class="faq">
           <summary>How is this different from AI Dungeon?</summary>
-          <p>StoryVault starts with literature: hand-tuned scenarios, prose true to its period, and a real reader for the source books. The AI keeps you in the source's voice, so Dracula still sounds like Dracula.</p>
+          <p>StoryVault pairs each of its 84 classics with a playable adventure. You can read the original chapter, step into a character’s shoes and explore how a different decision changes the story.</p>
         </details>
         <details class="faq">
           
@@ -1919,7 +1919,7 @@
   <section class="cta-strip">
     <div class="ornament" aria-hidden="true">✦</div>
     <h2 class="reveal">The page is <em class="grad">open.</em></h2>
-    <p class="reveal">Free to try. Eighty-four classics already in the vault. The next one is yours to write.</p>
+    <p class="reveal">Open one of 84 free classics, then try your first 10 turns in AI Adventure.</p>
     <a href="https://apps.apple.com/app/id6792759454" class="btn-warm" target="_blank" rel="noopener" aria-label="Download StoryVault: AI Adventures on the App Store">
       <span>Download on the App Store</span>
       <span aria-hidden="true">↗</span>

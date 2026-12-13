@@ -66,7 +66,7 @@ CARDS = {
         "kicker_svg": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 9.5 9.5 7 6 7c0 3.5 2.5 6 6 6z"/><path d="M12 13c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6z"/></svg>',
         "kicker": "Notes, tended \u00b7 Coming to iOS",
         "h1": "A notebook that<br><em>shows its work.</em>",
-        "sub": "Write, ramble, record. Review proposed tidying before it lands, with a Ledger that shows what changed.",
+        "sub": "Write or record a note. Review each suggested edit and follow links back to your original words.",
     },
     "nightshelf": {
         "art": "app-icon.png",
@@ -90,7 +90,7 @@ CARDS = {
         # "with Nightshelf Pro" is load-bearing and must never be trimmed away:
         # conjuring a story is Pro-only with NO free allowance (the backend hard-402s).
         # An unqualified "AI stories" line overclaims the free tier.
-        "sub": "Classic books, read aloud over rain or firelight. Nightshelf&nbsp;Pro adds calm new stories written by AI.",
+        "sub": "Listen to a classic with rain in the background, or let Nightshelf&nbsp;Pro write you a bedtime story.",
     },
     "mythwright": {
         "art": "app-icon.png",
@@ -140,7 +140,7 @@ CARDS = {
         "kicker_svg": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6l2.3 7.8 7.8 2.3-7.8 2.3-2.3 7.8-2.3-7.8L1.9 11.7l7.8-2.3z"/></svg>',
         "kicker": "StoryVault",
         "h1": 'Branching tales,<br><span class="grad">written with you.</span>',
-        "sub": "Step into Beowulf, Dracula, or a world only you and the AI know. Every choice rewrites the next page.",
+        "sub": "Step inside Dracula’s castle or invent your own world. Type your next move and AI writes the scene.",
     },
     "saffra": {
         "art": "audio-art/saffra-20261031.webp",
@@ -171,7 +171,7 @@ CARDS = {
         # It shipped INTO THE RENDERED PNG, which is the card people see when the
         # link is shared, so fixing the page alone would have left it live.
         # Completeness is measured and gated: see saffra-ios store/check_frame_claims.py.
-        "sub": "Premium recipes you can trust, adapted to your kitchen. Then cook hands-free while she talks you through it.",
+        "sub": "Snap a photo of your fridge. Find a recipe and let Saffra read each step aloud while you cook.",
     },
     "quietoak": {
         # The same woodland clearing used by the page hero. Keeping the backdrop
@@ -204,8 +204,8 @@ CARDS = {
        color: #52655B; font-size: 26px; line-height: 1.5; max-width: 510px; }
 """,
         "kicker": 'Quiet<span class="oak">oak</span>',
-        "h1": 'Talk it through.<br><em>Find a next step.</em>',
-        "sub": "Six AI companions, guided skills practice, a personal diary and plans to try.",
+        "h1": 'Talk it through.<br><em>Find your next step.</em>',
+        "sub": "Choose an AI companion, try a guided exercise and note what helped.",
     },
     "rowan": {
         "art": "art/rowan_welcome.png",
@@ -234,8 +234,8 @@ CARDS = {
 """,
         "kicker_svg": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6l2.3 7.8 7.8 2.3-7.8 2.3-2.3 7.8-2.3-7.8L1.9 11.7l7.8-2.3z"/></svg>',
         "kicker": "Rowan · iOS",
-        "h1": "Your health story,<br><em>held with care.</em>",
-        "sub": "An AI companion for life with a chronic condition. Turn the details of your day into a record for your next appointment.",
+        "h1": "Your symptoms,<br><em>in your words.</em>",
+        "sub": "Turn daily symptoms into a 30-day summary for your next appointment.",
     },
     "alder": {
         "art": "art/alder_steady.png",
@@ -257,7 +257,7 @@ CARDS = {
   h1 { font-family: ui-serif, Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 72px;
        background-image: linear-gradient(180deg, #F5EDE3 0%, #F5EDE3 100%); }
   /* The hero's .soft span is flat --tint and NOT italic. The shell only clips
-     .grad/.ital, so em carries its own clip; nowrap keeps "for a craving." whole. */
+     .grad/.ital, so em carries its own clip; nowrap keeps the second line together. */
   h1 em { font-style: normal; white-space: nowrap; color: transparent;
           -webkit-background-clip: text; background-clip: text;
           background-image: linear-gradient(180deg, #E0A458 0%, #E0A458 100%); }
@@ -270,8 +270,8 @@ CARDS = {
          mask-image: radial-gradient(closest-side, #000 58%, transparent 92%); }
 """,
         "kicker": "Recovery journal · Coming to iOS · 18+",
-        "h1": "Your own plan<br><em>for a craving.</em>",
-        "sub": "Write down what you want to do the next time a craving shows up. When it does, open SOS. No account.",
+        "h1": "Your recovery,<br><em>day by day.</em>",
+        "sub": "Track sober days for each habit. Open SOS for your plan, a timer and trusted contacts.",
     },
     "wingmate": {
         "art": "assets/screens/screen-ava-20261212.webp",
@@ -292,7 +292,7 @@ CARDS = {
         "kicker_svg": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
         "kicker": "Wingmate · AI dating coaches · iOS",
         "h1": 'Find your words.<br><em>Keep your spark.</em>',
-        "sub": "Four AI coaches to help you read the moment, find a reply, and make your next move.",
+        "sub": "Share a chat screenshot with one of four AI dating coaches. Find a reply that sounds like you.",
     },
     "waddleton": {
         "art": "waddleton-icon.png",
@@ -320,7 +320,7 @@ CARDS = {
         "kicker_svg": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M3.77 7.25l16.46 9.5M20.23 7.25L3.77 16.75"/><path d="M9.4 5.1L12 6.9l2.6-1.8M9.4 18.9L12 17.1l2.6 1.8"/><path d="M4.2 10.9l3.1.9-.8 3.1M19.8 13.1l-3.1-.9.8-3.1"/><path d="M19.8 10.9l-3.1.9.8 3.1M4.2 13.1l3.1-.9-.8-3.1"/></svg>',
         "kicker": "Free · Plays in your browser",
         "h1": 'A snowy island to<br><span class="grad">waddle&nbsp;around.</span>',
-        "sub": "Make a penguin, wander a painted arctic island, meet other players, and dive into 17 arcade games. No sign-up, no cost.",
+        "sub": "Dress up a penguin, explore the island with friends and play 17 arcade games. No sign-up needed.",
     },
     "mythkin": {
         "art": "mythkin-icon.png",
@@ -365,7 +365,7 @@ CARDS = {
         # which appears on the page any more.
         "kicker": "AI characters · 18+",
         "h1": "Every conversation<br><em>you never got to have.</em>",
-        "sub": "Cleopatra. Sherlock Holmes. Marcus Aurelius. Ada Lovelace. 470 figures from history, myth and literature, each written at length. They remember what you tell them.",
+        "sub": "Invite Sherlock Holmes and Cleopatra into a group chat. Choose from 470 AI characters or create your own.",
     },
     "gemburrow": {
         "art": "shots/shot-20261211-career.webp",
@@ -383,7 +383,7 @@ CARDS = {
 """,
         "kicker": "Gemburrow",
         "h1": 'A little digging.<br><span class="grad">A lot of wonder.</span>',
-        "sub": "A cozy gem-digging puzzle.<br>Play free in your browser.",
+        "sub": "Dig for gems and fill orders with just seven slots in your satchel. Play free in your browser.",
     },
     # Replaces the hand-made 2026-08 plate whose baked subhead said "recover
     # every stolen coin", refuted by game.js:4486-4490 (a laden raider that
@@ -414,7 +414,7 @@ CARDS = {
         "kicker_svg": '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="13" r="4"/><path d="M12 2c1.6 2.1 2.5 3.9 2.5 5.6A2.6 2.6 0 0 1 12 10a2.6 2.6 0 0 1-2.5-2.4C9.5 5.9 10.4 4.1 12 2z"/></svg>',
         "kicker": "Play free in your browser",
         "h1": 'Too young for dragonfire,<br><span class="grad">so he built his own.</span>',
-        "sub": "Tower defense from the dragon\u2019s side of the cave. Raiders grab the hoard and run; kill the carrier and the coins fly home.",
+        "sub": "Tower defense from the dragon\u2019s side of the cave. Catch fleeing raiders to win back the gold they stole.",
     },
     "holohound": {
         "art": "app-icon.png",
@@ -432,8 +432,8 @@ CARDS = {
          box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 90px rgba(177,163,255,.18); }
 """,
         "kicker": "Holohound · For collectors",
-        "h1": 'Your cards.<br><span class="grad">A whole new&nbsp;light.</span>',
-        "sub": "Free, unlimited card scanning. Five games in one binder. And Hound, your AI card&nbsp;companion.",
+        "h1": 'Scan your cards.<br><span class="grad">Finish your sets.</span>',
+        "sub": "Keep five games in one binder. Ask Hound which cards you still need.",
     },
     "fleet-app": {
         # The public product page lives at /fleet-app/ because /fleet/ is the
@@ -462,8 +462,8 @@ CARDS = {
 """,
         "kicker_svg": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 19v-6"/><path d="M12 19V9"/><path d="M18 19V5"/></svg>',
         "kicker": "Fleet \u00b7 For Mac",
-        "h1": 'Your apps.<br><span class="grad">A clearer view.</span>',
-        "sub": "Release status, downloads and estimated proceeds for every app you ship, in one focused Mac workspace.",
+        "h1": 'Every app.<br><span class="grad">One dashboard.</span>',
+        "sub": "Compare downloads, estimated proceeds and App Review status across all your apps on Mac.",
     },
     "hexhunter": {
         "art": "assets/art/lone-hunter.webp",
@@ -494,7 +494,7 @@ CARDS = {
         # previews; the page's own hero eyebrow is the source of this string.
         "kicker": "Hexhunter · iOS",
         "h1": 'Survive the Horde.<br>Draft Your <span class="grad">Doom.</span>',
-        "sub": "Pick a hunter, draft upgrades every level, evolve your weapons into ascended forms, and fight to survive the endless dark.",
+        "sub": "Pick one of nine hunters. Choose an upgrade at each level and survive a 15-minute hunt.",
     },
 }
 

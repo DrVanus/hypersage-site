@@ -11,17 +11,17 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fleet by HyperSage">
-<meta property="og:title" content="Fleet — Your apps. A clearer view.">
-<meta property="og:description" content="Release status, downloads and estimated proceeds for every app you ship, in one focused Mac workspace. Free, and read directly from Apple with your own API key.">
+<meta property="og:title" content="Fleet — Every app. One dashboard.">
+<meta property="og:description" content="Compare downloads, estimated proceeds and App Review status across all your apps on Mac. Free with your own App Store Connect team key.">
 <meta property="og:url" content="https://hypersage.ai/fleet-app/">
-<meta property="og:image" content="https://hypersage.ai/fleet-app/og-image.png?v=20261211a">
+<meta property="og:image" content="https://hypersage.ai/fleet-app/og-image.png?v=20261213a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fleet: your App Store portfolio in one Mac workspace">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fleet — Your apps. A clearer view.">
-<meta name="twitter:description" content="Release status, downloads and estimated proceeds for every app you ship, in one focused Mac workspace.">
-<meta name="twitter:image" content="https://hypersage.ai/fleet-app/og-image.png?v=20261211a">
+<meta name="twitter:title" content="Fleet — Every app. One dashboard.">
+<meta name="twitter:description" content="Compare downloads, estimated proceeds and App Review status across all your apps on Mac.">
+<meta name="twitter:image" content="https://hypersage.ai/fleet-app/og-image.png?v=20261213a">
 <link rel="icon" type="image/png" href="app-icon.png?v=20261203a">
 <link rel="apple-touch-icon" href="app-icon-180.png?v=20261203a">
 <link rel="stylesheet" href="/fonts/fonts.css?v=20260907f">
@@ -40,7 +40,7 @@
       "softwareVersion": "1.4",
       "url": "https://hypersage.ai/fleet-app/",
       "downloadUrl": "https://hypersage.ai/fleet/downloads/Fleet-1.4-19-arm64.zip",
-      "image": "https://hypersage.ai/fleet-app/og-image.png?v=20261211a",
+      "image": "https://hypersage.ai/fleet-app/og-image.png?v=20261213a",
       "screenshot": "https://hypersage.ai/fleet-app/shots/mac-overview.webp",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "publisher": { "@type": "Organization", "name": "HyperSage", "legalName": "HyperSage AI Labs LLC", "url": "https://hypersage.ai/", "email": "support@hypersage.ai" }
@@ -148,6 +148,7 @@ main { overflow-wrap: anywhere; }
 .pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(23,27,30,.7); color: var(--muted); font-size: .86rem; text-decoration: none; min-height: 36px; }
 .pill:hover { color: var(--ink); border-color: #4a545a; text-decoration: none; }
 .pill-tag { flex: none; background: rgba(136,213,201,.14); color: var(--accent); border-radius: 999px; padding: 3px 10px; font-weight: 600; font-size: .78rem; }
+.hero .lede, .section-head p { text-wrap: balance; }
 .hero h1 { margin: 20px auto 0; font-size: clamp(2.7rem, 6.7vw, 4.85rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; max-width: 17ch; }
 .hero h1 .accent { display: block; background: linear-gradient(100deg, #b9efe6 0%, var(--accent) 45%, #4fc0b3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
 .lede { margin: 18px auto 0; max-width: 40rem; color: var(--muted); font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.55; text-wrap: balance; }
@@ -372,9 +373,9 @@ main { overflow-wrap: anywhere; }
   .hero-phone-tag { padding: 6px 10px; font-size: .7rem; max-width: calc(100vw - 32px); white-space: normal; width: max-content; }
   .hero-caption { margin-top: max(60px, 3.8rem); }
   .cta-row .btn { width: 100%; }
-  .hero .cta-row { gap: 4px; margin-top: 20px; }
-  .hero .btn-ghost { border-color: transparent; background: transparent; min-height: 44px; }
-  .hero .download-notice { margin-top: 6px; }
+  .hero .cta-row { gap: 10px; margin-top: 18px; }
+  .hero .btn-ghost { min-height: 44px; }
+  .hero .download-notice { margin-top: 12px; }
   .hero .fine { gap: 6px 14px; margin-top: 12px; font-size: .81rem; }
   .hero h1 { font-size: clamp(2.03rem, 10vw, 3.5rem); }
   .phones .phone-screen { border-radius: min(29px, 5vw); }
@@ -469,8 +470,8 @@ main a.shot-link:focus-visible { outline: 3px solid #0e7774; outline-offset: -4p
 <section class="hero" aria-labelledby="hero-title">
   <div class="container">
     <a class="pill" href="#download"><span class="pill-tag">New</span>Fleet 1.4 for Mac · Free download</a>
-    <h1 id="hero-title">Your apps. <span class="accent">A clearer view.</span></h1>
-    <p class="lede">Track every app&rsquo;s downloads, estimated proceeds and release status on your Mac with data from App Store Connect.</p>
+    <h1 id="hero-title">Every app. <span class="accent">One dashboard.</span></h1>
+    <p class="lede">Compare downloads, estimated proceeds and App Review status across your apps. Fleet brings your App Store Connect reports together on your Mac.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="https://hypersage.ai/fleet/downloads/Fleet-1.4-19-arm64.zip" download="Fleet-1.4-19-arm64.zip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
@@ -503,7 +504,7 @@ main a.shot-link:focus-visible { outline: 3px solid #0e7774; outline-offset: -4p
       </div>
     </div>
     <a class="shot-link float float-changes" href="shots/card-changes.webp" data-preview="Latest changes" aria-label="Enlarge screenshot of Latest changes"><img src="shots/card-changes.webp" width="832" height="580" alt="Latest changes card: Orbit Notes moved from In review to Ready to release on Nov 24, and Trail Journal from Being prepared to Waiting for review on Nov 23."></a>
-    <figcaption class="hero-caption">Shown with Fleet&rsquo;s demo workspace. Select a screen to enlarge it.<br><a href="/fleet-app/shots/mac-overview.webp">View the full-size Mac screenshot</a></figcaption>
+    <figcaption class="hero-caption">Preview Fleet with sample data. Select a screen to enlarge it.<br><a href="/fleet-app/shots/mac-overview.webp">View the full-size Mac screenshot</a></figcaption>
   </figure>
 </section>
 
@@ -517,18 +518,18 @@ main a.shot-link:focus-visible { outline: 3px solid #0e7774; outline-offset: -4p
       </div>
       <div class="proof-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l9-9M16 6l3 3M14 8l2 2"/></svg>
-        <strong>Your key, your Keychain</strong>
-        <p>Fleet keeps its working copy of your private key in your Mac&rsquo;s Keychain.</p>
+        <strong>Stored in Keychain</strong>
+        <p>Your Mac stores the private key Fleet uses to request reports in Keychain.</p>
       </div>
       <div class="proof-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-        <strong>Reads, never publishes</strong>
-        <p>Refreshing reads your reports. Connecting never publishes or changes an app.</p>
+        <strong>You control releases</strong>
+        <p>Fleet checks release status without editing or publishing any of your apps.</p>
       </div>
       <div class="proof-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
         <strong>Free on Mac</strong>
-        <p>Fleet for Mac has no subscription or in-app purchase. Download it and connect.</p>
+        <p>Fleet for Mac is free, with no subscriptions or in-app purchases.</p>
       </div>
     </div>
   </div>
@@ -538,19 +539,19 @@ main a.shot-link:focus-visible { outline: 3px solid #0e7774; outline-offset: -4p
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">Features</span>
-      <h2 id="features-title">Everything that matters, without the digging.</h2>
-      <p>App Store Connect spreads your portfolio across apps, tabs and report types. Fleet gathers it into one workspace you can read at a glance.</p>
+      <h2 id="features-title">Which apps need your attention?</h2>
+      <p>See which release is waiting for review, which app picked up downloads and what needs a response.</p>
     </div>
 
     <article class="feature reveal">
       <div class="feature-copy">
         <span class="eyebrow">Apps</span>
         <h3>Every app, side by side.</h3>
-        <p>Stop opening App Store Connect one app at a time. Fleet lists every app in your account with its App Store status, a 14-day trend and downloads for the last day, 7 or 28 days, or dates you choose.</p>
+        <p>Check each app’s status and 14-day trend in the same list. Compare downloads for the last day, week or 28 days, or choose your own dates.</p>
         <ul class="ticks">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Search</b> the whole portfolio from one field.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Needs you</b> collects anything waiting on your action.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Your real app icons</b>, so the list reads like your Home Screen.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Check <b>Needs you</b> for items that need a response.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Recognize each app by <b>its App Store icon</b>.</span></li>
         </ul>
       </div>
       <div class="stage">
@@ -564,11 +565,11 @@ main a.shot-link:focus-visible { outline: 3px solid #0e7774; outline-offset: -4p
       <div class="feature-copy">
         <span class="eyebrow">Reports</span>
         <h3>See growth, day by day.</h3>
-        <p>Daily first-time downloads across all your apps for the last day, 7 or 28 days, or any dates in your saved history, with product page views and impressions a tap away. Choose a day to see its downloads by app and, where Apple reports them, by device type.</p>
+        <p>Select a day on the chart to see which apps drove your downloads. Compare first-time downloads with impressions and product page views, then check the device breakdown where Apple provides it.</p>
         <ul class="ticks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Estimates stay labeled.</b> Figures that come from Apple&rsquo;s estimates say so.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Provisional days look provisional.</b> Recent bars are drawn paler until Apple settles them.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Missing is not zero.</b> An unavailable report is shown as unavailable.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Estimates.</b> Fleet marks figures Apple estimates.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Preliminary data.</b> Lighter bars show days Apple may still revise.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Missing reports.</b> Gaps stay visible so a delay never looks like a drop to zero.</span></li>
         </ul>
       </div>
       <div class="stage">
@@ -582,10 +583,10 @@ main a.shot-link:focus-visible { outline: 3px solid #0e7774; outline-offset: -4p
       <div class="feature-copy">
         <span class="eyebrow">Releases &amp; activity</span>
         <h3>Follow every release.</h3>
-        <p>See where each version stands in App Review and what changed since the last refresh, next to the latest written reviews.</p>
+        <p>Check a version’s App Review status, see what changed since the last refresh and read your latest customer reviews.</p>
         <ul class="ticks">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Release pipeline</b> shows every version still in progress.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Recent changes</b> records each status move with its date.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Open <b>Recent changes</b> for a timeline of release updates.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Optional iPhone notifications</b> are coming with the mobile app. They appear after Fleet reads a release change.</span></li>
         </ul>
       </div>
@@ -606,7 +607,7 @@ main a.shot-link:focus-visible { outline: 3px solid #0e7774; outline-offset: -4p
       <p>Share a workspace from your Mac through iCloud Drive. Open it on iPhone or iPad to check your latest saved reports, even when your Mac is asleep.</p>
       <ul class="ticks">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Widgets, small to large.</b> This week against last week, for your Home Screen and Lock Screen.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Try the demo first.</b> Explore the Demo shows clearly labeled sample data, no Mac needed.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Try the demo first.</b> Choose “Explore the Demo” to browse sample data without a Mac.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Keys stay on the Mac.</b> Shared files carry reports, never credentials.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Your last dashboard stays put</b> when a file or report is briefly unavailable.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Another Mac</b> can open the same shared workspace, read-only.</span></li>
@@ -660,29 +661,29 @@ main a.shot-link:focus-visible { outline: 3px solid #0e7774; outline-offset: -4p
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">The details</span>
-      <h2 id="details-title">Careful with your numbers.</h2>
-      <p>Fleet is built for people who check their figures. It says where each one comes from, and what it doesn&rsquo;t know yet.</p>
+      <h2 id="details-title">Know what each number means.</h2>
+      <p>Compare campaign results with app downloads, check what’s estimated and see when your reports refresh.</p>
     </div>
     <div class="bento reveal">
       <div class="tile wide">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>
         <h3>Apple Ads, side by side</h3>
-        <p>Optionally connect Apple Ads on your Mac to see spend, taps and installs beside your apps, down to each campaign. Sign in with the Apple Account that can access your advertising account, or use an API user&rsquo;s key. Fleet reads campaign performance only. It never creates or changes campaigns, budgets or bids.</p>
+        <p>Connect Apple Ads to compare spending, taps and installs by campaign. Sign in with your Apple Account or use an API key. Fleet can read campaign results. It can’t change your bids, budgets or campaigns.</p>
       </div>
       <div class="tile">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.6-1-1.6-1.5-2.8-1.5-1.6 0-2.8.8-2.8 2.1 0 3.1 5.8 1.6 5.8 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.6-3-1.6M12 6v1.7M12 16.6v1.6"/></svg>
         <h3>Proceeds in context</h3>
-        <p>USD proceeds use Apple&rsquo;s analytics estimates, and Fleet labels them that way. It never relabels another currency as dollars.</p>
+        <p>When Apple provides US dollar estimates, Fleet labels them as estimates and shows the currency.</p>
       </div>
       <div class="tile">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h3M8 17h6"/></svg>
         <h3>Try it with sample data</h3>
-        <p>Explore a demo workspace with clearly labeled sample data before you connect anything. No API key required.</p>
+        <p>Explore a sample portfolio before connecting your own account. Try the demo without an API key.</p>
       </div>
       <div class="tile">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <h3>Light and dark</h3>
-        <p>Follow your system appearance, or choose Light or Dark in Settings, on Mac and on iPhone.</p>
+        <p>Match your system appearance or choose Light or Dark in Settings.</p>
       </div>
       <div class="tile">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.4 6.4M3 12a9 9 0 0 1 15.4-6.4M18 2v4h-4M6 22v-4h4"/></svg>
@@ -697,7 +698,7 @@ main a.shot-link:focus-visible { outline: 3px solid #0e7774; outline-offset: -4p
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">How it works</span>
-      <h2 id="how-title">Connected in a few minutes.</h2>
+      <h2 id="how-title">Set up Fleet on your Mac.</h2>
       <p>Fleet uses a team API key from your own App Store Connect account. There&rsquo;s no Fleet account to create.</p>
     </div>
     <ol class="steps reveal" style="padding: 0; margin: 0; list-style: none">
