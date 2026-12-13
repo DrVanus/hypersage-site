@@ -23,6 +23,30 @@
     document.getElementById('draft').textContent = button.dataset.reply;
   });
 
+  const viewer = document.querySelector('.viewer');
+  const canPreview = typeof viewer?.showModal === 'function';
+  function openPreview(src, alt) {
+    const image = new Image();
+    image.alt = alt;
+    image.src = src;
+    viewer.querySelector('img')?.remove();
+    viewer.append(image);
+    viewer.showModal();
+  }
+  if (canPreview) {
+    viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+    const profile = document.querySelector('.coach-preview');
+    if (profile) {
+      profile.setAttribute('aria-haspopup', 'dialog');
+      profile.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        profile.focus({ preventScroll: true });
+        openPreview(profile.href, profile.dataset.alt);
+      });
+    }
+  }
+
   for (const group of document.querySelectorAll('[data-switcher]')) {
     const buttons = Array.from(group.querySelectorAll('[aria-controls]'));
     const frames = buttons.map(b => document.getElementById(b.getAttribute('aria-controls')));
@@ -83,24 +107,18 @@
     buttons.forEach((button, index) => {
       button.addEventListener('click', () => choose(index));
     });
-    const viewer = document.querySelector('.viewer');
-    if (typeof viewer.showModal === 'function') {
+    if (canPreview) {
       const zoom = document.createElement('button');
       zoom.type = 'button';
       zoom.className = 'zoom';
+      zoom.setAttribute('aria-haspopup', 'dialog');
       zoom.textContent = tour ? 'Enlarge screenshot' : 'Enlarge keyboard';
       const show = () => {
         const current = frames[requested];
-        const image = new Image();
-        image.alt = current.alt;
-        image.src = current.dataset.detail || current.src;
-        viewer.querySelector('img')?.remove();
-        viewer.append(image);
-        viewer.showModal();
+        openPreview(current.dataset.detail || current.src, current.alt);
       };
       frames.forEach(frame => frame.addEventListener('click', show));
       zoom.addEventListener('click', show);
-      viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
       group.querySelector(tour ? '.device' : 'figcaption').append(zoom);
     }
     if (tour) {
