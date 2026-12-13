@@ -197,8 +197,17 @@
       .hero-text h1 { font-size: clamp(2.1rem, 10vw, 2.8rem); }
       .hero-text .lede { font-size: 1.05rem; margin-bottom: 22px; }
     }
-    .hero-image { position: relative; }
-    .hero-image img { width: 100%; height: auto; max-width: 380px; display: block; margin: 0 auto; object-fit: contain; }
+    :root { --preview-bg: var(--bg); --preview-fg: var(--fg); --preview-accent: var(--tint); }
+    .hero-image { position: relative; width: min(100%, 425px); margin: 0 auto; }
+    .hero-device {
+      display: block; width: 62%; margin-left: 32%; border-radius: 14% / 7%;
+      padding: 1.3%; background: #392919; border: 1px solid #a18051; cursor: zoom-in;
+      box-shadow: inset 0 0 0 2px #171512, 0 18px 42px #0008;
+    }
+    .hero-device img { width: 100%; height: auto; display: block; border-radius: 12% / 6%; }
+    .hero-image > img { position: absolute; width: 50%; left: -8%; bottom: -2%; height: auto; pointer-events: none; }
+    a.screen-frame { display: block; }
+    @media (max-width: 900px) { .hero-image { max-width: 370px; margin-top: 16px; } }
     .hero-image::after {
       content: ''; position: absolute; inset: -24px;
       background: radial-gradient(ellipse at center, rgba(224,164,88,0.18), transparent 66%);
@@ -641,6 +650,8 @@
   ]
 }
 </script>
+  <link rel="stylesheet" href="/assets/preview.css?v=20261212a">
+  <script defer src="/assets/preview.js?v=20261213a"></script>
 </head>
 <body>
 
@@ -693,6 +704,9 @@
           <p class="hero-note">Free journal and SOS · Optional AI chat</p>
         </div>
         <div class="hero-image">
+          <a class="hero-device" href="shots/home-dark.webp?v=20261211a" data-preview-ref aria-label="Enlarge the Today screen">
+            <img src="shots/home-dark.webp?v=20261211a" data-allow-duplicate="true" width="780" height="1688" alt="Alder’s Today screen with separate counts for two habits, a daily check-in and shortcuts to get support." fetchpriority="high">
+          </a>
           <img class="companion-art" src="art/alder_steady-20261212.webp" alt="Alder, a warm barn-owl companion lit like a candle in the dark" width="760" height="760" fetchpriority="high">
         </div>
       </div>
@@ -861,28 +875,28 @@
       <p class="scheme-status" role="status"></p>
       <div class="screens-grid" id="screens-grid">
         <div class="screen-card">
-          <div class="screen-frame"><img data-shot="home" src="shots/home-dark.webp?v=20261211a" alt="Alder's Today screen late at night: a young tree under a dark sky, 90 days and 3 hours off alcohol, 127 days sober across all attempts, separate counts of 90 for Alcohol and 12 for Vaping, the daily recovery check-in with a Check in button, and Ride out a craving and Talk to Alder underneath" width="780" height="1688" loading="lazy"></div>
+          <a class="screen-frame" data-preview="Today" aria-label="Enlarge the Today screen" href="shots/home-dark.webp?v=20261211a"><img data-allow-duplicate="true" data-shot="home" src="shots/home-dark.webp?v=20261211a" alt="Alder's Today screen late at night: a young tree under a dark sky, 90 days and 3 hours off alcohol, 127 days sober across all attempts, separate counts of 90 for Alcohol and 12 for Vaping, the daily recovery check-in with a Check in button, and Ride out a craving and Talk to Alder underneath" width="780" height="1688" loading="lazy"></a>
           <div class="screen-label"><strong>Today</strong>Today’s counts and check-in</div>
         </div>
         <div class="screen-card">
-          <div class="screen-frame"><img data-shot="chat" src="shots/chat-dark.webp?v=20261211a" alt="A conversation with Alder, with AI replies turned off so the answer comes from the phone: the user says they are having a craving right now, Alder answers that cravings crest and break, usually within about 20 minutes, and a Ride this one out card offers a 20-minute urge timer, guided urge surfing and your support contacts" width="780" height="1688" loading="lazy"></div>
+          <a class="screen-frame" data-preview="Alder" aria-label="Enlarge Alder" href="shots/chat-dark.webp?v=20261211a"><img data-shot="chat" src="shots/chat-dark.webp?v=20261211a" alt="A conversation with Alder, with AI replies turned off so the answer comes from the phone: the user says they are having a craving right now, Alder answers that cravings crest and break, usually within about 20 minutes, and a Ride this one out card offers a 20-minute urge timer, guided urge surfing and your support contacts" width="780" height="1688" loading="lazy"></a>
           <div class="screen-label"><strong>Alder</strong>A reply with cloud AI turned off</div>
         </div>
         
         <div class="screen-card">
-          <div class="screen-frame"><img data-shot="sos" src="shots/sos-dark.webp?v=20261211a" alt="Alder's SOS screen: Call or text 988 at the top, a 20-minute timer counting down from 19:58 with a Stop the timer link, and the saved next-time plan, If I feel an urge after dinner, I'll step outside and call Sam, above Your people" width="780" height="1688" loading="lazy"></div>
+          <a class="screen-frame" data-preview="SOS" aria-label="Enlarge SOS" href="shots/sos-dark.webp?v=20261211a"><img data-shot="sos" src="shots/sos-dark.webp?v=20261211a" alt="Alder's SOS screen: Call or text 988 at the top, a 20-minute timer counting down from 19:58 with a Stop the timer link, and the saved next-time plan, If I feel an urge after dinner, I'll step outside and call Sam, above Your people" width="780" height="1688" loading="lazy"></a>
           <div class="screen-label"><strong>SOS</strong>Your plan and a 20-minute timer</div>
         </div>
         <div class="screen-card">
-          <div class="screen-frame"><img data-shot="toolbox" src="shots/toolbox-dark.webp?v=20261211a" alt="Alder's toolbox: urge surfing, playing the tape forward, DEADS and SOBER breathing, each labeled with how long it takes, then HALT check and A lapse is data under Understand, and If-then plans and Your reasons under Plan ahead" width="780" height="1688" loading="lazy"></div>
+          <a class="screen-frame" data-preview="Toolbox" aria-label="Enlarge Toolbox" href="shots/toolbox-dark.webp?v=20261211a"><img data-shot="toolbox" src="shots/toolbox-dark.webp?v=20261211a" alt="Alder's toolbox: urge surfing, playing the tape forward, DEADS and SOBER breathing, each labeled with how long it takes, then HALT check and A lapse is data under Understand, and If-then plans and Your reasons under Plan ahead" width="780" height="1688" loading="lazy"></a>
           <div class="screen-label"><strong>Toolbox</strong>Exercises and how long they take</div>
         </div>
         <div class="screen-card">
-          <div class="screen-frame"><img data-shot="progress" src="shots/progress-dark.webp?v=20261211a" alt="Alder's progress screen: the bronze chip ladder with everything from 24 hours to 90 days earned, a note that 37 earlier days are part of the story, and a seven-day craving chart" width="780" height="1688" loading="lazy"></div>
+          <a class="screen-frame" data-preview="Progress" aria-label="Enlarge Progress" href="shots/progress-dark.webp?v=20261211a"><img data-shot="progress" src="shots/progress-dark.webp?v=20261211a" alt="Alder's progress screen: the bronze chip ladder with everything from 24 hours to 90 days earned, a note that 37 earlier days are part of the story, and a seven-day craving chart" width="780" height="1688" loading="lazy"></a>
           <div class="screen-label"><strong>Progress</strong>Milestones you’ve reached</div>
         </div>
         <div class="screen-card">
-          <div class="screen-frame"><img data-shot="checkin" src="shots/checkin-dark.webp?v=20261211a" alt="Alder's daily check-in, filled in: how the day went, a craving level for Alcohol and for Vaping, what's underneath it, one line to remember, and the Save check-in button" width="780" height="1688" loading="lazy"></div>
+          <a class="screen-frame" data-preview="Daily check-in" aria-label="Enlarge Daily check-in" href="shots/checkin-dark.webp?v=20261211a"><img data-shot="checkin" src="shots/checkin-dark.webp?v=20261211a" alt="Alder's daily check-in, filled in: how the day went, a craving level for Alcohol and for Vaping, what's underneath it, one line to remember, and the Save check-in button" width="780" height="1688" loading="lazy"></a>
           <div class="screen-label"><strong>Check in</strong>How you felt today</div>
         </div>
       </div>
@@ -893,7 +907,7 @@
     <div class="container">
       <div class="spotlight-grid">
         <div class="spotlight-phone">
-          <div class="screen-frame"><img src="shots/debrief-dark.webp?v=20261211a" alt="Alder's relapse debrief, headed &quot;What happened&quot;: a note that this isn't a post-mortem or a confession but a search for the link in the chain, then questions about what set it off and what made the day harder, with A feeling and Tired selected" width="780" height="1688" loading="lazy"></div>
+          <a class="screen-frame" href="shots/debrief-dark.webp?v=20261211a" data-preview="After a lapse · Dark" aria-label="Enlarge the debrief"><img src="shots/debrief-dark.webp?v=20261211a" alt="Alder's relapse debrief, headed &quot;What happened&quot;: a note that this isn't a post-mortem or a confession but a search for the link in the chain, then questions about what set it off and what made the day harder, with A feeling and Tired selected" width="780" height="1688" loading="lazy"></a>
         </div>
         <div>
           <div class="section-eyebrow">After a lapse</div>
@@ -951,7 +965,7 @@
           </ul>
         </div>
         <div class="spotlight-phone">
-          <div class="screen-frame"><img src="shots/ceremony-dark.webp?v=20261211a" alt="Alder's milestone screen: a bronze 90-day chip showing a full-grown tree, the heading &quot;90 days.&quot;, a short letter signed by Alder, and buttons to share the chip or keep going" width="780" height="1688" loading="lazy"></div>
+          <a class="screen-frame" href="shots/ceremony-dark.webp?v=20261211a" data-preview="90-day milestone · Dark" aria-label="Enlarge 90-day milestone screenshot"><img src="shots/ceremony-dark.webp?v=20261211a" alt="Alder's milestone screen: a bronze 90-day chip showing a full-grown tree, the heading &quot;90 days.&quot;, a short letter signed by Alder, and buttons to share the chip or keep going" width="780" height="1688" loading="lazy"></a>
         </div>
       </div>
     </div>
@@ -1128,6 +1142,12 @@
           note.textContent = '';
           shots.forEach((old, i) => {
             const frame = old.parentNode;
+            if (ready[i].dataset.shot === 'home') {
+              const hero = document.querySelector('.hero-device');
+              hero.href = ready[i].src;
+              hero.querySelector('img').src = ready[i].src;
+            }
+            frame.href = ready[i].src;
             frame.replaceChildren(ready[i]);
             if (reduced.matches || !old.naturalWidth || !old.animate) return;
             delete old.dataset.shot;
