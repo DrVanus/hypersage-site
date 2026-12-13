@@ -1,0 +1,112 @@
+/* The desktop view keeps its own aspect ratio. At narrow widths the two
+   smaller screens move below it, leaving the entire desktop shot tappable. */
+.device-gallery {
+  display: grid;
+  grid-template-columns: repeat(100, minmax(0, 1fr));
+  align-items: end;
+  isolation: isolate;
+  container: screens / inline-size;
+  text-align: center;
+}
+.device-gallery a[data-preview] {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 0;
+}
+.device-gallery > a { grid-row: 1; }
+.device-gallery .desktop-view { grid-column: 17 / 94; }
+.device-gallery .tablet-view { grid-column: 1 / 28; }
+.device-gallery.landscape .tablet-view { grid-column: 1 / 37; }
+.device-gallery .phone-view { grid-column: 87 / -1; }
+.device-gallery .display {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  background: linear-gradient(145deg, #373f51, #111722 50%, #080b10);
+  box-shadow: 0 0 0 1px #ffffff30, 0 20px 44px -12px #000a;
+}
+.device-gallery img { width: 100%; height: auto; display: block; }
+.device-gallery .desktop-view .display {
+  border-radius: clamp(10px, 1.4cqw, 18px);
+  margin-bottom: 4cqw;
+  box-shadow: 0 0 0 1px #ffffff30, 0 32px 80px -24px #000b;
+}
+.device-gallery .tablet-view .display { padding: clamp(5px, .85cqw, 11px); border-radius: 7% / 5.3%; }
+.device-gallery .tablet-view img { border-radius: 4.3% / 3.25%; }
+.device-gallery.landscape .tablet-view .display { border-radius: 5.3% / 7%; }
+.device-gallery.landscape .tablet-view img { border-radius: 3.25% / 4.3%; }
+.device-gallery .phone-view .display { padding: clamp(3px, .48cqw, 6px); border-radius: 19% / 9%; }
+.device-gallery .phone-view img { border-radius: 17.5% / 8%; }
+.device-gallery .screen-label {
+  position: relative;
+  margin-top: 16px;
+  line-height: 1.35;
+  font-size: .95rem;
+  font-weight: 650;
+  text-wrap: balance;
+}
+.device-gallery .screen-label small {
+  display: block;
+  margin-top: 3px;
+  font-size: .84rem;
+  font-weight: 450;
+  color: var(--muted, var(--muted-fg));
+}
+.device-gallery .desktop-view .screen-label { margin-inline: 30% 20%; }
+.device-gallery .phone-view .screen-label { margin-inline: -22% -3%; }
+/* A zoom cue in the window bar keeps the screenshots clear of controls. */
+.device-gallery a[data-preview]::after { content: none; }
+.device-gallery :is(.browser-bar, .window-bar) { position: relative; }
+.device-gallery :is(.browser-bar, .window-bar)::after {
+  content: "";
+  position: absolute; right: 10px;
+  width: 16px; height: 16px; pointer-events: none;
+  background-color: #43515c;
+  mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6M7 10h6M10 7v6'/%3E%3C/svg%3E");
+}
+.device-gallery .browser-bar::after { background-color: var(--muted-fg); }
+.device-gallery a:is(:hover, :focus-visible) .screen-label { color: var(--preview-accent); }
+.device-gallery a:focus-visible { outline: none; }
+.device-gallery a:focus-visible .display { outline: 3px solid var(--preview-accent); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .device-gallery a:hover .display { box-shadow: 0 0 0 2px var(--preview-accent), 0 20px 44px -12px #000a; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .device-gallery .display { transition: box-shadow .2s; }
+}
+@container screens (width < 38.5rem) {
+  .device-gallery .desktop-view { grid-column: 1 / -1; margin-bottom: 24px; }
+  .device-gallery .desktop-view .display { margin-bottom: 0; }
+  .device-gallery .desktop-view .screen-label { margin-inline: 0; }
+  /* Line up the bases even when one caption wraps. */
+  .device-gallery :is(.tablet-view, .phone-view) {
+    grid-row: 2 / span 2;
+    grid-template-rows: subgrid;
+    align-self: stretch;
+  }
+  .device-gallery .display { align-self: end; }
+  .device-gallery .screen-label { align-self: start; }
+  .device-gallery .tablet-view { grid-column: 4 / 64; }
+  .device-gallery .phone-view { grid-column: 69 / 99; }
+  .device-gallery.landscape .tablet-view { grid-column: 1 / 71; }
+  .device-gallery.landscape .phone-view { grid-column: 76 / -1; }
+  .device-gallery .tablet-view .display { padding: 1.7cqw; }
+  .device-gallery .phone-view .display { padding: 1cqw; }
+  .device-gallery .screen-label { margin-top: 12px; font-size: .88rem; }
+  .device-gallery .phone-view .screen-label { margin-inline: -10% 0; }
+  .device-gallery.landscape .phone-view .screen-label { margin-inline: -16% -7%; }
+  .device-gallery .screen-label small { font-size: .78rem; }
+}
+
+@container screens (width < 17rem) {
+  /* At large text sizes the two captions get equal space. */
+  .device-gallery .tablet-view .screen-label { margin-right: 23%; }
+  .device-gallery.landscape .tablet-view .screen-label { margin-right: 30%; }
+  .device-gallery .phone-view .screen-label { margin-left: -52%; }
+  .device-gallery.landscape .phone-view .screen-label { margin-left: -92%; }
+}
