@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="app-icon-180.png?v=20261213wm">
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css">
-  <link rel="stylesheet" href="wingmate.css?v=20261213apps">
+  <link rel="stylesheet" href="wingmate.css?v=20261213reply">
   <noscript><style>.picker button { pointer-events:none; cursor:default; } .tour { align-items:start; } .tour .device { position:static; }</style></noscript>
   <script type="application/ld+json">
   {
@@ -36,11 +36,11 @@
     "description": "Get reply ideas for your match right in your iPhone keyboard with optional screen sharing. Bring a message from any dating app to one of four AI coaches.",
     "url": "https://hypersage.ai/wingmate/", "installUrl": "https://apps.apple.com/app/id6792772729",
     "author": {"@type": "Organization", "name": "HyperSage AI Labs LLC"},
-    "screenshot": ["https://hypersage.ai/wingmate/assets/v16/keyboard-main-first.webp?v=20261213match", "https://hypersage.ai/wingmate/assets/v16/app-picker.webp?v=20261213apps", "https://hypersage.ai/wingmate/assets/v16/coaches.webp?v=20261213match", "https://hypersage.ai/wingmate/assets/v16/meet.webp?v=20261213match"]
+    "screenshot": ["https://hypersage.ai/wingmate/assets/v16/keyboard-main-first.webp?v=20261213match", "https://hypersage.ai/wingmate/assets/v16/reply-example.webp?v=20261213reply", "https://hypersage.ai/wingmate/assets/v16/coaches.webp?v=20261213match", "https://hypersage.ai/wingmate/assets/v16/meet.webp?v=20261213match"]
   }
   </script>
   <script src="/v.js" defer></script>
-  <script src="wingmate.js?v=20261213apps" defer></script>
+  <script src="wingmate.js?v=20261213reply" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main-content">Skip to content</a>
@@ -89,19 +89,28 @@
     </div>
   </section>
 
-  <section class="compatibility" id="dating-apps" aria-labelledby="apps-title">
+  <section class="compatibility" id="dating-apps" aria-labelledby="apps-title" data-switcher>
     <div class="wrap duo">
       <div>
         <p class="label">Wingmate Coach · 1.6 preview</p>
         <h2 id="apps-title">Any match.<br><em>Any dating app.</em></h2>
-        <p class="intro">Matched on Tinder, Hinge or Bumble? Paste their message into Coach or share a screenshot for a reply you can edit.</p>
+        <p class="intro">Paste their message into Coach or share a screenshot. Get a reply you can edit before you send.</p>
         <p class="context-help">Pick an app or let Wingmate detect it. If yours isn’t listed, choose <strong>Any app</strong>.</p>
         <p class="fine">Some apps block custom keyboards or screen sharing. You can still ask Coach without either.</p>
+        <div class="examples" role="group" aria-label="Choose a sample dating conversation" hidden>
+          <p>Explore a sample conversation</p>
+          <button type="button" aria-pressed="true" aria-controls="sample-sunday"><img src="assets/v16/context-tinder.webp" width="36" height="36" alt="">Tinder</button>
+          <button type="button" aria-pressed="false" aria-controls="sample-coffee"><img src="assets/v16/context-hinge.webp" width="36" height="36" alt="">Hinge</button>
+          <button type="button" aria-pressed="false" aria-controls="sample-music"><img src="assets/v16/context-bumble.webp" width="36" height="36" alt="">Bumble</button>
+        </div>
+        <noscript><p class="context-help">View example replies for <a href="assets/v16/reply-example.webp">Tinder</a>, <a href="assets/v16/screenshot.webp">Hinge</a> or <a href="assets/v16/live-music.webp">Bumble</a>.</p></noscript>
       </div>
-      <a class="platform-preview" href="assets/v16/app-picker.webp?v=20261213apps" aria-label="View the full dating app picker in Wingmate Coach">
-        <span class="platform-crop"><img width="828" height="1799" loading="lazy" src="assets/v16/app-picker.webp?v=20261213apps" alt="Wingmate’s app picker with Auto-detect app selected. Choices include Tinder, Hinge, Bumble, Instagram, Snapchat, Messages and Any app."></span>
-        <span class="enlarge"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.25"/><path d="m15.5 15.5 5.5 5.5M7 10h6m-3-3v6"/></svg>View full screen</span>
-      </a>
+      <figure class="samples">
+        <img id="sample-sunday" width="828" height="1799" loading="lazy" src="assets/v16/reply-example.webp?v=20261213reply" alt="Olivia asks about a perfect Sunday on Tinder. Ava suggests sleeping in and a slow walk to a coffee spot.">
+        <!-- The Hinge example and screenshot walkthrough share one conversation and download. -->
+        <img id="sample-coffee" data-allow-duplicate="true" hidden width="828" height="1799" loading="lazy" src="assets/v16/screenshot.webp?v=20261213match" alt="Emma suggests a coffee date on Hinge. Marcus suggests asking if this weekend or next week works better.">
+        <img id="sample-music" hidden width="828" height="1799" loading="lazy" src="assets/v16/live-music.webp?v=20261213reply" alt="Sophia’s Bumble match wants to plan a second date. Marcus suggests live music on Friday or Saturday.">
+      </figure>
     </div>
   </section>
 
@@ -199,7 +208,7 @@
         <img id="date" src="assets/v16/coaches.webp?v=20261213match" alt="With Auto on, Marcus suggests asking Sophia, a Bumble match, to see live music this weekend." width="828" height="1799" loading="lazy">
         <img id="opener" src="assets/v16/openers.webp?v=20261213match" alt="Six saved openers, with the bookstore joke starred." width="828" height="1799" loading="lazy">
         <img id="check" src="assets/v16/perspective-jade.webp?v=20261213match" alt="Jade suggests asking Olivia about her go-to brunch order based on her Tinder profile." width="828" height="1799" loading="lazy">
-        <img id="shared" src="assets/v16/screenshot.webp?v=20261213match" alt="After seeing Emma’s Hinge message about coffee, Marcus suggests asking if this weekend or next week works better." width="828" height="1799" loading="lazy">
+        <img id="shared" data-allow-duplicate="true" src="assets/v16/screenshot.webp?v=20261213match" alt="After seeing Emma’s Hinge message about coffee, Marcus suggests asking if this weekend or next week works better." width="828" height="1799" loading="lazy">
         <img id="people" src="assets/v16/connections.webp?v=20261213match" alt="Four example connections, including Olivia on Tinder, Sophia on Bumble and Emma on Hinge." width="828" height="1799" loading="lazy">
         <img id="notes" src="assets/v16/memory.webp?v=20261213match" alt="Olivia’s notes include half-marathon training and a love of coffee." width="828" height="1799" loading="lazy">
       </figure>
