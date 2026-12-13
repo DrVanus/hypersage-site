@@ -8,23 +8,23 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0C0A14">
   <title>Hexhunter — gothic horde-survivor game for iOS</title>
-  <meta name="description" content="A gothic illustrated horde-survivor for iOS. Pick a hunter, draft upgrades every level, evolve your weapons, and survive three dark arenas.">
+  <meta name="description" content="Survive a 15-minute hunt in a gothic arena. Choose from nine hunters, draft upgrades and evolve 18 weapons. Play free offline on iPhone.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hypersage.ai/hexhunter/">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hexhunter — Survive the Horde. Draft Your Doom.">
-  <meta property="og:description" content="A gothic illustrated horde-survivor for iOS. Pick a hunter, draft upgrades, evolve weapons, and survive the horde.">
+  <meta property="og:description" content="Survive a 15-minute hunt in a gothic arena. Choose from nine hunters, draft upgrades and evolve 18 weapons. Play free offline on iPhone.">
   <meta property="og:url" content="https://hypersage.ai/hexhunter/">
   <meta property="og:site_name" content="Hexhunter">
-  <meta property="og:image" content="https://hypersage.ai/hexhunter/og-image.png?v=20261212a">
+  <meta property="og:image" content="https://hypersage.ai/hexhunter/og-image.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Hexhunter — a gothic illustrated horde-survivor">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hexhunter — Survive the Horde. Draft Your Doom.">
-  <meta name="twitter:description" content="A gothic illustrated horde-survivor for iOS. Draft upgrades, evolve weapons, survive the horde.">
-  <meta name="twitter:image" content="https://hypersage.ai/hexhunter/og-image.png?v=20261212a">
+  <meta name="twitter:description" content="Survive a 15-minute hunt in a gothic arena. Choose from nine hunters, draft upgrades and evolve 18 weapons. Play free offline on iPhone.">
+  <meta name="twitter:image" content="https://hypersage.ai/hexhunter/og-image.png?v=20261213a">
   <meta name="twitter:image:alt" content="Hexhunter — a gothic illustrated horde-survivor">
 
   <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
@@ -293,7 +293,8 @@
     }
     .draft-card {
       position: relative;
-      width: clamp(108px, 28vw, 158px); aspect-ratio: 5 / 7;
+      /* Let the rotated outer cards shrink continuously on narrow screens. */
+      width: clamp(min(30.5vw, 108px), 28vw, 158px); aspect-ratio: 5 / 7;
       margin: 0 -22px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13px;
       background: linear-gradient(168deg, var(--card-soft), var(--card) 55%, #100B1B);
@@ -328,9 +329,11 @@
     .draft-card.fan-mid svg { color: var(--gold-bright); filter: drop-shadow(0 0 10px var(--gold-glow)); }
     /* Progressive enhancement: the fan spreads on hover. The global
        prefers-reduced-motion block below flattens the transition. */
-    .draft-fan:hover .fan-left  { transform: rotate(-13deg) translate(-10px, 12px); }
-    .draft-fan:hover .fan-mid   { transform: translateY(-18px); }
-    .draft-fan:hover .fan-right { transform: rotate(13deg) translate(10px, 12px); }
+    @media (hover: hover) and (min-width: 390px) {
+      .draft-fan:hover .fan-left  { transform: rotate(-13deg) translate(-10px, 12px); }
+      .draft-fan:hover .fan-mid   { transform: translateY(-18px); }
+      .draft-fan:hover .fan-right { transform: rotate(13deg) translate(10px, 12px); }
+    }
     @media (prefers-reduced-motion: no-preference) {
       @keyframes draft-star-glow { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
       .draft-card.fan-mid::after { animation: draft-star-glow 3.2s ease-in-out infinite; }
@@ -345,7 +348,7 @@
       .draft-card { margin: 0 -10px; }
       .draft-card svg { width: 34px; height: 34px; }
     }
-    @media (max-width: 350px) { .draft-card { width: 98px; } .draft-card .card-label { font-size: .6rem; } }
+    @media (max-width: 350px) { .draft-card .card-label { font-size: .6rem; } }
 
     /* ===== SECTION ===== */
     section { position: relative; }
@@ -764,7 +767,6 @@
     .hero-art .carousel, .hero-art .carousel img { border-radius: 23px; }
     .hero-art .carousel img { object-fit: contain; }
     .preview-caption { margin-top: 14px; font-size: .75rem; letter-spacing: .05em; color: var(--muted-fg); }
-    .hero-text .preview-caption { text-align: inherit; }
     .carousel-dots { margin-top: 4px; gap: 0; }
     .carousel-dots button { width: 44px; height: 44px; }
     .carousel-pause { min-height: 44px; font-size: .74rem; margin-top: 0; padding: 7px 12px; }
@@ -824,7 +826,7 @@
       .container { padding-left: 22px; padding-right: 22px; }
       section.hero { padding-top: 24px; }
       .hero-layout { gap: 32px; }
-      .hero-text h1 { font-size: clamp(2.1rem, 8.5vw, 3rem); line-height: 1.18; }
+      .hero-text h1 { font-size: clamp(1.7rem, 8.5vw, 3rem); line-height: 1.18; }
       .hero-text .lede { font-size: .98rem; margin-bottom: 22px; }
       .hero-text .eyebrow { font-size: .65rem; margin-bottom: 18px; }
       .hero-buttons { flex-direction: column; align-items: center; }
@@ -886,7 +888,7 @@
   "name": "Hexhunter",
   "applicationCategory": "GameApplication",
   "operatingSystem": "iOS",
-  "description": "A gothic illustrated horde-survivor for iOS. Pick a hunter, draft upgrades every level, evolve your weapons into ascended forms, and survive three dark arenas.",
+  "description": "Survive a 15-minute hunt in a gothic arena. Choose from nine hunters, draft upgrades and evolve 18 weapons. Play free offline on iPhone.",
   "url": "https://hypersage.ai/hexhunter/",
   "author": {
     "@type": "Organization",
@@ -921,7 +923,7 @@
       "name": "Can I earn every hunter, arena and relic by playing?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Start free with Vess and Kael, then earn the other seven hunters through their challenges: defeat a boss, survive long enough, evolve a weapon, kill 1,000 in one run, or win on The Ashlands. Earned essence buys relics, and deeper arenas open as you survive longer. If you'd rather skip ahead, Unlock All is a single one-time purchase that opens all 9 hunters, all 3 arenas and all 12 relics at maximum level, plus three supporter crests. Every hunter, arena and relic in it can also be earned by playing. No subscriptions, no ads, no currency packs to keep buying. Purchase and restore details are on the support page."
+        "text": "Yes. Start free with Vess and Kael, then earn the other seven hunters through their challenges: defeat a boss, survive long enough, evolve a weapon, kill 1,000 in one run, or win on The Ashlands. Earned essence buys relics, and deeper arenas open as you survive longer. If you'd rather skip ahead, Unlock All is a one-time purchase that opens all 9 hunters, all 3 arenas and all 12 relics at maximum level, plus three supporter crests. Every hunter, arena and relic in it can also be earned by playing. No subscriptions, no ads, no currency packs to keep buying. Purchase and restore details are on the support page."
       }
     },
     {
@@ -945,7 +947,7 @@
       "name": "Is the art hand-drawn?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Every hunter, enemy, and boss plate is AI-generated under one art direction, then curated and cleaned up until the whole bestiary holds a single gothic woodcut line."
+        "text": "No. Every hunter, enemy, and boss plate is AI-generated under one art direction, then curated and cleaned up to give the whole bestiary a consistent gothic woodcut style."
       }
     }
   ]
@@ -997,7 +999,7 @@
         <div class="hero-text">
           <span class="eyebrow">Out now on <span style="text-transform:none">iOS</span></span>
           <h1>Survive the <span class="glow">Horde.</span><br>Draft Your <span class="doom">Doom.</span></h1>
-          <p class="lede">A gothic illustrated horde-survivor. Pick a hunter, draft upgrades every level, evolve your weapons into ascended forms, and fight to survive the endless dark.</p>
+          <p class="lede">Your hexes fire on their own. Dodge the horde, pick a new card at every level and evolve your weapons. Can you last 15 minutes?</p>
           <div class="hero-buttons">
             <a href="https://apps.apple.com/app/id6792798732" class="btn-primary" target="_blank" rel="noopener">
               <span>Download on the App Store</span>
@@ -1008,7 +1010,6 @@
             </a>
           </div>
           <div class="hero-proof" aria-label="Game highlights"><span>Play free</span><span>Offline hunts</span><span>No ads</span></div>
-          <p class="preview-caption">In-game screenshots from Hexhunter 1.3 on iPhone.</p>
         </div>
         <div class="hero-art">
           <svg class="arcane-seal" viewBox="0 0 600 600" fill="none" aria-hidden="true">
@@ -1028,7 +1029,7 @@
                 <img loading="lazy" decoding="async" src="assets/screens/20261030-ritual.jpg" width="900" height="1955" alt="Silas charging a glowing warding seal while two other rune seals are marked SEALED.">
               </div>
             </div>
-            <p class="preview-caption">In-game screenshots · v1.3</p>
+            <p class="preview-caption">iPhone gameplay · Hexhunter 1.3</p>
             <div class="carousel-dots" id="heroDots" role="group" aria-label="Choose a screenshot"></div>
             <button class="carousel-pause" id="heroPause" type="button" hidden>Pause rotation</button>
           </div>
@@ -1041,21 +1042,21 @@
     <div class="container">
       <div class="section-eyebrow">Beyond the first hunt</div>
       <h2 id="preview-title">A new reason to <em>hunt every day.</em></h2>
-      <p class="lede">A shared Daily Challenge, victory seals and crests to earn, and arenas that fight back, on top of Hex Step and the Warding Rituals.</p>
+      <p class="lede">Try today’s hunt on the same terms as everyone else, or take your favorite hunter through all three arenas to earn victory seals.</p>
       <div class="features-grid">
         <div class="feature-card">
           <h3>Daily Challenge</h3>
-          <p>A fresh hunt each UTC day, with the same hunter, arena and starting relics for everyone. Purchases and saved upgrades do not change your starting power. Chase your best survival time, with kills breaking ties. Daily bests stay on your device.</p>
+          <p>Everyone starts with the same hunter, arena and relics, regardless of purchases or upgrades. Survive as long as you can. Kills break ties. Your best stays on your phone, and a new hunt arrives at midnight UTC.</p>
           <span class="stat">One hunt · equal footing</span>
         </div>
         <div class="feature-card">
           <h3>Hunter Mastery</h3>
-          <p>Win regular hunts with every hunter in every arena to claim all 27 victory seals, with stronger seals on Normal and Hard. Earn five mastery crests along the way and wear one on the score cards you share from your runs.</p>
+          <p>Win a regular hunt with each of the nine hunters in all three arenas to collect 27 seals. Normal and Hard award stronger seals. Earn five mastery crests and choose one to show on your scorecard.</p>
           <span class="stat">27 seals · 5 crests</span>
         </div>
         <div class="feature-card">
           <h3>Warding Rituals</h3>
-          <p>Charge three rune seals before time runs out. Complete the ritual to blast back nearby foes, recover a little health, and deal +25% damage for 12 seconds.</p>
+          <p>Charge three rune seals before time runs out. Complete the ritual to blast back nearby foes, recover a little health, and deal 25% more damage for 12 seconds.</p>
           <span class="stat">Three seals · one pulse</span>
         </div>
       </div>
@@ -1097,7 +1098,7 @@
         <div class="feature-card">
           <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.2 4.5 6 7.4 6 10.5a6 6 0 0 1-12 0C6 10.4 8.8 7.5 12 3z"/></svg></div>
           <h3>9 Unique Hunters</h3>
-          <p>Each brings its own passive and starting weapon, from the balanced Huntress to the heavy Gravewarden and a Revenant who grows stronger with every kill.</p>
+          <p>Each hunter starts with a different weapon and ability. Vess is the all-rounder. Ashborne gets stronger with every kill.</p>
           <span class="stat">9 hunters</span>
         </div>
         <div class="feature-card">
@@ -1115,7 +1116,7 @@
         <div class="feature-card">
           <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="5" width="9" height="13" rx="1.6" transform="rotate(10 13 11.5)"/><rect x="6.5" y="6" width="9" height="13" rx="1.6" transform="rotate(-10 11 12.5)"/></svg></div>
           <h3>Draft Your Build</h3>
-          <p>Pick an illustrated card every level and watch the build take shape. Reroll a hand or banish a card that doesn't fit.</p>
+          <p>At each level, choose an illustrated upgrade card. Reroll the hand for another chance or banish a card you don’t want to see again.</p>
           <span class="stat">Reroll · banish · evolve</span>
         </div>
       </div>
@@ -1127,10 +1128,10 @@
       <div class="showcase">
         <div class="showcase-copy">
           <div class="section-eyebrow">The Hunt</div>
-          <h2>Kite the horde. <em>Hex from range.</em></h2>
-          <p class="lede">Your hexes fire on their own. Weave through the swarm, funnel the horde into your bolts, and slip out before the gap closes.</p>
+          <h2>Keep moving. <em>Let the hexes fly.</em></h2>
+          <p class="lede">Lead the horde into a tight pack, draw it through your bolts and slip through a gap before it closes.</p>
           <ul class="showcase-points">
-            <li><b>One-thumb control</b> — drag to move; your arsenal aims itself.</li>
+            <li><b>Play with one thumb.</b> Drag to move while your hunter takes aim.</li>
             <li><b>Chain lightning &amp; frost hexes</b> strike packs from across the screen.</li>
             <li><b>Hex Step</b> — a short, protected dash for when the pack closes in. Its button goes wherever your thumb wants it.</li>
           </ul>
@@ -1153,9 +1154,9 @@
           
           <p class="lede">Start free with Vess and Kael. The other seven are yours to earn.</p>
           <ul class="showcase-points">
-            <li><b>Every hunter plays differently</b> — a passive and a starting weapon set the whole build in motion.</li>
+            <li>Choose a hunter for their starting weapon or a special ability, like Lyra’s extra card at every level.</li>
             <li><b>Each locked hunter has its own challenge</b> — defeat a boss, survive five minutes, evolve a weapon. Or open the full roster at once with Unlock All.</li>
-            <li><b>Silas, the Pilgrim</b> carries a Boomerang and trades health and speed for +30% damage. Win on The Ashlands to unlock him.</li>
+            <li><b>Silas the Pilgrim</b> starts with a Boomerang and trades health and speed for 30% more damage. Win on The Ashlands to unlock him.</li>
           </ul>
         </div>
         <div class="showcase-media">
@@ -1236,7 +1237,7 @@
           <img class="portrait" src="assets/heroes/pilgrim.png?v=20260907a" width="256" height="256" loading="lazy" alt="Silas, the Pilgrim, in a dark hood with his curved blade">
           <div class="name">Silas</div>
           <div class="epithet">the Pilgrim</div>
-          <p>No armour, no retreat. Trades health and speed for the roster's highest starting damage.</p>
+          <p>No armor, no retreat. Trades health and speed for the roster's highest starting damage.</p>
           <div class="stat-line">+30% DMG · −20% HP · −8% SPD</div>
           <div class="weapon">Starts with <b>Boomerang</b> · Win on The Ashlands to unlock</div>
         </div>
@@ -1251,7 +1252,7 @@
         <div class="showcase-copy">
           <div class="section-eyebrow">The Descent</div>
           <h2>Three arenas. Three <span class="gold">nightmares.</span></h2>
-          <p class="lede">The deeper you go, the faster and tougher the horde and the richer the essence. Last long enough and the next arena opens.</p>
+          <p class="lede">Each new arena brings a tougher, faster horde and more essence to spend on relics. Stay alive long enough to unlock the next one.</p>
           <ul class="showcase-points">
             <li><b>The Ossuary</b> — a bone-choked catacomb where the descent begins.</li>
             <li><b>The Frostvault</b> — a harder hunt that pays 40% more essence.</li>
@@ -1308,7 +1309,7 @@
           <p class="lede">Stack weapons, upgrades, and items as you level. Max out a weapon, add its paired passive if it needs one, and its ascended form joins the draft.</p>
           <ul class="showcase-points">
             <li><b>18 weapons, each with an ascended form</b>, and a Codex to track the recipes you discover.</li>
-            <li><b>Items &amp; passives</b> like Lucky Charm and Swift Boots bend the odds.</li>
+            <li><b>Items and passive abilities</b> like Lucky Charm and Swift Boots open new paths to evolution.</li>
             <li><b>Reroll &amp; banish</b> to sculpt the build you want.</li>
           </ul>
         </div>
@@ -1415,8 +1416,8 @@
     <div class="container">
       <div class="section-eyebrow">The Art</div>
       
-      <h2>One gothic <span class="gold">woodcut line.</span></h2>
-      <p class="lede">Every hunter, boss, and horror shares one look, from the lowliest ghoul to the Ember Titan, and an original soundtrack scores the lobby, each arena, the boss and victory, with its own volume control.</p>
+      <h2>A <span class="gold">gothic bestiary.</span></h2>
+      <p class="lede">From the smallest ghoul to the Ember Titan, every creature shares the same dark, etched look. Listen as the original score shifts from the lobby to the arena, the boss fight and victory.</p>
       <div class="gallery-grid">
         <figure class="art-card">
           <img src="assets/gallery-hero-vess.png?v=20261212a" width="256" height="256" alt="Vess, the Huntress — gothic woodcut hunter art" loading="lazy">
@@ -1458,7 +1459,7 @@
         </details>
         <details class="faq">
           <summary>Can I earn every hunter, arena and relic by playing?</summary>
-          <p>Yes. Start free with Vess and Kael, then earn the other seven hunters through their challenges: defeat a boss, survive long enough, evolve a weapon, kill 1,000 in one run, or win on The Ashlands. Earned essence buys relics, and deeper arenas open as you survive longer. If you'd rather skip ahead, Unlock All is a single one-time purchase that opens all 9 hunters, all 3 arenas and all 12 relics at maximum level, plus three supporter crests. Every hunter, arena and relic in it can also be earned by playing. No subscriptions, no ads, no currency packs to keep buying. Purchase and restore details are on the <a href="support.html">support page</a>.</p>
+          <p>Yes. Start free with Vess and Kael, then earn the other seven hunters through their challenges: defeat a boss, survive long enough, evolve a weapon, kill 1,000 in one run, or win on The Ashlands. Earned essence buys relics, and deeper arenas open as you survive longer. If you'd rather skip ahead, Unlock All is a one-time purchase that opens all 9 hunters, all 3 arenas and all 12 relics at maximum level, plus three supporter crests. Every hunter, arena and relic in it can also be earned by playing. No subscriptions, no ads, no currency packs to keep buying. Purchase and restore details are on the <a href="support.html">support page</a>.</p>
         </details>
         <details class="faq">
           <summary>Does Hexhunter have leaderboards?</summary>
@@ -1470,7 +1471,7 @@
         </details>
         <details class="faq">
           <summary>Is the art hand-drawn?</summary>
-          <p>No. Every hunter, enemy, and boss plate is AI-generated under one art direction, then curated and cleaned up until the whole bestiary holds a single gothic woodcut line.</p>
+          <p>No. Every hunter, enemy, and boss plate is AI-generated under one art direction, then curated and cleaned up to give the whole bestiary a consistent gothic woodcut style.</p>
         </details>
       </div>
     </div>

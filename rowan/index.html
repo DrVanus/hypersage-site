@@ -13,19 +13,19 @@
   <link rel="canonical" href="https://hypersage.ai/rowan/">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Rowan — A diary for the days between visits">
+  <meta property="og:title" content="Rowan — Your symptoms, in your words">
   <meta property="og:description" content="Track symptoms and medications, explore patterns and prepare questions for your next visit. Free on iPhone, with optional AI chat.">
   <meta property="og:url" content="https://hypersage.ai/rowan/">
   <meta property="og:site_name" content="Rowan">
-  <meta property="og:image" content="https://hypersage.ai/rowan/og-image.png?v=20261213">
+  <meta property="og:image" content="https://hypersage.ai/rowan/og-image.png?v=20261213b">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Rowan — A diary for the days between visits">
+  <meta property="og:image:alt" content="Rowan — Your symptoms, in your words">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Rowan — A diary for the days between visits">
+  <meta name="twitter:title" content="Rowan — Your symptoms, in your words">
   <meta name="twitter:description" content="Track symptoms and medications, explore patterns and prepare questions for your next visit. Free on iPhone, with optional AI chat.">
-  <meta name="twitter:image" content="https://hypersage.ai/rowan/og-image.png?v=20261213">
-  <meta name="twitter:image:alt" content="Rowan — A diary for the days between visits">
+  <meta name="twitter:image" content="https://hypersage.ai/rowan/og-image.png?v=20261213b">
+  <meta name="twitter:image:alt" content="Rowan — Your symptoms, in your words">
 
   <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
   <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
@@ -367,7 +367,7 @@
     #faq .container { max-width: 875px; }
     .faq-list { margin-top: 32px; }
     .cta-strip { text-align: center; padding-block: 86px; background: linear-gradient(#fff8f1e8,#fff8f1aa), url('art/meadow.jpg') center 66% / cover; }
-    .cta-strip p { margin: 15px auto 24px; font-size: 1.12rem; }
+    .cta-strip p { margin: 15px auto 24px; font-size: 1.12rem; max-width: 47ch; text-wrap: balance; }
     nav.site .container { container: site-header / inline-size; }
     @container site-header (max-width: 52rem) {
       nav.site .links { display: none; }
@@ -397,6 +397,7 @@
       .hero-buttons { justify-content: center; gap: 7px 19px; margin-top: 20px; }
       .hero .lede { margin: auto; font-size: 1.04rem; }
       .hero-note { font-size: .82rem; }
+      .hero-text .lede { text-wrap: balance; }
       .scene { padding-left: 27%; width: min(100%,410px); justify-self: center; }
       .scene .phone { width: min(90%,247px); }
       .companion { left: -4%; bottom: auto; top: 23%; width: 36%; }
@@ -571,13 +572,13 @@
     <div class="container hero-layout">
       <div class="hero-text">
         <p class="section-eyebrow">Symptom diary for iPhone</p>
-        <h1 id="welcome">A diary for the days <em>between visits.</em></h1>
-        <p class="lede">Track symptoms, medications and questions as they come up. Bring a clear summary to your next appointment.</p>
+        <h1 id="welcome">Your symptoms, <em>in your words.</em></h1>
+        <p class="lede">Log symptoms in a few taps or describe them in optional AI chat. Bring your notes, medications and questions to your next appointment.</p>
         <div class="hero-buttons">
           <a class="download" href="https://apps.apple.com/app/id6797693737" target="_blank" rel="noopener"><img src="/badges/download-on-the-app-store.svg" width="168" height="56" alt="Download Rowan on the App Store"></a>
           <a href="#screens" class="tour">See inside Rowan <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="hero-note">Free diary &nbsp;·&nbsp; No account required &nbsp;·&nbsp; Ages 18+</p>
+        <p class="hero-note">Free on iPhone &nbsp;·&nbsp; Optional Rowan Plus &nbsp;·&nbsp; 18+</p>
       </div>
       <figure class="scene">
         <a class="phone" href="#screens" aria-label="Explore the Rowan 1.3 preview">
@@ -600,7 +601,7 @@
         <article>
           <img src="art/v13/headache.svg" width="62" height="62" alt="" loading="lazy">
           <h3>Log a symptom</h3>
-          <p>Pick a symptom, then add a rating or a note if you like. You can also describe it in your own words in optional AI chat.</p>
+          <p>Use Quick Log to choose a symptom. Add a rating or a note if you like, and highlight it for your next visit.</p>
         </article>
         <article>
           <img src="art/v13/sleep.svg" width="62" height="62" alt="" loading="lazy">
@@ -697,7 +698,7 @@
       <div>
         <div class="section-eyebrow">Your privacy</div>
         <h2 id="privacy-title">Your diary works <em>without AI.</em></h2>
-        <p class="lede">Log symptoms, track medications, see trends and prepare a visit brief with AI sharing turned off.</p>
+        <p class="lede">Log symptoms, track medications, see trends and prepare a visit brief with AI sharing turned off. No account required.</p>
         <p>If you turn it on, chat sends messages and relevant health details through Rowan’s service to Anthropic, with OpenAI as a fallback. Optional dictation sends audio through the service to OpenAI for transcription.</p>
         <p>You can review and edit what Rowan remembers, turn off AI sharing or request deletion in Settings. Turning off sharing leaves your saved diary intact.</p>
         <a class="tour" href="privacy.html">Read the privacy policy <span aria-hidden="true">→</span></a>
@@ -752,7 +753,7 @@
   <section class="cta-strip">
     <div class="container">
       <h2>What would you like to remember?</h2>
-      <p>Start your diary with Rowan on iPhone.</p>
+      <p>Symptom tracking, reminders and visit briefs are free. You also get five free chat messages a day.</p>
       <a class="download" href="https://apps.apple.com/app/id6797693737" target="_blank" rel="noopener"><img src="/badges/download-on-the-app-store.svg" width="168" height="56" alt="Download Rowan on the App Store" loading="lazy"></a>
     </div>
   </section>

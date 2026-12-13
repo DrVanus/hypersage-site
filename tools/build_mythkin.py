@@ -412,7 +412,7 @@ def free_answer(L: dict) -> str:
     plus_lim += [f"{_w(plus['createdKin'])} characters of your own",
                  f"{_w(plus['paintedMoments'])} paintings {_paint_window(L)}"]
     own = free["createdKin"]
-    return ("Yes. The free plan is the whole app, with every kin, the "
+    return ("Yes. The free plan includes every character, the "
             "collections, the stories, Hearths, memory and "
             f"{_w(own)} {'character' if own == 1 else 'characters'} of your own. "
             f"It includes {_and(free_lim)}. Mythkin Plus raises "
@@ -768,7 +768,7 @@ def build_html(kin: list[dict], collections_: list[tuple[str, str]],
         # more sets than FEATURED — i.e. always, but silently never in a test
         # with a short fixture.
         setrest = (f'<details class="setall"><summary>See all {len(collections_)} sets'
-                   f'<span> — {len(rest)} more cuts through the same {total}</span>'
+                   f'<span> ({len(rest)} more)</span>'
                    f'</summary><ul class="setchips">{chips}</ul></details>')
 
     ncoll = len(collections_)
@@ -831,9 +831,8 @@ def build_html(kin: list[dict], collections_: list[tuple[str, str]],
         "applicationCategory": "EntertainmentApplication",
         "operatingSystem": "iOS",
         "description": (
-            f"An AI character app for adults. Talk to {total} figures from "
-            "history, myth, literature and scripture, each written at length, with "
-            "a portrait of their own. They remember what you tell them. 18+."),
+            f"Chat with {total} AI characters from history, myth, literature and scripture. "
+            "Bring characters into a group chat, explore a story or create your own character. For adults 18+."),
         "url": "https://hypersage.ai/mythkin/",
         "contentRating": "18+",
         "author": {"@type": "Organization", "name": "HyperSage AI Labs LLC"},
@@ -842,9 +841,8 @@ def build_html(kin: list[dict], collections_: list[tuple[str, str]],
     # The meta description is the only copy most people ever read. It has to name
     # the category (so the search result is legible), the scale, and the one thing
     # that is different — in that order, inside ~155 characters.
-    desc = (f"An AI character app for adults. Talk to {total} figures from history, "
-            "myth and literature, each written at length. They remember what you "
-            "tell them.")
+    desc = (f"Chat with {total} AI characters from history, myth and literature. "
+            "Invite them into a group chat, step into a story or create your own character. Ages 18+.")
 
     # THE EYEBROW (below) is ported from c6bf5e1, which corrected it in the
     # served HTML only and so turned --check red: the old wording claimed the
@@ -894,11 +892,11 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
      page hash it is stamped against), and a token that moves without the
      bytes moving costs every reader a refetch and makes the next person
      distrust the invariant. Token changes IFF the image changes. -->
-<meta property="og:image" content="https://hypersage.ai/mythkin/og-image.png?v=20261212b">
+<meta property="og:image" content="https://hypersage.ai/mythkin/og-image.png?v=20261213a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://hypersage.ai/mythkin/og-image.png?v=20261212b">
+<meta name="twitter:image" content="https://hypersage.ai/mythkin/og-image.png?v=20261213a">
 <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
 <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
@@ -933,7 +931,7 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
 
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
-    <span class="eyebrow"><span>{total} characters, each written at length &middot; <span class="nw">portraits AI-generated</span></span></span>
+    <span class="eyebrow"><span>{total} AI characters &middot; <span class="nw">AI-generated portraits</span></span></span>
     <!-- THE HOOK IS ACCESS TO THESE PEOPLE, not the memory feature.
          Two earlier drafts led on memory — "characters that remember you" — and
          that is the wrong argument twice over. It is table stakes (every
@@ -953,12 +951,11 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
            "You have always wanted to ask them something."
            "The best company in history, and none of it is alive." -->
     <h1>Every conversation <em>you never got to have.</em></h1>
-    <p class="lede">Cleopatra. Sherlock Holmes. Marcus Aurelius. Ada Lovelace.
-    {total} figures from history, myth, literature and scripture, who hold up
-    their end of a real conversation. And anyone else you care to write.</p>
+    <p class="lede">Ask Cleopatra what it takes to rule. Invite Sherlock Holmes into the chat
+    and see what he notices. Or create a character of your own.</p>
     <div class="cta">
-      <a class="btn" href="#rooms">Meet the cast</a>
-      <a class="btn ghost" href="#make">Write your own</a>
+      <a class="btn" href="#rooms">Browse characters</a>
+      <a class="btn ghost" href="#make">Create your own</a>
     </div>
     <ul class="badges">
       <!-- "No sexual content, ever" used to sit in this slot, directly beside
@@ -976,7 +973,7 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
            field and no password anywhere. Deliberately NOT a badge restating the eyebrow six lines above: a badge
            that repeats the headline is a badge doing nothing. -->
       <li>18+</li><li>No account, no email</li>
-      <li>No streaks, no guilt</li><li>Every chat labelled AI</li>
+      <li>{'Available for iPhone' if store_line == STORE_ANSWER['READY_FOR_SALE'] else 'Coming to iPhone'}</li><li>Every chat labeled AI</li>
     </ul>
   </div>
   <figure class="lit" id="lit">
@@ -1033,10 +1030,9 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
 <div class="marquee" aria-hidden="true">{''.join(rows)}</div>
 
 <section id="rooms" class="band-sec"><div class="wrap">
-  <h2>Five rooms, and nobody in them is filler</h2>
-  <p class="sub">Each of the {total} was written as a character, with a voice, a
-  temperament and a way of dodging a question, and then painted. We call them
-  kin.</p>
+  <h2>Find someone to talk to</h2>
+  <p class="sub">Browse the five rooms below. Each of the {total} characters has a voice, a temperament
+  and a way of dodging a question. In Mythkin, we call them kin.</p>
   {''.join(bands)}
 </div></section>
 
@@ -1053,10 +1049,9 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
        same tool we used. The heading now says what it does; the sub says what
        it is allowed to do. The limit it shares with ours lives in the refusals
        list and the FAQ below, not in the pitch. -->
-  <h2>Or write one yourself</h2>
-  <p class="sub">We wrote the {total} above with the same tools you get. Bring in
-  a figure we have not reached yet, retell a legend your way, or invent somebody
-  who never existed at all.</p>
+  <h2>Create a character of your own</h2>
+  <p class="sub">Start with the same tools we used to write the cast. Retell a legend from a different
+  point of view or invent someone nobody has met yet.</p>
   <!-- MARKS, BECAUSE THE BOTTOM OF THIS PAGE HAD STOPPED BEING THE SAME PAGE.
        Above this line every section is paintings; from here down it was four
        text sections in a row — this grid, thirty-one set blurbs, the refusals
@@ -1069,12 +1064,11 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
        ([[accent-as-ink-on-its-own-tint]]). aria-hidden: each one repeats its own
        heading and adds nothing to a reader who cannot see it. -->
   <div class="feat">
-    <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.6h12a1 1 0 0 1 1 1v15.8l-7-4-7 4V4.6a1 1 0 0 1 1-1Z"/></svg></span><h3>They know who you are</h3>
-      <p>Tell one of them something and it sticks, from one week to the next
-      and from one character to another. You only introduce yourself once.</p>
-      <p>Everything they keep is on a list you can read. Correct what is wrong
-      and delete what you want gone.</p></div>
-    <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.3 3.9 20.1 6.7 8.4 18.4 4 19.8l1.4-4.4L17.3 3.9Z"/><path d="M15.3 5.9l2.8 2.8"/></svg></span><h3>A name, one line, a temperament</h3>
+    <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.6h12a1 1 0 0 1 1 1v15.8l-7-4-7 4V4.6a1 1 0 0 1 1-1Z"/></svg></span><h3>Choose what they remember</h3>
+      <p>Mention a book you love and a character can remember it the next time you talk.
+      You can share memories across conversations.</p>
+      <p>Open a memory to find the message it came from, correct a detail or delete it.</p></div>
+    <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.3 3.9 20.1 6.7 8.4 18.4 4 19.8l1.4-4.4L17.3 3.9Z"/><path d="M15.3 5.9l2.8 2.8"/></svg></span><h3>Give them a voice</h3>
       <!-- Both examples used to be invented people, which quietly repeated the
            heading's old mistake one level down: a historical figure and a god
            are the same three fields as a cottage witch.
@@ -1090,20 +1084,19 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
       <p>Or paint one from photographs of yourself, of someone who agreed, or of
       someone you have lost. The photos are deleted once the painting is done,
       and the kin stays private to you.</p></div>
-    <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.4h13.4"/><path d="M14.2 5.2 17.4 8.4l-3.2 3.2"/><path d="M20 15.6H6.6"/><path d="M9.8 12.4 6.6 15.6l3.2 3.2"/></svg></span><h3>Lend them out, borrow somebody else&rsquo;s</h3>
-      <p>Publish a character and other people can take them home. You see how
-      many are talking to them, never a word of what they say.</p>
-      <p>Borrow one, and whoever wrote it never sees a word of yours.</p></div>
-    <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.4 4.6 6.8 8.3H3.6v7.4h3.2l4.6 3.7V4.6Z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M18.1 6.5a7.8 7.8 0 0 1 0 11"/></svg></span><h3>They say hello out loud</h3>
-      <p>Every character we wrote has a spoken greeting, in a voice cast for
-      them.</p>
-      <p>Tap to hear it. Nothing plays on its own.</p></div>
+    <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.4h13.4"/><path d="M14.2 5.2 17.4 8.4l-3.2 3.2"/><path d="M20 15.6H6.6"/><path d="M9.8 12.4 6.6 15.6l3.2 3.2"/></svg></span><h3>Share a character</h3>
+      <p>Publish a character so other people can chat with them.
+      You can see how many people do, but their conversations stay private from you.</p>
+      <p>When you chat with a character someone else created, the author can’t read your messages either.</p></div>
+    <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.4 4.6 6.8 8.3H3.6v7.4h3.2l4.6 3.7V4.6Z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M18.1 6.5a7.8 7.8 0 0 1 0 11"/></svg></span><h3>Hear their first words</h3>
+      <p>Tap a character’s greeting to hear the voice we chose for them.</p>
+      <p>You decide when to listen. Audio never starts on its own.</p></div>
   </div>
 </div></section>
 
 <section id="collections"><div class="wrap">
-  <h2>{ncoll} sets, for when you don&rsquo;t know where to start</h2>
-  <p class="sub">Each one is a deliberate cut through the roster.</p>
+  <h2>Explore {ncoll} collections</h2>
+  <p class="sub">Meet the minds behind a philosophy, the cast of a favorite book or the rulers of an ancient city.</p>
   <div class="setlist">{sets}</div>
   {setrest}
 </div></section>
@@ -1118,16 +1111,15 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
      plan, and stories list and read without one; only publishing a story
      as shared requires Plus (_require_plus_to_publish). -->
 <section id="together"><div class="wrap">
-  <h2>A Hearth, or one of {stories} stories</h2>
-  <p class="sub">Two more ways in, and both are on the free plan.</p>
+  <h2>Bring characters together</h2>
+  <p class="sub">Start a group chat or follow a story chapter by chapter. Both are included in the free plan.</p>
   <div class="feat">
     <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1.6 3 5 5.2 5 9.2a5 5 0 0 1-10 0c0-2 1-3.2 1-3.2s.4 2.2 2 2.2c0-3 2-5.2 2-8.2Z"/></svg></span><h3>Start a Hearth</h3>
-      <p>Pick two to {_w(L['settings']['group_max_kin'])} kin to share one room. They answer
-      you and each other, so two voices can disagree in front of you.</p></div>
+      <p>Invite two to {_w(L['settings']['group_max_kin'])} characters into a shared chat called a Hearth.
+      They reply to you and to each other. Ask a question and see where they disagree.</p></div>
     <div class="card"><span class="card-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4V5Z"/><path d="M20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7V5Z"/></svg></span><h3>{stories} stories to step into</h3>
-      <p>Each has a premise and a cast drawn from the roster, and unfolds
-      chapter by chapter. Among them are {titles_line}. Write your own, and
-      share it with other readers on Plus.</p></div>
+      <p>Explore {titles_line} with characters from Mythkin. With Plus,
+      you can also share stories you write with other readers.</p></div>
   </div>
 </div></section>
 
@@ -1145,8 +1137,8 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
      hand a reader who PICKED Dark the light screenshots. See .shot .pic in
      style.css. -->
 <section id="screens"><div class="wrap">
-  <h2>What it looks like</h2>
-  <p class="sub">Straight from the app.</p>
+  <h2>Inside Mythkin</h2>
+  <p class="sub">See the characters, read a conversation and explore the app in light or dark mode.</p>
   <div class="shots">{shots}</div>
 </div></section>
 
