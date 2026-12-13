@@ -10,18 +10,18 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HyperSage">
   <meta property="og:title" content="Hoardling">
-  <meta property="og:description" content="Too young for dragonfire, so he built his own. Defend the sleeping dragon's hoard — hold the chokepoints, kill the carrier and the coins fly home.">
+  <meta property="og:description" content="Build machines with Wick, catch fleeing thieves and defend the hoard. Play solo or challenge a friend to eight waves.">
   <meta property="og:url" content="https://hypersage.ai/hoardling/">
-  <meta property="og:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213a">
+  <meta property="og:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213b">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hoardling">
-  <meta name="twitter:description" content="Too young for dragonfire, so he built his own.">
-  <meta name="twitter:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213a">
-  <link rel="manifest" href="manifest.json?v=21239e1bc6">
-  <link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png?v=21239e1bc6">
-  <link rel="apple-touch-icon" href="art/icon-180.png?v=21239e1bc6">
+  <meta name="twitter:description" content="Guard the hoard with Wick. Play solo or challenge a friend to eight waves.">
+  <meta name="twitter:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213b">
+  <link rel="manifest" href="manifest.json?v=dbe0544096">
+  <link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png?v=dbe0544096">
+  <link rel="apple-touch-icon" href="art/icon-180.png?v=dbe0544096">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Hoardling">
@@ -38,27 +38,21 @@
     #boot-sub{font-style:italic;font-size:clamp(13px,4vw,17px);color:#ff9a3c;opacity:.92}
     #boot-track{width:min(220px,56vw);height:5px;border-radius:3px;
       background:rgba(255,233,196,.13);overflow:hidden}
-    #boot-fill{height:100%;width:0;border-radius:3px;
-      background:linear-gradient(90deg,#ff9a3c,#ffd75e);
-      box-shadow:0 0 12px rgba(255,190,80,.65);transition:width .22s ease-out}
+    #boot-fill{height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;
+      will-change:transform;background:linear-gradient(90deg,#ff9a3c,#ffd75e);
+      box-shadow:0 0 12px rgba(255,190,80,.65);transition:transform .22s ease-out}
     #boot-note{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.10em;
       text-transform:uppercase;color:rgba(255,233,196,.46)}
-    /* THE LEGAL PAGES WERE LIVE AND UNREACHABLE. privacy.html and terms.html
-       have returned 200 since 5156798 and this page linked to NEITHER, so a
-       player -- or a reviewer -- had no way to get to them from the game.
-       They sit in the boot overlay: it is the only DOM that is ever on top of
-       the canvas, it is in the markup for anything that reads the page, and it
-       is on screen for the whole load. It fades out with the overlay; after
-       that the title screen carries the same pair in its top corners
-       (TITLE_LEGAL in game.js). In the iOS app neither page is bundled:
-       App.swift opens the published copies in a Safari view. */
+    @media(max-width:440px){
+      #boot{gap:4.09vw}
+      #boot-track{width:50vw;height:1.136vw}
+      #boot-sub{font-size:max(13px,3.864vw)}
+    }
     #boot-legal{position:absolute;bottom:max(14px,var(--hoardling-safe-bottom,env(safe-area-inset-bottom)));
       font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.04em}
     #boot-legal a{color:rgba(255,233,196,.52);text-decoration:none;padding:6px 8px}
     #boot-legal a:hover{color:#ffd75e;text-decoration:underline}
     #boot-legal span{color:rgba(255,233,196,.28)}
-    /* An ember drifting up behind the wordmark: proof of life while the bytes
-       land, and it costs one compositor-only animation. */
     #boot-ember{position:absolute;width:5px;height:5px;border-radius:50%;
       background:#ffb43c;filter:blur(1px);opacity:0;
       animation:emb 3.4s ease-in-out infinite}
@@ -67,7 +61,7 @@
     @media (prefers-reduced-motion:reduce){
       #boot-ember{display:none}#boot-fill{transition:none}#boot{transition:none}}
   </style>
-  <link rel="stylesheet" href="style.css?v=21239e1bc6">
+  <link rel="stylesheet" href="style.css?v=dbe0544096">
 </head>
 <body>
   <div id="game-wrap">
@@ -98,9 +92,9 @@
       <a href="https://hypersage.ai/hoardling/privacy.html">Privacy</a><span>·</span><a href="https://hypersage.ai/hoardling/terms.html">Terms</a>
     </div>
   </div>
-  <script>window.__BUILD__="21239e1bc6";window.__ART_EXT__="webp";</script>
+  <script>window.__BUILD__="dbe0544096";window.__ART_EXT__="webp";</script>
   <script>(function(){var B=window.__BUILD__;function chk(){fetch("build.txt?ts="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===B)return;try{if(sessionStorage.getItem("hl.rl")===t)return;sessionStorage.setItem("hl.rl",t);}catch(e){}location.reload();}).catch(function(){});}chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});})();</script>
-  <script src="lb-config.js?v=21239e1bc6"></script>
-  <script src="game.js?v=21239e1bc6" defer></script>
+  <script src="lb-config.js?v=dbe0544096"></script>
+  <script src="game.js?v=dbe0544096" defer></script>
 </body>
 </html>

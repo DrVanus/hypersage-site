@@ -1,5 +1,3 @@
-/* Hoardkeep — DOM overlay stylesheet. The world is on <canvas>; everything
-   here is chrome. Consume the safe-area insets on every edge-anchored element. */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 html, body {
@@ -10,7 +8,6 @@ html, body {
   -webkit-user-select: none; user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
-  /* stops the browser from stealing hops as scroll/zoom gestures */
   touch-action: none;
 }
 
@@ -20,13 +17,9 @@ html, body {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   display: block;
-  /* iOS Safari ignores user-scalable=no on double-tap; this is the real fix. */
   touch-action: none;
 }
 
-/* Example HUD anchor — Android targetSdk 35+ FORCES edge-to-edge, so content at
-   y=0 hides under the status bar/notch. The WEB layer must pay the inset back.
-   Copy this max(px, env(...)) idiom for every edge-anchored overlay element. */
 .hud-top-left {
   position: absolute;
   top: max(10px, var(--hoardling-safe-top, env(safe-area-inset-top)));
@@ -39,13 +32,6 @@ html, body {
   right: max(14px, env(safe-area-inset-right));
 }
 
-/* Real controls share the canvas hit geometry, with visible keyboard focus.
-   THE OVERLAYS ARE THE CANVAS KIT IN CSS (2026-09-15). They were a web sheet —
-   23px radius, a 1px hairline border, a cool gradient, flat CSS-red buttons —
-   laid over a game whose every control is a forge plate. The tokens below are
-   forgePlate's own numbers (game.js): a cast fill, a 1.5px brass rim at 55%, a
-   1px lit lip 13 in from each end, four struck rivets centred 11 in, a 0 3px 8px
-   drop, radius 12. Change the plate there and it belongs here too. */
 #player-ui {
   position:fixed; inset:0; z-index:5; pointer-events:none; color:#f8edda;
   --rim: rgba(255,215,94,.55);
@@ -65,96 +51,92 @@ html, body {
 .guide-scout { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
 .guide-hit { position:absolute; pointer-events:auto; border:0; padding:0; margin:0; background:transparent; border-radius:12px; color:transparent; }
 .guide-hit:disabled { pointer-events:none; }
-/* Focus is gold, the way the canvas marks the recommended row and the inspected card. */
+.guide-hit[data-first-build] {
+  border-radius:10px;
+  box-shadow:inset 0 0 0 2px #ffe197, inset 0 0 12px #f997245c, 0 0 9px #ffa82e73;
+}
+.guide-hit[data-first-build]::before {
+  content:''; position:absolute; top:-7px; left:calc(50% - 6px); pointer-events:none;
+  border:6px solid transparent; border-top-color:#ffe197; border-bottom:0;
+  filter:drop-shadow(0 1px 1px #441e07);
+}
 #player-ui :focus-visible { outline:2.5px solid rgba(255,215,94,.9); outline-offset:2px; }
 .guide-hit:focus-visible { background:rgba(255,215,94,.12); outline-offset:-2px !important; }
 #player-ui .guide-hit[data-machine-action]:focus-visible { outline:2px solid #ffe3a5; background:transparent; outline-offset:-3px !important; }
 #player-ui:not(.keyboard-controls) .guide-hit[data-machine-action]:focus-visible { outline:none; }
-.guide-launch { position:absolute; left:50%; transform:translateX(-50%); min-height:44px; padding:4px 16px; border:0; border-radius:12px; color:#f2d5a2; background:transparent; font:700 11px system-ui,sans-serif; text-transform:uppercase; letter-spacing:.04em; text-shadow:0 1px 3px #000; pointer-events:auto; }
+.guide-launch { position:absolute; min-width:44px; min-height:44px; padding:0; margin:0; border:0; border-radius:12px; color:transparent; background:transparent; font:700 11px system-ui,sans-serif; pointer-events:auto; }
+.guide-launch:focus-visible { background:rgba(255,215,94,.12); outline-offset:-2px !important; }
 
-/* THE SIGN. A modal is the title's nameplate: a riveted cast panel inside a
-   brass frame, hung on two chains that run up past the top of the screen. */
 .guide-modal { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:max(16px,var(--hoardling-safe-top, env(safe-area-inset-top))) max(12px,env(safe-area-inset-right)) max(16px,var(--hoardling-safe-bottom, env(safe-area-inset-bottom))) max(12px,env(safe-area-inset-left)); background:radial-gradient(ellipse 90% 70% at 50% 42%, rgba(24,12,7,.62), rgba(6,3,2,.9)); pointer-events:auto; touch-action:pan-y; }
 .guide-panel { position:relative; width:min(100%,520px); max-height:100%; display:flex; flex-direction:column; border-radius:14px; font-family:system-ui,sans-serif;
-  background:var(--rivets), linear-gradient(180deg, rgba(48,29,19,.98), rgba(26,16,11,.98) 42%, rgba(17,10,8,.99));
+  background:var(--rivets), linear-gradient(180deg, #301d13, #1a100b 42%, #110a08);
   box-shadow:inset 0 0 0 2px rgba(212,168,64,.62), inset 0 0 0 5px rgba(17,10,8,.95), inset 0 0 0 6px rgba(212,168,64,.2), 0 28px 70px rgba(0,0,0,.72); }
-/* The title's chain: open 2px brass rings, end to end, at centre ±75. One ring
-   per tile, and the ring fits its tile, so no link is clipped flat. */
 .guide-panel::before, .guide-panel::after { content:''; position:absolute; bottom:calc(100% - 4px); width:12px; height:100vh; pointer-events:none;
   background:radial-gradient(ellipse 4.6px 5.6px at 50% 50%, transparent 50%, #6f5220 54%, #e2b852 66%, #c89a3c 81%, #6f5220 93%, transparent 100%) center bottom / 12px 11.2px repeat-y;
   filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.7)); }
 .guide-panel::before { left:calc(50% - 81px); }
 .guide-panel::after { right:calc(50% - 81px); }
-/* 66 a side: the corner plate is 44 wide, 16 in, so the title keeps 6 of air
-   from it on both sides and stays centred on the sign. */
 .guide-header { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding:26px 66px 14px; }
 .guide-header > div { width:100%; }
 .guide-kicker { font:700 10.5px/1.4 system-ui,sans-serif; letter-spacing:.25em; color:#c9a86a; margin:0 0 6px; }
-/* A keep's name is a name, not an eyebrow: Title Case Georgia, never tracked. */
 .guide-modal[data-page="checkpoint"] .guide-body .guide-kicker { margin:0 0 6px; font:700 18px/1.25 Georgia,serif; letter-spacing:0; color:#ffe9c4; }
-/* The wordmark's casting: cream-gold-amber fill, a dark outline, a +3 drop.
-   UPPERCASE and no negative tracking, like every title the canvas draws. */
 .guide-header h2 { margin:0; font:700 clamp(20px,6vw,25px)/1.12 Georgia,serif; letter-spacing:.02em; text-transform:uppercase; text-wrap:balance; color:#ffd75e;
   background:linear-gradient(180deg, #fff3cf 0%, #ffd75e 42%, #e8a02a 78%, #b96a12 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
   filter:drop-shadow(0 0 .7px #5b2a10) drop-shadow(0 0 .7px #5b2a10) drop-shadow(0 3px 1.5px rgba(8,4,3,.8)); }
-/* Close / Resume / Back: a small riveted plate in the sign's corner. The words
-   stay in the DOM as the accessible name; the eye gets a drawn cross. */
 .guide-close { position:absolute; top:16px; right:16px; width:44px; height:44px; padding:0; border:0; border-radius:11px; font-size:0; color:transparent;
   background:var(--lip), var(--util); box-shadow:inset 0 0 0 1.5px var(--rim), var(--drop); }
 .guide-close::before, .guide-close::after { content:''; position:absolute; left:50%; top:50%; width:16px; height:2.5px; margin:-1.25px 0 0 -8px; border-radius:2px; background:#ffe9c4; box-shadow:0 1.5px 2px rgba(0,0,0,.75); transform:rotate(45deg); }
 .guide-close::after { transform:rotate(-45deg); }
-/* Tabs are containers, not controls: brass rim, no rivets; the open one brass-lit with the gold selection ring. */
-.guide-tabs { display:flex; flex-shrink:0; gap:8px; padding:4px 18px 2px; }
+.guide-tabs { display:flex; flex-wrap:wrap; flex-shrink:0; gap:6px; padding:4px 14px 2px; }
 .guide-tabs:empty { display:none; }
-.guide-tab { flex:1; min-height:44px; padding:4px 6px; border:0; border-radius:8px; color:#cdbb9c; font:700 11.5px/1.2 system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; text-shadow:var(--ink); background:var(--util); box-shadow:inset 0 0 0 1.5px rgba(212,168,64,.26); }
+.guide-tab { flex:1 1 74px; min-height:44px; padding:4px 3px; border:0; border-radius:8px; color:#cdbb9c; font:700 11.5px/1.2 system-ui,sans-serif; letter-spacing:.035em; text-transform:uppercase; text-shadow:var(--ink); background:var(--util); box-shadow:inset 0 0 0 1.5px rgba(212,168,64,.26); }
+
+@media (max-width:460px) {
+  .guide-tab { flex-basis:29%; }
+}
 .guide-tab[aria-pressed=true] { color:#ffe7a8; background:var(--lip), var(--brasslit); box-shadow:inset 0 0 0 2px rgba(255,215,94,.7), 0 2px 6px rgba(0,0,0,.45); }
-/* THE SCROLLER MUST STOP AT THE FRAME. The sign's rim is three inset
-   box-shadows on .guide-panel, and an inset shadow paints under its own
-   children — so the scrolling body ran straight over it and the last row
-   was sliced across the gold rim on every long page. The panel cannot take
-   overflow:hidden (its ::before/::after are the chains, which reach above
-   it), so the scroller insets past the 6px frame instead. */
 .guide-body { min-height:0; margin:0 6px 6px; padding:16px 16px 18px; overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; -webkit-overflow-scrolling:touch; border-radius:0 0 9px 9px; }
 .guide-copy { color:#e4d4ba; font-size:14px; line-height:1.55; margin:0 0 16px; }
 .guide-body .guide-kicker { color:#e8b86a; letter-spacing:.2em; }
 .guide-hero { display:flex; align-items:center; gap:13px; margin:0 0 20px; }
-.guide-hero img { width:88px; height:100px; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 8px 10px #0005); }
+.guide-hero img { width:88px; height:100px; object-fit:contain; flex-shrink:0; transform:scaleX(-1); filter:drop-shadow(0 7px 5px #0009) drop-shadow(0 0 12px #e8803738); }
 .guide-hero h3 { margin:0 0 6px; font:700 20px/1.15 Georgia,serif; color:#ffd75e; background:linear-gradient(180deg, #fff3cf, #ffd75e 45%, #e8a02a); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 2px 1px rgba(8,4,3,.8)); }
 .guide-hero p:not(.guide-kicker) { margin:0; color:#cdbb9c; font-size:12.5px; line-height:1.45; }
-/* Step numbers are struck coins, the keep rows' medallion, not outlined web boxes. */
 .guide-lesson { display:flex; align-items:flex-start; gap:14px; margin-bottom:16px; }
 .guide-number { width:34px; height:34px; flex-shrink:0; display:grid; place-items:center; border-radius:50%; border:1.5px solid rgba(120,74,12,.9); background:radial-gradient(circle at 36% 30%, #fff3c4 0 10%, #ffd24a 52%, #a86c14 100%); color:#3b2410; font:700 16px/1 Georgia,serif; box-shadow:0 2px 5px rgba(0,0,0,.55), inset 0 -2px 3px rgba(90,50,8,.35); }
 .guide-lesson h3 { font:700 17px/1.25 Georgia,serif; color:#ffe9c4; margin:4px 0 4px; }
 .guide-lesson p { margin:0; font-size:13px; color:#e4d4ba; line-height:1.5; }
-/* An aside is sunk into the plate, not ruled off with a coloured edge. */
 .guide-tip { margin:6px 0 18px; padding:12px 16px; border-radius:10px; color:#dcc8a6; font:italic 13.5px/1.55 Georgia,serif; background:linear-gradient(180deg, rgba(0,0,0,.34), rgba(0,0,0,.22)); box-shadow:inset 0 2px 4px rgba(0,0,0,.6), inset 0 -1px 0 rgba(255,226,170,.08); }
 .guide-button + .guide-tip { margin-top:16px; }
-/* Actions are forge plates: UTIL for the rest, EMBER for the one next action. */
 .guide-button { position:relative; display:block; width:100%; min-height:52px; margin-top:11px; padding:12px 28px; border:0; border-radius:12px; color:#fff6e6; font:700 14px/1.25 system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; text-shadow:var(--ink);
   background:var(--rivets), var(--lip), var(--util); box-shadow:inset 0 0 0 1.5px var(--rim), var(--drop); }
-/* press darkens, never moves: :active can stick after a touch, and a 1px
-   nudge left SPEED standing a pixel below SOUND in the pause row */
 .guide-button:active { filter:brightness(.88); }
 .guide-primary { min-height:56px; font-size:15.5px; color:#fff; background:var(--rivets), var(--lip), var(--ember); box-shadow:inset 0 0 0 1.5px var(--rim), 0 4px 12px rgba(120,20,12,.45), 0 0 22px rgba(255,120,60,.14); }
 .guide-pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:11px; }
 .guide-pair .guide-button { margin-top:0; padding-inline:14px; font-size:13px; }
 .guide-quiet { min-height:44px; margin-top:6px; background:none; box-shadow:none; color:rgba(255,233,196,.74); font-size:12px; letter-spacing:.14em; text-decoration:underline; text-underline-offset:4px; text-decoration-color:rgba(212,168,64,.5); }
-/* The pause readout is the HUD rail's sunk plate; cells split by the canon's dark-plus-pale pair. */
 .guide-stats { display:grid; grid-template-columns:repeat(3,1fr); margin:0 0 18px; padding:15px 0 13px; text-align:center; border-radius:12px; background:linear-gradient(180deg, rgba(22,13,9,.95), rgba(12,8,6,.97)); box-shadow:inset 0 0 0 1.5px rgba(212,168,64,.42), inset 0 2px 7px rgba(0,0,0,.6); }
 .guide-stats > div + div { box-shadow:inset 1px 0 rgba(0,0,0,.34), inset 2px 0 rgba(255,214,140,.10); }
 .guide-stats span { display:block; margin-bottom:6px; font:700 10px/1.2 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#c4b594; }
 .guide-stats strong { font:700 26px/1 Georgia,serif; color:#ffd75e; filter:drop-shadow(0 2px 2px rgba(0,0,0,.8)); }
-/* Machine rows are Cavern cards: brass rim, no rivets, the open one ringed in gold. */
 .guide-machine { margin-bottom:10px; border-radius:10px; background:var(--util); box-shadow:inset 0 0 0 1.5px rgba(212,168,64,.34), 0 2px 6px rgba(0,0,0,.35); }
+.guide-group { margin:4px 0 12px; color:#ffdc8a; font:700 13px/1.4 system-ui; text-transform:uppercase; letter-spacing:.1em; }
+.guide-raider + .guide-group { margin-top:20px; }
+.guide-raider summary { min-height:80px; }
+.guide-raider .guide-price { font-size:13px; color:#ffdb79; }
+.guide-raider .guide-price small { display:block; color:#e1be88; font:700 10px/1.5 system-ui; text-transform:uppercase; letter-spacing:.08em; }
+.guide-raider .guide-machine-detail { color:#f7e2c5; font-size:14px; line-height:1.45; }
+.guide-raider .guide-machine-detail p { margin-top:5px; }
+.guide-raider .guide-machine-detail .guide-kicker { font-size:10px; }
+.guide-raider summary img { background:radial-gradient(closest-side,#bc873f33,transparent); }
 .guide-machine[open] { box-shadow:inset 0 0 0 2px rgba(255,215,94,.7), 0 2px 6px rgba(0,0,0,.35); }
 .guide-machine summary { display:flex; align-items:center; gap:10px; padding:12px 14px 12px 10px; list-style:none; cursor:pointer; border-radius:10px; }
 .guide-machine summary::-webkit-details-marker { display:none; }
-.guide-machine summary img { width:48px; height:56px; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
+.guide-machine summary img { width:60px; height:60px; margin:-2px -6px; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 3px 4px #0009); }
 .guide-machine summary div { flex:1; }
 .guide-machine h3 { font:700 15px/1.2 Georgia,serif; margin:0 0 4px; color:#ffe9c4; }
-.guide-machine summary p { font-size:11.5px; line-height:1.45; color:#cdbb9c; margin:0; }
+.guide-machine summary p { font-size:12px; line-height:1.45; color:#cdbb9c; margin:0; }
 .guide-price { color:#ffd75e; font:700 15px Georgia,serif; white-space:nowrap; text-align:center; text-shadow:var(--ink); }
-/* a drawn chevron: the ⌄ / ⌃ characters changed face from device to device */
 .guide-price::after { content:''; display:block; width:7px; height:7px; margin:7px auto 0; border-right:2px solid #d4a840; border-bottom:2px solid #d4a840; transform:rotate(45deg); }
 .guide-machine[open] .guide-price::after { transform:translateY(3px) rotate(-135deg); }
 .guide-machine-detail { padding:0 16px 14px; font-size:12.5px; line-height:1.6; color:#d8c7ab; }
@@ -165,8 +147,101 @@ html, body {
 .guide-keys dt { color:#ffd75e; font-weight:700; }
 .guide-keys dd { color:#d8c7ab; }
 .guide-modal[data-page="briefing"] .guide-header { padding-inline:24px; }
+.guide-modal[data-page="briefing"] .guide-lesson strong { color:#ffda83; white-space:nowrap; }
+.guide-hit.is-held:not(:disabled), .guide-launch:active {
+  background:rgba(255,215,119,.14);
+  box-shadow:inset 0 0 0 2px #ffe3a5, inset 0 4px 12px #230d0077;
+}
+.guide-close:active,.guide-tab:active,.guide-machine summary:active { filter:brightness(1.3); }
+.guide-close.is-back::before { width:11px; margin:-4.5px 0 0 -6px; transform:rotate(-45deg); }
+.guide-close.is-back::after { width:11px; margin:2.5px 0 0 -6px; transform:rotate(45deg); }
+.guide-header .guide-kicker { text-transform:uppercase; }
+.guide-header .guide-kicker::before,.guide-header .guide-kicker::after {
+  content:''; display:inline-block; width:4px; height:4px; margin:0 6px 2px;
+  background:#d6a948; transform:rotate(45deg);
+}
+.guide-body { scroll-padding-block:24px; }
+.guide-body.has-more { --tail:22px; }
+.guide-body.has-above { --head:16px; }
+.guide-body.has-more, .guide-body.has-above {
+  -webkit-mask-image:linear-gradient(transparent,black var(--head,0px),black calc(100% - var(--tail,0px)),transparent);
+  mask-image:linear-gradient(transparent,black var(--head,0px),black calc(100% - var(--tail,0px)),transparent);
+}
+.guide-body > :last-child { margin-bottom:0; }
+.guide-panel .guide-button[aria-pressed], .guide-panel .guide-next {
+  padding:10px 54px 10px 17px; text-align:left; letter-spacing:.025em;
+  font-size:13px; box-shadow:inset 0 0 0 1px #946c38, var(--drop);
+  background:var(--lip),var(--util);
+}
+.guide-panel .guide-button[aria-pressed=true] {
+  background:var(--lip),linear-gradient(#61401d,#39220f);
+  color:#fff0c7; box-shadow:inset 0 0 0 1px #c69a4c,var(--drop);
+}
+.guide-button[aria-pressed]::after, .guide-next::after {
+  content:''; position:absolute; right:15px; top:50%; transform:translateY(-50%);
+}
+.guide-button[aria-pressed]::after {
+  width:32px; height:18px; border-radius:12px;
+  background:radial-gradient(circle at 9px center,#c4b49b 6px,transparent 7px),#1c130f;
+  box-shadow:inset 0 0 0 1px #907252,inset 0 2px 3px #0008;
+}
+.guide-button[aria-pressed=true]::after {
+  background:radial-gradient(circle at 23px center,#fff2ce 6px,transparent 7px),#a06a1e;
+  box-shadow:inset 0 0 0 1px #f7c55f,inset 0 2px 3px #0008;
+}
+.guide-panel .guide-pair .guide-button { padding-inline:8px 37px; text-align:center; font-size:12.5px; letter-spacing:0; }
+.guide-pair .guide-button[aria-pressed]::after { right:8px; scale:.84; transform-origin:right top; }
+.guide-pair .guide-button[data-pause-speed]::after {
+  width:17px; height:12px; border-radius:0; right:15px;
+  background:currentColor; box-shadow:none;
+  clip-path:polygon(0 0,50% 50%,50% 0,100% 50%,50% 100%,50% 50%,0 100%);
+}
+.guide-panel .guide-next { padding-right:36px; }
+.guide-next::after { width:8px; height:8px; border-right:2px solid #e6bc73; border-top:2px solid #e6bc73; right:20px; transform:translateY(-50%) rotate(45deg); }
+.guide-exits { display:grid; grid-template-columns:1fr 1fr; margin-top:16px; padding-top:6px; border-top:1px solid #92612f88; }
+.guide-exits .guide-button { letter-spacing:.02em; font-size:12px; padding:6px; margin-top:0; color:#e7c99c; }
+.guide-exits .guide-button:last-child { color:#ffb49e; }
 .guide-modal[data-page="pause"] .guide-stats strong { font-size:clamp(20px,5.8vw,24px); }
-/* Short phones keep every plate a 44pt target; only the air and the type tighten. */
+.guide-modal[data-page="pause"] .guide-header { padding-inline:60px; }
+.guide-modal[data-page="pause"] .guide-kicker { letter-spacing:.12em; }
+.guide-modal[data-page="pause"] .guide-body { padding-bottom:10px; }
+.guide-track {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 8px;
+  margin:0 0 11px; padding:0 0 11px; border-bottom:1px solid #8e693f88;
+  color:#ffdf94; font:700 15px/1.25 Georgia,serif;
+}
+.guide-track span { font:700 10px/1.4 system-ui; text-transform:uppercase; letter-spacing:.08em; color:#e7bd7b; }
+.guide-track strong { overflow-wrap:anywhere; }
+@media (max-height:700px) {
+  .guide-track { margin-bottom:6px; padding-bottom:6px; }
+  .guide-track strong { font-size:14px; }
+}
+.guide-modal[data-page="audio"] [data-audio-level] {
+  margin:10px 0 3px; font:700 15px/1.25 Georgia,serif; color:#ffe8bd;
+}
+.guide-meter { display:grid; grid-template-columns:44px 1fr 44px; gap:10px; align-items:center; }
+.guide-meter .guide-button { margin:0; min-height:44px; height:44px; font:600 23px/1 system-ui; padding:0; background:var(--lip),var(--util); }
+.guide-meter input {
+  -webkit-appearance:none; appearance:none; height:44px; width:100%; min-width:0; cursor:pointer; touch-action:none;
+  border:0; border-radius:6px; margin:0; background:transparent; accent-color:#ffdb79;
+  --rail:linear-gradient(90deg,#d78c27,#ffdb79) left / var(--level,0%) 100% no-repeat, #090503;
+  --thumb:radial-gradient(circle at 38% 30%,#fff7d9,#ffd15d 47%,#aa5a0a 90%);
+}
+.guide-meter input::-webkit-slider-runnable-track { height:8px; border-radius:5px; background:var(--rail); box-shadow:0 1px #ffe2aa44,inset 0 1px 2px #0008; }
+.guide-meter input::-webkit-slider-thumb {
+  -webkit-appearance:none; width:25px; height:25px; border-radius:50%; margin-top:-8.5px;
+  background:var(--thumb); border:1px solid #fbd078; box-shadow:0 1px 5px #000;
+}
+.guide-meter input::-moz-range-track { height:8px; border-radius:5px; background:var(--rail); }
+.guide-meter input::-moz-range-thumb { width:24px; height:24px; border-radius:50%; border:1px solid #fbd078; background:var(--thumb); }
+.guide-meter .guide-button:disabled { color:#b6a488; box-shadow:inset 0 0 0 1px #856942; background:#201711; }
+.guide-modal[data-page="audio"] .guide-tip { margin:16px 0 0; }
+@media (max-height:700px) {
+  .guide-modal[data-page="audio"] .guide-body { padding-top:2px; }
+  .guide-modal[data-page="audio"] .guide-tip { padding:8px 12px; margin:10px 0 0; font-size:13px; line-height:1.4; }
+  .guide-modal[data-page="pause"] .guide-body { padding-top:6px; }
+  .guide-exits { margin-top:10px; padding-top:2px; }
+}
 @media (max-height:700px) {
   .guide-header { padding-top:20px; padding-bottom:8px; }
   .guide-header h2 { font-size:clamp(20px,6vw,24px); }
@@ -186,3 +261,236 @@ html, body {
 .guide-placement.blocked { border-color:#ff9d81; background:#ff7a5625; color:#ffcfbc; }
 
 #game-canvas:focus-visible { outline: 2px solid #e1bd69; outline-offset: -2px; }
+
+.guide-prologue {
+  display:flex; align-items:center; gap:16px; margin:0 0 18px; padding:0 4px 14px;
+  border-bottom:1px solid rgba(250,195,96,.25);
+  background:radial-gradient(ellipse 23% 48% at 14% 48%,rgba(230,128,47,.26),transparent);
+}
+.guide-prologue img { width:80px; height:90px; object-fit:contain; transform:scaleX(-1); filter:drop-shadow(0 6px 4px #0009); }
+.guide-prologue p { margin:0; font:italic 16px/1.4 Georgia,serif; color:#ffcd87; }
+@media (max-height:740px), (max-width:350px) {
+  .guide-prologue { gap:10px; margin-bottom:10px; padding:0 0 9px; }
+  .guide-prologue img { width:58px; height:64px; }
+  .guide-prologue p { font-size:13px; line-height:1.3; }
+}
+@media (max-height:610px) {
+  .guide-modal[data-page="briefing"] .guide-header { padding-block:14px 2px; }
+  .guide-modal[data-page="briefing"] .guide-lesson { margin-bottom:7px; gap:9px; }
+  .guide-modal[data-page="briefing"] .guide-lesson h3 { margin-top:0; }
+  .guide-modal[data-page="briefing"] .guide-lesson p { line-height:1.32; }
+}
+
+.guide-modal[data-page="checkpoint"] .guide-header h2 { font-size:clamp(19px,5.2vw,24px); }
+.guide-modal[data-page="checkpoint"] .guide-header { padding-inline:66px; }
+.guide-unlock { color:#eaba75; display:block; margin-top:4px; font:600 12px/1.35 system-ui,sans-serif; }
+.guide-machine-detail .guide-kicker { margin:0; letter-spacing:.12em; }
+.guide-machine-detail { font-size:13px; line-height:1.5; }
+.guide-machine-detail strong { color:#ffda80; }
+.guide-rates { display:flex; gap:8px; margin:8px 0; }
+.guide-rates span { color:#ffe0a2; background:#100a08; flex:1 0 auto; border-radius:7px; text-align:center; padding:9px 3px; font-size:12px; font-weight:700; }
+@media(max-width:389px) {
+  .guide-modal[data-page="checkpoint"] .guide-header { padding-inline:28px; }
+  .guide-modal[data-page="checkpoint"] .guide-header h2 { margin-top:32px; }
+  .guide-machine summary { padding-right:10px; gap:8px; }
+  .guide-machine summary img { width:50px; height:50px; }
+  .guide-machine-detail { padding-inline:10px; }
+}
+
+.friend-modal {
+  position:fixed; inset:auto; margin:0; max-width:none; max-height:none; border:0;
+  padding:max(12px,var(--hoardling-safe-top,env(safe-area-inset-top))) max(12px,env(safe-area-inset-right))
+          max(12px,var(--hoardling-safe-bottom,env(safe-area-inset-bottom))) max(12px,env(safe-area-inset-left));
+  pointer-events:auto; overflow:hidden; color:#fff0d6;
+  background:linear-gradient(to bottom,rgba(10,5,12,.47),rgba(11,5,8,.82) 58%,rgba(9,5,10,.63)),
+             var(--friend-cave,none) center top / cover no-repeat,#100b12;
+}
+.friend-modal[open] { display:flex; align-items:center; justify-content:center; }
+.friend-modal::backdrop { background:#0d070752; }
+.friend-panel {
+  --pad:clamp(14px,4.8vw,22px);
+  width:min(100%,458px); max-height:100%; padding:0 var(--pad) 16px;
+  background:var(--rivets),radial-gradient(ellipse 76% 36% at 50% 18%,#80451a66,transparent),
+             linear-gradient(180deg,#392217,#1e120d 50%,#120b09);
+  text-align:center; overflow-wrap:anywhere;
+}
+#player-ui .friend-panel:focus { outline:none; }
+.friend-heading { flex:none; padding:24px 4px 10px; }
+.friend-heading h2 {
+  font:700 clamp(20px,6vw,28px)/1.16 Georgia,serif; text-transform:uppercase; text-wrap:balance;
+  color:#ffdf87; text-shadow:0 2px 0 #7a4111,0 3px 4px #0d0402; letter-spacing:.01em;
+}
+.friend-eyebrow {
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  font:750 11px/1.3 system-ui,sans-serif; color:#e2bc7e; text-transform:uppercase;
+  letter-spacing:.18em; margin-bottom:6px;
+}
+.friend-eyebrow::before,.friend-eyebrow::after { content:""; height:1px; width:24px; background:#a6783d; }
+.friend-scroll {
+  min-height:0; overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y;
+  margin-inline:-5px; padding:0 5px 4px; scrollbar-width:thin; scrollbar-color:#ae7a3c transparent;
+}
+.friend-art {
+  display:block; width:100%; height:auto; margin:0 auto 6px;
+  pointer-events:none;
+}
+.friend-results .friend-art { width:74%; }
+.friend-copy { margin:0 auto 16px; font:500 15px/1.42 system-ui,sans-serif; color:#efdbbf; text-wrap:balance; }
+.friend-status,.friend-error {
+  margin:10px 0; padding:9px 12px; border-radius:8px; background:#0c080689; color:#ffdf91;
+  font:600 14px/1.35 system-ui,sans-serif;
+}
+.friend-error:not(.friend-hint) { color:#ffbfaa; background:#571f18; }
+.friend-status:empty,.friend-error:empty { margin:0; padding:0; }
+.friend-actions { display:grid; gap:10px; margin-top:8px; }
+.friend-button {
+  position:relative; display:flex; align-items:center; justify-content:center; gap:10px;
+  min-width:0; min-height:52px; padding:11px 16px; border:0; border-radius:11px;
+  background:var(--lip),var(--util); box-shadow:inset 0 0 0 1.5px var(--rim),var(--drop);
+  color:#ffedcf; text-shadow:var(--ink); font:700 16px/1.22 system-ui,sans-serif;
+  pointer-events:auto; touch-action:manipulation; cursor:pointer;
+}
+.friend-button strong { font:inherit; }
+.friend-button small { display:block; text-wrap:balance; font:500 13px/1.35 system-ui,sans-serif; margin-top:4px; color:#efd7b6; }
+.friend-button canvas { width:42px; height:44px; flex:none; object-fit:contain; filter:drop-shadow(0 2px 3px #100704); }
+.friend-option { min-height:75px; text-align:left; justify-content:flex-start; padding-right:30px; }
+.friend-option::after,.friend-back::before {
+  content:""; width:8px; height:8px; border-right:2px solid #ffdc91; border-top:2px solid #ffdc91; transform:rotate(45deg);
+}
+.friend-option::after { position:absolute; right:16px; }
+.friend-primary {
+  color:#fff8e6; background:var(--lip),var(--ember);
+  box-shadow:inset 0 0 0 1.5px #ffca72,inset 0 -4px 0 #54171950,var(--drop);
+}
+.friend-primary small { color:#fff2d9; }
+.friend-back {
+  flex:none; margin-top:10px; min-height:46px; padding:8px 15px;
+  background:#0e080570; color:#efcf9c; font-size:14px;
+  box-shadow:inset 0 0 0 1px #aa7a40a8;
+}
+.friend-back::before { transform:rotate(-135deg); }
+.friend-button:active:enabled { filter:brightness(1.18); transform:translateY(1px); }
+.friend-button:disabled { color:#b69d83; background:#241d18; box-shadow:inset 0 0 0 1px #6d533a; cursor:default; }
+.friend-button:disabled small { color:#cab497; }
+.friend-code,.friend-field input {
+  display:block; width:100%; margin:8px 0 12px; border:1px solid #be8f45; border-radius:9px;
+  padding:12px 4px; background:#120b08; color:#ffe3a3; text-align:center; text-transform:uppercase;
+  font:700 clamp(16px,4.6vw,20px)/1.35 ui-monospace,Menlo,monospace; font-variant-numeric:slashed-zero;
+  user-select:text; -webkit-user-select:text; -webkit-touch-callout:default; touch-action:auto;
+}
+.friend-room { font-size:clamp(23px,7vw,29px); letter-spacing:.09em; }
+.friend-field { display:block; font:650 14px/1.4 system-ui,sans-serif; color:#ffda90; text-align:left; }
+.friend-field input { font-size:16px; min-height:48px; }
+.friend-field input::placeholder { font-size:14px; font-weight:500; color:#b69f84; opacity:1; text-transform:none; }
+.friend-field input[aria-invalid=true] { border-color:#f4856e; }
+.friend-scores {
+  width:100%; table-layout:fixed; margin-bottom:12px; border-spacing:0; background:#0c07069c;
+  border-radius:9px; box-shadow:inset 0 0 0 1px #b6864277; font:600 14px/1.3 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.friend-scores th,.friend-scores td { padding:7px 4px; }
+.friend-scores th:first-child,.friend-scores td:first-child { width:42%; text-align:left; padding-left:12px; }
+.friend-scores thead { color:#f7c363; }
+.friend-scores tbody th { font-size:13px; color:#edd8bc; font-weight:500; }
+.friend-scores tbody tr:first-child > * { border-top:1px solid #765126; }
+.friend-scores .friend-decider > * { color:#ffe48f; font-weight:800; background:#bc7b202b; }
+.friend-modal:is([data-size=compact],[data-size=short]) .friend-panel { --pad:14px; padding-bottom:12px; }
+.friend-modal:is([data-size=compact],[data-size=short]) .friend-heading { padding:17px 0 8px; }
+.friend-modal:is([data-size=compact],[data-size=short]) .friend-copy { font-size:14px; line-height:1.32; margin-bottom:10px; }
+.friend-modal:is([data-size=compact],[data-size=short]) .friend-button { min-height:44px; padding-block:9px; }
+.friend-modal:is([data-size=compact],[data-size=short]) .friend-option { padding-inline:10px 25px; gap:7px; }
+.friend-modal:is([data-size=compact],[data-size=short]) .friend-option::after { right:13px; }
+.friend-modal:is([data-size=compact],[data-size=short]) .friend-option small { font-size:12.5px; line-height:1.3; }
+.friend-modal:is([data-size=compact],[data-size=short]) .friend-actions { gap:7px; }
+.friend-modal:is([data-size=compact],[data-size=short]) .friend-back { margin-top:6px; }
+.friend-modal:is([data-size=compact],[data-size=short]) .friend-results .friend-art { width:48%; }
+.friend-modal:is([data-size=compact],[data-size=short]) .friend-scores :is(td,th) { padding-block:4px; }
+.friend-modal[data-size=short] .friend-art,.friend-modal[data-size=short] .friend-eyebrow { display:none; }
+.friend-modal[data-size=short] .friend-heading h2 { font-size:18px; }
+.friend-modal[data-size=short] .friend-heading { padding-block:13px 6px; }
+#player-ui .friend-entry-actions .friend-back { margin-top:0; }
+.friend-modal[data-size=short] .friend-entry .friend-copy { display:none; }
+.friend-modal[data-size=short] .friend-entry .friend-scroll { padding-bottom:1px; }
+.friend-modal[data-size=short] .friend-entry .friend-field span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+.friend-modal[data-size=short] .friend-entry-actions { grid-template-columns:1.16fr 1fr; margin-top:4px; }
+.friend-modal[data-size=short] .friend-entry-actions .friend-button { padding:6px; font-size:13.5px; }
+.friend-modal[data-size=short] .friend-field input { margin:4px 0; min-height:44px; padding-block:9px; }
+.friend-modal[data-size=short] .friend-error:not(:empty) { font-size:13px; padding:5px; margin:6px 0 0; }
+@media (forced-colors:active) {
+  .friend-button,.friend-panel { border:1px solid ButtonText; }
+}
+
+.friend-modes .friend-option { gap:14px; font-size:17px; }
+.friend-modes .friend-option small { font-size:13.5px; margin-top:3px; }
+.friend-modes .friend-copy {
+  color:#f5d394; font-size:14px; font-weight:650;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+}
+.friend-modes .friend-copy::before,.friend-modes .friend-copy::after {
+  content:""; height:1px; flex:1; max-width:55px;
+  background:linear-gradient(to right,transparent,#aa743b);
+}
+.friend-modes .friend-copy::after { transform:rotate(180deg); }
+.friend-modes .friend-emblem {
+  flex:none; display:grid; place-items:center; width:50px; height:50px;
+  background:radial-gradient(circle at 50% 75%,#ac691f55,#1e0e0bcc 70%);
+  border:1px solid #eeb65677; border-radius:50%;
+  box-shadow:inset 0 2px 5px #150705aa,0 1px 0 #ffdd8e40;
+}
+.friend-emblem canvas { width:39px; height:40px; }
+.friend-modes [data-friend-action=pass] canvas { width:46px; height:44px; }
+.friend-online .friend-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.friend-online .friend-option {
+  min-height:106px; text-align:center; padding:13px 5px; gap:7px;
+  flex-direction:column; justify-content:center; font-size:16px;
+}
+.friend-online .friend-option::after { display:none; }
+.friend-online .friend-scroll .friend-copy { color:#e9d2b4; font-size:14px; }
+.friend-network { grid-column:1 / -1; margin:7px 0 0; }
+.friend-network ~ button { grid-column:1 / -1; min-height:46px; font-size:15px; }
+.friend-room-icon {
+  width:27px; height:27px; position:relative; display:block;
+  border:1.5px solid #ffda88; border-radius:50%; background:#1e0c086b;
+  box-shadow:0 1px 3px #20090099;
+}
+.friend-room-icon::before,.friend-room-icon::after {
+  content:""; position:absolute; top:50%; left:50%; width:13px; height:2px;
+  background:#ffe09a; transform:translate(-50%,-50%); border-radius:2px;
+}
+.friend-room-icon::after { transform:translate(-50%,-50%) rotate(90deg); }
+[data-friend-action=join] .friend-room-icon::after {
+  background:none; width:8px; height:8px; border-right:2px solid #ffe09a; border-top:2px solid #ffe09a;
+  transform:translate(-38%,-50%) rotate(45deg);
+}
+.friend-modal[data-size=compact] .friend-emblem { width:43px; height:43px; }
+.friend-modal[data-size=compact] .friend-emblem canvas { width:35px; height:36px; }
+.friend-modal[data-size=compact] .friend-modes .friend-option { min-height:63px; font-size:16px; }
+.friend-modal[data-size=compact] .friend-modes .friend-option small { font-size:12.5px; }
+.friend-modal:is([data-size=compact],[data-size=short]) .friend-online .friend-option {
+  min-height:84px; padding:9px 3px; font-size:14px; gap:4px;
+}
+.friend-modal[data-size=compact] .friend-network { margin-top:4px; }
+
+.guide-modal[data-page="forecast"] .guide-header { padding:20px 61px 6px; }
+.guide-modal[data-page="forecast"] .guide-body { padding-top:4px; }
+.guide-modal[data-page="forecast"] .guide-kicker { letter-spacing:.13em; }
+.forecast-count { margin:0 0 14px; color:#efc987; font:650 13px/1.35 system-ui,sans-serif; text-align:center; }
+.forecast-tip { margin:0 0 14px; padding:11px 14px; border:1px solid #49757a; border-radius:10px; color:#e6f7f5; font:500 14px/1.4 system-ui,sans-serif; background:linear-gradient(130deg,#123944,#0e222a); }
+.forecast-qty { min-width:30px; color:#ffdb79; font:bold 17px Georgia,serif; text-align:center; }
+[data-page="forecast"] .guide-raider summary { min-height:72px; padding:9px 12px 9px 8px; gap:8px; }
+[data-page="forecast"] .guide-raider summary img { width:52px; height:56px; margin:0 -4px; }
+.forecast-pick { display:flex; align-items:center; gap:9px; justify-content:center; text-align:left; padding:6px 12px; font-size:14px; text-transform:none; letter-spacing:0; }
+.forecast-pick img { width:44px; height:44px; object-fit:contain; filter:drop-shadow(0 3px 4px #0009); }
+.forecast-pick small { display:block; margin-top:3px; color:#ffd782; font:600 12px system-ui,sans-serif; }
+@media (max-width:350px) {
+  [data-page="forecast"] .guide-raider summary { padding-inline:5px 9px; gap:6px; }
+  [data-page="forecast"] .guide-raider summary img { width:42px; height:46px; }
+  .forecast-tip { font-size:13px; }
+}
+@media (max-height:620px) {
+  [data-page="forecast"] .guide-raider summary { min-height:60px; padding-block:6px; }
+  [data-page="forecast"] .guide-raider summary img { height:46px; }
+  [data-page="forecast"] .guide-body { padding-bottom:9px; }
+  [data-page="forecast"] .forecast-count { margin-bottom:9px; }
+  [data-page="forecast"] .forecast-tip { padding-block:8px; margin-bottom:9px; }
+}
