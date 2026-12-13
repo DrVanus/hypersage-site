@@ -154,6 +154,12 @@
   const caption = document.querySelector('.preview-caption');
   if (hero && selector && caption) {
     const buttons = [...selector.querySelectorAll('[data-preview]')];
+    const captions = {
+      scan: 'Illustrative scan',
+      market: 'Sample sets',
+      home: 'Sample collection',
+      hound: 'Ask Hound (limited preview)'
+    };
     let revision = 0;
     for (const button of buttons) {
       const path = 'screenshots/' + button.dataset.preview + '.webp';
@@ -188,7 +194,7 @@
           fade.finished.then(remove, remove);
         }
         for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
-        caption.textContent = (button.dataset.preview === 'scan' ? 'Illustrative scan' : 'Sample collection') + ' · Tap to enlarge';
+        caption.textContent = captions[button.dataset.preview] + ' · Tap to enlarge';
       });
     }
     selector.hidden = false;

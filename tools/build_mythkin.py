@@ -900,7 +900,7 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
 <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
 <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
-<link rel="stylesheet" href="style.css?v=20261212d">
+<link rel="stylesheet" href="style.css?v=20261213portraits">
 <script type="application/ld+json">
 {app_ld}
 </script>
@@ -990,6 +990,16 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
       <button type="button" class="lit-pause" id="lit-pause"
               aria-label="Pause the changing portrait" hidden></button>
     </div>
+    <figcaption class="lit-controls" hidden>
+      <button type="button" aria-label="Previous character" aria-controls="lit-frame">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <span class="lit-position"></span>
+      <button type="button" aria-label="Next character" aria-controls="lit-frame">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+      <span class="sr-only" role="status"></span>
+    </figcaption>
   </figure>
 </div></section>
 
@@ -1219,22 +1229,41 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
   var slides=frame.querySelectorAll('.slide');
   if(slides.length<2)return;
   var btn=document.getElementById('lit-pause');
+  var controls=document.querySelector('.lit-controls');
+  var position=controls.querySelector('.lit-position');
+  var status=controls.querySelector('[role="status"]');
+  var revision=0,requested=0;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)');
   var i=0,timer,fade,paused=false,hover=false,focused=false,visible=!('IntersectionObserver' in window);
 
   function moving(){{
     return visible && !paused && !hover && !focused && !document.hidden && !reduce.matches;
   }}
-  async function advance(){{
-    // Keep the current portrait and its byline together until a successor can paint.
-    for(var step=1;step<slides.length;step++){{
-      var n=(i+step)%slides.length;
+  // Manual browsing stays on the chosen introduction until Resume.
+  async function advance(direction=1,manual=false){{
+    var order=++revision;
+    if(manual){{
+      paused=true;
+      sync();
+    }}
+    // Count rapid requests from the last destination, even while decoding.
+    requested=((manual?requested:i)+direction+slides.length)%slides.length;
+    for(var step=0;step<slides.length;step++){{
+      var n=(requested+step*direction+slides.length)%slides.length;
+      if(n===i)break;
       var image=slides[n].querySelector('img');
       image.loading='eager';
       try{{
         if(image.decode)await image.decode();
-      }}catch(error){{continue;}}
-      if(!moving() && slides[i].querySelector('img').naturalWidth)return;
+      }}catch(error){{
+        if(order!==revision)return;
+        continue;
+      }}
+      if(order!==revision)return;
+      if(!manual && !moving() && slides[i].querySelector('img').naturalWidth){{
+        requested=i;
+        return;
+      }}
       if(!image.complete || !image.naturalWidth)continue;
       var old=slides[i];
       old.classList.remove('on');
@@ -1243,31 +1272,61 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
       slides[i].classList.add('on');
       slides[i].removeAttribute('aria-hidden');
       // Only the picture dissolves. The quote and room label never double up.
-      if(old.animate && moving()){{
+      if(fade)fade.cancel();
+      if(old.animate && !reduce.matches){{
         fade=old.animate([{{opacity:1,zIndex:2}},{{opacity:0,zIndex:2}}],
           {{duration:240,easing:'cubic-bezier(.42,0,.22,1)'}});
       }}
       break;
     }}
+    requested=i;
+    if(manual){{
+      var quote=slides[i].querySelector('.quote');
+      status.textContent=quote.querySelector('b').textContent+' — '+quote.querySelector('p').textContent;
+    }}
     sync();
   }}
   function sync(){{
     clearTimeout(timer);
+    position.textContent=(i+1)+' / '+slides.length;
     if(moving()){{
       slides[(i+1)%slides.length].querySelector('img').loading='eager';
       timer=setTimeout(advance,{HERO_MS});
-    }}else if(fade)fade.cancel();
+    }}else if(fade && (reduce.matches || document.hidden || !visible))fade.cancel();
     btn.hidden=reduce.matches;
     btn.dataset.state=paused?'paused':'playing';
     btn.setAttribute('aria-label',
       paused?'Resume the changing portrait':'Pause the changing portrait');
   }}
+  controls.hidden=false;
+  controls.querySelectorAll('button').forEach(function(button,index){{
+    button.addEventListener('click',function(){{advance(index?1:-1,true);}});
+  }});
+  controls.addEventListener('keydown',function(e){{
+    if(e.altKey || e.metaKey || e.ctrlKey || e.shiftKey)return;
+    if(e.key!=='ArrowLeft' && e.key!=='ArrowRight')return;
+    e.preventDefault();
+    advance(e.key==='ArrowLeft'?-1:1,true);
+  }});
+  // A scroll, pinch or tap on the pause button belongs to the browser.
+  var start;
+  frame.addEventListener('touchstart',function(e){{
+    start=e.touches.length===1 && !e.target.closest('button') ? e.touches[0] : null;
+  }},{{passive:true}});
+  frame.addEventListener('touchcancel',function(){{start=null;}});
+  frame.addEventListener('touchend',function(e){{
+    if(!start)return;
+    var end=e.changedTouches[0], dx=end.clientX-start.clientX, dy=end.clientY-start.clientY;
+    start=null;
+    if(!e.touches.length && Math.abs(dx)>42 && Math.abs(dx)>2*Math.abs(dy))
+      advance(dx<0?1:-1,true);
+  }},{{passive:true}});
   frame.addEventListener('pointerenter',function(e){{
     if(e.pointerType!=='touch'){{hover=true;sync();}}
   }});
   frame.addEventListener('pointerleave',function(){{hover=false;sync();}});
-  frame.addEventListener('focusin',function(){{focused=true;sync();}});
-  frame.addEventListener('focusout',function(){{focused=false;sync();}});
+  frame.parentElement.addEventListener('focusin',function(){{focused=true;sync();}});
+  frame.parentElement.addEventListener('focusout',function(){{focused=false;sync();}});
   document.addEventListener('visibilitychange',sync);
   if(reduce.addEventListener)reduce.addEventListener('change',sync);
   else reduce.addListener(sync);
@@ -1283,7 +1342,7 @@ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{
     }}).observe(frame);
   }}
   var first=slides[0].querySelector('img');
-  first.addEventListener('error',advance,{{once:true}});
+  first.addEventListener('error',function(){{advance();}},{{once:true}});
   if(first.complete&&!first.naturalWidth)advance();
   else sync();
 }})();

@@ -18,7 +18,6 @@ Playwright pages are visible, so this measures the code.
 from __future__ import annotations
 
 import http.server
-import socketserver
 import sys
 import threading
 from pathlib import Path
@@ -55,7 +54,11 @@ def serve(root: Path):
             except (BrokenPipeError, ConnectionResetError):
                 pass
 
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), H)
+    # Allow the browser to fetch a full row of portraits concurrently.
+    class Server(http.server.ThreadingHTTPServer):
+        request_queue_size = 64
+
+    httpd = Server(("127.0.0.1", 0), H)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, httpd.server_address[1]
 
@@ -128,6 +131,18 @@ def main() -> int:
               "Reduce Motion means it never moves", f"{start!r}")
         check(pg.get_attribute("#lit-pause", "hidden") is not None,
               "and there is no pause control for a thing that is not moving")
+
+        # Every opening line must remain reachable when the timer is off.
+        pg.locator('.lit-controls button').last.click()
+        pg.wait_for_function("() => document.querySelector('.lit-position').textContent.startsWith('2 /')")
+        check(pg.evaluate(NAME) != start, "a reader can advance with reduced motion")
+        pg.keyboard.press("ArrowLeft")
+        pg.wait_for_function("() => document.querySelector('.lit-position').textContent.startsWith('1 /')")
+        check(pg.evaluate(NAME) == start, "the arrow key returns to the original introduction")
+        pg.locator('.lit-controls button').first.click()
+        pg.wait_for_function("() => document.querySelector('#lit-frame .slide:last-of-type').classList.contains('on')")
+        check(pg.evaluate(NAME) in pg.locator('.lit-controls [role=status]').text_content(),
+              "manual navigation wraps and announces the selected character")
         pg.close()
 
         # ---- the byline is a byline, not a quotation, on every slide
@@ -188,9 +203,9 @@ def main() -> int:
         band = """() => {
           const im = [...document.querySelectorAll('.mrow img')];
           const lo = innerWidth * 0.08, hi = innerWidth * 0.92;
-          const v = im.filter(i => { const r = i.getBoundingClientRect();
+          const v = im.filter(i => { const r = i.parentElement.getBoundingClientRect();
             return r.left >= lo && r.right <= hi && r.bottom > 0 && r.top < innerHeight; });
-          return { seen: v.length, blank: v.filter(i => i.naturalWidth === 0).length };
+          return { seen: v.length, blank: v.filter(i => !i.offsetWidth || !i.naturalWidth).length };
         }"""
         for label, vp, scroll in (("desktop", {"width": 1280, "height": 900}, 0),
                                   ("phone", {"width": 402, "height": 874}, 900)):
@@ -277,30 +292,35 @@ def main() -> int:
                         is_mobile=True, has_touch=True)
         pg.goto(url, wait_until="load")
         pg.wait_for_timeout(1500)
-        pg.evaluate("() => document.querySelector('.marquee').scrollIntoView()")
-        pg.wait_for_timeout(800)
-        tap = pg.evaluate("""() => { const r = document.querySelector('.mrow .mtile')
-                                       .getBoundingClientRect();
-                                     return {x: r.x + r.width / 2, y: r.y + r.height / 2}; }""")
+        # Chromium can synthesize :hover on a tap even when the fine-pointer
+        # styles are disabled. Measure the visible row and its captions directly.
+        pg.evaluate("""() => document.querySelector('.mrow')
+            .scrollIntoView({block:'center', behavior:'instant'})""")
+        pg.wait_for_timeout(500)
+        tap = pg.evaluate("""() => {
+          const row = document.querySelector('.mrow');
+          const tile = [...row.querySelectorAll('.mtile')].find(el => {
+            const r = el.getBoundingClientRect();
+            return r.left >= 50 && r.right < innerWidth;
+          });
+          const r = tile.getBoundingClientRect();
+          return {x:r.x + r.width / 2, y:r.y + r.height / 2,
+                  hit:tile.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))};
+        }""")
+        check(tap["hit"], "the phone tap lands on a visible portrait")
         pg.touchscreen.tap(tap["x"], tap["y"])
+        pg.wait_for_timeout(350)
+        before = pg.locator(".mrow").first.evaluate("row => row.getBoundingClientRect().x")
         pg.wait_for_timeout(700)
-        # ASSERT THE SYMPTOM, NOT A PROXY FOR IT.
-        # The first version of this check read animationPlayState and demanded
-        # "running" — and went red on a page whose guard was working perfectly.
-        # The tap had scrolled the marquee out of view, so the idle observer
-        # stopped the row exactly as designed, and the check blamed the hover
-        # guard for the scroll pause. play-state has two legitimate causes and
-        # cannot tell them apart.
-        # Sticky :hover has one unambiguous fingerprint — a tile still matching
-        # :hover with no pointer on the page. Measure that.
-        after = pg.evaluate("""() => ({
-          hovered: [...document.querySelectorAll('.mtile')].filter(e => e.matches(':hover')).length,
-          labelled: [...document.querySelectorAll('.mtile b')]
-                      .filter(e => +getComputedStyle(e).opacity > 0.05).length,
-        })""")
-        check(after["hovered"] == 0 and after["labelled"] == 0,
-              "a tap on a phone leaves no stuck :hover and no stranded label",
-              str(after))
+        after = pg.evaluate("""() => {
+          const r = document.querySelector('.mrow').getBoundingClientRect();
+          return {x:r.x, visible:r.top>=0 && r.bottom<=innerHeight,
+            labelled:[...document.querySelectorAll('.mtile b')]
+              .filter(e => +getComputedStyle(e).opacity > 0.05).length};
+        }""")
+        check(after["visible"] and abs(after["x"] - before) > 1 and after["labelled"] == 0,
+              "a tapped row keeps moving without a stranded label",
+              f"start={before}, after={after}")
         pg.close()
 
         b.close()

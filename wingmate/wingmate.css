@@ -101,6 +101,9 @@ nav a, footer a, .faces, .demo-link, .listen { text-decoration: none; }
 .team img { background: #182029; border-radius: 50%; }
 .team h3 { color: var(--tint); font-size: 1.63rem; }
 .team article > p:first-of-type { flex-grow: 1; }
+@supports (grid-template-rows: subgrid) {
+  .team article { display: grid; grid-row: span 5; grid-template-rows: subgrid; place-items: start; }
+}
 .listen { font-weight: 620; color: var(--tint); display: inline-flex; gap: 10px; align-items: center; min-height: 46px; }
 .listen::before { content: ""; border: 7px solid transparent; border-left: 11px solid; border-right: none; }
 .listen[aria-pressed=true]::before { width: 5px; height: 13px; border: solid; border-width: 0 3px; }
