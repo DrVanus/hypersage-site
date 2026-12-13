@@ -107,6 +107,34 @@ nav a, footer a, .faces, .demo-link, .listen { text-decoration: none; }
 .label { text-transform: uppercase; font-size: .78rem; letter-spacing: .15em; font-weight: 700; color: var(--gold); margin-bottom: 18px; }
 .band { background: #17161a; border-block: 1px solid var(--line); }
 .duo, .tour, .questions { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: clamp(36px, 7vw, 96px); }
+.apps-link { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; text-decoration: none; font-weight: 550; }
+.apps-link:hover { text-decoration: underline; }
+.compatibility {
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(48px, 5.3vw, 80px);
+  background: radial-gradient(ellipse 40% 80% at 28% 52%, #76441c65, transparent), #17151a;
+}
+.compatibility .intro { max-width: 29em; }
+.context-help { margin-top: 18px; color: var(--ink); }
+.compatibility .fine { max-width: 34em; }
+.platform-preview {
+  grid-column: 1; grid-row: 1; display: grid; justify-items: center; justify-self: center;
+  width: min(100%, 372px); text-decoration: none; cursor: zoom-in; border-radius: 18px;
+}
+/* Keep the actual picker visible at reading size. The link opens the complete capture.
+   Native menu bounds are x 36–1284, y 631–2030 within the 1320 × 2868 screenshot. */
+.platform-crop {
+  position: relative; display: block; overflow: hidden; width: 100%; aspect-ratio: 1248 / 1399;
+  border-radius: 4.2% / 3.75%; box-shadow: 0 18px 60px #0006, 0 0 0 1px #fff2;
+}
+.platform-crop img { position: absolute; top: -45.104%; left: -2.885%; width: 105.77%; height: auto; }
+.enlarge { display: inline-flex; align-items: center; gap: 8px; padding: 13px 8px 7px; font-size: .91rem; font-weight: 550; }
+.platform-preview:hover .enlarge { text-decoration: underline; }
+@media (max-width: 760px) {
+  .compatibility .duo { grid-template-columns: minmax(0,1fr); }
+  .platform-preview { grid-row: auto; }
+  .compatibility { background: radial-gradient(ellipse 80% 45% at 50% 72%, #76441c65, transparent), #17151a; }
+}
 .example { background: radial-gradient(ellipse at 100% 0%, #52391f77, transparent 68%), #1b1a20; padding: clamp(22px, 3vw, 36px); border-radius: 32px; box-shadow: inset 0 0 0 1px var(--line), 0 20px 55px #0003; }
 .from { color: var(--dim); font-size: .83rem; font-weight: 550; margin-bottom: 7px; }
 .example div .from { margin-top: 23px; text-align: right; }

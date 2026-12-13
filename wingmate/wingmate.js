@@ -35,14 +35,13 @@
   }
   if (canPreview) {
     viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
-    const profile = document.querySelector('.coach-preview');
-    if (profile) {
+    for (const profile of document.querySelectorAll('.coach-preview, .platform-preview')) {
       profile.setAttribute('aria-haspopup', 'dialog');
       profile.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
         event.preventDefault();
         profile.focus({ preventScroll: true });
-        openPreview(profile.href, profile.dataset.alt);
+        openPreview(profile.href, profile.dataset.alt || profile.querySelector('img').alt);
       });
     }
   }
