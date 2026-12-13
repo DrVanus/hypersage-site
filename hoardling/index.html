@@ -15,25 +15,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#17100e">
-  <title>Hoardling: dragon tower defense</title>
-  <meta name="description" content="Defend Wick the dragon’s gold in a free browser tower defense game. Build eight kinds of machines and stop raiders on the way out to win back stolen coins.">
+  <title>Hoardling: Dragon Defense for iPhone and web</title>
+  <meta name="apple-itunes-app" content="app-id=6811352000">
+  <meta name="description" content="Help Wick defend his mother’s gold. Catch fleeing thieves in this tower defense game. Play free in your browser or explore two-player challenges on iPhone.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hypersage.ai/hoardling/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HyperSage">
-  <meta property="og:title" content="Hoardling: Too young for dragonfire, so he built his own.">
-  <meta property="og:description" content="Defend Wick the dragon’s gold in a free browser tower defense game. Build eight kinds of machines and stop raiders on the way out to win back stolen coins.">
+  <meta property="og:title" content="Hoardling: Guard the hoard. Catch the thieves.">
+  <meta property="og:description" content="Help Wick defend his mother’s gold. Catch fleeing thieves in this tower defense game. Play free in your browser or explore two-player challenges on iPhone.">
   <meta property="og:url" content="https://hypersage.ai/hoardling/">
-  <meta property="og:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213a">
+  <meta property="og:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213b">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hoardling: Wick, a young red dragon in brass goggles holding a wrench, beside the line Too young for dragonfire, so he built his own.">
+  <meta property="og:image:alt" content="Hoardling: Wick, a young red dragon in brass goggles holding a wrench, beside the line Guard the hoard. Catch the thieves.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Hoardling: Too young for dragonfire, so he built his own.">
-  <meta name="twitter:description" content="Defend Wick the dragon’s gold in a free browser tower defense game. Build eight kinds of machines and stop raiders on the way out to win back stolen coins.">
-  <meta name="twitter:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213a">
-  <meta name="twitter:image:alt" content="Hoardling: Wick, a young red dragon in brass goggles holding a wrench, beside the line Too young for dragonfire, so he built his own.">
+  <meta name="twitter:title" content="Hoardling: Guard the hoard. Catch the thieves.">
+  <meta name="twitter:description" content="Help Wick defend his mother’s gold. Catch fleeing thieves in this tower defense game. Play free in your browser or explore two-player challenges on iPhone.">
+  <meta name="twitter:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213b">
+  <meta name="twitter:image:alt" content="Hoardling: Wick, a young red dragon in brass goggles holding a wrench, beside the line Guard the hoard. Catch the thieves.">
 
   <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20260915a">
   <link rel="apple-touch-icon" href="app-icon-180.png?v=20260915a">
@@ -215,11 +216,9 @@
       border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 15px; margin-bottom: 22px;
     }
     .eyebrow svg { flex: 0 0 auto; }
-    /* Let the long second clause fit across one line on small phones
-       and in the narrower two-column layout before the desktop cap. */
-    .hero h1 { font-size: min(14vw, clamp(1.65rem, 8.4vw, 3.35rem)); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    .hero h1 { font-size: clamp(1.75rem, 8.95vw, 3.55rem); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     @media (min-width: 981px) and (max-width: 1120px) {
-      .hero h1 { font-size: clamp(2.5rem, 4.75vw, 3.35rem); }
+      .hero h1 { font-size: clamp(2.5rem, 4.9vw, 3.4rem); }
     }
     .hero h1 .hl {
       background: linear-gradient(100deg, #ffd75e, #ffb43c 60%, #ff9a3c);
@@ -309,6 +308,16 @@
         radial-gradient(circle at 100% 100%, rgba(212, 168, 64, 0.75) 0 2px, transparent 2.6px) bottom right / 10px 10px no-repeat;
       opacity: 0.55;
     }
+
+    /* ===== IPHONE ===== */
+    .iphone-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
+    .iphone-layout .shot-figure { grid-area: 1 / 1; }
+    .match-options { list-style: none; margin-top: 24px; color: var(--muted); }
+    .match-options li { margin-block: 14px; padding-left: 18px; border-left: 2px solid var(--line-strong); }
+    .match-options b { color: var(--gold); }
+    .edition-price { margin-top: 24px; padding: 18px 22px; font-size: .95rem; color: var(--muted); }
+    .edition-price strong { display: block; font-family: var(--display); font-size: 1.25rem; color: var(--ink-strong); margin-bottom: .25rem; }
+    .hero-note a { color: var(--gold); font-weight: 650; }
 
     /* ===== THE GETAWAY ===== */
     .getaway { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: center; }
@@ -468,9 +477,10 @@
       nav.site .links { gap: 16px; }
     }
     @media (max-width: 980px) {
-      .hero .container { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+      .hero .container { grid-template-columns: minmax(0, 1fr); gap: 30px; }
       .hero-stage { padding-left: 0; }
-      .getaway { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+      .getaway, .iphone-layout { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+      .iphone-layout .shot-figure { grid-area: auto; }
       .grid-3, .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .machines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .raiders { --cols: 3; }
@@ -483,19 +493,26 @@
     @media (max-width: 400px) { nav.site .nav-play-m .free { display: none; } }
     @media (max-width: 344px) { nav.site .container { padding-left: 16px; padding-right: 16px; gap: 10px; } }
     @media (max-width: 760px) {
-      .hero { padding: 48px 0 52px; }
+      .hero { padding: 28px 0 40px; }
+      .hero .lede { font-size: 1rem; margin: 14px 0 18px; }
+      .hero .eyebrow { margin-bottom: 14px; }
+      .hero-cta { gap: 9px; }
+      .hero-cta a { width: auto; flex: 1 0 auto; min-height: 46px; font-size: .94rem; padding: 10px 13px; }
+      .hero-cta svg { display: none; }
+      .hero-note { margin-top: 11px; font-size: .83rem; }
       .hero-art img { object-position: 50% 0; }
       .hero-art::after {
         background:
           linear-gradient(180deg, rgba(12, 7, 5, 0.78) 0%, rgba(12, 7, 5, 0.70) 42%, rgba(12, 7, 5, 0.55) 70%, #17100e 100%);
       }
       .phone { max-width: 270px; }
-      .hero-stage { justify-content: flex-end; }
-      .hero-stage .phone { max-width: 240px; }
-      .hero-stage .phone .hero-wick { width: 132px; bottom: -16px; right: calc(100% - 12px); }
+      .hero-stage { justify-content: flex-end; width: min(100%, 410px); margin-inline: auto; }
+      .hero-stage .phone { max-width: 56%; padding: 7px; border-radius: 31px; }
+      .hero-stage .phone [data-preview], .hero-stage .phone img { border-radius: 24px; }
+      .hero-stage .phone .hero-wick { width: 82%; bottom: 10%; right: calc(100% - 8px); }
       .eyebrow { font-size: 0.66rem; letter-spacing: 0.06em; padding: 6px 12px; }
       .section-block { padding: 64px 0; }
-      .grid-3, .screens, .honest, .modes { grid-template-columns: minmax(0, 1fr); }
+      .grid-3, .honest, .modes { grid-template-columns: minmax(0, 1fr); }
       .machines { grid-template-columns: minmax(0, 1fr); }
       .machine { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; padding: 14px 16px 16px; }
       .machine .art { grid-row: span 5; height: 124px; margin-bottom: 0; align-self: start; }
@@ -510,16 +527,27 @@
       .about-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
       .about-card .section-eyebrow { justify-content: center; }
       .about-card .section-eyebrow::after { content: ''; width: 26px; height: 1px; background: linear-gradient(90deg, var(--brass), transparent); }
-      .screens { max-width: 340px; margin-left: auto; margin-right: auto; }
+      .screens { gap: 22px 12px; margin-top: 28px; }
+      .screen-frame { border-radius: 17px; padding: 5px; }
+      .screen-frame img, .screen-frame [data-preview] { border-radius: 12px; }
+      .screen-kind { font-size: .68rem; letter-spacing: .08em; }
+      .screen-name { font-size: .91rem; line-height: 1.35; }
       .btn-primary, .btn-ghost { width: 100%; }
     }
     @media (max-width: 380px) {
       .container { padding: 0 18px; }
-      .hero-stage .phone { max-width: 214px; }
-      .hero-stage .phone .hero-wick { width: 108px; right: calc(100% - 20px); }
+      .hero-cta a { font-size: .875rem; padding-inline: 9px; }
+      .hero-note { font-size: .78rem; }
+      .hero-cta .edition-label { display: none; }
       .machine { grid-template-columns: minmax(0, 1fr); }
       .machine .art { grid-row: auto; margin-bottom: 12px; }
       .machine .forms { grid-column: auto; }
+    }
+    @media (max-width: 345px) {
+      .hero { padding-top: 20px; }
+      .hero .lede { font-size: .93rem; line-height: 1.5; }
+      .hero-stage .phone .hero-wick { bottom: 32%; }
+      .hero .container { gap: 18px; }
     }
     /* Keep Play, the menu and card prices reachable with enlarged type. */
     nav.site .container { container: game-nav / inline-size; }
@@ -578,17 +606,47 @@
     "name": "Hoardling",
     "applicationCategory": "Game",
     "genre": "Tower defense",
-    "operatingSystem": "Web",
-    "playMode": "SinglePlayer",
-    "isAccessibleForFree": true,
-    "description": "Defend Wick the dragon’s gold in a free browser tower defense game. Build eight kinds of machines and stop raiders on the way out to win back stolen coins.",
-    "url": "https://hypersage.ai/hoardling/",
-    "image": "https://hypersage.ai/hoardling/og-image.png?v=20261213a",
     "author": {
       "@type": "Organization",
       "name": "HyperSage AI Labs LLC",
       "url": "https://hypersage.ai/"
-    }
+    },
+    "url": "https://hypersage.ai/hoardling/play/",
+    "operatingSystem": "Web",
+    "playMode": "SinglePlayer",
+    "isAccessibleForFree": true,
+    "description": "Play a free single-player tower defense game in your browser. Help Wick catch thieves on the way out to recover the gold they stole.",
+    "image": "https://hypersage.ai/hoardling/og-image.png?v=20261213b"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Hoardling: Dragon Defense",
+    "applicationCategory": "Game",
+    "genre": "Tower defense",
+    "author": {
+      "@type": "Organization",
+      "name": "HyperSage AI Labs LLC",
+      "url": "https://hypersage.ai/"
+    },
+    "url": "https://hypersage.ai/hoardling/#iphone",
+    "operatingSystem": "iOS",
+    "playMode": [
+      "SinglePlayer",
+      "MultiPlayer"
+    ],
+    "isAccessibleForFree": false,
+    "offers": {
+      "@type": "Offer",
+      "price": "1.99",
+      "priceCurrency": "USD",
+      "eligibleRegion": "US"
+    },
+    "description": "Guard Wick’s hoard on iPhone. Face the Hoard King alone or challenge a friend to the same eight waves.",
+    "image": "https://hypersage.ai/hoardling/og-image.png?v=20261213b"
   }
   </script>
 
@@ -600,37 +658,58 @@
       {
         "@type": "Question",
         "name": "Where can I play Hoardling?",
-        "acceptedAnswer": { "@type": "Answer", "text": "In your browser, at hypersage.ai/hoardling/play/. It's made for a phone held upright; on a computer it plays in a tall window framed by the cavern. It needs a connection to load, and your save stays in that browser." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can play free in your browser on a phone or computer. The iPhone edition adds Friends and lets you play solo without a connection. Check your local App Store for availability."
+        }
       },
       {
         "@type": "Question",
         "name": "Does it cost anything?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. Hoardling is free to play in your browser, with nothing to buy: no purchases, no subscriptions and no ads. Every look you unlock in the Cavern is paid for with Hoard Marks you earn by playing." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The browser game is free. The iPhone edition costs $1.99 in the US, with local pricing elsewhere. One purchase includes every mode. Neither version has ads, subscriptions or in-app purchases."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I play with a friend?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On iPhone, choose Friends. Use a room code to play live without Game Center or use Game Center to invite or find a player. You can also trade score codes or take turns on one iPhone. The browser game is single-player. See the steps for each mode."
+        }
       },
       {
         "@type": "Question",
         "name": "How is my progress saved?",
-        "acceptedAnswer": { "@type": "Answer", "text": "On your device. Stars, Forge upgrades, trial badges, Hoard Marks and looks are kept in your browser's storage. A campaign keep also saves a checkpoint at the start of each wave, so you can close the game and pick up from the start of that wave. Daily Siege and Duel runs are played in one sitting. There's no sign-up and no cloud copy of your progress, so clearing site data, using a private window or switching browsers starts a fresh save." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each browser and the iPhone app save progress separately on your device. A campaign checkpoint lets you restart from the beginning of a wave. Daily Siege and Duel runs are played in one sitting. Deleting the app or clearing site data removes that save. HyperSage has no copy to restore."
+        }
       },
       {
         "@type": "Question",
         "name": "What does the leaderboard share?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Only what you agree to. The first time you open Daily Siege, the game asks whether to post your waves to a public all-time ladder. Say yes and it signs your browser in anonymously and posts your wave count under a random WICK-XXXX name; it never asks for your name or email. Say no and the game makes no leaderboard connection at all. You can stop posting from any Daily Siege results screen, and a score that has been posted can't be deleted. Campaign and Duel runs are never posted." }
-      },
-      {
-        "@type": "Question",
-        "name": "How does Daily Siege work?",
-        "acceptedAnswer": { "@type": "Answer", "text": "It's one endless siege per UTC day, the same for every player: the same keep and the same waves. Your score is how many waves you survive. Everyone starts with 120 gold and all eight machines, with no Forge upgrades, and a Hoard King arrives every tenth wave. Restart as often as you like; your best wave is the one that stands." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On iPhone, Daily Siege records your best wave on your phone. In the browser, you can choose to post your best wave to a public all-time leaderboard under a generated WICK-XXXX name. Stop posting from a Daily Siege results screen. This leaves existing scores on the board. Read the privacy policy."
+        }
       },
       {
         "@type": "Question",
         "name": "What are the controls?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Everything works with a tap or a click: pick a machine from the bar and tap the floor to build it, tap a machine to upgrade it or send Wick aboard, and tap the floor to move him. On a keyboard, Space calls the next wave, B breathes, 1 to 8 pick a machine, the arrow keys or WASD move Wick, Enter builds, Esc or P pauses, H opens the field guide and M turns sound on or off." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tap a machine in the bar, then tap open ground to build. On iPhone, drag a machine to preview its range and price. Tap a built machine to upgrade it or send Wick aboard. Tap the floor to move Wick. On a keyboard, Space calls the next wave, B breathes, 1 to 8 pick a machine, the arrow keys or WASD move Wick, Enter builds, Esc or P pauses, H opens the field guide and M turns sound on or off."
+        }
       },
       {
         "@type": "Question",
-        "name": "Is the art hand-painted?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. It's AI-generated. Wick, the machines, the raiders and the cavern are made with AI image models under one painted art direction, then cut out, cleaned up and recolored by our own tools so they sit together. The music is composed in code and rendered by our own synthesis scripts, with no samples and no licensed audio. Sound effects are generated as you play." }
+        "name": "How was the art made?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Wick, the machines, the raiders and the cavern started with AI image models. We used our own tools to cut out, clean up and recolor the pieces so they fit together. The music was composed in code. The game generates sound effects as you play."
+        }
       }
     ]
   }
@@ -646,12 +725,12 @@
         Hoardling
       </a>
       <div class="links">
-        <a href="#getaway">The getaway</a>
+        <a href="#iphone">iPhone</a>
         <a href="#play">How it plays</a>
         <a href="#machines">Machines</a>
         <a href="#raiders">Raiders</a>
         <a href="#modes">Modes</a>
-        <a href="#honest">The deal</a>
+        <a href="#screens">Screens</a>
         <a href="#faq">FAQ</a>
         <a class="nav-play" href="play/">Play free</a>
       </div>
@@ -660,12 +739,12 @@
         <summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></summary>
         <div class="mobile-links">
           <a href="play/">Play free</a>
-          <a href="#getaway">The getaway</a>
+          <a href="#iphone">iPhone</a>
           <a href="#play">How it plays</a>
           <a href="#machines">Machines</a>
           <a href="#raiders">Raiders</a>
           <a href="#modes">Modes</a>
-          <a href="#honest">The deal</a>
+          <a href="#screens">Screens</a>
           <a href="#faq">FAQ</a>
         </div>
       </details>
@@ -684,30 +763,51 @@
     <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="container">
       <div>
-        <span class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="14" r="4.2"/><path d="M12 2c1.7 2.2 2.6 4.1 2.6 5.9A2.7 2.7 0 0 1 12 10.5a2.7 2.7 0 0 1-2.6-2.6C9.4 6.1 10.3 4.2 12 2z"/></svg>Tower defense &middot; in your browser</span>
-        <h1 id="hero-title">Too young for dragonfire,<br><span class="hl">so he built his&nbsp;own.</span></h1>
-        <p class="lede">
-          Help Wick the dragon line the road to his gold with homemade machines. If raiders get through, you have a second chance.
-          <strong>Catch them on the way out and the gold flies home.</strong>
-        </p>
+        <span class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="14" r="4.2"/><path d="M12 2c1.7 2.2 2.6 4.1 2.6 5.9A2.7 2.7 0 0 1 12 10.5a2.7 2.7 0 0 1-2.6-2.6C9.4 6.1 10.3 4.2 12 2z"/></svg>Tower defense &middot; iPhone &amp; web</span>
+        <h1 id="hero-title">Guard the hoard.<br><span class="hl">Catch the thieves.</span></h1>
+        <p class="lede">Help Wick defend his sleeping mother’s gold with eight homemade machines. <strong>Stop thieves on the way out to win it back.</strong></p>
         <div class="hero-cta">
           <a class="btn-primary" href="play/">
-            <span>Play Hoardling free</span>
+            <span>Play free in browser</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn-ghost" href="#getaway">See how it works</a>
+          <a class="btn-ghost" href="#iphone"><span>iPhone<span class="edition-label"> edition</span></span></a>
         </div>
-        <p class="hero-note">No ads &middot; No purchases &middot; No sign-up</p>
+        <p class="hero-note"><a href="#iphone">iPhone $1.99 US</a> &middot; Pay once &middot; Local prices vary</p>
       </div>
       <div class="hero-stage">
         <div class="phone">
-          <a href="shots/battle.webp?v=20260919a" data-preview="The Coldroot Stair" aria-label="Enlarge screenshot of The Coldroot Stair"><img src="shots/battle.webp?v=20260919a" width="640" height="1385"
-               alt="Wave 9 of 20 on The Coldroot Stair: a long column of helmeted raiders and a hooded figure in purple flame wind up a cobbled road below a blue-roofed castle on a heap of gold, past crossbows, gargoyle statues, a toothed treasure chest, a fire brazier, a propeller machine and a crystal drum, while a small red dragon crews a crossbow in the middle. Treasure reads 60 of 60, and the machine bar names each machine with its price."></a>
-          <img class="hero-wick" src="img/wick-hero-460.webp" width="460" height="516" alt="">
+          <a href="shots/iphone-defend.webp" data-preview="The Twin Throats on iPhone" aria-label="Enlarge screenshot of The Twin Throats on iPhone"><img src="shots/iphone-defend.webp" width="792" height="1720" fetchpriority="high" alt="Wick breathes fire at a line of raiders between two roads below his family’s castle. The machine bar shows prices and a Next button."></a>
+          <img class="hero-wick" src="img/wick-ember.webp" width="648" height="720" alt="Wick, a smiling little red dragon in brass goggles, holding a wrench.">
         </div>
       </div>
     </div>
   </section>
+
+    <section class="section-block panel" id="iphone" aria-labelledby="iphone-title">
+      <div class="container iphone-layout">
+        <div>
+          <div class="section-eyebrow">Hoardling on iPhone</div>
+          <h2 id="iphone-title">Two keeps. Eight waves.<br>One friend to beat.</h2>
+          <p class="section-lede">Open <b>Friends</b> to defend separate keeps against the same eight waves. Clear more waves to win. If you tie, every coin matters.</p>
+          <p class="edition-price plate"><strong>$1.99 US &middot; One purchase includes every mode</strong>
+            Look for <em>Hoardling: Dragon Defense</em> in your local App Store. Price and availability vary by region. No ads, subscriptions or in-app purchases.</p>
+          <ul class="match-options">
+            <li><b>Live match.</b> Share a six-character room code and watch your friend’s progress as you play. You can also invite or find a player through Game Center.</li>
+            <li><b>Score challenge.</b> Finish your run and share a score code. Your friend can try to beat it later.</li>
+            <li><b>Pass &amp; play.</b> Take turns on one iPhone. The first score stays hidden until both of you finish.</li>
+          </ul>
+          <p class="fine">Only live matches and Game Center need a connection to play.
+            <a href="support.html#friends">How to play with friends</a></p>
+        </div>
+        <figure class="shot-figure reveal">
+          <div class="phone">
+            <a href="shots/iphone-live-host.webp" data-preview="Live match on iPhone" aria-label="Enlarge screenshot of Live match on iPhone"><img src="shots/iphone-live-host.webp" width="792" height="1720" loading="lazy" alt="Wick guards a winding road. The live strip above his keep shows a friend with four waves cleared and 55 treasure left."></a>
+          </div>
+          <figcaption>Your friend just cleared wave four. Can you hold on to all 60 coins?</figcaption>
+        </figure>
+      </div>
+    </section>
 
     <section class="section-block" id="getaway">
       <div class="container getaway">
@@ -739,7 +839,7 @@
               <div>
                 <div class="kind">Home</div>
                 <h3>Win back your coins</h3>
-                <p>Defeat a fleeing raider and every coin it carries flies back to the pile. Only coins that reach the exit are gone for good.</p>
+                <p>Defeat a fleeing raider before the last coin leaves the pile and every coin it carries flies home.</p>
               </div>
             </li>
           </ol>
@@ -747,10 +847,9 @@
         </div>
         <figure class="shot-figure reveal">
           <div class="phone">
-            <a href="shots/getaway-recovered.webp?v=20260919a" data-preview="Coins recovered" aria-label="Enlarge screenshot of Coins recovered"><img src="shots/getaway-recovered.webp?v=20260919a" width="640" height="1385" loading="lazy"
-                 alt="Wave 12 of 20: four armored raiders, each with a 5-coin badge over its head, carry their loot away from the castle's gold pile past a toothed treasure chest, while '+5 recovered!' rises beside them where the defenses have just stopped a carrier and sent its coins home. Treasure reads 40 of 60 and the wave panel reads 20 stolen."></a>
+            <a href="shots/iphone-getaway.webp" data-preview="The getaway on iPhone" aria-label="Enlarge screenshot of The getaway on iPhone"><img src="shots/iphone-getaway.webp" width="792" height="1720" loading="lazy" alt="A retreating raider carries 25 coins away from the castle. With 35 left in the keep, Wick can still intercept him."></a>
           </div>
-          <figcaption>Wave 12 on The Coldroot Stair. One carrier stopped, and its five coins are on their way home.</figcaption>
+          <figcaption>He’s carrying 25 coins. There’s still time to catch him before he reaches the cave mouth.</figcaption>
         </figure>
       </div>
     </section>
@@ -772,17 +871,17 @@
           <article class="card plate reveal">
             <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
             <h3>Put Wick to work</h3>
-            <p>Send Wick to crew a weapon and it fires 70% faster and hits 30% harder. Put him aboard a Bellows Post or Coin Press and he boosts its aura or its gold. Even standing nearby, he overclocks the closest machine by 25%.</p>
+            <p>Send Wick to crew an attack machine and it fires 70% faster and hits 30% harder. Put him aboard a Bellows Post or Coin Press and he boosts its aura or its gold. Even standing nearby, he overclocks the closest machine by 25%.</p>
           </article>
           <article class="card plate reveal">
             <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-6.6 0-3.1-1.8-5-3.4-6.9-.4 1.6-1.3 2.6-2.3 3.1.2-3.6-1.5-6.6-4.3-8.6.1 3-1.5 5.1-3 7C4.6 11.7 5 13.3 5 15.4 5 19.3 8 22 12 22z"/></svg></div>
             <h3>Wick's Breath</h3>
-            <p>Tap BREATH to scorch every raider in Wick's reach for 26 damage, straight through armor, flyers included. It recharges in 14 seconds.</p>
+            <p>Wick spits fire on his own. Tap Breath when the road fills up to scorch nearby raiders, even armored ones and flyers.</p>
           </article>
           <article class="card plate reveal">
             <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13L6 7"/><path d="M12 13l6-6"/><path d="M4 9V5h4"/><path d="M20 9V5h-4"/></svg></div>
             <h3>Two final forms each</h3>
-            <p>Upgrade a machine twice, then choose what it becomes. That choice is for good.</p>
+            <p>The second upgrade takes one of two paths. Your Mimic can grind through armor with Gearjaw or shake stolen coins loose with Magnet Jaws.</p>
           </article>
           <article class="card plate reveal">
             <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></div>
@@ -792,10 +891,94 @@
           <article class="card plate reveal">
             <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l3-2 3 2V7l2-3 2 3v3l3-2 3 2v11z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg></div>
             <h3>Mother stirs</h3>
-            <p>Let the treasure fall to 15 and the keep begins to glow. Tap it and Wick's sleeping mother breathes, once a run: 60 damage to every raider on your road.</p>
+            <p>At 15 treasure or less the keep begins to glow. Tap it to wake Wick’s mother. Her breath hits every raider on your road once per run.</p>
           </article>
         </div>
-        <p class="fine">Between waves a seven-second clock runs down. Call the next wave early for a little bonus gold, or use the time to build.</p>
+        <p class="fine">Call the next wave early for a little bonus gold, or use the time to build. On iPhone, tap Scout to check who’s coming.</p>
+      </div>
+    </section>
+
+    <section class="section-block" id="modes">
+      <div class="container">
+        <div class="section-eyebrow">Ways to hold the hoard</div>
+        <h2>Four keeps, one endless siege, four rivals.</h2>
+        <div class="modes">
+          <article class="mode plate reveal" style="--accent: var(--red-hi); --accent-ink: var(--ember-soft);">
+            <div class="kind">Campaign</div>
+            <h3>Four keeps, twenty waves each</h3>
+            <p>Defend four keeps, from The Long Sleep to The Twin Throats. Each ends with the Hoard King. The more treasure you save, the more stars you earn.</p>
+            <ul>
+              <li>Three stars if five coins or fewer escape</li>
+              <li>Spend stars in the Forge and reset upgrades for free</li>
+              <li>Six trials remix a keep you've already won</li>
+              <li>A checkpoint saves at the start of every wave</li>
+            </ul>
+          </article>
+          <article class="mode plate reveal" style="--accent: var(--violet-hi); --accent-ink: var(--violet-ink);">
+            <div class="kind">Daily Siege</div>
+            <h3>How long can you hold out?</h3>
+            <p>A new siege starts each day at midnight UTC. There’s no last wave, so each run gives you a chance to beat your own record.</p>
+            <ul>
+              <li>Start with all eight machines and no Forge upgrades</li>
+              <li>A Hoard King every tenth wave</li>
+              <li>Restart as often as you like and keep your best wave</li>
+              <li>Your best stays on your iPhone. In the browser, you can opt in to a public leaderboard.</li>
+            </ul>
+          </article>
+          <article class="mode plate reveal" style="--accent: var(--steel); --accent-ink: var(--steel);">
+            <div class="kind">AI Duel</div>
+            <h3>One cavern, two dragons</h3>
+            <p>Face a computer rival in The Split Cavern. The same raiders march down both roads for twelve waves. Keep more treasure than your rival, or sack their hoard outright.</p>
+            <ul>
+              <li>Tallow, Flint, Ember and Cinder each build differently</li>
+              <li>No Forge upgrades, and all eight machines on your bar</li>
+              <li>Your first win against each rival pays Hoard Marks</li>
+            </ul>
+          </article>
+          <article class="mode plate reveal" style="--accent: var(--gold); --accent-ink: var(--gold);">
+            <div class="kind">Your Cavern</div>
+            <h3>Give your cavern a new look</h3>
+            <p>Spend Hoard Marks to recolor Wick, re-mint your coins or repave the road. On iPhone, the Cavern Shop starts you with six looks and offers 28 more to earn.</p>
+            <ul>
+              <li>Marks come from new stars, first trial badges, first rival wins and deeper Daily Sieges</li>
+              <li>Cosmetic changes leave gameplay untouched</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block panel" id="screens">
+      <div class="container">
+        <div class="section-eyebrow center">iPhone screenshots</div>
+        <h2 class="center">Inside Wick’s workshop</h2>
+        <p class="center screens-note">Select a screen to zoom in or browse the gallery.</p>
+        <div class="screens">
+          <figure class="screen-card reveal">
+            <div class="screen-frame"><a href="shots/iphone-paths.webp" data-preview="Final upgrade" aria-label="Enlarge screenshot of Final upgrade"><img src="shots/iphone-paths.webp" width="792" height="1720" loading="lazy" alt="The Latch Mimic upgrade panel offers Gearjaw and Magnet Jaws, each with its own effect."></a></div>
+            <figcaption><div class="screen-kind">Final upgrade</div><div class="screen-name">Choose a path</div></figcaption>
+          </figure>
+          <figure class="screen-card reveal">
+            <div class="screen-frame"><a href="shots/iphone-duel.webp" data-preview="AI Duel" aria-label="Enlarge screenshot of AI Duel"><img src="shots/iphone-duel.webp" width="792" height="1720" loading="lazy" alt="Wick and a computer rival guard their own roads in the Split Cavern."></a></div>
+            <figcaption><div class="screen-kind">AI Duel</div><div class="screen-name">Two roads, two keeps</div></figcaption>
+          </figure>
+          <figure class="screen-card reveal">
+            <div class="screen-frame"><a href="shots/iphone-friends.webp" data-preview="Friends" aria-label="Enlarge screenshot of Friends"><img src="shots/iphone-friends.webp" width="792" height="1720" loading="lazy" alt="The Friends menu offers Live match, Score challenge and Pass &amp; play."></a></div>
+            <figcaption><div class="screen-kind">Friends</div><div class="screen-name">Pick a challenge</div></figcaption>
+          </figure>
+          <figure class="screen-card reveal">
+            <div class="screen-frame"><a href="shots/iphone-trials.webp" data-preview="Trials" aria-label="Enlarge screenshot of Trials"><img src="shots/iphone-trials.webp" width="792" height="1720" loading="lazy" alt="Six twists on The Long Sleep include One Gold Purse, Kobold Picnic and Greased Boots."></a></div>
+            <figcaption><div class="screen-kind">Trials</div><div class="screen-name">Change the rules</div></figcaption>
+          </figure>
+          <figure class="screen-card reveal">
+            <div class="screen-frame"><a href="shots/iphone-cavern.webp" data-preview="Cavern Shop" aria-label="Enlarge screenshot of Cavern Shop"><img src="shots/iphone-cavern.webp" width="792" height="1720" loading="lazy" alt="The Sea Serpent look is equipped. Other colors show which are owned and how many earned Hoard Marks unlock each one."></a></div>
+            <figcaption><div class="screen-kind">Cavern Shop</div><div class="screen-name">Give Wick a new look</div></figcaption>
+          </figure>
+          <figure class="screen-card reveal">
+            <div class="screen-frame"><a href="shots/iphone-finale.webp" data-preview="Campaign" aria-label="Enlarge screenshot of Campaign"><img src="shots/iphone-finale.webp" width="792" height="1720" loading="lazy" alt="A smiling Wick sits atop his hoard after all four keeps are held with three stars on the last keep."></a></div>
+            <figcaption><div class="screen-kind">Campaign</div><div class="screen-name">Bring the gold home</div></figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -940,106 +1123,15 @@
       </div>
     </section>
 
-    <section class="section-block" id="modes">
-      <div class="container">
-        <div class="section-eyebrow">Ways to hold the hoard</div>
-        <h2>Four keeps, one endless siege, four rivals.</h2>
-        <div class="modes">
-          <article class="mode plate reveal" style="--accent: var(--red-hi); --accent-ink: var(--ember-soft);">
-            <div class="kind">Campaign</div>
-            <h3>Four keeps, twenty waves each</h3>
-            <p>Defend four keeps, from The Long Sleep to The Twin Throats. Each ends with the Hoard King. The more treasure you save, the more stars you earn.</p>
-            <ul>
-              <li>Three stars if five coins or fewer escape</li>
-              <li>Spend stars in the Forge and reset upgrades for free</li>
-              <li>Six trials remix a keep you've already won</li>
-              <li>A checkpoint saves at the start of every wave</li>
-            </ul>
-          </article>
-          <article class="mode plate reveal" style="--accent: var(--violet-hi); --accent-ink: var(--violet-ink);">
-            <div class="kind">Daily Siege</div>
-            <h3>An endless siege, the same for everyone</h3>
-            <p>One siege per UTC day, with the same keep and the same waves for every player. There is no last wave. How many can you hold?</p>
-            <ul>
-              <li>Everyone starts equal: 120 gold, all eight machines, no Forge upgrades</li>
-              <li>A Hoard King every tenth wave</li>
-              <li>Restart as often as you like; your best wave stands</li>
-              <li>Choose whether to post your best wave to the leaderboard</li>
-            </ul>
-          </article>
-          <article class="mode plate reveal" style="--accent: var(--steel); --accent-ink: var(--steel);">
-            <div class="kind">Duel</div>
-            <h3>One cavern, two dragons</h3>
-            <p>Face a computer rival in The Split Cavern. The same raiders march down both roads for twelve waves. Keep more treasure than your rival, or sack their hoard outright.</p>
-            <ul>
-              <li>Tallow, Flint, Ember and Cinder each build differently</li>
-              <li>No Forge upgrades, and all eight machines on your bar</li>
-              <li>Your first win against each rival pays Hoard Marks</li>
-            </ul>
-          </article>
-          <article class="mode plate reveal" style="--accent: var(--gold); --accent-ink: var(--gold);">
-            <div class="kind">Your Cavern</div>
-            <h3>Give your cavern a new look</h3>
-            <p>Spend Hoard Marks across six shelves: recolor Wick, re-mint your coins, swap the keep, repave the road. Preview any look free before you unlock it.</p>
-            <ul>
-              <li>Marks come from new stars, first trial badges, first rival wins and deeper Daily Sieges</li>
-              <li>Cosmetic changes leave gameplay untouched</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-block panel" id="screens">
-      <div class="container">
-        <div class="section-eyebrow center">Screens</div>
-        <h2 class="center">Torchlight, brass and a great deal of gold.</h2>
-        <p class="center screens-note">Select a screen to zoom in or browse the gallery.</p>
-        <div class="screens">
-          <figure class="screen-card reveal">
-            <div class="screen-frame"><a href="shots/getaway.webp?v=20260919a" data-preview="The getaway" aria-label="Enlarge screenshot of The getaway"><img src="shots/getaway.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="Wave 10 of 20: a crowned raider in gold armor and a red cape walks back down the road from the castle's coin pile with a 25-coin badge over his head, while the red dragon crews a crossbow in the middle of the board. Treasure reads 35 of 60 and the wave panel reads 25 stolen."></a></div>
-            <figcaption><div class="screen-kind">The getaway</div><div class="screen-name">The Hoard King, 25 coins heavier</div></figcaption>
-          </figure>
-          <figure class="screen-card reveal">
-            <div class="screen-frame"><a href="shots/forks.webp?v=20260919a" data-preview="Final upgrade" aria-label="Enlarge screenshot of Final upgrade"><img src="shots/forks.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="A Final upgrade panel over the cavern, Pause and Back in its top corner, offers two paths, Overwinder and Windlass Rig. The selected Overwinder reads: every fifth shot deals double damage, damage 20 to 34, reach 118 to 130, with a gold button reading Build Overwinder, permanent choice, 110g. Below it, the crowned Hoard King walks into the crossbow's range."></a></div>
-            <figcaption><div class="screen-kind">Final upgrade</div><div class="screen-name">Pick one path, for good</div></figcaption>
-          </figure>
-          <figure class="screen-card reveal">
-            <div class="screen-frame"><a href="shots/duel.webp?v=20260919a" data-preview="Duel" aria-label="Enlarge screenshot of Duel"><img src="shots/duel.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="A cavern split in two: a blue-roofed castle on gold at the top left and a dark castle on a pile of gems at the top right, with raiders marching up both roads past bronze machines on the left and silver machines on the right, where a purple dragon crews one of them. A bar reads 60 Cinder."></a></div>
-            <figcaption><div class="screen-kind">Duel</div><div class="screen-name">Same raiders, two roads</div></figcaption>
-          </figure>
-          <figure class="screen-card reveal">
-            <div class="screen-frame"><a href="shots/cavern.webp?v=20260919a" data-preview="Your Cavern" aria-label="Enlarge screenshot of Your Cavern"><img src="shots/cavern.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="The Your Cavern sign hangs over a preview of Cobalt, a blue coat for Wick, with a button reading Unlock, 200 marks, above a grid of eight dragon colors, Ember equipped and the other seven priced in marks, and tabs for Wick, Coin, Hoard, Keep, Road and Works."></a></div>
-            <figcaption><div class="screen-kind">Your Cavern</div><div class="screen-name">Spend your Hoard Marks</div></figcaption>
-          </figure>
-          <figure class="screen-card reveal">
-            <div class="screen-frame"><a href="shots/guide.webp" data-preview="Field guide" aria-label="Enlarge screenshot of Field guide"><img src="shots/guide.webp" width="640" height="1385" loading="lazy" alt="Wick's field guide open on its Machines tab, listing Gemsinger, Kobold Crossbow, Latch Mimic, Gargoyle Roost, Whirlyjack and Soot Brazier with their prices and short roles."></a></div>
-            <figcaption><div class="screen-kind">Field guide</div><div class="screen-name">Every machine, explained</div></figcaption>
-          </figure>
-          <figure class="screen-card reveal">
-            <div class="screen-frame"><a href="shots/title.webp?v=20260919a" data-preview="Wick’s Workshop" aria-label="Enlarge screenshot of Wick’s Workshop"><img src="shots/title.webp?v=20260919a" width="640" height="1385" loading="lazy" alt="The Hoardling title screen: a small red dragon in goggles holding a wrench stands on a heap of gold between two lit braziers, under a sign reading Hoardling, Wick's Workshop. Below are the four campaign keeps with their stars, unearned ones shown as empty sockets, and buttons for Daily Siege and Duel."></a></div>
-            <figcaption><div class="screen-kind">Wick's Workshop</div><div class="screen-name">Where every defense starts</div></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
     <section class="section-block" id="honest">
       <div class="container">
-        <div class="section-eyebrow">The deal</div>
-        <h2>Free, and nothing for sale.</h2>
-        <p class="section-lede">
-          A game about guarding treasure shouldn't be busy taking yours. There is
-          nothing to buy and nothing to watch. Every new look and every upgrade is
-          earned by playing.
-        </p>
+        <div class="section-eyebrow">Two ways to play</div>
+        <h2>Choose your cavern.</h2>
         <div class="honest">
-          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>Nothing to buy</h3><p>No purchases, no subscriptions, no coin packs. Hoard Marks are earned in play and can't be bought.</p></div></div>
-          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>No ads</h3><p>Play from the first wave to the last without an ad break.</p></div></div>
-          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>No sign-up</h3><p>There's no account to make and nothing to type in: no name, no email, no password.</p></div></div>
-          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>Optional leaderboard</h3><p>Daily Siege posts your best wave to a public all-time ladder only if you say yes, under a random WICK-XXXX name. <a href="privacy.html">The details</a>.</p></div></div>
-          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>Saved on your device</h3><p>Progress lives in your browser, with no copy on our servers.</p></div></div>
-          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>An even start</h3><p>Everyone starts the Daily Siege with 120 gold, all eight machines and no Forge upgrades.</p></div></div>
+          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>Free in your browser</h3><p>Play solo on a phone or computer with an optional Daily Siege leaderboard. <a href="play/">Play in browser</a>.</p></div></div>
+          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>One purchase on iPhone</h3><p>Play solo without an internet connection or challenge a friend. <a href="#iphone">See iPhone pricing and modes</a>.</p></div></div>
+          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>Earn every unlock</h3><p>Hoard Marks come from playing. Neither version has ads, subscriptions or in-app purchases.</p></div></div>
+          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>Separate saves</h3><p>No Hoardling account required. Each browser and the iPhone app keep their own progress on your device.</p></div></div>
         </div>
       </div>
     </section>
@@ -1051,31 +1143,31 @@
         <div class="faq-list">
           <details class="faq">
             <summary>Where can I play Hoardling?</summary>
-            <p>In your browser, at <a href="play/">hypersage.ai/hoardling/play/</a>. It's made for a phone held upright; on a computer it plays in a tall window framed by the cavern. It needs a connection to load, and your save stays in that browser.</p>
+            <p>You can <a href="play/">play free in your browser</a> on a phone or computer. The <a href="#iphone"><span>iPhone<span class="edition-label"> edition</span></span></a> adds Friends and lets you play solo without a connection. Check your local App Store for availability.</p>
           </details>
           <details class="faq">
             <summary>Does it cost anything?</summary>
-            <p>No. Hoardling is free to play in your browser, with nothing to buy: no purchases, no subscriptions and no ads. Every look you unlock in the Cavern is paid for with Hoard Marks you earn by playing.</p>
+            <p>The browser game is free. The iPhone edition costs $1.99 in the US, with local pricing elsewhere. One purchase includes every mode. Neither version has ads, subscriptions or in-app purchases.</p>
+          </details>
+          <details class="faq">
+            <summary>Can I play with a friend?</summary>
+            <p>On iPhone, choose Friends. Use a room code to play live without Game Center or use Game Center to invite or find a player. You can also trade score codes or take turns on one iPhone. The browser game is single-player. <a href="support.html#friends">See the steps for each mode</a>.</p>
           </details>
           <details class="faq">
             <summary>How is my progress saved?</summary>
-            <p>On your device. Stars, Forge upgrades, trial badges, Hoard Marks and looks are kept in your browser's storage. A campaign keep also saves a checkpoint at the start of each wave, so you can close the game and pick up from the start of that wave. Daily Siege and Duel runs are played in one sitting. There's no sign-up and no cloud copy of your progress, so clearing site data, using a private window or switching browsers starts a fresh save.</p>
+            <p>Each browser and the iPhone app save progress separately on your device. A campaign checkpoint lets you restart from the beginning of a wave. Daily Siege and Duel runs are played in one sitting. Deleting the app or clearing site data removes that save. HyperSage has no copy to restore.</p>
           </details>
           <details class="faq">
             <summary>What does the leaderboard share?</summary>
-            <p>Only what you agree to. The first time you open Daily Siege, the game asks whether to post your waves to a public all-time ladder. Say yes and it signs your browser in anonymously and posts your wave count under a random WICK-XXXX name; it never asks for your name or email. Say no and the game makes no leaderboard connection at all. You can stop posting from any Daily Siege results screen, and a score that has been posted can't be deleted. Campaign and Duel runs are never posted. <a href="privacy.html">Read the privacy policy</a>.</p>
-          </details>
-          <details class="faq">
-            <summary>How does Daily Siege work?</summary>
-            <p>It's one endless siege per UTC day, the same for every player: the same keep and the same waves. Your score is how many waves you survive. Everyone starts with 120 gold and all eight machines, with no Forge upgrades, and a Hoard King arrives every tenth wave. Restart as often as you like; your best wave is the one that stands.</p>
+            <p>On iPhone, Daily Siege records your best wave on your phone. In the browser, you can choose to post your best wave to a public all-time leaderboard under a generated WICK-XXXX name. Stop posting from a Daily Siege results screen. This leaves existing scores on the board. <a href="privacy.html">Read the privacy policy</a>.</p>
           </details>
           <details class="faq">
             <summary>What are the controls?</summary>
-            <p>Everything works with a tap or a click: pick a machine from the bar and tap the floor to build it, tap a machine to upgrade it or send Wick aboard, and tap the floor to move him. On a keyboard, Space calls the next wave, B breathes, 1 to 8 pick a machine, the arrow keys or WASD move Wick, Enter builds, Esc or P pauses, H opens the field guide and M turns sound on or off.</p>
+            <p>Tap a machine in the bar, then tap open ground to build. On iPhone, drag a machine to preview its range and price. Tap a built machine to upgrade it or send Wick aboard. Tap the floor to move Wick. On a keyboard, Space calls the next wave, B breathes, 1 to 8 pick a machine, the arrow keys or WASD move Wick, Enter builds, Esc or P pauses, H opens the field guide and M turns sound on or off.</p>
           </details>
           <details class="faq">
-            <summary>Is the art hand-painted?</summary>
-            <p>No. It's AI-generated. Wick, the machines, the raiders and the cavern are made with AI image models under one painted art direction, then cut out, cleaned up and recolored by our own tools so they sit together. The music is composed in code and rendered by our own synthesis scripts, with no samples and no licensed audio. Sound effects are generated as you play.</p>
+            <summary>How was the art made?</summary>
+            <p>Wick, the machines, the raiders and the cavern started with AI image models. We used our own tools to cut out, clean up and recolor the pieces so they fit together. The music was composed in code. The game generates sound effects as you play.</p>
           </details>
         </div>
       </div>
@@ -1100,7 +1192,7 @@
     <p>Hoardling is free in your browser. Questions, bugs, or a complaint about the Hoard King? A real person reads <a href="mailto:support@hypersage.ai?subject=Hoardling">support@hypersage.ai</a>.</p>
     <div class="row">
       <a class="btn-primary" href="play/">
-        <span>Play Hoardling free</span>
+        <span>Play free in browser</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a class="btn-ghost" href="support.html">Get support</a>
@@ -1112,7 +1204,8 @@
   <footer class="site">
     <div class="foot-brand">Hoardling</div>
     <nav class="links" aria-label="Hoardling links">
-      <a href="play/">Play</a>
+      <a href="play/">Play in browser</a>
+      <a href="#iphone">iPhone</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
       <a href="support.html">Support</a>

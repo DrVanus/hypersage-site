@@ -359,14 +359,9 @@ CARDS = {
         "h1": 'A little digging.<br><span class="grad">A lot of wonder.</span>',
         "sub": "Dig for gems and fill orders with just seven slots in your satchel. Play free in your browser.",
     },
-    # Replaces the hand-made 2026-08 plate whose baked subhead said "recover
-    # every stolen coin", refuted by game.js:4486-4490 (a laden raider that
-    # reaches the exit escapes permanently). The sub below is the page's
-    # twitter:description with a typographic apostrophe (og:description minus
-    # "Free in your browser."), which carries the conditional truth: kill the
-    # carrier and the coins fly home (game.js:5348-5351 credits it back).
+    # A thief can still escape. Winning back the gold depends on catching it first.
     "hoardling": {
-        "art": "img/wick-hero.webp",
+        "art": "img/wick-ember.webp",
         "css": """
   /* Every colour is a token in hoardling/index.html :root (the game's own boot
      splash and title plates): bg radial #2a1710->#17100e->#0c0705, gold
@@ -381,13 +376,13 @@ CARDS = {
   h1 .grad { background-image: linear-gradient(100deg, #ffd75e, #ffb43c 60%, #ff9a3c); }
   .sub { font-family: Georgia, 'Times New Roman', serif; font-style: italic;
          color: rgba(255,233,196,0.88); max-width: 545px; font-size: 25px; }
-  /* img/wick-hero.webp is 867x972 (the hero_title master, no upscale);
+  /* img/wick-ember.webp is Wick’s 648x720 title portrait;
      470x522 keeps the whole dragon, wrench to tail. */
   .art { width: 470px; height: 522px; object-fit: contain; }
 """,
         "kicker_svg": '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="13" r="4"/><path d="M12 2c1.6 2.1 2.5 3.9 2.5 5.6A2.6 2.6 0 0 1 12 10a2.6 2.6 0 0 1-2.5-2.4C9.5 5.9 10.4 4.1 12 2z"/></svg>',
-        "kicker": "Play free in your browser",
-        "h1": 'Too young for dragonfire,<br><span class="grad">so he built his own.</span>',
+        "kicker": "Hoardling · Dragon Defense",
+        "h1": 'Guard the hoard.<br><span class="grad">Catch the thieves.</span>',
         "sub": "Tower defense from the dragon\u2019s side of the cave. Catch fleeing raiders to win back the gold they stole.",
     },
     "holohound": {
