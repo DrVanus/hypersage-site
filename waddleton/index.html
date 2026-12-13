@@ -549,7 +549,7 @@
 
     /* Reflow groups when larger text no longer fits in multiple columns. */
     main { container: island / inline-size; }
-    @container island (min-width: 72rem) {
+    @container island (min-width: 64rem) {
       .hero .container {
         display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
         align-items: center; column-gap: 36px; max-width: 1416px; padding-inline: 48px;
@@ -562,6 +562,15 @@
       .hero-buttons a { padding-inline: 18px; font-size: 1rem; }
       .hero-devices { margin: 0; }
       .stats { grid-column: 1 / -1; margin-top: 64px; width: 100%; max-width: 1092px; }
+    }
+    /* Keep all three views side by side on smaller landscape tablets. */
+    @container island (64rem <= width < 72rem) {
+      .hero .container {
+        grid-template-columns: minmax(0,1fr) max(38.5rem, 62%);
+        column-gap: 24px; padding-inline: 24px;
+      }
+      .hero .lede { font-size: 1.05rem; }
+      .hero-buttons a { padding-inline: 14px; font-size: .93rem; }
     }
     @media (min-width: 72rem) {
       nav.site .container { max-width: 1416px; padding-inline: 48px; }

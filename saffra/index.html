@@ -306,7 +306,7 @@
     .hero-layout {
       display: flex; flex-direction: column; align-items: center;
     }
-    @media (min-width: 1100px) {
+    @media (min-width: 720px) {
       .hero-layout {
         flex-direction: row; align-items: center; gap: 56px; text-align: left;
       }
@@ -909,6 +909,18 @@
       .pricing-grid { max-width: 380px; }
       .stat-number { font-size: 1.55rem; }
       .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Keep the walkthrough and its controls together on tablets. */
+    @media (min-width: 720px) and (max-width: 1099px) {
+      .hero-layout { gap: 24px; }
+      .hero .hero-screenshot { width: min(43%, 348px); }
+      .hero h1 { font-size: clamp(2.35rem, 5.25vw, 3.1rem); }
+      .hero .subtitle { text-wrap: pretty; }
+    }
+    @media (min-width: 720px) and (max-height: 880px) {
+      .hero { padding: 92px 0 36px; }
+      .hero-phone-frame { max-width: clamp(215px, calc(46svh - 98px), 280px); }
     }
 
     @media (max-width: 480px) {

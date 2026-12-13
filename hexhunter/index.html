@@ -847,7 +847,7 @@
     .shot-dialog button:focus-visible, .carousel-pause:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     .cta-strip { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at center, rgba(139,92,246,.2), transparent 65%), #100c1b; }
     .cta-strip::before { content: ''; position: absolute; width: 500px; height: 500px; border: 1px solid rgba(212,175,55,.16); border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: -1; box-shadow: 0 0 0 24px rgba(212,175,55,.025), 0 0 0 25px rgba(212,175,55,.10); }
-    @media (min-width: 901px) and (max-height: 760px) {
+    @media (min-width: 901px) and (max-height: 780px) {
       section.hero { padding-top: 28px; padding-bottom: 28px; }
       .hero-art .carousel-column { max-width: 218px; }
       .hero-text h1 { font-size: 3.25rem; }
@@ -943,6 +943,19 @@
     .version-label {
       font: 700 .7rem/1.5 'Inter',sans-serif; letter-spacing: .16em;
       text-transform: uppercase; color: var(--gold-bright); text-align: center; margin-bottom: 10px;
+    }
+    /* Fit both the game and its controls on a portrait tablet. */
+    .hero .container { container: hunt / inline-size; }
+    @media (max-width: 900px) {
+      @container hunt (min-width: 42rem) {
+        .hero-layout { grid-template-columns: minmax(0,1fr) 35%; text-align: left; gap: 24px; }
+        .hero-text h1 { font-size: 4.6vw; }
+        .hero-text .lede { text-wrap: pretty; }
+        .hero-buttons, .hero-proof { justify-content: flex-start; }
+        .hero-buttons :is(.btn-primary, .btn-ghost) { padding-inline: 12px; font-size: .87rem; }
+        .hero-art .carousel-column { max-width: 264px; }
+        .arcane-seal { width: 130%; height: auto; }
+      }
     }
   </style>
 

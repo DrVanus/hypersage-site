@@ -331,6 +331,13 @@
       .hero .lede, .hero-note { text-wrap: pretty; }
       .hero-buttons { margin-top: 20px; gap: 10px; }
       .hero-buttons > a { flex: 1 1 9rem; min-height: 48px; padding: 12px; justify-content: center; text-align: center; }
+      .hero > .container { container: note-preview / inline-size; }
+      @container note-preview (min-width: 42rem) {
+        .hero-layout { grid-template-columns: 1.07fr 1fr; max-width: none; gap: 20px; }
+        .hero h1 { font-size: 5.55vw; margin-bottom: 20px; }
+        .hero .lede { font-size: 1.05rem; }
+        .hero-image { margin-top: 0; }
+      }
     }
     @media (max-width: 440px) {
       .hero h1 { font-size: clamp(2rem, 10.6vw, 2.8rem); }

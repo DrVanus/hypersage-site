@@ -177,7 +177,16 @@
         hero.href = link.href;
         hero.dataset.title = link.dataset.title;
         hero.setAttribute('aria-label', link.getAttribute('aria-label'));
+        // Keep the decoded new screen opaque underneath the outgoing screen.
+        const old = hero.firstElementChild;
         hero.replaceChildren(image);
+        if (!reduce.matches && old?.animate && old.src !== image.src) {
+          old.setAttribute('aria-hidden', 'true');
+          hero.append(old);
+          const fade = old.animate([{opacity: 1}, {opacity: 0}], {duration: 210, easing: 'ease-in-out'});
+          const remove = () => old.remove();
+          fade.finished.then(remove, remove);
+        }
         for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
         caption.textContent = (button.dataset.preview === 'scan' ? 'Illustrative scan' : 'Sample collection') + ' · Tap to enlarge';
       });

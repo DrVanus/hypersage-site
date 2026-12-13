@@ -544,6 +544,21 @@
       .machine .art { grid-row: auto; margin-bottom: 12px; }
       .machine .forms { grid-column: auto; }
     }
+    /* Leave Wick next to the screen, with room for the full game board. */
+    .hero { container: cavern / inline-size; }
+    @container cavern (min-width: 45rem) and (max-width: 980px) {
+      .hero .container { grid-template-columns: minmax(0,1fr) 42%; gap: 24px; }
+      .hero h1 { font-size: 4.6vw; }
+      .hero .lede { font-size: 1.05rem; }
+      .hero-stage { justify-content: flex-end; }
+      .hero-stage .phone { max-width: 29vw; }
+      .hero-stage .phone .hero-wick { width: 12.5vw; bottom: -20px; }
+      .hero-cta a { width: auto; font-size: .93rem; padding-inline: 14px; }
+    }
+    @media (min-width: 981px) and (max-height: 830px) {
+      .hero { padding-block: 38px 54px; }
+      .hero-stage .phone { max-width: clamp(234px,35svh,290px); }
+    }
   </style>
 
   <script>

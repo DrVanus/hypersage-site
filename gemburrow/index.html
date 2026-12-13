@@ -197,6 +197,26 @@ main{container:burrow / inline-size}
 }
 @media(prefers-reduced-motion:reduce){.screen-frame:hover,.store-badge:hover,.btn-primary:hover{transform:none}}
 @media(scripting:none){nav.site{position:relative}}
+/* Keep the whole gem jar in view on tablets. */
+@container burrow (min-width:45rem) and (max-width:800px){
+  .hero .container{grid-template-columns:minmax(0,1fr) 43%;gap:20px}
+  .hero-copy{text-align:left}
+  .hero h1{font-size:6.3vw}
+  .hero-cta{justify-content:start}
+  .hero-scene{padding-inline:10px}
+  .scene-gem{width:44px;height:44px}
+  .scene-gem.ruby{right:-9px}
+  .scene-gem.emerald{left:-9px}
+}
+@container burrow (min-width:45rem) and (max-width:900px){
+  .hero-cta{column-gap:10px}
+  .hero-cta .btn-primary{padding:10px 11px;font-size:.86rem;gap:8px;min-height:44px}
+  .hero-cta .store-badge img{height:44px}
+}
+@media(min-width:1001px) and (max-height:840px){
+  .hero{padding-block:32px 46px}
+  .phone{width:clamp(225px,33svh,280px)}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Gemburrow", "applicationCategory": "Game", "operatingSystem": "Web", "description": "Dig through a jar of gems with just seven satchel slots. Fill orders and save treasures for Flint the dragon. Play all 40 Career levels free in your browser.", "url": "https://hypersage.ai/gemburrow/", "author": {"@type": "Organization", "name": "HyperSage AI Labs LLC"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where can I play?", "acceptedAnswer": {"@type": "Answer", "text": "Play free in your browser using touch, a mouse or a keyboard. You can also get the iPhone app. The app and browser save your progress separately."}}, {"@type": "Question", "name": "What happens when I split or preserve a great gem?", "acceptedAnswer": {"@type": "Answer", "text": "Splitting costs one swing and puts three loose gems into the seven-slot satchel. Lifting intact costs two swings and keeps a specimen for Flint, without supplying loose gems. Complete the commission to record the gem in your field journal."}}, {"@type": "Question", "name": "What is free?", "acceptedAnswer": {"@type": "Answer", "text": "All five excavations are free. In a browser you can also play all 40 Career levels, Free Dig and today’s Daily Dig for free. The iPhone version includes Career levels 1–10, Free Dig and today’s Daily; the optional one-time Full Burrow purchase opens Career levels 11–40 and the 14-day Daily archive. It does not add excavation sites. There are no ads, subscriptions or coin packs."}}, {"@type": "Question", "name": "How do I open the Daily Dig?", "acceptedAnswer": {"@type": "Answer", "text": "Start Career from the main menu and finish its introductory lesson. Today’s Daily uses the same jar and starting budget for everyone. A connection is needed for leaderboard results."}}, {"@type": "Question", "name": "Does the excavation have a timer?", "acceptedAnswer": {"@type": "Answer", "text": "No. Excavations use a fixed swing budget, and the great-gem choice has no countdown. Rush orders and rare-gem choices have their own visible timers."}}, {"@type": "Question", "name": "Where is my progress saved?", "acceptedAnswer": {"@type": "Answer", "text": "Excavation records and other progress stay in the browser or app where you played. Clearing site data or deleting the app removes that local save. Excavation results are not uploaded; Daily leaderboard activity is described in the Privacy Policy."}}, {"@type": "Question", "name": "How were the art and music made?", "acceptedAnswer": {"@type": "Answer", "text": "The gems, rocks, mole and dragon use AI-generated artwork curated for the game. The four soundtrack recordings were generated with AI and prepared for the game, with separate music and sound volume controls."}}, {"@type": "Question", "name": "Does the browser version vibrate?", "acceptedAnswer": {"@type": "Answer", "text": "Chrome on supported Android devices can provide optional vibration. Turn Haptics off in Settings if you prefer. Safari on iPhone does not support browser vibration, so that switch is hidden there. The iPhone app has its own haptics setting."}}]}</script>
