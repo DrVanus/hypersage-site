@@ -300,6 +300,7 @@ nav.site .container { min-height:72px; }
   footer.site-marketing { padding-inline:20px; }
 }
 @media(max-width:365px) {
+  .hero-buttons a { width:min(100%,232px); }
   .btn-outline span { display:none; }
   .hero-note { font-size:.69rem; }
   .hero-buttons { gap:7px; }
