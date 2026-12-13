@@ -17,15 +17,15 @@
   <meta property="og:description" content="Survive a 15-minute hunt in a gothic arena. Choose from nine hunters, draft upgrades and evolve 18 weapons. Play free offline on iPhone.">
   <meta property="og:url" content="https://hypersage.ai/hexhunter/">
   <meta property="og:site_name" content="Hexhunter">
-  <meta property="og:image" content="https://hypersage.ai/hexhunter/og-image.png?v=20261213a">
+  <meta property="og:image" content="https://hypersage.ai/hexhunter/og-image.png?v=20261213b">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hexhunter — a gothic illustrated horde-survivor">
+  <meta property="og:image:alt" content="Vess faces a horde beneath a moonlit cathedral in Hexhunter.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hexhunter — Survive the Horde. Draft Your Doom.">
   <meta name="twitter:description" content="Survive a 15-minute hunt in a gothic arena. Choose from nine hunters, draft upgrades and evolve 18 weapons. Play free offline on iPhone.">
-  <meta name="twitter:image" content="https://hypersage.ai/hexhunter/og-image.png?v=20261213a">
-  <meta name="twitter:image:alt" content="Hexhunter — a gothic illustrated horde-survivor">
+  <meta name="twitter:image" content="https://hypersage.ai/hexhunter/og-image.png?v=20261213b">
+  <meta name="twitter:image:alt" content="Vess faces a horde beneath a moonlit cathedral in Hexhunter.">
 
   <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
   <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
@@ -102,7 +102,7 @@
     h1, h2, h3, .brand, .plan h3 { font-family: 'Cinzel', Georgia, 'Times New Roman', serif; }
     h2, h3 { text-wrap: balance; }
     @media (min-width: 341px) { .sentence { display: inline-block; } }
-    .section-block > .container > .lede, .hero-card p, .hero-card .stat-line, .hero-card .weapon, .about-card p, footer.site .copyright { text-wrap: balance; }
+    .section-block > .container > .lede, .about-card p, footer.site .copyright { text-wrap: balance; }
     @media (max-width: 900px) { .hero-text p, .showcase-copy .lede { text-wrap: balance; } }
 
     a { color: var(--primary-bright); text-decoration: none; transition: color .2s; }
@@ -159,13 +159,13 @@
     section.hero { position: relative; padding: 48px 0 44px; overflow: hidden; isolation: isolate; }
     .hero-bg {
       position: absolute; inset: 0; z-index: 0;
-      background-image: url('assets/art/cover.jpg?v=20260711a');
-      background-size: cover; background-position: center 40%;
-      opacity: 0.68;
+      background-image: url('assets/art/lone-hunter.webp?v=20261213b');
+      background-size: cover; background-position: center 33%;
+      opacity: .86;
     }
     .hero-bg::after {
       content: ''; position: absolute; inset: 0;
-      background: linear-gradient(90deg, rgba(12,10,20,.94), rgba(12,10,20,.65) 46%, rgba(12,10,20,.12) 80%),
+      background: linear-gradient(90deg, rgba(12,10,20,.94), rgba(12,10,20,.74) 35%, rgba(12,10,20,.14) 59%, rgba(12,10,20,.42) 90%),
                   linear-gradient(180deg, rgba(12,10,20,.08) 55%, var(--bg) 100%);
     }
     .hero .container { position: relative; z-index: 1; }
@@ -189,7 +189,7 @@
       font-weight: 800;
       font-size: clamp(2.35rem, 4.6vw, 3.7rem);
       line-height: 1.18; letter-spacing: 0.01em; padding-bottom: 0.1em;
-      margin-bottom: 20px;
+      max-width: 8em; margin-bottom: 20px;
       text-shadow: 0 2px 30px rgba(0,0,0,0.6);
     }
     .hero-text h1 .glow { color: var(--primary-bright); text-shadow: 0 0 34px var(--violet-glow); }
@@ -400,32 +400,87 @@
     .feature-card p { color: var(--muted-fg); font-size: 0.98rem; }
     .feature-card .stat { display: block; margin-top: 14px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
 
-    /* ===== HEROES ===== */
-    .heroes-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    /* The same painted terrace and attack portraits used by the hunter picker. */
+    #heroes { container: hunters / inline-size; }
+    #heroes .lede { max-width: 760px; margin-bottom: 28px; }
+    .roster {
+      display: grid; grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 8px; margin: 0 0 14px;
     }
-    @media (max-width: 900px) { .heroes-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 440px) { .heroes-grid { grid-template-columns: 1fr; } }
-    .hero-card {
-      text-align: center; padding: 24px 16px 22px;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      transition: transform .2s, box-shadow .2s, border-color .2s;
+    .roster button {
+      display: flex; align-items: center; flex-direction: column; justify-content: center;
+      font: 600 .84rem/1.4 'Inter', sans-serif; color: var(--muted-fg);
+      border: 1px solid var(--border); border-radius: 12px;
+      background: linear-gradient(#292039, #17121e); min-height: 46px;
+      padding: 5px 0 9px; cursor: pointer; overflow-wrap: anywhere;
     }
-    .hero-card:hover { transform: translateY(-5px); border-color: var(--border-strong); box-shadow: 0 20px 46px rgba(0,0,0,0.5); }
-    .hero-card .portrait {
-      width: 132px; height: 132px; object-fit: contain; margin: 0 auto 12px; display: block;
-      border-radius: 28%; padding: 6px;
-      background: radial-gradient(circle at 50% 38%, var(--violet-glow), transparent 70%);
-      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.5));
+    .roster img { display: block; width: 74px; max-width: 100%; height: auto; }
+    .roster button:hover { color: var(--fg); border-color: var(--primary-bright); }
+    .roster button[aria-pressed="true"] {
+      background: radial-gradient(ellipse at top, #624933, #261c20);
+      border-color: var(--gold-bright); color: var(--gold-bright);
+      box-shadow: inset 0 -3px var(--gold), 0 0 20px rgba(212,175,55,.09);
     }
-    .hero-card.locked .portrait { background: radial-gradient(circle at 50% 38%, var(--gold-glow), transparent 70%); }
-    .hero-card .name { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.18rem; letter-spacing: 0.02em; }
-    .hero-card .epithet { color: var(--gold); font-size: 0.78rem; font-weight: 700; margin: 1px 0 9px; text-transform: uppercase; letter-spacing: 0.08em; }
-    .hero-card p { color: var(--muted-fg); font-size: 0.9rem; min-height: 2.4em; }
-    .hero-card .stat-line { margin-top: 11px; font-size: 0.74rem; color: var(--primary-bright); font-weight: 600; letter-spacing: 0.02em; }
-    .hero-card .weapon { margin-top: 6px; font-size: 0.74rem; color: var(--tertiary-fg); }
-    .hero-card .weapon b { color: var(--muted-fg); font-weight: 600; }
+    .roster button:focus-visible, .clip-link:focus-visible {
+      outline: 3px solid var(--gold-bright); outline-offset: 3px;
+    }
+    .hunter:not([hidden]) {
+      display: grid; grid-template-columns: 50% 1fr; align-items: center;
+      background: #120f1a; border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 14px;
+    }
+    .ossuary { --arena: url('assets/hunt14/ossuary.webp'); }
+    .frostvault { --arena: url('assets/hunt14/frostvault.webp'); }
+    .ashlands { --arena: url('assets/hunt14/ashlands.webp'); }
+    .hunter-art {
+      position: relative; display: grid; place-items: center; align-self: stretch;
+      background: linear-gradient(90deg, transparent 66%, #120f1a),
+                  linear-gradient(0deg, #120f1a66, transparent 35%),
+                  var(--arena) center / cover;
+    }
+    .hunter-art::before {
+      content: ''; position: absolute; width: 54%; height: 12%; bottom: calc(50% - min(15.7cqi, 162px));
+      border-radius: 100%; background: radial-gradient(ellipse, #05030bdb, transparent 70%);
+    }
+    .hunter-art img {
+      width: min(100%, 36cqi, 374px); height: auto;
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,.65));
+    }
+    .hunter-info { padding: 32px 9% 32px 2%; }
+    .hunter-info h3 { overflow-wrap: anywhere; line-height: 1.15; font-size: clamp(1.8rem, 4cqi, 2.85rem); }
+    .hunter-info h3 span {
+      display: block; margin-bottom: 6px; color: var(--gold-bright);
+      font: 700 .74rem/1.4 'Inter', sans-serif; text-transform: uppercase; letter-spacing: .18em;
+    }
+    .hunter-info p { color: var(--muted-fg); margin: 12px 0; line-height: 1.55; }
+    .hunter-info b { font-weight: 600; color: var(--fg); }
+    .hunter-info .stat-line { color: var(--primary-bright); font-size: .84rem; font-weight: 600; }
+    .clip-link {
+      display: inline-flex; align-items: center; gap: 10px; margin-top: 8px;
+      color: var(--gold-bright); border: 1px solid rgba(212,175,55,.48);
+      border-radius: 30px; font: 700 .91rem/1.35 'Inter',sans-serif;
+      padding: 12px 20px; min-height: 46px; background: rgba(212,175,55,.075);
+    }
+    .clip-link svg { flex: none; }
+    .clip-link:hover { color: #140e1f; background: var(--gold-bright); }
+    .clip-note { font-size: .84rem; color: var(--muted-fg); text-align: center; text-wrap: balance; }
+    @container hunters (max-width: 54rem) {
+      .roster { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .roster button { flex-direction: row; padding: 3px 6px; }
+      .roster img { width: 42px; }
+    }
+    @container hunters (max-width: 39rem) {
+      .hunter:not([hidden]) { grid-template-columns: 1fr; }
+      .hunter-art { background: linear-gradient(0deg, #120f1a, transparent 25%), var(--arena) center / cover; }
+      .hunter-art img { width: min(70cqi, 272px); }
+      .hunter-art::before { bottom: 2%; }
+      .hunter-info { padding: 4px 16px 22px; text-align: center; text-wrap: balance; }
+      .hunter-info p { font-size: .94rem; margin: 10px 0; }
+      .roster img { width: 34px; }
+    }
+    @container hunters (max-width: 23rem) {
+      .roster img { display: none; }
+    }
 
     /* ===== BIOMES ===== */
     .biomes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -539,16 +594,8 @@
       box-shadow: 0 14px 40px rgba(0,0,0,0.5); transition: transform .25s, box-shadow .25s, border-color .25s;
     }
     .art-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 24px 56px rgba(0,0,0,0.6), 0 0 40px var(--violet-glow); }
-    /* height:auto is LOAD-BEARING — same trap as .screen-frame img above. The
-       captures carry HTML width/height attributes, which set a definite height,
-       and aspect-ratio only computes a dimension when the other is auto. Without
-       it these rendered 251x256 (and the 320px boss plate 251x320) inside a
-       square-ratio box, so object-fit:cover cropped the figures — Vess lost her
-       feet and the boss card stood taller than its siblings. Fixed 2026-08-25. */
-    .art-card img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
-    .art-card .art-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,10,20,0) 40%, rgba(12,10,20,0.55) 72%, rgba(12,10,20,0.95) 100%); }
-    .art-card .art-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 16px 15px; }
-    .art-card .art-kind { font-family: 'Cinzel', serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+    .art-card img { width: 100%; height: auto; aspect-ratio: 1; display: block; }
+    .art-card .art-cap { padding: 0 16px 16px; }
     .art-card .art-name { font-size: 1.06rem; font-weight: 700; color: var(--fg); letter-spacing: 0.01em; }
 
     /* ===== DEVICE SHOTS (phone frames, reused across showcase sections) ===== */
@@ -723,7 +770,7 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      .btn-primary:hover, .feature-card:hover, .hero-card:hover,
+      .btn-primary:hover, .feature-card:hover,
       .biome-card:hover { transform: none !important; }
     }
 
@@ -745,7 +792,7 @@
       .foot-more-grid a { padding: 6px 12px; font-size: 0.8rem; }
     }
 
-    /* Arcane field: the game's woodcut art, ritual geometry, and restrained light. */
+    /* Arcane field: the game's painted art, ritual geometry, and restrained light. */
     html { scroll-padding-top: 92px; }
     .skip-link { position: fixed; left: 16px; top: 12px; transform: translateY(calc(-100% - 24px)); z-index: 100; padding: 12px 20px; background: var(--gold-bright); color: var(--bg); border-radius: 8px; font-weight: 700; }
     .skip-link:focus { transform: none; color: var(--bg); }
@@ -754,7 +801,7 @@
     .mobile-menu > summary { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
     .hero-text { padding: 12px 0; }
     .hero-text .eyebrow { margin-bottom: 20px; background: rgba(212,175,55,.08); }
-    .hero-text .lede { max-width: 510px; line-height: 1.75; font-size: 1.04rem; margin-bottom: 26px; }
+    .hero-text .lede { max-width: 442px; text-wrap: balance; line-height: 1.68; font-size: 1.04rem; margin-bottom: 26px; }
     .hero-buttons { gap: 12px; }
     .hero-buttons .btn-primary { padding: 15px 22px; font-size: .93rem; }
     .hero-buttons .btn-ghost { padding: 15px 19px; font-size: .93rem; }
@@ -781,18 +828,13 @@
     .feature-card { background: linear-gradient(145deg, #20172d, #14111c); }
     .feature-card::before { height: 1px; opacity: .8; }
     .draft-strip { padding-top: 40px; }
-    .heroes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .hero-card { background: radial-gradient(ellipse at 50% 10%, rgba(139,92,246,.10), transparent 65%), var(--card); }
-    .hero-card .portrait { width: 148px; height: 148px; max-width: 100%; }
     .screen-frame img { object-fit: contain; }
     .screen-frame a { display: block; border-radius: 19px; cursor: zoom-in; }
     .screen-frame a:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 5px; }
-    .screen-kind, .art-card .art-kind { font-size: .72rem; }
+    .screen-kind { font-size: .72rem; }
     .screen-name { font-size: .94rem; }
-    .boss-art { position: relative; isolation: isolate; text-align: center; padding: 26px; }
-    .boss-art::before { content: ''; position: absolute; top: 14px; left: 50%; width: min(100% - 28px, 384px); aspect-ratio: 1; transform: translateX(-50%); z-index: -1; border: 1px solid rgba(212,175,55,.2); border-radius: 50%; background: radial-gradient(circle, rgba(139,92,246,.2), transparent 70%); box-shadow: 0 0 0 15px rgba(212,175,55,.025); }
-    .boss-art img { display: block; width: min(100%, 360px); height: auto; margin: auto; transform: translateZ(0); filter: drop-shadow(0 20px 36px rgba(0,0,0,.65)); }
-    @media (max-width: 560px) { .boss-art img { width: min(100%, 250px); } .boss-art::before { width: min(100% - 28px, 274px); } .cta-strip::before { display: none; } }
+    @media (max-width: 560px) { .cta-strip::before { display: none; } }
+    .screen-frame a:focus-visible { outline-offset: -3px; }
     .gallery-hint { text-align: center; font-size: .8rem; color: var(--muted-fg); margin-top: 20px; }
     .shot-dialog { position: fixed; inset: 0; width: min(96vw, 720px); max-width: 96vw; max-height: 96dvh; margin: auto; padding: 20px; background: #100d19; color: var(--fg); border: 1px solid var(--border-strong); border-radius: 20px; box-shadow: 0 30px 100px #000; }
     .shot-dialog::backdrop { background: rgba(6,4,12,.9); }
@@ -819,8 +861,8 @@
       .hero-text .lede { max-width: 560px; }
       .hero-proof { justify-content: center; }
       .hero-art .carousel-column { max-width: 268px; }
-      .hero-bg { background-position: 65% 10%; background-size: auto 850px; background-repeat: no-repeat; opacity: .5; }
-      .hero-bg::after { background: linear-gradient(180deg, rgba(12,10,20,.65), rgba(12,10,20,.45) 45%, var(--bg) 90%); }
+      .hero-bg { background-position: 62% top; background-size: auto 850px; background-repeat: no-repeat; opacity: .5; }
+      .hero-bg::after { background: linear-gradient(180deg, rgba(12,10,20,.65), rgba(12,10,20,.55) 40%, var(--bg) 845px); }
       .section-eyebrow { justify-content: center; }
       .section-eyebrow::after { content: ''; width: 28px; height: 1px; background: var(--gold); opacity: .7; }
       .section-block > .container > h2, .section-block > .container > .lede { text-align: center; margin-left: auto; margin-right: auto; }
@@ -829,7 +871,7 @@
       .container { padding-left: 22px; padding-right: 22px; }
       section.hero { padding-top: 24px; }
       .hero-layout { gap: 32px; }
-      .hero-text h1 { font-size: clamp(1.7rem, 8.5vw, 3rem); line-height: 1.18; }
+      .hero-text h1 { font-size: clamp(1.5rem, 7.7vw, 3rem); line-height: 1.18; }
       .hero-text .lede { font-size: .98rem; margin-bottom: 22px; }
       .hero-text .eyebrow { font-size: .65rem; margin-bottom: 18px; }
       .hero-buttons { flex-direction: column; align-items: center; }
@@ -841,18 +883,9 @@
       .section-block .lede { margin-bottom: 30px; }
       .showcase { gap: 30px; }
       .showcase-detail { margin-top: 36px; }
-      .heroes-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
-      .hero-card { padding: 18px 10px; }
-      .hero-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
-      .hero-card .portrait { width: 110px; height: 110px; max-width: 100%; }
-      .hero-card .name { font-size: 1rem; }
-      .hero-card .epithet { font-size: .69rem; }
-      .hero-card p { font-size: .82rem; line-height: 1.55; }
-      .hero-card .stat-line, .hero-card .weapon { font-size: .72rem; }
       .gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); max-width: none; gap: 12px; }
       .art-card .art-cap { padding: 10px; }
       .art-card .art-name { font-size: .8rem; }
-      .art-card .art-kind { font-size: .65rem; }
       .shot-dialog { padding: 12px; }
     }
     @media (prefers-reduced-motion: no-preference) {
@@ -878,9 +911,38 @@
     .shot-dialog h2 { flex: 1 1 6em; }
     .dialog-actions { margin-left: auto; flex-shrink: 1; }
     @media (max-height: 420px) { .shot-dialog .dialog-top { position: static; } }
-    .heroes-grid { container: hunters / inline-size; }
-    @container hunters (max-width: 16rem) {
-      .hero-card, .hero-card:last-child:nth-child(odd) { grid-column: 1 / -1; width: 100%; }
+    .biome-card { min-height: 408px; }
+    .biome-card .biome-num { letter-spacing: .11em; }
+    .biome-card .biome-img { background-image: var(--arena); background-position: center top; }
+    .biome-card .biome-shade { background: linear-gradient(180deg, transparent 25%, rgba(12,10,20,.83) 57%, #0c0a14 93%); }
+    .guardian {
+      position: relative; z-index: 1; margin: 12px auto 0; width: min(224px, 86%); height: auto;
+      filter: drop-shadow(0 12px 9px rgba(0,0,0,.75));
+    }
+    .biome-card .biome-body { flex: 1; display: flex; flex-direction: column; padding-top: 8px; }
+    .biome-card .boss { align-self: flex-start; margin-top: auto; }
+    .gallery-grid .art-card { background: radial-gradient(ellipse at 50% 35%, #3a2946, #17111e 70%); }
+    @container hunters (max-width: 18rem) {
+      #preview-title, .hunter-info h3 { overflow-wrap: anywhere; }
+      .hunter-info { padding-inline: 9px; }
+    }
+    .gallery-grid .art-card img { object-fit: contain; padding: 8%; filter: drop-shadow(0 8px 8px #0c0a14); }
+    .gallery-grid .art-cap p { font-size: .88rem; line-height: 1.55; margin-top: 5px; color: var(--muted-fg); text-wrap: pretty; }
+    .gallery-grid .art-cap { text-align: center; padding-top: 0; }
+    .shot-dialog video {
+      display: block; width: 100%; max-width: 432px; height: auto; margin: auto;
+      border-radius: 12px; max-height: calc(96dvh - 118px); background: #090712;
+    }
+    .shot-dialog:has(video) { width: min(96vw, 480px); }
+    .shot-dialog .clip-error { padding: 18px; color: var(--muted-fg); }
+    @media (max-height: 420px) {
+      .shot-dialog:has(video) { padding: 0 10px 10px; }
+      .shot-dialog:has(video) .dialog-top { margin: 0; padding: 5px 0; }
+      .shot-dialog video { max-height: calc(96dvh - 72px); }
+    }
+    .version-label {
+      font: 700 .7rem/1.5 'Inter',sans-serif; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--gold-bright); text-align: center; margin-bottom: 10px;
     }
   </style>
 
@@ -918,7 +980,7 @@
       "name": "Do I need an internet connection to play?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Hexhunter plays fully offline, with no account and no server. You only need a connection for the optional extras: Game Center leaderboards and achievements, and buying or restoring an unlock on the App Store. Your progress lives on your phone either way."
+        "text": "No. Hexhunter plays fully offline, with no account and no server. You only need a connection to use Game Center or buy or restore an unlock on the App Store. Your progress lives on your phone either way."
       }
     },
     {
@@ -934,7 +996,7 @@
       "name": "Does Hexhunter have leaderboards?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Two Game Center leaderboards track longest survival and most kills. There are also 33 Game Center achievements, plus an on-device trophy for winning as Silas. Game Center is optional, and the whole game plays without it. Scores you earn while signed out are kept on your phone and submitted when you sign in."
+        "text": "Yes. Two Game Center leaderboards track longest survival and most kills. There are also 33 Game Center achievements, plus an on-device trophy for winning as Silas. Game Center is optional, and the whole game plays without it. If you play signed out, your best regular score for each board waits on your phone until you sign in. Daily Challenge records stay on your device."
       }
     },
     {
@@ -950,7 +1012,7 @@
       "name": "Is the art hand-drawn?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Every hunter, enemy, and boss plate is AI-generated under one art direction, then curated and cleaned up to give the whole bestiary a consistent gothic woodcut style."
+        "text": "No. We use AI to generate the character artwork, then select and refine it for the game. The 1.4 preview shows the new paintings and attack animations."
       }
     }
   ]
@@ -968,9 +1030,9 @@
         Hexhunter
       </a>
       <div class="links">
+        <a href="#heroes">Hunters</a>
         <a href="#features">Features</a>
         <a href="#combat">Combat</a>
-        <a href="#heroes">Hunters</a>
         <a href="#biomes">Arenas</a>
         <a href="#weapons">Arsenal</a>
         <a href="#bosses">Bosses</a>
@@ -980,13 +1042,14 @@
       <details class="mobile-menu">
         <summary aria-label="Navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></summary>
         <div class="mobile-links">
+          <a href="#heroes">Hunters</a>
           <a href="#features">Features</a>
           <a href="#combat">Combat</a>
-          <a href="#heroes">Hunters</a>
           <a href="#biomes">Arenas</a>
           <a href="#weapons">Arsenal</a>
           <a href="#bosses">Bosses</a>
-          <a href="#art">Art</a>
+          <a href="#art">Field guide</a>
+          <a href="#daily">Daily Challenge</a>
           <a href="#faq">FAQ</a>
           <a href="#download">Download</a>
         </div>
@@ -1002,13 +1065,13 @@
         <div class="hero-text">
           <span class="eyebrow">Out now on <span style="text-transform:none">iOS</span></span>
           <h1>Survive the <span class="glow">Horde.</span><br>Draft Your <span class="doom">Doom.</span></h1>
-          <p class="lede">Your hexes fire on their own. Dodge the horde, pick a new card at every level and evolve your weapons. Can you last 15 minutes?</p>
+          <p class="lede">Your hunter aims. You dodge the horde, draft a new card each level and evolve your weapons. Can you last 15 minutes?</p>
           <div class="hero-buttons">
             <a href="https://apps.apple.com/app/id6792798732" class="btn-primary" target="_blank" rel="noopener">
               <span>Download on the App Store</span>
             </a>
-            <a href="#preview" class="btn-ghost">
-              <span>Explore the hunt</span>
+            <a href="#heroes" class="btn-ghost">
+              <span>Preview 1.4</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
@@ -1023,18 +1086,19 @@
             <path d="m300 70 8 14-8 14-8-14Zm230 216 8 14-8 14-8-14ZM300 502l8 14-8 14-8-14ZM70 286l8 14-8 14-8-14Z"/>
           </svg>
           <div class="carousel-column">
-            <a class="shot-link" href="assets/screens/20261030-horde.jpg" aria-label="Enlarge screenshot of the Ossuary swarm">
+            <span class="version-label">1.4 Gameplay Preview</span>
+            <a class="shot-link" href="assets/hunt14/horde.webp" aria-label="Enlarge screenshot of The Ashlands">
               <div class="device">
                 <div class="carousel" id="heroCarousel" role="group" aria-roledescription="carousel" aria-label="Hexhunter screenshots">
-                  <img class="active" fetchpriority="high" decoding="async" data-caption="Ossuary swarm" src="assets/screens/20261030-horde.jpg" width="900" height="1955" alt="A level 13 hunt in the Ossuary: Vess surrounded by enemies, hexes and glowing enemy shots as a MASSACRE streak lands.">
-                  <img loading="lazy" decoding="async" data-caption="Level-up draft" src="assets/screens/20261030-draft.jpg" width="900" height="1955" alt="The level-up draft offers Quickened, Garlic Ring, Plague Rats and Runic Might, with Reroll and Banish controls.">
-                  <img loading="lazy" decoding="async" data-caption="Frostvault" src="assets/screens/20261030-frostvault.jpg" width="900" height="1955" alt="A hunt in the Frostvault, with icy landmarks, chill fields, glowing pickups and a Warding Ritual.">
-                  <img loading="lazy" decoding="async" data-caption="Warding Ritual" src="assets/screens/20261030-ritual.jpg" width="900" height="1955" alt="Silas charging a glowing warding seal while two other rune seals are marked SEALED.">
+                  <img class="active" fetchpriority="high" data-caption="The Ashlands" decoding="async" src="assets/hunt14/horde.webp" srcset="assets/hunt14/horde-sm.webp 450w, assets/hunt14/horde.webp 900w" sizes="240px" width="900" height="1955" alt="Vess fires into a crowd of ghouls and hounds as the Ember Titan closes in.">
+                  <img loading="lazy" data-caption="Evolution" decoding="async" src="assets/hunt14/evolution.webp" srcset="assets/hunt14/evolution-sm.webp 450w, assets/hunt14/evolution.webp 900w" sizes="240px" width="900" height="1955" alt="A gold Death Lance evolution card leads the draft above Gold Tongue and Swift Boots.">
+                  <img loading="lazy" data-caption="The Frostvault" decoding="async" src="assets/hunt14/lich.webp" srcset="assets/hunt14/lich-sm.webp 450w, assets/hunt14/lich.webp 900w" sizes="240px" width="900" height="1955" alt="A hunter dodges expanding ice circles around the Frost Lich.">
+                  <img loading="lazy" data-caption="Warding Ritual" decoding="async" src="assets/hunt14/ritual.webp" srcset="assets/hunt14/ritual-sm.webp 450w, assets/hunt14/ritual.webp 900w" sizes="240px" width="900" height="1955" alt="Two seals are lit as the hunter charges the last circle in the Ossuary.">
                 </div>
               </div>
               <p class="preview-caption">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
-                <span>Ossuary swarm</span>
+                <span>The Ashlands</span>
               </p>
             </a>
             <div class="carousel-dots" id="heroDots" role="group" aria-label="Choose a screenshot"></div>
@@ -1046,32 +1110,121 @@
   </section>
 
   <section class="section-block tight panel" id="preview" aria-labelledby="preview-title">
-    <div class="container">
-      <div class="section-eyebrow">Beyond the first hunt</div>
-      <h2 id="preview-title">A new reason to <em>hunt every day.</em></h2>
-      <p class="lede">Try today’s hunt on the same terms as everyone else, or take your favorite hunter through all three arenas to earn victory seals.</p>
-      <div class="features-grid">
-        <div class="feature-card">
-          <h3>Daily Challenge</h3>
-          <p>Everyone starts with the same hunter, arena and relics, regardless of purchases or upgrades. Survive as long as you can. Kills break ties. Your best stays on your phone, and a new hunt arrives at midnight UTC.</p>
-          <span class="stat">One hunt · equal footing</span>
-        </div>
-        <div class="feature-card">
-          <h3>Hunter Mastery</h3>
-          <p>Win a regular hunt with each of the nine hunters in all three arenas to collect 27 seals. Normal and Hard award stronger seals. Earn five mastery crests and choose one to show on your scorecard.</p>
-          <span class="stat">27 seals · 5 crests</span>
-        </div>
-        <div class="feature-card">
-          <h3>Warding Rituals</h3>
-          <p>Charge three rune seals before time runs out. Complete the ritual to blast back nearby foes, recover a little health, and deal 25% more damage for 12 seconds.</p>
-          <span class="stat">Three seals · one pulse</span>
-        </div>
+    <div class="container" id="heroes">
+      <div class="section-eyebrow">Hexhunter 1.4 preview</div>
+      <h2 id="preview-title">Nine hunters. <em>Nine opening moves.</em></h2>
+      <p class="lede">Pick a hunter to see their starting attack in one of three repainted arenas.</p>
+      <div id="lineup">
+        <article id="hunter-huntress" class="hunter ossuary" data-name="Vess">
+          <div class="hunter-art"><img src="assets/hunt14/huntress.webp" alt="Brown leather, a hood and a crossbow held in both hands" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Huntress</span>Vess</h3>
+            <p><b>Arcane Bolt.</b> Vess raises her crossbow and fires at the nearest enemy. Keep moving to bring the next target into range.</p>
+            <p class="stat-line">Standard stats</p>
+            <a class="clip-link" href="assets/hunt14/huntress.mp4" data-title="Vess · Ossuary">
+              <svg width="13" height="16" viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M1 1v14l11-7Z"/></svg>
+              Watch Vess
+            </a>
+          </div>
+        </article>
+        <article id="hunter-pyromancer" class="hunter ashlands" data-name="Kael">
+          <div class="hunter-art"><img src="assets/hunt14/pyromancer.webp" alt="A red hood and a flame hovering over one palm" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Pyromancer</span>Kael</h3>
+            <p><b>Venom Cloud.</b> Kael turns Venom Cloud into a pool of fire. Draw a pack through the flames and circle back for another pass.</p>
+            <p class="stat-line">+20% DMG · −15% HP</p>
+            <a class="clip-link" href="assets/hunt14/pyromancer.mp4" data-title="Kael · Ashlands">
+              <svg width="13" height="16" viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M1 1v14l11-7Z"/></svg>
+              Watch Kael
+            </a>
+          </div>
+        </article>
+        <article id="hunter-gravewarden" class="hunter frostvault" data-name="Maugrim">
+          <div class="hunter-art"><img src="assets/hunt14/gravewarden.webp" alt="A hooded knight carrying an axe and lantern" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Gravewarden</span>Maugrim</h3>
+            <p><b>Cleaving Arc.</b> Maugrim shoulders his axe, then swings through a crowd. His extra health buys time to line up the next sweep.</p>
+            <p class="stat-line">+40% HP · +10% DMG · −12% SPD</p>
+            <a class="clip-link" href="assets/hunt14/gravewarden.mp4" data-title="Maugrim · Frostvault">
+              <svg width="13" height="16" viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M1 1v14l11-7Z"/></svg>
+              Watch Maugrim
+            </a>
+          </div>
+        </article>
+        <article id="hunter-warden" class="hunter ashlands" data-name="Thorne">
+          <div class="hunter-art"><img src="assets/hunt14/warden.webp" alt="A knight with a blue shield and a mace" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Warden</span>Thorne</h3>
+            <p><b>Nova Pulse.</b> Thorne braces his shield and sends a shockwave through nearby enemies. Let the pack close in before you slip away.</p>
+            <p class="stat-line">+30% HP · +15% MAG · −10% SPD</p>
+            <a class="clip-link" href="assets/hunt14/warden.mp4" data-title="Thorne · Ashlands">
+              <svg width="13" height="16" viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M1 1v14l11-7Z"/></svg>
+              Watch Thorne
+            </a>
+          </div>
+        </article>
+        <article id="hunter-swift" class="hunter ossuary" data-name="Lyra">
+          <div class="hunter-art"><img src="assets/hunt14/swift.webp" alt="A green cloak and a curved knife in each hand" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Swift</span>Lyra</h3>
+            <p><b>Orbiting Blades.</b> Lyra skirts the horde with blades circling her. She moves faster and gets an extra choice in every draft.</p>
+            <p class="stat-line">+25% SPD · +1 draft · −10% DMG</p>
+            <a class="clip-link" href="assets/hunt14/swift.mp4" data-title="Lyra · Ossuary">
+              <svg width="13" height="16" viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M1 1v14l11-7Z"/></svg>
+              Watch Lyra
+            </a>
+          </div>
+        </article>
+        <article id="hunter-hexweaver" class="hunter ossuary" data-name="Nyx">
+          <div class="hunter-art"><img src="assets/hunt14/hexweaver.webp" alt="A green robe, a staff and lightning in one hand" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Hexweaver</span>Nyx</h3>
+            <p><b>Chain Lightning.</b> Lightning jumps from Nyx’s fingertips through tightly packed enemies. Nyx can evolve weapons at level five.</p>
+            <p class="stat-line">Evolve early · +10% XP · −10% HP</p>
+            <a class="clip-link" href="assets/hunt14/hexweaver.mp4" data-title="Nyx · Ossuary">
+              <svg width="13" height="16" viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M1 1v14l11-7Z"/></svg>
+              Watch Nyx
+            </a>
+          </div>
+        </article>
+        <article id="hunter-witch" class="hunter frostvault" data-name="Ravenna">
+          <div class="hunter-art"><img src="assets/hunt14/witch.webp" alt="A witch riding a broom with a purple rune in hand" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Witch</span>Ravenna</h3>
+            <p><b>Runic Missile.</b> Ravenna casts a spinning rune from her broom. Shorter cooldowns keep the missiles coming as she circles the horde.</p>
+            <p class="stat-line">+15% SPD · −20% CD · −20% HP</p>
+            <a class="clip-link" href="assets/hunt14/witch.mp4" data-title="Ravenna · Frostvault">
+              <svg width="13" height="16" viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M1 1v14l11-7Z"/></svg>
+              Watch Ravenna
+            </a>
+          </div>
+        </article>
+        <article id="hunter-revenant" class="hunter frostvault" data-name="Ashborne">
+          <div class="hunter-art"><img src="assets/hunt14/revenant.webp" alt="A skeletal figure with a scarlet lash" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Revenant</span>Ashborne</h3>
+            <p><b>Soul Whip.</b> Ashborne sweeps the horde with a spectral lash. Each kill in the past ten seconds adds 2% damage, up to 100%.</p>
+            <p class="stat-line">Kill-streak DMG · −25% pickup</p>
+            <a class="clip-link" href="assets/hunt14/revenant.mp4" data-title="Ashborne · Frostvault">
+              <svg width="13" height="16" viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M1 1v14l11-7Z"/></svg>
+              Watch Ashborne
+            </a>
+          </div>
+        </article>
+        <article id="hunter-pilgrim" class="hunter ashlands" data-name="Silas">
+          <div class="hunter-art"><img src="assets/hunt14/pilgrim.webp" alt="A masked hunter in a feathered cloak with a crescent blade" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Pilgrim</span>Silas</h3>
+            <p><b>Boomerang.</b> Silas throws his curved blade and catches it on the return. Move past the pack to pull the blade back through it.</p>
+            <p class="stat-line">+30% DMG · −20% HP · −8% SPD</p>
+            <a class="clip-link" href="assets/hunt14/pilgrim.mp4" data-title="Silas · Ashlands">
+              <svg width="13" height="16" viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M1 1v14l11-7Z"/></svg>
+              Watch Silas
+            </a>
+          </div>
+        </article>
       </div>
-      <div class="phone-row" style="margin-top: 48px;">
-        <figure class="screen-card"><div class="screen-frame"><a class="shot-link" href="assets/screens/20261030-daily.jpg" aria-label="Enlarge screenshot: The October 30 Daily Challenge: Silas in the Ossuary, Normal difficulty, auto-aim and all twelve relics at level one."><img loading="lazy" src="assets/screens/20261030-daily.jpg" width="900" height="1955" alt="The October 30 Daily Challenge: Silas in the Ossuary, Normal difficulty, auto-aim and all twelve relics at level one."></a></div><figcaption><div class="screen-kind">Daily</div><div class="screen-name">One hunt, equal power</div></figcaption></figure>
-        <figure class="screen-card"><div class="screen-frame"><a class="shot-link" href="assets/screens/20261030-ritual.jpg" aria-label="Enlarge screenshot: Silas charging a glowing warding seal while two other rune seals are marked SEALED."><img loading="lazy" src="assets/screens/20261030-ritual.jpg" width="900" height="1955" alt="Silas charging a glowing warding seal while two other rune seals are marked SEALED."></a></div><figcaption><div class="screen-kind">Ritual</div><div class="screen-name">Hold the seals</div></figcaption></figure>
-      </div>
-      <p class="gallery-hint">Select a screenshot for a closer look.</p>
+      <p class="clip-note">These silent clips show staged boss encounters in the 1.4 preview.</p>
     </div>
   </section>
 
@@ -1091,7 +1244,7 @@
           <div class="card-label">Item</div>
         </div>
       </div>
-      <p class="draft-note">Every level, <b>choose your next power</b>: a weapon, an upgrade, or an item. Lyra and the Arcane Lens relic add draft choices.</p>
+      <p class="draft-note">At each level, <b>choose a weapon, upgrade or item.</b> Lyra and the Arcane Lens relic add draft choices.</p>
       <p class="draft-tally">9 hunters · 18 weapons · 3 arenas</p>
     </div>
   </section>
@@ -1105,7 +1258,7 @@
         <div class="feature-card">
           <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.2 4.5 6 7.4 6 10.5a6 6 0 0 1-12 0C6 10.4 8.8 7.5 12 3z"/></svg></div>
           <h3>9 Unique Hunters</h3>
-          <p>Each hunter starts with a different weapon and ability. Vess is the all-rounder. Ashborne gets stronger with every kill.</p>
+          <p>Each hunter starts with a different weapon and ability. Vess is the all-rounder. Ashborne gets stronger on a kill streak.</p>
           <span class="stat">9 hunters</span>
         </div>
         <div class="feature-card">
@@ -1123,7 +1276,7 @@
         <div class="feature-card">
           <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="5" width="9" height="13" rx="1.6" transform="rotate(10 13 11.5)"/><rect x="6.5" y="6" width="9" height="13" rx="1.6" transform="rotate(-10 11 12.5)"/></svg></div>
           <h3>Draft Your Build</h3>
-          <p>At each level, choose an illustrated upgrade card. Reroll the hand for another chance or banish a card you don’t want to see again.</p>
+          <p>At each level, choose an illustrated upgrade card. Reroll the hand for another chance or banish a card for the rest of the hunt.</p>
           <span class="stat">Reroll · banish · evolve</span>
         </div>
       </div>
@@ -1145,19 +1298,24 @@
         </div>
         <div class="showcase-media">
           <div class="phone-row single">
-            <figure class="screen-card"><div class="screen-frame"><a class="shot-link" href="assets/screens/20261030-horde.jpg" aria-label="Enlarge screenshot: A level 13 hunt in the Ossuary: Vess surrounded by enemies, hexes and glowing enemy shots as a MASSACRE streak lands."><img loading="lazy" src="assets/screens/20261030-horde.jpg" width="900" height="1955" alt="A level 13 hunt in the Ossuary: Vess surrounded by enemies, hexes and glowing enemy shots as a MASSACRE streak lands."></a></div><figcaption><div class="screen-kind">The hunt</div><div class="screen-name">Keep moving</div></figcaption></figure>
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" href="assets/hunt14/horde.webp" aria-label="Enlarge Ember Titan screenshot">
+                <img loading="lazy" decoding="async" src="assets/hunt14/horde.webp" srcset="assets/hunt14/horde-sm.webp 450w, assets/hunt14/horde.webp 900w" sizes="(max-width: 600px) 68vw, 260px" width="900" height="1955" alt="Vess fires into a crowd of ghouls and hounds as the Ember Titan closes in.">
+              </a></div>
+              <figcaption><div class="screen-kind">The Ashlands</div><div class="screen-name">Ember Titan</div></figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section-block" id="heroes">
+  <section class="section-block" id="unlocks">
     <div class="container">
       <div class="showcase reverse">
         <div class="showcase-copy">
-          <div class="section-eyebrow">The Hunters</div>
-          <h2>Nine ways to <em>face the dark.</em></h2>
+          <div class="section-eyebrow">The Roster</div>
+          <h2>Earn your <em>next hunter.</em></h2>
           
           <p class="lede">Start free with Vess and Kael. The other seven are yours to earn.</p>
           <ul class="showcase-points">
@@ -1169,86 +1327,15 @@
         <div class="showcase-media">
           
           <div class="phone-row single">
-            <figure class="screen-card"><div class="screen-frame"><a class="shot-link" href="assets/screens/20261030-heroes.jpg" aria-label="Enlarge screenshot: Silas the Pilgrim selected in the hunter loadout, with the Ossuary arena, the Reliquary and Begin the Hunt."><img loading="lazy" src="assets/screens/20261030-heroes.jpg" width="900" height="1955" alt="Silas the Pilgrim selected in the hunter loadout, with the Ossuary arena, the Reliquary and Begin the Hunt."></a></div><figcaption><div class="screen-kind">Hunters</div><div class="screen-name">Pick your hunter</div></figcaption></figure>
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" href="assets/hunt14/hunters.webp" aria-label="Enlarge Silas the Pilgrim screenshot">
+                <img loading="lazy" decoding="async" src="assets/hunt14/hunters.webp" srcset="assets/hunt14/hunters-sm.webp 450w, assets/hunt14/hunters.webp 900w" sizes="(max-width: 600px) 68vw, 260px" width="900" height="1955" alt="Silas in the hunter picker with his returning blade, attack bonuses and mastery record.">
+              </a></div>
+              <figcaption><div class="screen-kind">Hunter selection</div><div class="screen-name">Silas the Pilgrim</div></figcaption>
+            </figure>
 
           </div>
         </div>
-      </div>
-      
-      <div class="heroes-grid showcase-detail">
-        <div class="hero-card">
-          <img class="portrait" src="assets/heroes/huntress.png?v=20261212a" width="256" height="256" loading="lazy" alt="Vess, the Huntress">
-          <div class="name">Vess</div>
-          <div class="epithet">the Huntress</div>
-          <p>The balanced hunter — no weakness, no crutch. The clean way to learn the horde.</p>
-          <div class="stat-line">Standard stats</div>
-          <div class="weapon">Starts with <b>Arcane Bolt</b></div>
-        </div>
-        <div class="hero-card">
-          <img class="portrait" src="assets/heroes/pyromancer.png?v=20261212a" width="256" height="256" loading="lazy" alt="Kael, the Pyromancer">
-          <div class="name">Kael</div>
-          <div class="epithet">the Pyromancer</div>
-          <p>Burns bright, burns fast. Glass-cannon damage that turns the field to ash.</p>
-          <div class="stat-line">+20% DMG · −15% HP</div>
-          <div class="weapon">Starts with <b>Venom Cloud</b> (as fire)</div>
-        </div>
-        <div class="hero-card locked">
-          <img class="portrait" src="assets/heroes/gravewarden.png?v=20261212a" width="256" height="256" loading="lazy" alt="Maugrim, the Gravewarden">
-          <div class="name">Maugrim</div>
-          <div class="epithet">the Gravewarden</div>
-          <p>The heavy vanguard. Wades into the swarm and simply refuses to fall.</p>
-          <div class="stat-line">+40% HP · +10% DMG · −12% SPD</div>
-          <div class="weapon">Starts with <b>Cleaving Arc</b></div>
-        </div>
-        <div class="hero-card locked">
-          <img class="portrait" src="assets/heroes/warden.png?v=20261212a" width="256" height="256" loading="lazy" alt="Thorne, the Warden">
-          <div class="name">Thorne</div>
-          <div class="epithet">the Warden</div>
-          <p>The last one standing. Tanky, with a wide magnet reach.</p>
-          <div class="stat-line">+30% HP · +15% MAG · −10% SPD</div>
-          <div class="weapon">Starts with <b>Nova Pulse</b></div>
-        </div>
-        <div class="hero-card locked">
-          <img class="portrait" src="assets/heroes/swift.png?v=20261212a" width="256" height="256" loading="lazy" alt="Lyra, the Swift">
-          <div class="name">Lyra</div>
-          <div class="epithet">the Swift</div>
-          <p>Too fast to catch. Every draft deals her an extra card.</p>
-          <div class="stat-line">+25% SPD · +1 draft · −10% DMG</div>
-          <div class="weapon">Starts with <b>Orbiting Blades</b></div>
-        </div>
-        <div class="hero-card locked">
-          <img class="portrait" src="assets/heroes/hexweaver.png?v=20261212a" width="256" height="256" loading="lazy" alt="Nyx, the Hexweaver">
-          <div class="name">Nyx</div>
-          <div class="epithet">the Hexweaver</div>
-          <p>Master of the arcane. Her weapons evolve a level early.</p>
-          <div class="stat-line">Evolve early · +10% XP · −10% HP</div>
-          <div class="weapon">Starts with <b>Chain Lightning</b></div>
-        </div>
-        <div class="hero-card locked">
-          <img class="portrait" src="assets/heroes/witch.png?v=20260718b" width="256" height="256" loading="lazy" alt="Ravenna, the Witch">
-          <div class="name">Ravenna</div>
-          <div class="epithet">the Witch</div>
-          <p>Hexes fly faster than feet. Rides a broom, shreds cooldowns, floods the screen.</p>
-          <div class="stat-line">+15% SPD · −20% CD · −20% HP</div>
-          <div class="weapon">Starts with <b>Runic Missile</b></div>
-        </div>
-        <div class="hero-card locked">
-          <img class="portrait" src="assets/heroes/revenant.png?v=20261212a" width="256" height="256" loading="lazy" alt="Ashborne, the Revenant">
-          <div class="name">Ashborne</div>
-          <div class="epithet">the Revenant</div>
-          <p>Stronger with every kill. A berserker whose damage ramps as the streak climbs.</p>
-          <div class="stat-line">Kill-streak DMG · −25% pickup</div>
-          <div class="weapon">Starts with <b>Soul Whip</b></div>
-        </div>
-        <div class="hero-card locked">
-          <img class="portrait" src="assets/heroes/pilgrim.png?v=20260907a" width="256" height="256" loading="lazy" alt="Silas, the Pilgrim, in a dark hood with his curved blade">
-          <div class="name">Silas</div>
-          <div class="epithet">the Pilgrim</div>
-          <p>No armor, no retreat. Trades health and speed for the roster's highest starting damage.</p>
-          <div class="stat-line">+30% DMG · −20% HP · −8% SPD</div>
-          <div class="weapon">Starts with <b>Boomerang</b> · Win on The Ashlands to unlock</div>
-        </div>
-        
       </div>
     </div>
   </section>
@@ -1268,38 +1355,46 @@
         </div>
         <div class="showcase-media">
           <div class="phone-row single">
-            <figure class="screen-card"><div class="screen-frame"><a class="shot-link" href="assets/screens/20261030-frostvault.jpg" aria-label="Enlarge screenshot: A hunt in the Frostvault, with icy landmarks, chill fields, glowing pickups and a Warding Ritual."><img loading="lazy" src="assets/screens/20261030-frostvault.jpg" width="900" height="1955" alt="A hunt in the Frostvault, with icy landmarks, chill fields, glowing pickups and a Warding Ritual."></a></div><figcaption><div class="screen-kind">The Frostvault</div><div class="screen-name">Into the cold</div></figcaption></figure>
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" href="assets/hunt14/lich.webp" aria-label="Enlarge Frost Lich screenshot">
+                <img loading="lazy" decoding="async" src="assets/hunt14/lich.webp" srcset="assets/hunt14/lich-sm.webp 450w, assets/hunt14/lich.webp 900w" sizes="(max-width: 600px) 68vw, 260px" width="900" height="1955" alt="A hunter dodges expanding ice circles around the Frost Lich.">
+              </a></div>
+              <figcaption><div class="screen-kind">The Frostvault</div><div class="screen-name">Frost Lich</div></figcaption>
+            </figure>
           </div>
         </div>
       </div>
       <div class="biomes-grid showcase-detail">
         <div class="biome-card">
-          <div class="biome-img" style="background-image:url('assets/biomes/ossuary-20261212.webp');"></div>
+          <div class="biome-img ossuary"></div>
           <div class="biome-shade"></div>
+          <img class="guardian" src="assets/hunt14/boss_plague_abbot.webp" alt="" loading="lazy" width="512" height="512">
           <div class="biome-body">
             <div class="biome-num">Arena I · Always open</div>
             <h3>The Ossuary</h3>
-            <p>Crypt of the Plague Abbot, crawling with ghouls and carrion clerics.</p>
+            <p>Leave the green ring before the Abbot summons more acolytes.</p>
             <span class="boss">Plague Abbot</span>
           </div>
         </div>
         <div class="biome-card">
-          <div class="biome-img" style="background-image:url('assets/biomes/frostvault-20261212.webp');"></div>
+          <div class="biome-img frostvault"></div>
           <div class="biome-shade"></div>
+          <img class="guardian" src="assets/hunt14/boss_frost_lich.webp" alt="" loading="lazy" width="512" height="512">
           <div class="biome-body">
-            <div class="biome-num">Arena II · Survive 60s to unlock</div>
+            <div class="biome-num">Arena II · Survive 60s</div>
             <h3>The Frostvault</h3>
-            <p>Where the Frost Lich broods in the bitter cold.</p>
+            <p>Weave between frost pools to keep your speed when the Lich attacks.</p>
             <span class="boss">Frost Lich</span>
           </div>
         </div>
         <div class="biome-card">
-          <div class="biome-img" style="background-image:url('assets/biomes/ashlands-20261212.webp');"></div>
+          <div class="biome-img ashlands"></div>
           <div class="biome-shade"></div>
+          <img class="guardian" src="assets/hunt14/boss_ember_titan.webp" alt="" loading="lazy" width="512" height="512">
           <div class="biome-body">
-            <div class="biome-num">Arena III · Survive 180s to unlock</div>
+            <div class="biome-num">Arena III · Survive 180s</div>
             <h3>The Ashlands</h3>
-            <p>Molten grave of the Ember Titan, where lava erupts around you.</p>
+            <p>Dash through the volley and stay clear of the Titan’s burning trail.</p>
             <span class="boss">Ember Titan</span>
           </div>
         </div>
@@ -1313,7 +1408,7 @@
         <div class="showcase-copy">
           <div class="section-eyebrow">The Arsenal</div>
           <h2><span class="sentence">Draft your build.</span> <span class="sentence"><span class="gold">Ascend</span> your weapons.</span></h2>
-          <p class="lede">Stack weapons, upgrades, and items as you level. Max out a weapon, add its paired passive if it needs one, and its ascended form joins the draft.</p>
+          <p class="lede">Stack weapons, upgrades, and items as you level. Level up a weapon and find its paired passive if it needs one. Check the Codex to see what you’re missing.</p>
           <ul class="showcase-points">
             <li><b>18 weapons, each with an ascended form</b>, and a Codex to track the recipes you discover.</li>
             <li><b>Items and passive abilities</b> like Lucky Charm and Swift Boots open new paths to evolution.</li>
@@ -1321,8 +1416,19 @@
           </ul>
         </div>
         <div class="showcase-media">
-          <div class="phone-row single">
-            <figure class="screen-card"><div class="screen-frame"><a class="shot-link" href="assets/screens/20261030-draft.jpg" aria-label="Enlarge screenshot: The level-up draft offers Quickened, Garlic Ring, Plague Rats and Runic Might, with Reroll and Banish controls."><img loading="lazy" src="assets/screens/20261030-draft.jpg" width="900" height="1955" alt="The level-up draft offers Quickened, Garlic Ring, Plague Rats and Runic Might, with Reroll and Banish controls."></a></div><figcaption><div class="screen-kind">Draft</div><div class="screen-name">Choose your power</div></figcaption></figure>
+          <div class="phone-row">
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" href="assets/hunt14/evolution.webp" aria-label="Enlarge Death Lance screenshot">
+                <img loading="lazy" decoding="async" src="assets/hunt14/evolution.webp" srcset="assets/hunt14/evolution-sm.webp 450w, assets/hunt14/evolution.webp 900w" sizes="(max-width: 600px) 68vw, 260px" width="900" height="1955" alt="A gold Death Lance evolution card leads the draft above Gold Tongue and Swift Boots.">
+              </a></div>
+              <figcaption><div class="screen-kind">Evolution</div><div class="screen-name">Death Lance</div></figcaption>
+            </figure>
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" href="assets/hunt14/codex.webp" aria-label="Enlarge Find a missing piece screenshot">
+                <img loading="lazy" decoding="async" src="assets/hunt14/codex.webp" srcset="assets/hunt14/codex-sm.webp 450w, assets/hunt14/codex.webp 900w" sizes="(max-width: 600px) 68vw, 260px" width="900" height="1955" alt="The Codex shows discovered evolutions and the levels required for each weapon.">
+              </a></div>
+              <figcaption><div class="screen-kind">Evolution Codex</div><div class="screen-name">Find a missing piece</div></figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -1362,12 +1468,12 @@
       <div class="evo-flow" aria-hidden="true">
         <div class="evo-step">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 3v8.5h-4V6z"/><line x1="8" y1="14.5" x2="16" y2="14.5"/><line x1="12" y1="14.5" x2="12" y2="20"/><circle cx="12" cy="21" r="1.1"/></svg>
-          <div class="evo-label">Maxed weapon</div>
+          <div class="evo-label">Required level</div>
         </div>
         <div class="evo-op">+</div>
         <div class="evo-step">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="5.5"/><path d="M12 8.5V7"/><circle cx="12" cy="5.2" r="1.6"/></svg>
-          <div class="evo-label">Paired passive</div>
+          <div class="evo-label">Passive if needed</div>
         </div>
         <div class="evo-op">=</div>
         <div class="evo-step evo-result">
@@ -1375,7 +1481,7 @@
           <div class="evo-label">Ascended form</div>
         </div>
       </div>
-      <p class="evo-note">The evolution card appears at weapon level 6, or level 5 for Nyx. Choose it to <b>ascend</b>.</p>
+      <p class="evo-note">Reach weapon level 6, or 5 with Nyx. When an evolution is ready, one gold card leads the draft. Choose it to <b>ascend</b>.</p>
       <details class="faq evolution-guide">
         <summary>Which weapons need a paired passive?</summary>
         <p><strong>Ten need only the level requirement:</strong> Arcane Bolt, Orbiting Blades, Nova Pulse, Cleaving Arc, Frost Shard, Chain Lightning, Venom Cloud, Boomerang, Hex Ward, and Soul Whip.</p>
@@ -1410,10 +1516,14 @@
         </div>
         <div class="showcase-media">
           
-          <figure class="boss-art">
-            <img src="assets/art/boss_plague_abbot.png?v=20260711a" width="320" height="320" loading="lazy" alt="The Plague Abbot: the Ossuary boss, in the game's gothic woodcut artwork.">
-            <figcaption><div class="screen-kind">Boss artwork</div><div class="screen-name">The Plague Abbot</div></figcaption>
-          </figure>
+          <div class="phone-row single">
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" href="assets/hunt14/hunt.webp" aria-label="Enlarge Plague Abbot screenshot">
+                <img loading="lazy" decoding="async" src="assets/hunt14/hunt.webp" srcset="assets/hunt14/hunt-sm.webp 450w, assets/hunt14/hunt.webp 900w" sizes="(max-width: 600px) 68vw, 260px" width="900" height="1955" alt="Silas faces the Plague Abbot and a pack of Crypt Guards in the Ossuary.">
+              </a></div>
+              <figcaption><div class="screen-kind">The Ossuary</div><div class="screen-name">Plague Abbot</div></figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </div>
@@ -1421,36 +1531,111 @@
 
   <section class="section-block" id="art">
     <div class="container">
-      <div class="section-eyebrow">The Art</div>
-      
-      <h2>A <span class="gold">gothic bestiary.</span></h2>
-      <p class="lede">From the smallest ghoul to the Ember Titan, every creature shares the same dark, etched look. Listen as the original score shifts from the lobby to the arena, the boss fight and victory.</p>
+      <div class="section-eyebrow">Field guide</div>
+      <h2>Know <span class="gold">the horde.</span></h2>
+      <p class="lede">A charging hound and a blinking shade can close the same gap in different ways. Here’s how to handle all eight foes.</p>
       <div class="gallery-grid">
         <figure class="art-card">
-          <img src="assets/gallery-hero-vess.png?v=20261212a" width="256" height="256" alt="Vess, the Huntress — gothic woodcut hunter art" loading="lazy">
-          <div class="art-shade" aria-hidden="true"></div>
-          <figcaption class="art-cap"><div class="art-kind">Hunter</div><div class="art-name">Vess, the Huntress</div></figcaption>
+          <img src="assets/hunt14/enemy_trash_ghoul.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Trash Ghoul</div>
+            <p>Circle the pack and save your dash for a gap.</p>
+          </figcaption>
         </figure>
         <figure class="art-card">
-          <img src="assets/gallery-hero-ravenna.png?v=20260711a" width="256" height="256" alt="Ravenna, the Witch — gothic woodcut hunter art" loading="lazy">
-          <div class="art-shade" aria-hidden="true"></div>
-          <figcaption class="art-cap"><div class="art-kind">Hunter</div><div class="art-name">Ravenna, the Witch</div></figcaption>
+          <img src="assets/hunt14/enemy_charger_bone_hound.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Bone Hound</div>
+            <p>Step sideways as the hound charges.</p>
+          </figcaption>
         </figure>
         <figure class="art-card">
-          <img src="assets/gallery-boss.png?v=20260809a" width="320" height="320" alt="The Plague Abbot — gothic woodcut boss art" loading="lazy">
-          <div class="art-shade" aria-hidden="true"></div>
-          <figcaption class="art-cap"><div class="art-kind">Boss</div><div class="art-name">The Plague Abbot</div></figcaption>
+          <img src="assets/hunt14/enemy_tank_bone_golem.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Bone Golem</div>
+            <p>Lead it away, then double back for gems.</p>
+          </figcaption>
         </figure>
         <figure class="art-card">
-          <img src="assets/gallery-enemy.png?v=20260711a" width="256" height="256" alt="The Bone Golem — gothic woodcut enemy art" loading="lazy">
-          <div class="art-shade" aria-hidden="true"></div>
-          <figcaption class="art-cap"><div class="art-kind">Enemy</div><div class="art-name">The Bone Golem</div></figcaption>
+          <img src="assets/hunt14/enemy_shielded_crypt_guard.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Crypt Guard</div>
+            <p>Use area attacks to bypass its shield.</p>
+          </figcaption>
+        </figure>
+        <figure class="art-card">
+          <img src="assets/hunt14/enemy_splitter_ooze_spawn.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Ooze Spawn</div>
+            <p>Make space for the little ones when it splits.</p>
+          </figcaption>
+        </figure>
+        <figure class="art-card">
+          <img src="assets/hunt14/enemy_ranged_carrion_cleric.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Carrion Cleric</div>
+            <p>Move across its line of fire to dodge a shot.</p>
+          </figcaption>
+        </figure>
+        <figure class="art-card">
+          <img src="assets/hunt14/enemy_swarm_mite.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Swarm Mite</div>
+            <p>Use orbiting blades to cut a path through the swarm.</p>
+          </figcaption>
+        </figure>
+        <figure class="art-card">
+          <img src="assets/hunt14/enemy_teleporter_shade.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Blink Shade</div>
+            <p>Keep moving when it blinks into reach.</p>
+          </figcaption>
         </figure>
       </div>
     </div>
   </section>
 
   
+  <section class="section-block tight panel" id="daily" aria-labelledby="daily-title">
+    <div class="container">
+      <div class="section-eyebrow">Beyond the first hunt</div>
+      <h2 id="daily-title">A new reason to <em>hunt every day.</em></h2>
+      <p class="lede">Try today’s hunt on the same terms as everyone else, or take your favorite hunter through all three arenas to earn victory seals.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Daily Challenge</h3>
+          <p>Everyone gets the same hunter and arena on Normal, with auto-aim and all 12 relics at level one. Try again until midnight UTC. Your best time stays on this device. Kills break ties.</p>
+          <span class="stat">Daily · equal footing</span>
+        </div>
+        <div class="feature-card">
+          <h3>Hunter Mastery</h3>
+          <p>Win a regular hunt with each of the nine hunters in all three arenas to collect 27 seals. Normal and Hard award stronger seals. Earn five mastery crests and choose one to show on your scorecard.</p>
+          <span class="stat">27 seals · 5 crests</span>
+        </div>
+        <div class="feature-card">
+          <h3>Warding Rituals</h3>
+          <p>Charge three rune seals before time runs out. Complete the ritual to blast back nearby foes, recover a little health, and deal 25% more damage for 12 seconds.</p>
+          <span class="stat">Three seals · one pulse</span>
+        </div>
+      </div>
+      <div class="phone-row" style="margin-top: 48px;">
+        <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" href="assets/hunt14/daily.webp" aria-label="Enlarge One hunt, equal power screenshot">
+                <img loading="lazy" decoding="async" src="assets/hunt14/daily.webp" srcset="assets/hunt14/daily-sm.webp 450w, assets/hunt14/daily.webp 900w" sizes="(max-width: 600px) 68vw, 260px" width="900" height="1955" alt="A Daily Challenge with Vess, the Ossuary and all twelve relics at level one.">
+              </a></div>
+              <figcaption><div class="screen-kind">Daily Challenge</div><div class="screen-name">One hunt, equal power</div></figcaption>
+            </figure>
+        <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" href="assets/hunt14/ritual.webp" aria-label="Enlarge Three seals screenshot">
+                <img loading="lazy" decoding="async" src="assets/hunt14/ritual.webp" srcset="assets/hunt14/ritual-sm.webp 450w, assets/hunt14/ritual.webp 900w" sizes="(max-width: 600px) 68vw, 260px" width="900" height="1955" alt="Two seals are lit as the hunter charges the last circle in the Ossuary.">
+              </a></div>
+              <figcaption><div class="screen-kind">Warding Ritual</div><div class="screen-name">Three seals</div></figcaption>
+            </figure>
+      </div>
+      <p class="gallery-hint">Select a screenshot for a closer look.</p>
+    </div>
+  </section>
+
   <section class="section-block panel" id="faq">
     <div class="container">
       <div class="section-eyebrow" style="justify-content:center;">Common questions</div>
@@ -1462,7 +1647,7 @@
         </details>
         <details class="faq">
           <summary>Do I need an internet connection to play?</summary>
-          <p>No. Hexhunter plays fully offline, with no account and no server. You only need a connection for the optional extras: Game Center leaderboards and achievements, and buying or restoring an unlock on the App Store. Your progress lives on your phone either way.</p>
+          <p>No. Hexhunter plays fully offline, with no account and no server. You only need a connection to use Game Center or buy or restore an unlock on the App Store. Your progress lives on your phone either way.</p>
         </details>
         <details class="faq">
           <summary>Can I earn every hunter, arena and relic by playing?</summary>
@@ -1470,7 +1655,7 @@
         </details>
         <details class="faq">
           <summary>Does Hexhunter have leaderboards?</summary>
-          <p>Yes. Two Game Center leaderboards track longest survival and most kills. There are also 33 Game Center achievements, plus an on-device trophy for winning as Silas. Game Center is optional, and the whole game plays without it. Scores you earn while signed out are kept on your phone and submitted when you sign in.</p>
+          <p>Yes. Two Game Center leaderboards track longest survival and most kills. There are also 33 Game Center achievements, plus an on-device trophy for winning as Silas. Game Center is optional, and the whole game plays without it. If you play signed out, your best regular score for each board waits on your phone until you sign in. Daily Challenge records stay on your device.</p>
         </details>
         <details class="faq">
           <summary>What does Hexhunter collect about me?</summary>
@@ -1478,7 +1663,7 @@
         </details>
         <details class="faq">
           <summary>Is the art hand-drawn?</summary>
-          <p>No. Every hunter, enemy, and boss plate is AI-generated under one art direction, then curated and cleaned up to give the whole bestiary a consistent gothic woodcut style.</p>
+          <p>No. We use AI to generate the character artwork, then select and refine it for the game. The 1.4 preview shows the new paintings and attack animations.</p>
         </details>
       </div>
     </div>
@@ -1499,7 +1684,7 @@
 
   <section class="cta-strip" id="download">
     <h2>The horde is waiting.</h2>
-    <p>Out now on the App Store for iPhone.</p>
+    <p>Play the current version free on iPhone.</p>
     <a href="https://apps.apple.com/app/id6792798732" class="btn-primary" target="_blank" rel="noopener">
       <span>Download on the App Store</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -1509,7 +1694,7 @@
   </main>
 
   <dialog class="shot-dialog" aria-labelledby="shot-title">
-    <div class="dialog-top"><h2 id="shot-title">Inside the hunt</h2><div class="dialog-actions"><a href="assets/screens/20261030-horde.jpg" target="_blank" rel="noopener">Full size ↗</a><button type="button" autofocus>Close</button></div></div>
+    <div class="dialog-top"><h2 id="shot-title">Inside the hunt</h2><div class="dialog-actions"><a href="assets/hunt14/horde.webp" target="_blank" rel="noopener">Full size ↗</a><button type="button" autofocus>Close</button></div></div>
     <div class="dialog-image"></div>
   </dialog>
 
@@ -1527,26 +1712,81 @@
 
   <script>
     (function () {
+      var lineup = document.getElementById('lineup');
+      var hunters = Array.from(lineup.querySelectorAll('.hunter'));
+      var roster = document.createElement('div');
+      roster.className = 'roster';
+      roster.setAttribute('role', 'group');
+      roster.setAttribute('aria-label', 'Choose a hunter to preview');
+      function select(index) {
+        hunters.forEach(function (hunter, i) {
+          hunter.hidden = i !== index;
+          roster.children[i].setAttribute('aria-pressed', String(i === index));
+        });
+      }
+      hunters.forEach(function (hunter, i) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-controls', hunter.id);
+        var icon = hunter.querySelector('img').cloneNode(false);
+        icon.alt = '';
+        button.append(icon, hunter.dataset.name);
+        button.addEventListener('click', function () { select(i); });
+        roster.appendChild(button);
+      });
+      lineup.before(roster);
+      select(0);
+      lineup.setAttribute('aria-live', 'polite');
+    })();
+    (function () {
       var dialog = document.querySelector('.shot-dialog');
       if (!dialog || typeof dialog.showModal !== 'function') return;
       var previousOverflow = '', opener = null, tapped = false;
       // iPhone Safari rings whatever a script focuses. After a tap that ring is left out; after a key press it stays.
       function focusOn(element) { if (tapped && element.matches(':focus-visible')) element.blur(); element.focus({ preventScroll: true, focusVisible: !tapped }); }
       dialog.addEventListener('keydown', function () { tapped = false; });
-      document.querySelectorAll('.shot-link').forEach(function (link) {
+      var media = dialog.querySelector('.dialog-image');
+      var title = dialog.querySelector('h2');
+      var external = dialog.querySelector('.dialog-actions a');
+      var video;
+      document.querySelectorAll('.shot-link, .clip-link').forEach(function (link) {
+        link.setAttribute('aria-haspopup', 'dialog');
         link.addEventListener('click', function (event) {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
           opener = link;
-          var source = link.querySelector('img.active') || link.querySelector('img');
-          var enlarged = dialog.querySelector('img');
-          if (!enlarged) { enlarged = document.createElement('img'); dialog.querySelector('.dialog-image').appendChild(enlarged); }
-          enlarged.src = source.src;
-          dialog.querySelector('.dialog-actions a').href = source.src;
-          enlarged.alt = source.alt;
+          var clip = link.classList.contains('clip-link');
+          external.href = link.href;
+          external.textContent = clip ? 'Open video ↗' : 'Full size ↗';
+          title.textContent = clip ? link.dataset.title : 'Inside the hunt';
+          if (clip) {
+            video = document.createElement('video');
+            video.controls = video.playsInline = video.muted = video.loop = true;
+            video.width = 432;
+            video.height = 936;
+            video.setAttribute('aria-label', link.dataset.title + '. ' + link.closest('article').querySelector('p').textContent);
+            video.addEventListener('error', function () {
+              if (video !== this) return;
+              var note = document.createElement('p');
+              note.className = 'clip-error';
+              note.setAttribute('role', 'status');
+              note.textContent = 'This clip could not play inline. Try the Open video link above.';
+              media.replaceChildren(note);
+            });
+            video.src = link.href;
+            media.replaceChildren(video);
+          } else {
+            var source = link.querySelector('img.active') || link.querySelector('img');
+            var enlarged = document.createElement('img');
+            enlarged.src = link.href;
+            enlarged.alt = source.alt;
+            media.replaceChildren(enlarged);
+          }
           previousOverflow = document.body.style.overflow;
           document.body.style.overflow = 'hidden';
           dialog.showModal();
+          // Keep native controls available if the browser requires a second tap.
+          if (video) video.play().catch(function () {});
           dialog.scrollTop = 0;
           tapped = event.detail > 0; focusOn(dialog.querySelector('button'));
         });
@@ -1557,7 +1797,17 @@
         var box = dialog.getBoundingClientRect();
         if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
       });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && video) video.pause();
+      });
       dialog.addEventListener('close', function () {
+        if (video) {
+          video.pause();
+          video.removeAttribute('src');
+          video.load();
+          video = null;
+        }
+        media.replaceChildren();
         document.body.style.overflow = previousOverflow;
         if (opener) focusOn(opener);
       });
