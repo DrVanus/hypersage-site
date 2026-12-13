@@ -14,6 +14,12 @@ import threading
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
+class PreviewServer(ThreadingHTTPServer):
+    # The game requests its art in bursts. A five-connection queue on
+    # older Python versions can reset requests before the test sees them.
+    request_queue_size = 128
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
     def do_GET(self):
@@ -31,7 +37,7 @@ def main():
     original_html=hashlib.sha256((root/"gemburrow/index.html").read_bytes()).hexdigest()
     expected=a.expected_game_sha
     assert hashlib.sha256((root/"gemburrow/play/game.js").read_bytes()).hexdigest()==expected
-    server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(root)))
+    server=PreviewServer(("127.0.0.1",0),partial(Quiet,directory=str(root)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     base=f"http://127.0.0.1:{server.server_port}"
     proof={"scope":"Desktop browser mobile emulation and desktop rendering; not physical-device proof",
@@ -85,7 +91,7 @@ def main():
                             assert page.locator(".mobile-menu").get_attribute("open") is not None
                             page.locator(".mobile-links a[href='play/']").tap()
                         else:
-                            page.get_by_role("link",name="Play Gemburrow free").first.click()
+                            page.locator(".hero").get_by_role("link", name="Play free in your browser", exact=True).click()
                         page.wait_for_selector('[data-control-id="career"]')
                         assert page.url.endswith("/gemburrow/play/")
                         assert hashlib.sha256(page.request.get(base+"/gemburrow/play/game.js").body()).hexdigest()==expected
