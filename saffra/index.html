@@ -302,6 +302,7 @@
     /* Hero */
     .hero {
       padding: 140px 0 80px; text-align: center; position: relative; overflow: hidden;
+      isolation: isolate; background: #1d120e;
     }
     .hero-layout {
       display: flex; flex-direction: column; align-items: center;
@@ -321,17 +322,28 @@
       .hero h1 { font-size: 2.8rem; }
       .hero-layout { gap: 40px; }
     }
+    /* Keep the worktop behind the text and device, including during slide changes. */
     .hero::before {
-      content: ''; position: absolute; top: 30%; left: 50%;
-      width: 800px; height: 600px;
-      background: radial-gradient(ellipse, rgba(224,130,48,0.10), transparent 65%);
-      pointer-events: none;
+      content: ''; position: absolute; inset: 64px 0 0; z-index: -1; pointer-events: none;
+      background:
+        linear-gradient(0deg, #0e0c0a, #100c09ce 12%, transparent 31%),
+        linear-gradient(92deg, #130c08b8 0%, #170c07a8 39%, #190f082b 77%, #1b0d0724),
+        url("walnut.avif") right 36% / cover no-repeat;
     }
-    .hero::after {
-      content: ''; position: absolute; top: 60%; left: 30%;
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(91,161,95,0.05), transparent 60%);
-      pointer-events: none;
+    @media (min-width: 900px) {
+      .hero-screenshot { margin-right: clamp(0px, 27vw - 238px, 94px); }
+    }
+    .hero .platform-badge, .hero .chef-link { background-color: #21160fed; border-color: #edb47350; }
+    .hero .italic-anything {
+      background-image: linear-gradient(114deg, #ffdaae, #ffa64d 75%);
+    }
+    @media (max-width: 719px) {
+      .hero::before {
+        background:
+          linear-gradient(0deg, #0e0c0a, #130d0ad9 8%, transparent 21%),
+          linear-gradient(180deg, #1a0e0744, #140c09d9 11%, #1a0f0ce0 32%, #1a0d0861 55%),
+          url("walnut.avif") 89% top / auto 100% no-repeat;
+      }
     }
     .hero h1 {
       font-size: 3.5rem; font-weight: 800; line-height: 1.2; padding-bottom: 0.08em;
@@ -340,7 +352,7 @@
       position: relative;
     }
     .hero .subtitle {
-      font-size: 1.1rem; color: #C7B9AA; max-width: 580px;
+      font-size: 1.1rem; color: #e6d9ca; max-width: 580px;
       margin: 20px auto 0; line-height: 1.7; text-wrap: balance;
       animation: fade-in-up 0.8s ease 0.15s both;
       position: relative;
@@ -372,9 +384,10 @@
     .hero-phone-img { display: block; position: absolute; inset: 0; width: 100%; height: auto; opacity: 0; }
     .hero-phone-img:first-child { position: relative; }
     .hero-phone-img[data-current] { opacity: 1; z-index: 1; }
+    .hero [data-controls] { background: #160e09ca; border-radius: 32px; }
     .hero-rotator-caption {
       position: relative; margin: 10px auto 0; text-align: center; text-wrap: balance;
-      color: #D2BEA8; font-size: .84rem;
+      color: #eddace; font-size: .84rem;
     }
 
     /* Stats */
@@ -961,7 +974,7 @@
       .js .anim { opacity: 1; transform: none; }
     }
     @media (forced-colors: active) {
-      .hero::before, .hero::after { display: none; }
+      .hero::before { display: none; }
       .shimmer-text, .gradient-text-warm, .italic-anything {
         color: CanvasText; background: none; -webkit-text-fill-color: CanvasText;
       }
