@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"
+    stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+    <defs><linearGradient id="rowan-hub-1" x1="25%" y1="0%" x2="48%" y2="100%">
+      <stop stop-color="#ffedc0"/><stop offset=".52" stop-color="#ffb77e"/><stop offset="1" stop-color="#e97870"/>
+    </linearGradient></defs>
+    <ellipse cx="32" cy="56" rx="23" ry="4" fill="#41255a" opacity=".17"/>
+
+    <path d="M5 19q0-6 6-6h11l6 6h21q6 0 6 6v29H11q-6 0-6-6Z" stroke="#643e67" fill="#b584d2"/>
+    <path d="M16 34V10q0-4 4-4h19l12 12v16Z" fill="#fff7e8" stroke="#674466"/>
+    <path d="M38 7v9q0 3 3 3h9" fill="#f5c5c2" stroke="#9a6384"/>
+    <path d="M22 17h9m-9 7h20" stroke="#9578b5" stroke-width="3"/>
+    <path d="m6 51 5-18q1-4 6-4h39q5 0 4 5l-5 17q-1 5-7 5H12q-6 0-6-5Z" fill="url(#rowan-hub-1)" stroke="#713d65"/>
+    <path d="M16 35h30" stroke="#fff5cd" stroke-width="3"/>
+    <path d="M44 39h7l-2 7h-7Z" fill="#ffe7ce"/></svg>

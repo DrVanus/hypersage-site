@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+    <defs><linearGradient id="rowan-med-1-pearl" x1="25%" y1="0%" x2="47%" y2="100%"><stop offset="0" stop-color="#fffdf5"/><stop offset="0.3333333333333333" stop-color="#fff1da"/><stop offset="0.6666666666666666" stop-color="#ebd4ec"/><stop offset="1" stop-color="#b39bc9"/></linearGradient><linearGradient id="rowan-med-1-tag" x1="25%" y1="0%" x2="47%" y2="100%"><stop offset="0" stop-color="#ffeed5"/><stop offset="0.3333333333333333" stop-color="#8261c4"/><stop offset="0.6666666666666666" stop-color="#8261c4"/><stop offset="1" stop-color="#644474"/></linearGradient></defs>
+    <ellipse cx="32" cy="56" rx="22" ry="4.5" fill="#3f275b" opacity=".14"/>
+    <ellipse cx="32" cy="56" rx="15" ry="2.5" fill="#3f275b" opacity=".13"/>
+
+    <g transform="rotate(-43 32 32)">
+      <rect x="2" y="17.5" width="60" height="29" rx="14.5" fill="url(#rowan-med-1-pearl)" stroke="#604367" stroke-width="2.2"/>
+      <path d="M32 18c-4 7-4 21 0 28" fill="none" stroke="#5b3e76" stroke-width="6" opacity=".2"/>
+      <path d="M32 17h15.5a15 15 0 0 1 0 30H32c-4-5-4-25 0-30Z" fill="url(#rowan-med-1-tag)" stroke="#62436a" stroke-width="2.2"/>
+      <path d="M34 18.5q-4 12-.8 22" fill="none" stroke="#ffefce" stroke-width="2.4" opacity=".68"/>
+      <path d="M9 27q4-6 13-5m16 0h9m5 1.2.8.4" fill="none" stroke="#fffbf0" stroke-width="3.5"/>
+      <path d="M10 36c6 10 31 6 38 6q7 0 10-6" fill="none" stroke="#744374" stroke-width="3.8" opacity=".22"/>
+    </g></svg>
