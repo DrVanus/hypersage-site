@@ -326,7 +326,8 @@ main { overflow-wrap: anywhere; }
 }
 /* On wider screens the download stays beside the full set of previews. */
 .hero { container: fleet-hero / inline-size; }
-@container fleet-hero (min-width: 72rem) {
+@media (orientation: landscape), (min-width: 72rem) {
+@container fleet-hero (min-width: 62rem) {
   .hero-grid {
     display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
     align-items: center; column-gap: 36px; max-width: 1416px;
@@ -340,6 +341,14 @@ main { overflow-wrap: anywhere; }
   .hero .download-notice, .hero .lede { text-align: left; text-wrap: pretty; }
   .hero .download-notice a { display: inline; white-space: nowrap; }
   .hero-visual { width: 100%; margin: 0; }
+}
+@container fleet-hero (62rem <= width < 72rem) {
+  /* Leave room for the three screens to stay in one row. */
+  .hero-grid { grid-template-columns: 1fr 38.5rem; padding-inline: 24px; column-gap: 20px; }
+  .hero h1 { font-size: 4vw; }
+  .hero .btn { padding-inline: 12px; font-size: .91rem; }
+  .hero .cta-row { gap: 8px; }
+}
 }
 @media (min-width: 72rem) {
   .nav-inner { width: min(100% - 96px, 1320px); }

@@ -143,6 +143,18 @@ html.dialog-open { overflow:hidden; }
  .section-heading .lede { max-width:580px; } .practice-path { gap:25px; } #guided .spotlight-grid { gap:40px; }
  .gallery-controls { justify-content:flex-start; margin-top:20px; } .choice-band { padding:60px 0; }
 }
+@media(max-width:880px) {
+ .hero > .container { container: willow-preview / inline-size; }
+ @container willow-preview (min-width:42rem) {
+  .hero-layout { grid-template-columns:1.12fr 1fr; gap:20px; text-align:left; }
+  .hero-layout::before { content:""; position:absolute; inset:-65px -28px -55px; z-index:-1; background:linear-gradient(90deg,rgba(247,245,236,.9) 12%,rgba(247,245,236,.8) 46%,transparent 65%); }
+  section.hero .hero-text h1 { font-size:5.15vw; }
+  .hero-buttons { justify-content:flex-start; gap:10px; }
+  .hero-buttons a { padding-inline:16px; }
+  .hero-image { width:100%; padding-right:10px; }
+  .hero-companions.presence { width:144px; height:144px; left:-18px; }
+ }
+}
 @media(max-width:600px) {
  .container { padding-inline:22px; } nav.site .container { min-height:66px; padding-block:10px; } section.hero { padding-top:48px; }
  .hero-text h1 { font-size:clamp(2.75rem,10.3vw,3.7rem); letter-spacing:-.045em; } .hero-text .lede { font-size:.95rem; }
@@ -179,7 +191,7 @@ html.dialog-open { overflow:hidden; }
 .screen-dialog.is-zoomed figure img { width:100%; max-height:none; border-radius:0; }
 @media(max-width:600px) { .section-block h2 { font-size:2.25rem; } .dialog-toolbar-actions { gap:4px; } .dialog-toolbar button { padding-inline:10px; } #screen-zoom { display:none; } }
 /* Phones and short windows: the picture fills the viewer and scrolls; both bars stay in reach. */
-@media(max-width:600px),(max-height:920px) {
+@media(max-width:600px),(max-height:620px) {
  .screen-dialog { padding:0 12px; overscroll-behavior:contain; }
  .dialog-toolbar { top:0; padding:12px 0 10px; }
  .screen-dialog figure img { width:min(100%,360px); max-height:none; }

@@ -192,7 +192,8 @@ nav.site .container { min-height:72px; }
 .device { display:block; position:relative; isolation:isolate; width:100%; border-radius:15% / 7%;
   background:#030510; box-shadow:0 0 0 1.5px #58607a,0 0 0 3px #17182c,0 12px 24px #05061388; }
 .device img { display:block; width:100%; height:auto; border-radius:13% / 6%; }
-.hero-device { width:43.5%; padding:1.1%; z-index:3; transform:translate(-37%,-1%) rotate(-6deg);
+.hero-device img { grid-area:1 / 1; }
+.hero-device { display:grid; grid-template-columns:minmax(0,1fr); width:43.5%; padding:1.1%; z-index:3; transform:translate(-37%,-1%) rotate(-6deg);
   background:linear-gradient(135deg,#2b2d46,#040515 25%,#070922);
   box-shadow:0 0 0 1px #d4d9ff,0 0 0 3px #4c5177,0 0 0 5px #11142e,10px 24px 40px #020419a8;
   transition:transform .28s ease; }

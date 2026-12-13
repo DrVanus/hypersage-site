@@ -1301,7 +1301,7 @@
     /* Blend only the two device groups, keeping the orbit and controls still.
        Plus-lighter preserves brightness where the two layouts overlap. */
     .showcase-art { position: relative; }
-    .showcase-frames { position: relative; isolation: isolate; }
+    .showcase-frames { position: relative; isolation: isolate; touch-action: pan-y pinch-zoom; }
     .showcase-ghost {
       position: absolute; inset: 0 0 auto; z-index: 5; pointer-events: none;
       mix-blend-mode: plus-lighter;
@@ -1519,6 +1519,54 @@
       .hero-cta { column-gap: 12px; }
       .hero-cta .btn { padding-inline: 12px; gap: 6px; font-size: .82rem; }
       .hero-try { gap: 3px; font-size: .77rem; }
+    }
+
+    @media (min-width: 961px) and (max-width: 1366px) and (orientation: landscape) {
+      .hero .lede { text-wrap: balance; }
+    }
+    /* Give the screens their own row on portrait tablets. */
+    @media (min-width: 720px) and (max-width: 1099px) and (orientation: portrait) {
+      section.hero { padding: clamp(26px, 3.5svh, 48px) 0 36px; }
+      .hero-stage {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "eyebrow" "title" "copy" "engine";
+        justify-items: center; gap: 0; text-align: center;
+      }
+      .hero .eyebrow { justify-self: center; margin: 0 0 12px; }
+      .hero h1 { font-size: clamp(3rem, 6.3vw, 4rem); margin: 0 0 12px; text-wrap: balance; }
+      .hero h1 .hero-line { display: inline; }
+      .hero-copy { width: 100%; max-width: 800px; }
+      .hero .lede { margin: 0 auto 16px; line-height: 1.55; max-width: 41em; text-wrap: balance; }
+      .hero-cta { justify-content: center; }
+      .showcase-summary { margin: 16px auto 0; }
+      .product-universe { width: 85%; max-width: clamp(504px, 51svh, 620px); margin-top: 18px; }
+      .journey .showcase-stage::before { content: none; }
+      .journey .showcase-phone { margin-top: 44px; }
+      .journey .phone-featured { margin-top: 4px; }
+      .journey .phone-glass { padding: 5px; border-radius: 15% / 7%; }
+      .journey .phone-screen { border-radius: 13% / 6%; }
+      .phone-caption { font-size: .8rem; }
+      /* Keep the two-device fallback inside the same height at larger text sizes. */
+      .journey .showcase-frames .showcase-stage[data-layout="duo"] .phone-right { margin-top: 17cqw; }
+      .aurora-ribbon circle:nth-child(3) { display: none; }
+      @container introduction (min-width: 34rem) and (max-width: 41rem) {
+        .showcase-summary { min-height: 8.7rem; }
+      }
+      @container introduction (min-width: 41rem) {
+        .hero-copy > .lede { margin-bottom: 20px; }
+        .hero-cta, .showcase-summary { display: inline-flex; vertical-align: middle; }
+        .hero-cta { gap: 14px; }
+        .hero-cta .btn { padding-inline: 18px; }
+        .showcase-summary { --diameter: 72px; width: 45%; gap: 13px; margin: 0 0 0 4%; min-height: 100px; padding-right: 12px; }
+        .spotlight-title { flex-direction: column; }
+        .spotlight-title:not([hidden]) + .showcase-tagline { display: none; }
+        .spotlight-copy { min-height: calc(2.65rem + 44px); justify-content: center; }
+        .spotlight-name { font-size: 1.18rem; }
+        .spotlight-role, .showcase-explore { font-size: .8rem; }
+        .spotlight-sample { width: 44px; }
+        .spotlight-sample::after { display: none; }
+        .spotlight-title[hidden] + .showcase-tagline { margin-top: 0; font-size: 1rem; }
+      }
     }
   </style>
   <link rel="stylesheet" href="assets/voice-sampler.css?v=20261212d">
@@ -3453,6 +3501,27 @@
         updatePlay();
         show(past(requested, direction), true);
       }
+      // Only a deliberate one-finger horizontal gesture changes the app.
+      // Let the browser own vertical scrolling and pinch zoom.
+      var frames = figure.querySelector('.showcase-frames');
+      var swipe = null;
+      frames.addEventListener('touchstart', function (event) {
+        swipe = event.touches.length === 1 ? event.touches[0] : null;
+        if (swipe) stopAutomatic();
+      }, { passive: true });
+      frames.addEventListener('touchcancel', function () {
+        swipe = null;
+        schedule();
+      }, { passive: true });
+      frames.addEventListener('touchend', function (event) {
+        var start = swipe;
+        swipe = null;
+        if (!start || event.touches.length) { schedule(); return; }
+        var end = event.changedTouches[0];
+        var dx = end.clientX - start.clientX, dy = end.clientY - start.clientY;
+        if (Math.abs(dx) > Math.max(44, Math.abs(dy) * 1.6)) step(dx < 0 ? 1 : -1);
+        else schedule();
+      }, { passive: true });
       figure.querySelector('#showcase-prev').addEventListener('click', function () { step(-1); });
       figure.querySelector('#showcase-next').addEventListener('click', function () { step(1); });
       menu.addEventListener('change', function () { paused = true; explicitPlay = false; stopAutomatic(); updatePlay(); show(Number(menu.value), true); });
