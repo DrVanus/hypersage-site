@@ -1626,7 +1626,7 @@
       .aurora-ribbon circle:nth-child(3) { display: none; }
     }
   </style>
-  <link rel="stylesheet" href="assets/voice-sampler.css?v=20261214a">
+  <link rel="stylesheet" href="assets/voice-sampler.css?v=20261214b">
   <script>
     /* Enable reveal only when motion is welcome and the API exists — otherwise
        everything stays visible. Runs in <head> so the class is set before paint. */
@@ -3286,8 +3286,8 @@
         {"name": "Loam", "href": "loam/", "tagline": "Your notes, tidied with your OK", "companion": {"name": "Loam", "role": "Notes companion", "src": "assets/companions/loam-20261212.webp", "tint": "#efc08d", "cutout": true}},
         {"name": "StudyDen", "href": "studyden/", "tagline": "Turn your notes into a quiz", "companion": {"name": "Quill", "role": "Study buddy", "src": "studyden/quill.webp", "tint": "#f4b477", "cutout": true}},
         {"name": "Holohound", "href": "holohound/", "preview": "Holohound demo", "tagline": "Find deals and finish your sets", "companion": {"name": "Hound", "role": "AI card companion", "src": "assets/companions/hound-20261212.webp", "tint": "#83d5ff", "cutout": true}},
-        {"name": "Alder", "href": "alder/", "tagline": "Steady support for recovery", "companion": {"name": "Alder", "role": "AI recovery companion", "src": "assets/companions/alder-20261212.webp", "tint": "#f1c893", "cutout": true}},
-        {"name": "Mythkin", "href": "mythkin/", "tagline": "Can you find the ruby in three clues?", "companion": {"name": "Sherlock Holmes", "role": "18+ · AI-generated portrait", "src": "assets/companions/sherlock-20261212.webp", "tint": "#f2af7d"}}
+        {"name": "Alder", "href": "alder/", "tagline": "Steady support for recovery", "companion": {"name": "Alder", "role": "AI recovery companion", "galleryRole": "Recovery companion", "src": "assets/companions/alder-20261212.webp", "tint": "#f1c893", "cutout": true}},
+        {"name": "Mythkin", "href": "mythkin/", "tagline": "Can you find the ruby in three clues?", "companion": {"name": "Sherlock Holmes", "role": "AI detective · 18+", "portraitAlt": "AI-generated portrait", "src": "assets/companions/sherlock-20261212.webp", "tint": "#f2af7d"}}
       ];
       var scenes = [
         [{"name": "Find a story", "href": "nightshelf/", "src": "assets/showcase/nightshelf-familiar-20261212.webp", "alt": "Nightshelf: the illustrated Familiar Tales shelf, with Cinderella, Snow White, Sleeping Beauty and Beauty and the Beast", "caption": "", "width": 420, "height": 913, "app": "Nightshelf"}, {"name": "Listen with Mira", "href": "nightshelf/", "src": "assets/showcase/nightshelf-mira-20261213.webp", "alt": "Nightshelf Pro: Mira reads The Wind in the Willows with rain in the background and the sleep timer counting down", "caption": "", "width": 420, "height": 913, "app": "Nightshelf"}, {"name": "Create with Pro", "href": "nightshelf/", "src": "assets/showcase/nightshelf-story-20261212.webp", "alt": "Nightshelf with Pro: the bedtime-story creator with an idea, a Pastoral mood and a 30-minute length", "caption": "", "width": 420, "height": 913, "app": "Nightshelf"}],
@@ -3323,13 +3323,13 @@
         var frame = link.querySelector('.spotlight-portrait');
         frame.toggleAttribute('data-cutout', !!person.cutout);
         var photo = new Image();
-        photo.alt = '';
+        photo.alt = person.portraitAlt || '';
         photo.loading = 'lazy';
         photo.decoding = 'async';
         frame.appendChild(photo);
         photo.src = person.src;
         link.querySelector('.cast-name').textContent = person.name;
-        link.querySelector('.cast-role').textContent = person.role;
+        link.querySelector('.cast-role').textContent = person.galleryRole || person.role;
         link.querySelector('.cast-product').textContent = app.name + ' →';
         link.querySelector('.cast-status').textContent = card.querySelector('.status').textContent;
         gallery.querySelector('[data-cast="' + card.dataset.category + '"]').appendChild(link);
@@ -3442,7 +3442,7 @@
           title.querySelector('.spotlight-role').textContent = person.role;
         }
         if (image) {
-          image.alt = '';
+          image.alt = (person && person.portraitAlt) || '';
           portrait.appendChild(image);
         }
         sample.dataset.sample = person && person.voice || '';
