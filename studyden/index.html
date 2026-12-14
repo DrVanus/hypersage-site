@@ -230,7 +230,7 @@ button.option:active{background:#f8ead3;box-shadow:inset 0 2px 4px #532a0c20}
 .tour-head{grid-column:2}
 .tour-head>p:last-of-type,.faq-head>p:last-of-type{margin-inline:0}
 .stops{display:grid;gap:4px;margin-top:24px}
-.stop{text-align:left;width:100%;display:grid;grid-template-columns:34px 1fr 22px;align-items:center;gap:10px;padding:16px 14px;border-radius:14px;font-size:17px;font-weight:650;line-height:1.3;letter-spacing:-.014em}
+.stop{text-align:left;width:100%;display:grid;grid-template-columns:34px 1fr 22px;align-items:center;gap:10px;padding:13px 14px;border-radius:14px;font-size:17px;font-weight:650;line-height:1.3;letter-spacing:-.014em}
 .stop>span{color:var(--rust);font-family:var(--display);font-size:16px;font-style:italic}
 .stop small{font:450 15px/1.55 var(--body);letter-spacing:0;color:var(--ink2);grid-column:2 / -1;display:none}
 .stop .icon{width:18px;height:18px;opacity:.6}
@@ -535,7 +535,8 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
  <section class="tour" id="tools" aria-labelledby="tools-title">
   <!-- Keep shared links at the top of the tour on both mobile and desktop. -->
   <div aria-hidden="true">
-   <div id="tour-notes"></div><div id="tour-lesson"></div><div id="tour-review"></div>
+   <div id="tour-notes"></div><div id="tour-question"></div><div id="tour-answer"></div>
+   <div id="tour-lesson"></div><div id="tour-review"></div>
    <div id="tour-plan"></div><div id="tour-today"></div>
   </div>
   <div class="wrap" id="quill">
@@ -551,11 +552,13 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
     <div class="stops" role="group" aria-label="See each app screen">
      <button class="stop" data-page="notes" aria-pressed="false"><span>01</span>Bring your notes<svg class="icon" aria-hidden="true"><use href="#chev"/></svg><small>Snap a photo of handwriting, import a PDF, or type a note. Correct the text and choose which ideas to practice.</small></button>
      <button class="stop" data-page="study" aria-pressed="false"><span>02</span>Build a study set<svg class="icon" aria-hidden="true"><use href="#chev"/></svg><small>Combine notes from one lecture or a whole semester. Make a study guide, start a quick quiz, or set a timer for a practice test.</small></button>
-     <button class="stop" data-page="quill" aria-pressed="true"><span>03</span>Talk it through with Quill<svg class="icon" aria-hidden="true"><use href="#chev"/></svg><small>Mixed up two terms? Quill can compare them side by side, show the lines in your notes, and check your understanding with a follow-up.</small></button>
-     <button class="stop" data-page="lesson" aria-pressed="false"><span>04</span>Listen to a mini lecture<svg class="icon" aria-hidden="true"><use href="#chev"/></svg><small>Put your headphones on. Hear an explanation, pause to answer out loud, and mark tricky ideas for a quiz at the end.</small></button>
-     <button class="stop" data-page="review" aria-pressed="false"><span>05</span>Learn from a missed question<svg class="icon" aria-hidden="true"><use href="#chev"/></svg><small>See what you wrote and check the answer against your notes. Turn just the missed, skipped, or flagged questions into another session.</small></button>
-     <button class="stop" data-page="plan" aria-pressed="false"><span>06</span>Plan around your week<svg class="icon" aria-hidden="true"><use href="#chev"/></svg><small>Set your exam date and study hours. Pick a spot, from a library table to your dorm, and fit review sessions between classes.</small></button>
-     <button class="stop" data-page="today" aria-pressed="false"><span>07</span>Know where to start today<svg class="icon" aria-hidden="true"><use href="#chev"/></svg><small>See your study days, recent accuracy, and next exam. Quill brings back difficult cards and shows why they’re worth reviewing today.</small></button>
+     <button class="stop" data-page="question" aria-pressed="false"><span>03</span>Take a quick quiz<svg class="icon" aria-hidden="true"><use href="#chev"/></svg><small>Try a question from your notes. Tap “Listen” to hear the question, then each choice with its letter.</small></button>
+     <button class="stop" data-page="answer" aria-pressed="false"><span>04</span>See what you mixed up<svg class="icon" aria-hidden="true"><use href="#chev"/></svg><small>Storage keeps a name in memory. Retrieval brings it back to mind. Quill highlights a clue in each definition and links to your note.</small></button>
+     <button class="stop" data-page="quill" aria-pressed="true"><span>05</span>Talk it through with Quill<svg class="icon" aria-hidden="true"><use href="#chev"/></svg><small>Tap “Ask Quill” after a missed question. Explain the idea in your own words or try “Tell them apart” to practice both definitions.</small></button>
+     <button class="stop" data-page="lesson" aria-pressed="false"><span>06</span>Listen to a mini lecture<svg class="icon" aria-hidden="true"><use href="#chev"/></svg><small>Put your headphones on. Hear an explanation, pause to answer out loud, and mark tricky ideas for a quiz at the end.</small></button>
+     <button class="stop" data-page="review" aria-pressed="false"><span>07</span>Retry just the tricky questions<svg class="icon" aria-hidden="true"><use href="#chev"/></svg><small>See which ideas keep tripping you up. Start another round with the questions you missed, skipped, or flagged.</small></button>
+     <button class="stop" data-page="plan" aria-pressed="false"><span>08</span>Plan around your week<svg class="icon" aria-hidden="true"><use href="#chev"/></svg><small>Set your exam date and study hours. Pick a spot, from a library table to your dorm, and fit review sessions between classes.</small></button>
+     <button class="stop" data-page="today" aria-pressed="false"><span>09</span>Know where to start today<svg class="icon" aria-hidden="true"><use href="#chev"/></svg><small>See your study days, recent accuracy, and next exam. Quill brings back difficult cards and shows why they’re worth reviewing today.</small></button>
     </div>
    </div>
    <figure class="device">
@@ -582,7 +585,8 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
     <details><summary>Will it work for my classes?</summary><p>From high school biology to a college psychology lecture, you can study a process, a timeline, or a set of terms. Quill works from the text you give it. Check symbols, formulas, and diagrams carefully after scanning, and use your teacher’s original material to verify answers.</p></details>
     <details><summary>How does Quill know what I find difficult?</summary><p>Quill uses the notes and practice history in your den. When you miss a question, mark a card “Again,” or keep mixing up a pair, Quill can bring those ideas back in later practice. You can also ask for an explanation or narrow a conversation to one course.</p></details>
     <details><summary>Can I check where an answer came from?</summary><p>Yes. Follow the source link on a card, explanation, or answer key to revisit the original note. You decide which lines go into practice. AI can make mistakes, so check anything that looks off before you memorize it.</p></details>
-    <details><summary>Where do my notes go?</summary><p>Your library is stored on your device. With cloud features enabled, OpenAI can receive questions, relevant note excerpts, and practice context. ElevenLabs can receive text you ask to hear. The sample session on this page uses prepared examples. <a href="privacy.html">Read the privacy policy</a>.</p></details>
+    <details><summary>Can Quill read my notes aloud?</summary><p>Yes. Listen to a note, a flashcard, or a quiz question. In a mini lecture, you can pause before each answer and try it out loud. StudyDen doesn’t record your voice. Practice tests use your iPhone’s voice and keep answers hidden until you submit.</p></details>
+    <details><summary>Where do my notes go?</summary><p>Your library stays on your iPhone. In the preview, online study help and narration are separate choices. If you enable them, OpenAI can receive questions, selected passages, draft lines, and recent mistakes. ElevenLabs can receive text you play. This website uses sample notes and a local voice when available. <a href="privacy.html">Read the privacy policy</a>.</p></details>
     <details><summary>When can I download StudyDen?</summary><p>StudyDen is in development for iPhone. We haven’t announced a release date yet. <a href="#launch">Ask for a launch email</a> and we’ll let you know when it’s available.</p></details>
    </div>
   </div>
@@ -629,6 +633,8 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
   const captions = {
     notes:'Class notes sorted into Intro to Psych, Biology, and Art History.',
     study:'A five-minute mix, flashcards, quizzes, a practice test, and the Lesson with Quill button.',
+    question:'Quill asks which process brings a classmate’s name to mind. Four choices and a Listen button appear.',
+    answer:'The student picked Storage. Quill marks Retrieval correct, highlights bringing versus keeping and links to How memory works.',
     quill:'Quill compares storage with retrieval and links to the original lines in a psychology note.',
     lesson:'An audio lesson explaining retrieval with a link to the psychology lecture.',
     review:'A quiz result with three of four correct and extra practice on the two terms the student confused.',
@@ -636,7 +642,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
     today:'Quill suggests reviewing retrieval three days before Maya’s psychology final.'
   }
   const switcher = $('#select-screen')
-  const shortNames = ['Class notes','Study options','Ask Quill','Mini lecture','Quiz review','Study calendar','Today']
+  const shortNames = ['Class notes','Study options','Quick quiz','Answer feedback','Ask Quill','Mini lecture','Quiz review','Study calendar','Today']
   stops.forEach((el,i) => switcher.add(new Option(shortNames[i],el.dataset.page)))
   switcher.onchange = () => selectScreen(switcher.value)
   $('.choose-page').hidden=false
@@ -645,8 +651,12 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
     position = stops.findIndex(el => el.dataset.page === name)
     stops.forEach((el, i) => el.setAttribute('aria-pressed', i === position))
     switcher.value=name
-    $('#screen').src = 'shots/' + name + '.webp?v=20261214c'
-    $('#screen').alt = captions[name]
+    const quiz = name==='question' || name==='answer'
+    const screen = $('#screen')
+    screen.width = quiz ? 1290 : 780
+    screen.height = quiz ? 2796 : (['notes','lesson','review','plan'].includes(name) ? 1696 : 1688)
+    screen.alt = captions[name]
+    screen.src = 'shots/' + name + '.webp?v=' + (quiz ? '20261214d' : '20261214c')
     $('#caption').textContent = stops[position].querySelector('small').textContent
   }
   // Native links scroll to the tour. In-place controls keep the phone still
