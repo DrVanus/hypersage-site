@@ -37,6 +37,7 @@
           ]
         }
       ]
-    }
+    },
+    "payment_handlers": {}
   }
 }
