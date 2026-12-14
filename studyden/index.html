@@ -172,17 +172,37 @@ h1 em svg{position:absolute;width:100%;height:auto;left:1%;top:97%;overflow:visi
 .mini{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;border-radius:40px;background:#f4eee5;font-weight:600;font-size:14px;padding:10px 15px}
 .mini .icon{width:17px;height:17px}
 .mini[disabled]{opacity:.5;cursor:default}
-.answers{display:grid;gap:8px}
-.answers button{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:14px;text-align:left;font-weight:600;font-size:16px}
-.answers button span{background:#f0ece4;border-radius:7px;font-size:13px;width:26px;line-height:26px;text-align:center}
-.answers button:hover{background:var(--cream);border-color:var(--ink)}
-.answer{background:#eef5ed;padding:14px 18px;border-radius:14px;font-size:16px}
-.answer b{color:var(--green)}
-.answer p{margin-top:4px}
-.answer.retry{background:#fff2db}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.asks{display:inline-flex;align-items:center;gap:6px;color:var(--rust);font:italic 600 18px/1.25 var(--display)}
+.asks .icon{width:18px;height:18px;fill:#d98e2e;stroke:none}
+.quiz-progress{display:flex;align-items:center;gap:12px}
+.quiz-progress .eyebrow{color:var(--ink2)}
+.answers{display:grid;gap:10px}
+.option{display:flex;align-items:center;gap:13px;min-height:56px;padding:10px 14px 10px 11px;text-align:left;font-size:16px;font-weight:600;line-height:1.3;border:1px solid #dacebc;border-radius:15px;background:linear-gradient(#fff,#fdf9f1);box-shadow:0 2px 0 #e8dece,0 4px 10px -6px #532a0c35}
+.bookplate{flex:none;display:grid;place-items:center;width:34px;height:34px;color:#ffe1a9;background:linear-gradient(145deg,#3a4a67,var(--night));border-radius:10px 4px;font:600 19px/1 var(--display);box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4px #d7b16bab}
+.option .icon{width:16px;height:16px;margin-left:auto;color:var(--ink2)}
+@media(hover:hover){
+ button.option:hover{border-color:#bb7f35;background:#fff6e4;box-shadow:0 2px 0 #d8b16d,0 5px 12px -6px #532a0c4d}
+}
+button.option:active{background:#f8ead3;box-shadow:inset 0 2px 4px #532a0c20}
+.option.picked,.option.right{flex-wrap:wrap;gap:3px 11px;box-shadow:none;background:#fff4e9;border-color:#dcaa87;color:var(--rust)}
+.option.right{background:#edf6ee;border-color:#98beaf;color:var(--green)}
+.option .verdict{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:650}
+.verdict .icon{margin:0;color:inherit;stroke-width:2.5}
+.answer{border-top:1px solid var(--line);padding-top:16px;font-size:16px}
+.answer b{color:var(--green);font:600 20px/1.25 var(--display);letter-spacing:-.02em}
 .answer.retry b{color:var(--rust)}
-.answer p{line-height:1.5}
+.answer p{margin-top:5px;line-height:1.5;text-wrap:pretty}
 .answer img{width:54px;float:right;margin:0 -4px 4px 8px;clip-path:circle(31% at 61% 32%);transform:scale(1.6) translate(-11%,18%)}
+@media(max-width:480px),(min-width:741px) and (max-width:885px){
+ .quiz-progress .faces{display:none}
+}
+@media(max-width:400px){
+ .option{font-size:15px;padding-inline:9px;gap:10px}
+ .option.picked,.option.right{display:grid;grid-template-columns:auto 1fr;padding-block:7px}
+ .option .bookplate{grid-row:1 / 3}
+ .option .verdict{margin:0;grid-column:2}
+}
 .sheet li.source{position:relative}
 .sheet li.source:before{content:'→';position:absolute;right:102%;font:700 18px/31px var(--body);color:var(--rust)}
 .result-link{min-height:44px;align-self:center;display:flex;align-items:center;gap:7px;font-size:14px;color:var(--rust);font-weight:600}
@@ -371,7 +391,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
  .formats .wide-label{display:none}
  .demo-body{gap:14px}
  .subject select{font-size:14px}
- .answer{padding:14px}
+ .answer{padding-top:14px}
  .activity .btn,.activity .mini{font-size:14px;padding-inline:13px}
  .activity{padding:20px;min-height:329px}
  .btn.small{padding-inline:16px}
@@ -408,6 +428,8 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
 <a href="#content" class="jump">Skip to content</a>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
 <defs>
+ <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3C11.2 10.3 12.7 11.8 20 13C12.7 14.2 11.2 15.7 10 23C8.8 15.7 7.3 14.2 0 13C7.3 11.8 8.8 10.3 10 3ZM19 0Q19.5 4.5 24 5Q19.5 5.5 19 10Q18.5 5.5 14 5Q18.5 4.5 19 0Z"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
  <symbol id="bell" viewBox="0 0 24 24"><path d="M18.5 9a6.5 6.5 0 1 0-13 0c0 5-2.5 6-2.5 8h18c0-2-2.5-3-2.5-8ZM9.5 20.5a3.3 3.3 0 0 0 5 0"/></symbol>
@@ -658,6 +680,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
   // Prepared examples only. The sample quiz and its retry order live in this tab.
   const classes = {
     psych: {
+      distractor:{term:'Forgetting', reminder:'Forgetting makes a memory harder to recall.'},
       title:'How memory works',memo:'Think of learning a new name.',
       lecture:'Imagine you meet Sam before class. Saying the name and linking it to a face helps you encode it. Keeping that link over the weekend is storage. On Monday, you see Sam and the name pops into your head. That last step is retrieval.',
       ideas:[
@@ -691,6 +714,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
       ]
     },
     bio: {
+      distractor:{term:'Lysosomes', reminder:'Lysosomes break down waste in the cell.'},
       title:'Inside the cell',memo:'Where do cells make proteins?',
       lecture:'Imagine a cell making a new protein. The nucleus houses the DNA instructions. A copy of the instructions travels to a ribosome, which links amino acids into a chain. The cell uses energy for this work. Mitochondria supply much of that energy as ATP.',
       ideas:[
@@ -724,6 +748,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
       ]
     },
     econ: {
+      distractor:{term:'Sunk cost', reminder:'A sunk cost is a past expense you can’t recover.'},
       title:'Everyday trade-offs',memo:'What would you do with a free hour?',
       lecture:'You have an hour before a test. That limited time creates scarcity. You could study or work an extra shift. If you study, the value of the shift is your opportunity cost. An extra payment for taking the shift is an incentive that might change your decision.',
       ideas:[
@@ -820,18 +845,26 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
     const { at, ids, pass, choice } = round
     const id = ids[at], idea = data.ideas[id]
     const alternate = pass%2===1
-    let html = top((pass?'Review ':'Question ')+(at+1)+' of '+ids.length,progress(at,ids))+
-      '<h3>'+(alternate?idea.followUp:idea.question)+'</h3>'
-    if (choice===null) {
-      // Move each answer on the second pass, so the student has to read it again.
-      const options = alternate ? [1,2,0] : [0,1,2]
-      return html+'<div class="answers">'+options.map((i,index)=>action('pick'+i,'<span>'+'ABC'[index]+'</span>'+primary(i),'option')).join('')+'</div>'
-    }
+    const count = (pass?'Review ':'Question ')+(at+1)+' of '+ids.length
+    // The extra distractor belongs to the quiz only. Follow-ups move each answer.
+    const choices = [...data.ideas,data.distractor]
+    const options = alternate ? [1,3,2,0] : [0,1,3,2]
+    const rows = options.map((i,index)=>{
+      const label = '<span class="bookplate">'+'ABCD'[index]+'</span><span>'+choices[i].term+'</span>'
+      if (choice===null) return action('pick'+i,label+icon('chev'),'option')
+      if (i!==choice && i!==id) return ''
+      const verdict = i===id ? icon('check')+'Correct' : 'Your pick'
+      return '<div class="option '+(i===id?'right':'picked')+'">'+label+'<span class="verdict">'+verdict+'</span></div>'
+    }).join('')
+    const html = '<div class="quiz-head"><span class="asks">'+icon('spark')+'Quill asks</span>'+
+      '<div class="quiz-progress"><span class="eyebrow">'+count+'</span>'+progress(at,ids)+'</div></div>'+
+      '<h3>'+(alternate?idea.followUp:idea.question)+'</h3><div class="answers">'+rows+'</div>'
+    if (choice===null) return html
     const correct = id===choice
     const why = alternate ? idea.explanation : idea.why
-    const heading = correct ? 'Correct! '+idea.term+'.' : 'The answer is '+idea.term+'.'
-    const explanation = correct ? why : data.ideas[choice].reminder+' '+why
-    return html+'<div class="answer '+(correct?'':'retry')+'">'+
+    const heading = correct ? 'Why it fits' : 'The difference'
+    const explanation = correct ? why : choices[choice].reminder+' '+why
+    return html+'<div class="answer'+(correct?'':' retry')+'">'+
       '<img src="'+(correct?'cheer':'quill')+'.webp?v=20261214b" width="54" height="54" alt="">'+
       '<b>'+heading+'</b><p>'+explanation+'</p></div>' +
       bottom('<span class="label">'+(correct?'Nice work.':'Saved for review')+'</span>',next(at===ids.length-1?'See results':'Next question'))
@@ -915,6 +948,11 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
     const area=$('#practice').getBoundingClientRect()
     const card=exercise.getBoundingClientRect()
     if (card.top<0 || card.bottom>innerHeight-8) {
+      // The explanation can be taller than a small phone. Keep the focused action in reach.
+      if (card.height>innerHeight-16 && exercise.querySelector('.answer') && exercise.contains(document.activeElement)) {
+        document.activeElement.scrollIntoView({block:'nearest',behavior:'instant'})
+        return
+      }
       const target=area.height<=innerHeight-28 ? $('#practice') : exercise
       target.scrollIntoView({block:card.height>innerHeight-16?'start':'nearest',behavior:'instant'})
     }
