@@ -37,13 +37,13 @@
 on your device, not on our servers. We run <strong>no analytics, no advertising and no
 third-party tracking</strong>. Holohound never uploads your complete binder. If you allow Hound
 data sharing and send a message, relevant card details and a binder summary can leave your
-device, as described below. Our server also handles <strong>messages to Hound</strong>, the AI companion;
-<strong>sold-price lookups</strong> for a card; and, if you subscribe, <strong>proof of your
-Holohound Pro subscription</strong>. Hound's replies are written by Anthropic's AI.</p>
+device. HyperSage handles Hound access, subscription checks and some price and stock
+requests. Anthropic generates AI answers. If you use Hound with reply recovery,
+HyperSage also keeps a temporary copy of each answer. Usage and access records last longer.</p>
 </div>
 
 <h2>What stays on your device</h2>
-<p>The <a href="sell/">web sale calculator</a> calculates in your browser. It does not send or save the amounts you enter. In the iPhone preview, recorded sales, listing badges and asking prices you save stay with your binder and its backups. Other price experiments are temporary. Sales exports include your recorded amounts. Only share them with people you trust. Copying a title or description places it on your device clipboard. Opening an eBay sold search sends the card title to eBay. Holohound does not publish listings.</p>
+<p>The <a href="sell/">web sale calculator</a> calculates in your browser. It does not send or save the amounts you enter. In the iPhone app, recorded sales, listing status and saved asking prices stay with your binder and its backups. Other price experiments are temporary. A sales CSV can include a holding ID, card and set, quantity, date, gross receipts, expenses, net proceeds, cost and profit. You choose where to save or share the file. Copying a title or description places it on your device clipboard. Opening an eBay sold search sends the card title to eBay. Holohound does not publish listings.</p>
 <p>Your binder, what you paid, your want list, your price watches, conversations, and the
 value history the app records over time live in the app's own storage on your device.
 Selected information can be sent when you use Hound, and price refreshes show the card
@@ -89,7 +89,8 @@ each game: <a href="https://tcgdex.dev" rel="noopener">TCGdex</a> for Pokémon,
 Lorcast for Lorcana, and
 <a href="https://gcgapi.com" rel="noopener">gcg-api</a> for Gundam. Like any request to any
 website, whichever catalogue you are browsing receives your IP address and can see which
-cards were requested. Yu-Gi-Oh! and Gundam card images are fetched through our own server,
+cards were requested. Market can send your search text to the selected catalogue as you type.
+Correcting a scan can search several catalogues. Yu-Gi-Oh! and Gundam card images are fetched through our own server,
 which requests that card's image on the app's behalf, so the image host sees our server
 rather than your device. We never send a catalogue your collection as a list, and these
 requests carry no identifier from us, but they can still reflect it. When you open the app, it
@@ -104,14 +105,13 @@ from it.</p>
 Beckett, CGC, SGC, TCGplayer, eBay and Cardmarket — when you tap a link. A PSA, Beckett or CGC
 certificate link includes the certificate number you recorded; without one, it opens the
 grader's lookup page, as the SGC link always does, where you type the number yourself.
-Check listings on TCGplayer and Find a copy open the card's TCGplayer product page. The eBay,
-TCGplayer and Cardmarket searches in
-Buying tools include the card name, set and number and, when you recorded them, its finish
-and language; they do not include a grade. On the Sell screen, Sold comps opens an eBay
-sold-listings search for the listing title the app writes for the card — its name, number,
-set or set code, rarity, its finish when the card has only one, "Japanese" for a Japanese
-printing, and the game, never its condition or grade — and Open eBay sell opens eBay's own
-listing page. View sale on a sold-price row opens the web page the sold-listings feed supplied
+Check listings on TCGplayer and Find a copy open the card's TCGplayer product page. When you
+open an eBay, TCGplayer or Cardmarket search in Buying tools, the link can include the
+card name, set, number, finish, language and, for graded copies, the grading company
+and grade. These searches omit certificate numbers. On the Sell screen, a sold-listings
+search sends the generated card title to eBay. It can include the card name, number, set,
+rarity, finish, language and game. It omits condition, grade and your price.
+Open eBay sell opens eBay's own listing page. View sale on a sold-price row opens the web page the sold-listings feed supplied
 for that sale. Search links open a search page; they do
 not mean Holohound has fetched or verified a seller's offer. Links open in your web browser
 or, if you have that company's app installed, in its app, where the visit can also be linked
@@ -120,18 +120,33 @@ your normal request, including your IP address, and are covered by their own pri
 policies. Building a link sends nothing to these sites; a page is opened only when you
 tap.</p>
 
-<h3>Finding singles</h3>
-<p>When you tap <strong>Check live stock</strong> in Hound or the
-<a href="deals/">web preview</a>, your device requests Pokémon listings and US quotes from
-Gameshop Enter and Magic inventory from Darkstone Comics. The web preview checks both for up to four rounds. Choosing Nerdtopia, Bards &amp; Cards or Smoke and Mirrors Hobby sends a Shopify catalog request to the selected store. In a five-store development preview, one tap can also send preset US product searches to Shopify and variant identifiers to those three stores. When the production connection is enabled, HyperSage receives a store name and round number to run these preset searches. Direct requests expose your IP address to the provider. To look for another copy of the same card, Hound sends that store a public card name or printing code. It checks the variant identifier to confirm stock. <strong>Hunt more deals</strong> requests up to three more groups of products and reference prices from the sources shown. It stops when you leave the search. Rechecking an offer contacts
-the relevant store again. These requests use public product identifiers and a US destination
-for quotes. No street address is needed. TCGdex and Scryfall provide card details and
-price guides. Images can come from Gameshop Enter or Scryfall.</p>
-<p>The separate price guide buttons use MTGJSON and Scryfall for Magic and TCGdex for
-Pokémon. Each provider receives your IP address and can see the products or data requested.
-These comparisons run on your device. They do not send your binder, conversations,
-photos or install ID. HoloHound keeps live results in memory for up to two minutes.
-Opening a store link takes you to the seller, whose privacy policy applies.</p>
+<h3>Finding singles and sealed products</h3>
+<p>One tap on <strong>Check live stock</strong> in the iPhone preview or the <a href="deals/">web preview</a>
+starts up to four rounds of checks. Your device requests Pokémon listings and US quotes
+from Gameshop Enter and Magic inventory from Darkstone Comics. TCGdex and Scryfall
+provide card details and price guides. Images can come from Gameshop Enter or Scryfall.
+<strong>Hunt more deals</strong> requests up to three more groups of products and prices.
+Tap Stop or leave the search to stop further checks. Rechecking an offer contacts the store again.</p>
+<p>Choosing Nerdtopia, Bards &amp; Cards or Smoke and Mirrors Hobby sends a Shopify catalogue
+request to the selected store. To check another copy, Hound can send a store the card name
+or printing code and check a variant identifier. Quotes use a US destination without your street address.</p>
+<p>When five-store searches are enabled, your device sends HyperSage the store and round
+number for preset Shopify searches, then checks specific variants with the stores.
+Development previews can send preset searches directly to Shopify. For a separate Shopify
+lookup, when available, HyperSage receives the game, card name, number and available set
+details to search Shopify and check listings with stores.</p>
+<p>The price guide buttons use MTGJSON and Scryfall for Magic and TCGdex for Pokémon.
+On iPhone, Magic sale checks and a lookup of the top Pokémon pick can also contact
+TCG Store USA. Choosing <strong>Store sales</strong> requests discounted items and images for the selected
+game from TCG Store USA.
+Looking up one card sends its name. Choosing Sealed requests English offers from Zardix.</p>
+<p>Each service you contact directly sees your IP address and the products, searches or
+filters requested. The comparisons run on your device. Shopping checks do not send stores
+your binder, messages, attached photos, budget or Hound access credentials.
+<strong>Check live stock</strong> results are valid for up to two minutes in the app.
+The separate sale and price guide views expire within five minutes. Daily price data can be reused for longer.
+These display times do not describe provider retention. Opening a store link can share
+product, search or referral details with the seller, whose privacy policy applies.</p>
 
 <h3>Prices</h3>
 <p>Every price in the app names the feed it came from, on the card itself, because the feeds
@@ -146,8 +161,8 @@ than an invented one. Holohound is not endorsed or certified by TCGplayer, Cardm
 TCGdex, Scryfall, YGOPRODeck, Lorcast or gcg-api.</p>
 <p>When you open a Pokémon card's report, the app asks our server for the daily TCGplayer
 prices it has recorded for that product, which our server collects from tcgcsv.com. That
-request carries the product number and, like any web request, your IP address — nothing else. The app also fetches a small settings file from our
-server that carries nothing about you.</p>
+request includes the product number. Our server also receives your IP address when
+you make this request or when the app checks which services are available.</p>
 
 <h3>Sold-price lookups</h3>
 <p>When its sold-listings feed is connected, the app can show recent sold prices for a card,
@@ -168,9 +183,12 @@ card.</p>
 
 <h3>Hound, the AI companion</h3>
 <p>Before the first message is sent, the app asks you to allow Hound data sharing and names
-<a href="https://www.anthropic.com/" rel="noopener">Anthropic</a>, the AI provider. If you
-allow it and send a message, our server receives and forwards the following to Anthropic
-to generate the reply:</p>
+<a href="https://www.anthropic.com/" rel="noopener">Anthropic</a>, the AI provider.
+After you allow sharing, preparing a question can look up a card or set in its catalogue
+and request price history from HyperSage before you tap Send. These lookups use card or set
+details. In the message review you can leave out recent history or the selected context.</p>
+<p>When you tap Send, HyperSage processes your request and shares selected information
+with Anthropic to generate a reply. What you share depends on your choices.</p>
 <ul>
   <li>The message you type; any photos you deliberately attach (up to three per message, each
       scaled so its long edge is at most 1,024 pixels and re-encoded as a JPEG); and the text of
@@ -195,6 +213,9 @@ to generate the reply:</p>
       up itself in the card catalogues, so a catalogue can receive requests for its list of
       sets, that set's card list and cards you are missing from it; those requests go from your
       device to the catalogue, not to Anthropic. Your complete collection is not sent.</li>
+  <li>Catalogue matches, recent binder values and available daily price observations.</li>
+  <li>Trade drafts you choose to share, including cards on both sides, quantities,
+      reference prices, entered amounts and cash.</li>
   <li>Offers you choose to ask Hound about: seller labels, currency, item and delivery costs,
       taxes or fees, quantities, and whether you confirmed that the card details match.
       Calculated comparison totals may be included so Hound can explain them.</li>
@@ -203,20 +224,20 @@ to generate the reply:</p>
 Hound about a comparison prepares a message; you still choose whether to send it. These
 are figures you entered, not fetched listings. Avoid entering personal or sensitive
 information in seller labels or messages.</p>
-<p>Our server also receives the IP address the request comes from, catalogue and holding
-identifiers for the selected card, your random install id, and, if you have Pro, your App
-Store subscription record. It uses the install id and IP address for the daily counts
-described below, and the subscription record, with the install id, for the checks described
-under Holohound Pro. If our server turns down Pro for a Hound message or sold-price lookup,
-because the subscription record cannot be verified or is no longer current, or because the
-subscription is already in use on five other installs, it logs the first eight characters
-of the install id and the reason (for a Hound message, with a short detail from the
-subscription record, such as when it expired or which product it names), and in the last case
-the first eight characters of the subscription's one-way hash, so refused subscriptions can be
-diagnosed. Those identifiers,
-your IP address and the subscription record are not sent to Anthropic, which receives the
-request from our server rather than from your device. We do not store the conversation on
-our servers. Anthropic's
+<h3>Recovering a Hound reply</h3>
+<p>Your conversation history lives on your device. When reply recovery is available,
+HyperSage keeps partial and completed answers so you can recover an interrupted reply.
+Other authorised devices on the same subscription can recover it too. A reply can repeat
+details from your message, photos or collection. The recovery database keeps a request ID
+and a digital fingerprint to recognise retries. It does not save a separate copy of
+your original message, attached photos or selected input history.</p>
+<p>Recovery text expires seven days after completion, or seven days after the last saved
+update for unfinished replies. HyperSage removes expired text from active recovery records
+at startup and periodically while running. If the service is stopped, text may remain
+until it restarts. This timing does not apply to hosting backups or Anthropic’s records.</p>
+<p><strong>Clear server reply</strong> removes the shared recovery text. It leaves local
+copies and recorded usage intact. Deleting a local conversation is a separate action.
+Anthropic’s
 <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" rel="noopener">commercial data-retention policy</a>
 describes its handling of API inputs and outputs, including its standard deletion period
 and exceptions for safety, legal requirements or other agreed retention. Its retention is
@@ -227,10 +248,34 @@ Hound messages from being sent; scanning,
 your binder and price references keep working. Changing the choice does not recall a
 request already sent or delete data already received by Anthropic.</p>
 
-<h3>The install id and daily counts</h3>
+<h3>Hound access and purchases</h3>
+<p>The app can contact HyperSage to check access or restore purchases,
+even if you do not send an AI message. Our server receives your IP address and can receive a device ID,
+access credentials and Apple-signed transaction details. We use network addresses
+to limit repeated requests. Purchase and access checks do not send your billing
+details or device credentials to Anthropic.</p>
+<p>To manage access, prevent duplicate use and recover replies, we keep identifiers
+for introductory access and subscriptions, hashed credentials and device associations,
+purchase and delivery status, service periods, refunds, request IDs and fingerprints,
+usage, timestamps and service costs. These records can connect activity across
+requests and devices. The seven-day rule for reply text does not cover these records.
+Some have no automatic expiry. Deleting a reply, removing the app or cancelling a
+subscription does not erase those records.</p>
+
+<h3>Older service records and daily counts</h3>
+<p>The following details apply to the older daily Hound allowance and sold-price lookups.
+Our server can also receive catalogue and holding identifiers for a selected card.
+For those services, our server receives your IP address, a random install id and,
+if you have Pro, an App Store subscription record. If our server turns down Pro for
+a Hound message or sold-price lookup because a subscription cannot be verified,
+has expired or is in use on five other installs, it logs the first eight characters
+of the install id and the reason. For a Hound message this can include the product
+or expiry. For the device limit it can include the first eight characters of the
+subscription’s one-way hash. These details help diagnose refusals. The install id,
+IP address and subscription record are not sent to Anthropic.</p>
 <p>The app generates an id for your install from random characters and the time it was
 created. It is not a login, and it is not your
-Apple ID or an advertising identifier. It is sent with every Hound message and every
+Apple ID or an advertising identifier. The older service receives it with each Hound message and
 sold-price lookup, and our server uses it, together with the IP address the request arrives
 from, to keep <strong>daily counts</strong>: how many Hound messages an install and a network
 have sent that day, and how many sold-price lookups a network has made. The allowances reset at
@@ -240,7 +285,7 @@ addresses; they are not joined to your collection, and the app sends us no passw
 address and no profile details. Our server, the records it keeps and its logs are hosted by
 Fly.io.</p>
 
-<h3>Holohound Pro</h3>
+<h3>Older Holohound Pro subscriptions</h3>
 <p>If you subscribe, Holohound Pro is sold and billed by <strong>Apple through the App Store</strong>. We never
 see your name, your Apple ID, your card or your billing address. When you subscribe, Apple
 gives the app a signed record of the transaction, and the app sends that record with each
@@ -261,10 +306,10 @@ removal can and cannot cover is described under Your choices. For a
 subscriber, the install id and its daily Hound count are linked on our server to the
 subscription.</p>
 
-<h2>What we never collect</h2>
+<h2>Contact information, payments and device permissions</h2>
 <ul>
-  <li>No name, email address or phone number — there is nothing to sign up for.</li>
-  <li>No payment details — Apple handles every purchase.</li>
+  <li>We do not ask for your name, email address or phone number to use the app. If you email support, we receive your email address and what you send.</li>
+  <li>Apple handles in-app subscription payments. We do not receive your payment card details. Stores handle their own checkout.</li>
   <li>No advertising identifiers, no ad networks, no cross-app tracking.</li>
   <li>No analytics or crash-reporting SDK is present in this build. If something breaks,
       Profile offers a "Share diagnostics" report — it is assembled on your device, you
@@ -297,18 +342,18 @@ it sends is listed in full above.</p>
 <p>You can export your collection to a CSV file or save a Collection backup from the Profile
 screen without a subscription. A CSV is a collection export; use Collection backup when
 you want the additional preferences, conversations and history described above. Deleting
-the app can remove your local collection, scan photos and install id, but it does not
-remove exported files from wherever you saved or shared them. If you subscribed, cancel Holohound Pro in your Apple ID's subscription settings —
-deleting the app does not cancel it — and the install stops counting toward the subscription's five
-places 30 days after it was last used, as described above. For a question about anything our
-server holds, or to ask for it to be removed, email us. Because there are no accounts, our
-server's records are not tied to your name, email address or Apple ID. Removal works only
-from your exact install id, and this version of the app does not show you that id or put it in
-a backup or diagnostics report, so at present we cannot find or remove server records for
-your install. If an install can be identified, removal covers that install's daily Hound
-counts and its subscription seats. It does not remove the daily tallies kept against IP
-addresses, the refund records (which are not linked to an install), our server logs, or copies
-in our host's storage snapshots.</p>
+the app can remove your local collection and scan photos. It does not remove exported
+files, cancel a subscription or erase server records. Manage subscriptions in your Apple
+Account settings.</p>
+<p>Before deleting the app, open <strong>Profile &rarr; About &amp; legal &rarr;
+Privacy request ID</strong>. You may see a Hound ID and an older install ID. To ask
+what we hold or request removal, email the ID or both IDs privately to
+<a href="mailto:support@hypersage.ai">support@hypersage.ai</a>. If an ID is unavailable,
+contact support for help. Never send a password, access credential or payment information.</p>
+<p>For the older service, removal for an identified install covers its daily Hound
+counts and subscription seats. It does not remove daily tallies kept against IP addresses,
+refund records, server logs or copies in hosting snapshots. Contact us about the records
+that can be located and removed for your Hound access.</p>
 
 <h2>Changes</h2>
 <p>If what the app does changes, this page changes on the same day. The date at the top is
