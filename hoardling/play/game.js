@@ -813,7 +813,13 @@ SOFTWARE.
     var MAX_VOICES = 16;
     var ac = null, master = null, sfxBus = null, musicBus = null;
     var cache = {}, live = [], lastPlay = {}, ambienceOn = false, crackleTimer = null;
-    var muted = false;
+    var muted = false, mixSaved = true, muteSaved = true;
+    function saveSound(key, value) {
+      try {
+        localStorage.setItem(key, value);
+        return localStorage.getItem(key) === value;
+      } catch (_) { return false; }
+    }
     try { muted = localStorage.getItem('hoardling.muted') === '1'; } catch (e) {}
 
     var ambientNodes = [];
@@ -1318,7 +1324,7 @@ SOFTWARE.
       setAudioSetting: function (key, value) {
         if (key !== 'musicVolume' && key !== 'sfxVolume' && key !== 'musicMuted' && key !== 'sfxMuted') return;
         audioSettings[key] = key.indexOf('Volume') >= 0 ? audioVolume(value, audioSettings[key]) : !!value;
-        try { localStorage.setItem('hoardling.audio', JSON.stringify(audioSettings)); } catch (e) {}
+        mixSaved = saveSound('hoardling.audio', JSON.stringify(audioSettings));
         musicGain();
         if (sfxBus) ramp(sfxBus.gain, audioSettings.sfxMuted ? 0 : FX_LEVEL * audioSettings.sfxVolume, 0.06);
         if (audioSettings.sfxMuted || audioSettings.sfxVolume === 0) stopEffects();
@@ -1342,9 +1348,10 @@ SOFTWARE.
                  { rate: killRate(hp), pri: 2, nolimit: true });
       },
       isMuted: function () { return muted; },
+      soundSaved: function () { return mixSaved && muteSaved; },
       setMuted: function (v) {
         muted = !!v;
-        try { localStorage.setItem('hoardling.muted', muted ? '1' : '0'); } catch (e) {}
+        muteSaved = saveSound('hoardling.muted', muted ? '1' : '0');
         if (master) ramp(master.gain, muted ? 0 : 1, 0.06);
         if (muted) { pauseMusic(); stopEffects(); } else if (!Music.backgrounded) foreground();
       },
@@ -1659,13 +1666,24 @@ SOFTWARE.
         }
       }
     } catch (e) {   }
+    function changed() {
+      var latest = readProgress(KEY2);
+      return !profileUnread && latest !== undefined && latest !== raw;
+    }
     function write(candidate) {
-      if (profileUnread) return false;
+      if (profileUnread || readProgress(KEY2) !== raw) return false;
       try {
         var encoded = JSON.stringify(candidate || data);
         localStorage.setItem(KEY2, encoded);
-        return localStorage.getItem(KEY2) === encoded;
+        if (readProgress(KEY2) !== encoded) return false;
+        raw = encoded;
+        return true;
       } catch (e) { return false; }
+    }
+    function setForge(next) {
+      if (!write(Object.assign({}, data, {forge:next}))) return false;
+      data.forge = next;
+      return true;
     }
     function addMarks(n) {
       n = n | 0;
@@ -1747,7 +1765,7 @@ SOFTWARE.
         sellRefund: (f.refund | 0) ? 0.8 : 0,
       };
     }
-    return { data: data, write: write, unlocked: unlocked, unread:profileUnread,
+    return { data: data, write: write, changed: changed, setForge: setForge, unlocked: unlocked, unread:profileUnread,
              starsTotal: starsTotal, forgeSpent: forgeSpent, forgeAvailable: forgeAvailable, forgeCapacity: forgeCapacity, forgeMods: forgeMods,
              addMarks: addMarks, owns: owns, equipped: equipped,
              buy: buy, grant: grant, equip: equip,
@@ -1862,14 +1880,24 @@ SOFTWARE.
       });
       return out;
     }
+    var original;
+    function changed() {
+      if (!loaded) read();
+      var latest = readProgress(KEY);
+      return !unread && latest !== undefined && latest !== original;
+    }
     function clear() {
-      cached = null; loaded = true;
-      try { localStorage.removeItem(KEY); } catch (_) {}
+      if (unread || readProgress(KEY) !== original) return;
+      try {
+        localStorage.removeItem(KEY);
+        if (readProgress(KEY) !== null) return;
+        cached = original = null; loaded = true;
+      } catch (_) {}
     }
     function read() {
       if (loaded) return cached;
       loaded = true;
-      var text = readProgress(KEY);
+      var text = original = readProgress(KEY);
       unread = text === undefined;
       try {
         if (text) {
@@ -1882,7 +1910,7 @@ SOFTWARE.
     function capture(g) {
       if (g.mode !== 'campaign' || g.isRival || g.state !== 'playing' || !g.waveActive || g.enemies.length || g.waveT !== 0) return false;
       if (!loaded) read();
-      if (unread || Save.unread) return false;
+      if (unread || Save.unread || Save.changed() || readProgress(KEY) !== original) return false;
       try {
         var snapshot = validate({ version: VERSION, mode: 'campaign',
           level: g.levelIdx, wave: g.wave, seed: g.seed, trial: g.trial, rng: _stream | 0,
@@ -1891,7 +1919,8 @@ SOFTWARE.
         var encoded = JSON.stringify(snapshot);
         if (encoded.length > 180000) bad();
         localStorage.setItem(KEY, encoded);
-        if (localStorage.getItem(KEY) !== encoded) return false;
+        if (readProgress(KEY) !== encoded) return false;
+        original = encoded;
         cached = snapshot; loaded = true;
         g._ownsCheckpoint = true;
         return true;
@@ -1911,7 +1940,7 @@ SOFTWARE.
     }
     function restore(g) {
       var stored = read();
-      if (!stored) return false;
+      if (!stored || changed() || Save.changed()) return false;
       var r;
       try { r = validate(JSON.parse(JSON.stringify(stored))); } catch (_) { clear(); return false; }
       g.reset(r.seed, 'campaign', r.level, r.trial);
@@ -1928,7 +1957,7 @@ SOFTWARE.
       Input.drain();
       return true;
     }
-    return { capture: capture, summary: summary, restore: restore, clear: clear };
+    return { capture: capture, summary: summary, restore: restore, clear: clear, changed: changed };
   })();
 
   var Lb = (function () {
@@ -4180,7 +4209,7 @@ SOFTWARE.
   };
   Game.prototype._saveResult = function () {
     var saved = Save.write();
-    if (this.mode === 'campaign' && this._ownsCheckpoint && !Save.unread && (saved || !this.result.won)) {
+    if (this.mode === 'campaign' && this._ownsCheckpoint && !Save.unread && !Save.changed() && (saved || !this.result.won)) {
       CampaignCheckpoint.clear();
       this._ownsCheckpoint = false;
     }
@@ -4470,7 +4499,10 @@ SOFTWARE.
         if (Save.equipped(cslot.id).id === selected.id) return;
         if (!owned && selected.price > Save.data.marks) return;
         this.cavSaveError = !(owned ? Save.equip(cslot.id, selected.id) : Save.buy(cslot.id, selected.id, true));
-        if (this.cavSaveError) return;
+        if (this.cavSaveError) {
+          if (Save.changed()) PlayerGuide.open('saveChanged');
+          return;
+        }
         Sfx.play(owned ? 'coin' : 'upg');
         if (cslot.id === 'finish') this._warmFinish();
         return;
@@ -4496,7 +4528,10 @@ SOFTWARE.
           var node = FORGE_NODES[fn];
           var cur = Save.data.forge[node.id] | 0;
           if (cur < node.ranks && Save.forgeAvailable() > 0) {
-            Save.data.forge[node.id] = cur + 1; Save.write(); Sfx.play('upg');
+            var nextForge = Object.assign({}, Save.data.forge);
+            nextForge[node.id] = cur + 1;
+            if (!Save.setForge(nextForge)) { PlayerGuide.open('forgeFailed'); return; }
+            Sfx.play('upg');
           }
           return;
         }
@@ -14028,7 +14063,16 @@ SOFTWARE.
       }
       return 0;
     }
-    return { encode:encode, decode:decode, compare:compare, valid:function (score) { return !!read(score); } };
+    function room(text) {
+      if (typeof text !== 'string' || text.length > 128) return null;
+      text = text.trim();
+      var invite = /^Join me in Hoardling\. Open (?:Friends|Duel → Play with friends) → Live match → Join a room and enter ([A-HJ-NP-Z2-9]{6})\.$/.exec(text);
+      if (invite) return invite[1];
+      if (/[^a-zA-Z2-9 -]/.test(text)) return null;
+      var code = text.toUpperCase().replace(/ /g, '');
+      return /^[A-HJ-NP-Z2-9](?:-?[A-HJ-NP-Z2-9]){5}$/.test(code) ? code.replace(/-/g, '') : null;
+    }
+    return { encode:encode, decode:decode, room:room, compare:compare, valid:function (score) { return !!read(score); } };
   })();
 
   function onBackdrop(layer,e){
@@ -14206,12 +14250,17 @@ SOFTWARE.
       var challenge=type==='challenge', label=node(parent,'label','friend-field');
       node(label,'span','',challenge?'Challenge code':'Room code');
       field=node(label,'input');
-      field.type='text'; field.maxLength=96; field.spellcheck=false;
+      field.type='text'; field.maxLength=challenge?96:129; field.spellcheck=false;
       field.setAttribute('autocomplete','off'); field.setAttribute('autocorrect','off');
       field.setAttribute('autocapitalize','characters'); field.setAttribute('enterkeyhint','go');
       field.setAttribute('aria-describedby','friend-error');
-      field.placeholder=challenge?'HK1-XXXX-XXXX-XXXX-XXXX':'Enter room code';
-      field.addEventListener('input',function () { notice(''); });
+      field.placeholder=challenge?'HK1-XXXX-XXXX-XXXX-XXXX':'Code or invitation';
+      field.addEventListener('input',function (e) {
+        notice('');
+        if (challenge || e.isComposing) return;
+        var code=FriendCode.room(this.value);
+        if (code && code!==this.value) this.value=code;
+      });
     }
     function show(config,onAction) {
       if (!dialog) {
@@ -14452,13 +14501,13 @@ SOFTWARE.
     function enter(kind) {
       var live=kind==='room';
       show({shade:true,title:live?'Join a room':'Enter score code',eyebrow:live?'Live match':'Friend challenge',
-        body:live?'Enter your friend’s six-character room code.':'Paste the HK1 code your friend sent you.',
+        body:live?'Enter the six-character code or paste the full invitation.':'Paste the HK1 code your friend sent you.',
         input:kind,actions:[button('join',live?'Join room':'View challenge',null,true),back()]},
         function(id,input){
           if(id==='back'){if(live)lobby();else challenge();return;}
           if(live){
-            var code=input.toUpperCase().replace(/[ -]/g,'');
-            if(!/^[A-HJ-NP-Z2-9]{6}$/.test(code)){view.notice('Use six letters or numbers. No I, O, 0 or 1.');return;}
+            var code=FriendCode.room(input);
+            if(!code){view.notice('Use six letters or numbers. No I, O, 0 or 1.');return;}
             connect(code,false);
           } else {
             var item=FriendCode.decode(input);
@@ -14795,6 +14844,10 @@ SOFTWARE.
       previousFocus=null;
     }
     function resume() { hide(); g.setPaused(false); }
+    function resumeWorkshop() {
+      if (g.resumeCampaignCheckpoint()) hide();
+      else api.open('saveChanged');
+    }
     function dismiss() {
       if (page === 'briefing') { api.seen = true; firstBuild = true; Save.data.tut = 1; Save.write(); resume(); }
       else if (briefingReturn) { briefingReturn = false; api.open('briefing'); }
@@ -15060,6 +15113,7 @@ SOFTWARE.
         if (page === 'account') { accountConfirm = false; render(); close.focus({ preventScroll: true }); }
       });
     }
+    var soundWarning = 'Sound changes are temporary. Check storage and adjust the setting again to save it.';
     function audioControls() {
       title.textContent = 'Music & sound';
       var song = el('div','guide-track');
@@ -15098,13 +15152,13 @@ SOFTWARE.
         pair.append(less,range,more); body.appendChild(pair);
         rows.push({key:key, label:label, level:level, toggle:toggle, less:less, more:more, range:range});
       });
-      var tip = el('p','guide-tip');body.appendChild(tip);
+      var tip = el('p','guide-tip');tip.setAttribute('role','status');body.appendChild(tip);
       function refresh() {
         var settings = Sfx.getAudioSettings();
         all.textContent = Sfx.isMuted() ? 'All sound: off' : 'All sound: on';
         all.setAttribute('aria-pressed', String(!Sfx.isMuted()));
         name.textContent = Sfx.trackStatus();
-        tip.textContent = Sfx.isMuted() ? 'Turn on all sound to hear your saved mix.' :
+        tip.textContent = !Sfx.soundSaved() ? soundWarning : Sfx.isMuted() ? 'Turn on all sound to hear your saved mix.' :
           settings.musicMuted ? 'Turn on Music to hear the score. Your volume is saved.' :
           !settings.musicVolume ? 'Raise the music volume or tap Music to restore it.' :
           'Changes are saved here. On iPhone, check Silent Mode and media volume if you hear nothing.';
@@ -15160,14 +15214,25 @@ SOFTWARE.
         paragraph('Remove every upgrade and return '+refund+(refund===1?' star':' stars')+' to spend again. Your marks and unlocked machines stay yours.');
         body.appendChild(button('Keep upgrades',hide));
         body.appendChild(button('Refund '+refund+(refund===1?' star':' stars'),function(){
-          Save.data.forge={}; Save.write(); Sfx.play('sell'); hide();
+          if (!Save.setForge({})) { api.open('forgeFailed'); return; }
+          Sfx.play('sell'); hide();
         },'guide-button guide-primary'));
+      } else if (page === 'forgeFailed') {
+        title.textContent='Forge change not saved';
+        close.textContent='Back to the Forge';
+        paragraph('Your stars and upgrades are unchanged. ' + (Save.unread ?
+          'Reopen the game to load your profile.' : 'Check available storage and try again.'));
+      } else if (page === 'saveChanged') {
+        title.textContent='Progress changed elsewhere';
+        close.textContent='Close';
+        paragraph('Another window updated your save. Reload to use that progress. Unsaved changes in this window will be lost.');
+        body.appendChild(button('Reload game',function(){ window.location.reload(); },'guide-button guide-primary'));
       } else if (page === 'saveFailed') {
         title.textContent = 'Progress not saved';
         close.hidden = true;
         paragraph(Save.unread ? 'Your profile could not be loaded. Reopen the game to try loading it again. This session will not replace it.' :
           'Check available storage and try again before closing the game.');
-        if (g._ownsCheckpoint) paragraph('Your last saved wave is still available.');
+        if (g._ownsCheckpoint && !CampaignCheckpoint.changed()) paragraph('Your last saved wave is still available.');
         var retryStatus = el('p','guide-tip');
         retryStatus.setAttribute('role','status');
         if (!Save.unread) body.appendChild(button('Retry save',function(){
@@ -15184,7 +15249,7 @@ SOFTWARE.
           title.textContent = 'Keep your saved wave?';
           paragraph(saved.name + (saved.trial ? ' · '+saved.trial : '') + ' · Wave ' + saved.wave, 'guide-kicker');
           paragraph('Starting ' + trialName + ' in ' + MAPS[campaignLevel].name + ' replaces this save when wave 1 begins. The wave starts automatically after 6 seconds.');
-          body.appendChild(button('Resume wave '+saved.wave,function(){hide();g.resumeCampaignCheckpoint();},'guide-button guide-primary'));
+          body.appendChild(button('Resume wave '+saved.wave,resumeWorkshop,'guide-button guide-primary'));
           body.appendChild(button('Start '+trialName,function(){api.startCampaign(campaignLevel, campaignTrial);}));
         } else if(saved){
           var chosen = campaignLevel === null ? saved.level : campaignLevel, changing = chosen !== saved.level;
@@ -15192,13 +15257,15 @@ SOFTWARE.
           paragraph(saved.name + (saved.trial ? ' · '+saved.trial : ''), 'guide-kicker');
           paragraph('Resume from the start of wave '+saved.wave+' of '+saved.totalWaves+'.');
           ledger([['Treasure',saved.treasure],['Build gold',saved.gold],['Machines',saved.machines]]);
-          body.appendChild(button('Resume wave '+saved.wave,function(){hide();g.resumeCampaignCheckpoint();},'guide-button guide-primary'));
+          body.appendChild(button('Resume wave '+saved.wave,resumeWorkshop,'guide-button guide-primary'));
           body.appendChild(button(changing ? 'Start '+MAPS[chosen].name : 'Start keep from wave 1',function(){api.startCampaign(chosen);},'guide-button'));
           paragraph((saved.trial ? 'Starting over opens the standard keep without a trial. ' : '')+'Your saved workshop is replaced only when you call the first wave of a new run.', 'guide-tip');
         } else paragraph('No saved campaign is available. Choose a keep to begin.');
       } else if (page === 'pause') {
         ledger([['Treasure',g.hoard],['Build gold',g.gold],['Wave',Math.min(g.wave+1,g.totalWaves())]]);
-        if(g._checkpointMissed) paragraph('This wave could not be saved. Check available storage before leaving.', 'guide-tip');
+        if(g.mode==='campaign' && (CampaignCheckpoint.changed() || Save.changed()))
+          paragraph('Another window updated your save. This defense cannot replace it.', 'guide-tip');
+        else if(g._checkpointMissed) paragraph('This wave could not be saved. Check available storage before leaving.', 'guide-tip');
         body.appendChild(button('Resume defense',resume,'guide-button guide-primary'));
         var settings=el('div','guide-pair');
         var sound=button(Sfx.isMuted()?'Sound: off':'Sound: on',function(){Sfx.toggle();sound.textContent=Sfx.isMuted()?'Sound: off':'Sound: on';sound.setAttribute('aria-pressed',String(!Sfx.isMuted()));});
@@ -15206,6 +15273,9 @@ SOFTWARE.
         var speed=button('Speed: '+g.speed+'×',function(){g.speed=g.speed===1?2:1;speed.textContent='Speed: '+g.speed+'×';speed.setAttribute('aria-pressed',String(g.speed===2));});
         speed.setAttribute('aria-pressed',String(g.speed===2));speed.setAttribute('data-pause-speed','');settings.appendChild(speed);
         body.appendChild(settings);
+        var notice=el('p','guide-tip',soundWarning);
+        notice.setAttribute('data-sound-warning','');notice.setAttribute('role','status');
+        notice.hidden=Sfx.soundSaved();body.appendChild(notice);
 
         var shake=button(g.shakeOff?'Screen shake: off':'Screen shake: on',function(){
           g.shakeOff=!g.shakeOff;
@@ -15227,7 +15297,9 @@ SOFTWARE.
         var leaving = page === 'leave';
         title.textContent = leaving ? 'Leave this defense?' : 'Restart this run?';
         if (leaving) {
-          if(g.mode==='campaign'&&g._checkpointMissed) {
+          if(g.mode==='campaign'&&(CampaignCheckpoint.changed() || Save.changed()))
+            paragraph('The save from another window will be kept. You will lose this defense if you leave.');
+          else if(g.mode==='campaign'&&g._checkpointMissed) {
             var older = g.campaignCheckpoint();
             paragraph('The latest wave could not be saved. '+(older ? 'Your previous checkpoint remains at '+older.name+', wave '+older.wave+'.' : 'You will lose this run if you leave.'));
           } else if(g.mode==='friends') paragraph(Friends.exitMessage());
@@ -15281,12 +15353,15 @@ SOFTWARE.
     api.startCampaign = function (level, trial) {
       if (!g || level !== (level | 0) || level < 0 || level >= CAMPAIGN_MAPS || !Save.unlocked(level)) return false;
       if (trial && (TRIAL_ORDER.indexOf(trial) < 0 || !(Save.data.stars[level] > 0))) return false;
+      if (Save.changed() || CampaignCheckpoint.changed()) { api.open('saveChanged'); return false; }
       hide(); g.reset(1, 'campaign', level, trial); g.state = 'playing';
       if (!trial && !Save.data.tut && !api.seen) api.open('briefing');
       return true;
     };
     api.open = function (which, level, trial) {
       if (!g || !modal) return;
+      if ((which==='checkpoint' && (CampaignCheckpoint.changed() || Save.changed())) ||
+          ((which==='forgeFailed' || which==='saveFailed') && Save.changed())) which='saveChanged';
       if (!page) {
         previousFocus = document.activeElement;
         pauseReturn = guideReturn = null;
@@ -15444,6 +15519,8 @@ SOFTWARE.
         if(track && track.textContent !== status) track.textContent = status;
       }
       if(page==='pause'){
+        var warning=body.querySelector('[data-sound-warning]');
+        if(warning && warning.hidden!==Sfx.soundSaved())warning.hidden=Sfx.soundSaved();
         var sound=body.querySelector('[data-pause-sound]');
         if(sound){var label=Sfx.isMuted()?'Sound: off':'Sound: on',pressed=String(!Sfx.isMuted());if(sound.textContent!==label)sound.textContent=label;if(sound.getAttribute('aria-pressed')!==pressed)sound.setAttribute('aria-pressed',pressed);}
       }
