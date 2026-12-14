@@ -63,14 +63,14 @@ img{height:auto}
 .eyebrow{font-size:12px;font-weight:750;line-height:1.4;letter-spacing:.15em;text-transform:uppercase;color:var(--rust);display:flex;align-items:center;gap:10px}
 .eyebrow:before{content:'';display:block;width:28px;height:1.5px;background:currentColor}
 .btn,.link,.brand,.links,.nav,.row{display:flex;align-items:center}
-.btn,.link{justify-content:center;gap:10px;font-size:16px;font-weight:650;letter-spacing:-.018em;line-height:1.28;min-height:48px;transition:background .2s,color .2s,transform .2s}
+.btn,.link{justify-content:center;gap:10px;font-size:16px;font-weight:650;letter-spacing:-.018em;line-height:1.28;min-height:48px;transition:background .2s,color .2s,box-shadow .2s}
 .btn{width:fit-content;border-radius:100px;background:var(--honey);color:var(--deep);padding:16px 25px;box-shadow:0 5px 20px #55290719}
 .btn.ink{background:var(--ink);color:white}
 .btn.small{font-size:14px;padding:12px 19px;min-height:44px}
-.btn:hover{background:var(--glow);transform:translateY(-2px)}
+.btn:hover{background:var(--glow);box-shadow:0 5px 20px #5529072b}
 .btn.ink:hover{background:#334c79}
-.btn:active,.link:active{transform:scale(.985)}
-.link .icon,.btn .icon{transition:transform .2s;width:18px;height:18px}
+.btn:active,.link:active{filter:brightness(.93)}
+.link .icon,.btn .icon{pointer-events:none;transition:transform .2s;width:18px;height:18px}
 .link:hover .icon,.btn:hover .arrow{transform:translateX(3px)}
 .link:hover{color:var(--rust)}
 /* The lamp, desk and book stack belong to the same scene as Today. */
