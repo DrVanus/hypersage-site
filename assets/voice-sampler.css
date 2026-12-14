@@ -211,8 +211,13 @@
 #voices [data-group=storyvault],#voices [data-app=storyvault]{--accent:#c6b4f0}
 #voices [data-group=wingmate],#voices [data-app=wingmate]{--accent:#e7aec8}
 #voices [data-group=studyden],#voices [data-app=studyden]{--accent:#f4b477}
-#voices [data-app=studyden] .transport{margin-bottom:20px}
 #voices [data-app=studyden] .transcript{min-height:0}
+/* Leave room for both quiz choices on shorter phones. */
+@media(max-width:700px) and (max-height:800px){
+  #voices [data-app=studyden] .art-stage{padding-bottom:12px}
+  #voices [data-app=studyden] .hero-portrait{width:auto;height:clamp(120px,100svh - 555px,225px)}
+  #voices [data-app=studyden] .stage-foot{display:none}
+}
 #voices .quiz-choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 #voices .quiz-choices button{min-height:44px;border:1px solid #ffffff38;background:#ffffff05;border-radius:12px;padding:9px 18px;font-size:.88rem;font-weight:550}
 #voices .quiz-choices button:is(:hover,[aria-pressed=true]){color:var(--accent);border-color:var(--accent);background:#f4b47712}
@@ -220,7 +225,7 @@
 #voices .quiz-feedback:empty{margin:0}
 @media(max-width:380px){#voices .quiz-choices button{padding-inline:12px}}
 #voices .app-tab[aria-pressed=true]{border-color:color-mix(in srgb,var(--accent) 48%,transparent);background:color-mix(in srgb,var(--accent) 9%,#0f141d)}
-#voices .listening-room{border-color:color-mix(in srgb,var(--accent) 20%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 6%,#10141d),#10141d 60%)}
+#voices .listening-room{scroll-margin-top:max(88px,5.5rem);border-color:color-mix(in srgb,var(--accent) 20%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 6%,#10141d),#10141d 60%)}
 #voices .art-stage{background:radial-gradient(ellipse at 50% 54%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 67%)}
 #voices .art-stage:before,#voices .art-stage:after{border-color:color-mix(in srgb,var(--accent) 8%,transparent)}
 #voices .availability,#voices .availability.coming{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 24%,transparent);background:color-mix(in srgb,var(--accent) 5%,transparent)}
