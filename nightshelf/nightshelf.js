@@ -27,7 +27,9 @@ const volume = document.getElementById('room-volume');
 const roomNow = document.getElementById('room-now');
 let activeVoice = null, activeSound = null, voiceRequest = 0, soundRequest = 0, explicitlyStopped = false;
 let audioContext, roomFade, roomGain, roomSource, narratorGain;
-narr.defaultPlaybackRate = .85; narr.playbackRate = .85;
+// Nightshelf's Steady setting maps to 0.922× for cloud narration.
+const bedtimeRate = 0.922;
+narr.defaultPlaybackRate = bedtimeRate; narr.playbackRate = bedtimeRate;
 narr.preservesPitch = true; narr.webkitPreservesPitch = true;
 const failed = new Set();
 const playing = audio => !audio.error && !failed.has(audio) && !audio.paused && !audio.ended;
@@ -114,7 +116,7 @@ function begin(audio) {
  if(failed.delete(audio) || audio.error)audio.load();
  const token=audio===narr?++voiceRequest:++soundRequest;
  if(audio===narr){
-  audio.playbackRate=.85;audio.preservesPitch=true;
+  audio.playbackRate=bedtimeRate;audio.preservesPitch=true;
   const gain=Number(activeVoice?.dataset.gain || 1);
   if(narratorGain) narratorGain.gain.value=gain;
   else audio.volume=gain;
@@ -164,11 +166,11 @@ for(const audio of [narr,room]){
  });
  audio.addEventListener('error',()=>{clearWait();if(audio.error)fail(audio);});
 }
-narr.addEventListener('loadedmetadata',()=>{narr.playbackRate=.85;});
+narr.addEventListener('loadedmetadata',()=>{narr.playbackRate=bedtimeRate;});
 narr.addEventListener('timeupdate',()=>{
  if(Number.isFinite(narr.duration)){
   document.getElementById('listen-fill').style.width=100*narr.currentTime/narr.duration+'%';
-  document.getElementById('listen-time').textContent=(activeVoice?activeVoice.dataset.name+' · ':'')+format((narr.duration-narr.currentTime)/.85)+' remaining';
+  document.getElementById('listen-time').textContent=(activeVoice?activeVoice.dataset.name+' · ':'')+format((narr.duration-narr.currentTime)/bedtimeRate)+' remaining';
  }
 });
 room.addEventListener('timeupdate',()=>{if(Number.isFinite(room.duration))document.getElementById('ambient-fill').style.width=100*room.currentTime/room.duration+'%';});
