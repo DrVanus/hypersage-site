@@ -201,7 +201,7 @@
 #voices.voice-ready .voice-fallback{display:none}
 
 /* Complete app catalog: official icons, current casts, and a truthful upcoming state. */
-#voices .app-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+#voices .app-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
 #voices .app-tab{padding:13px 14px;gap:10px;border-radius:18px;min-width:0}
 #voices .app-tab-icon{width:36px;height:36px;border-radius:10px;flex-shrink:0}
 #voices .app-tab small{display:block;line-height:1.45;margin-top:3px}
@@ -210,6 +210,15 @@
 #voices [data-group=saffra],#voices [data-app=saffra]{--accent:#efb186}
 #voices [data-group=storyvault],#voices [data-app=storyvault]{--accent:#c6b4f0}
 #voices [data-group=wingmate],#voices [data-app=wingmate]{--accent:#e7aec8}
+#voices [data-group=studyden],#voices [data-app=studyden]{--accent:#f4b477}
+#voices [data-app=studyden] .transport{margin-bottom:20px}
+#voices [data-app=studyden] .transcript{min-height:0}
+#voices .quiz-choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#voices .quiz-choices button{min-height:44px;border:1px solid #ffffff38;background:#ffffff05;border-radius:12px;padding:9px 18px;font-size:.88rem;font-weight:550}
+#voices .quiz-choices button:is(:hover,[aria-pressed=true]){color:var(--accent);border-color:var(--accent);background:#f4b47712}
+#voices .quiz-feedback{font-size:.9rem;line-height:1.55;color:var(--accent);margin:14px 0 0}
+#voices .quiz-feedback:empty{margin:0}
+@media(max-width:380px){#voices .quiz-choices button{padding-inline:12px}}
 #voices .app-tab[aria-pressed=true]{border-color:color-mix(in srgb,var(--accent) 48%,transparent);background:color-mix(in srgb,var(--accent) 9%,#0f141d)}
 #voices .listening-room{border-color:color-mix(in srgb,var(--accent) 20%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 6%,#10141d),#10141d 60%)}
 #voices .art-stage{background:radial-gradient(ellipse at 50% 54%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 67%)}
@@ -226,10 +235,10 @@
 #voices .coach-preview figcaption{font-size:12px;color:#d5c4cf;margin-top:7px}
 #voices .voice-fallback h3{font-size:20px;margin:28px 0 12px}
 #voices .voice-fallback li{overflow-wrap:anywhere}
-@media(max-width:1050px){#voices .app-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1160px){#voices .app-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){#voices .app-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#voices .app-tab{padding:12px 10px;gap:9px}#voices .app-tab-icon{width:31px;height:31px;border-radius:9px}#voices .coach-preview{max-width:250px;gap:14px}#voices .voice-upcoming{font-size:14px}}
 /* A last row that is not full is stretched to fill the width, whatever the number of apps. */
-@media(min-width:701px) and (max-width:1050px){#voices .app-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}#voices .app-tab{grid-column:span 2}#voices .app-tab:nth-last-child(2):nth-child(3n+1),#voices .app-tab:nth-last-child(2):nth-child(3n+1)+.app-tab{grid-column:span 3}#voices .app-tab:last-child:nth-child(3n+1){grid-column:1/-1}}
+@media(min-width:701px) and (max-width:1160px){#voices .app-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}#voices .app-tab{grid-column:span 2}#voices .app-tab:nth-last-child(2):nth-child(3n+1),#voices .app-tab:nth-last-child(2):nth-child(3n+1)+.app-tab{grid-column:span 3}#voices .app-tab:last-child:nth-child(3n+1){grid-column:1/-1}}
 @media(max-width:700px){#voices .app-tab:last-child:nth-child(odd){grid-column:1/-1}#voices .voice-option:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])){grid-column:1/-1}}
 @media(forced-colors:active){#voices .app-tab[aria-pressed=true],#voices .voice-option[aria-pressed=true]{outline:2px solid Highlight;outline-offset:1px}#voices .play-toggle{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}}
 
