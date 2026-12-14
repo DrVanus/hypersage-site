@@ -2,7 +2,7 @@
 
 > HyperSage AI Labs is an independent studio that makes consumer apps and original
 > games. Its apps cover crypto markets, relationships, health, recovery, food,
-> stories, and sleep. Where an app uses AI, it has a specific job, such as
+> education, stories, and sleep. Where an app uses AI, it has a specific job, such as
 > explaining why a portfolio moved, adapting a recipe to what's in the kitchen, or
 > preparing a brief for a doctor's visit. The studio designs, builds, and runs all
 > of it in-house. Legal entity: HyperSage AI Labs LLC (Delaware, USA). Contact:
@@ -25,6 +25,7 @@ CryptoSage AI provides market information, not investment advice. Rowan, Quietoa
 - [Fleet](https://hypersage.ai/fleet-app/): Mac workspace for App Store developers that shows release status, downloads and estimated proceeds for every app they ship, read directly from App Store Connect with their own API key; the key stays in the Mac's Keychain (macOS 14+ on Apple silicon, live and free — [download](https://hypersage.ai/fleet-app/#download); iPhone and iPad version coming soon)
 - [Quietoak](https://hypersage.ai/quietoak/): general-wellness app for everyday self-reflection, with six AI companions that remember you, educational skills practice, a daily diary card, and an always-free crisis kit (iOS, coming soon)
 - [Loam](https://hypersage.ai/loam/): AI notes companion that asks before it acts, tidies slips in place, and records its changes in a Ledger with undo and redo where supported (iOS, coming soon)
+- [StudyDen](https://hypersage.ai/studyden/) turns typed or photographed class notes into study guides, flashcards and practice tests. Quill helps students revisit missed questions and plan their next review (iOS, coming soon)
 - [Holohound](https://hypersage.ai/holohound/): trading-card scanner and binder for Pokémon, Magic: The Gathering, Yu-Gi-Oh!, Lorcana and Gundam; the prices it shows name their source, and an AI called Hound knows your binder (iOS, in development)
 - [Alder](https://hypersage.ai/alder/): private AI companion for sobriety and recovery that keeps your sober count, helps with cravings, and walks you through a slip without erasing what you've built (iOS, coming soon)
 - [Mythkin](https://hypersage.ai/mythkin/): AI chat for adults. Choose from 470 characters, including historical figures, legends and originals, or create your own (iOS, coming soon)

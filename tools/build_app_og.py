@@ -46,6 +46,26 @@ FONTS = {
 # Per-site card: colors are the site's own :root values, copy is the page's own
 # hero/og copy (shortened, never reworded into new claims), art ships with the site.
 CARDS = {
+    "studyden": {
+        "art": "quill-hero.webp",
+        "css": """
+  @font-face { font-family: Fraunces; font-weight: 100 900; src: url('../alder/fonts/Fraunces-Roman.var.woff2'); }
+  @font-face { font-family: Fraunces; font-style: italic; font-weight: 100 900; src: url('../alder/fonts/Fraunces-Italic.var.woff2'); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url('../fonts/inter.woff2'); }
+  .og { background: linear-gradient(90deg, #0b172d, rgba(9,22,43,.86) 36%, transparent 72%),
+                    url('room.webp') center / cover; color: #fbf7ef; }
+  .kicker { color: #ffdca0; text-transform: none; letter-spacing: 0; font-weight: 550; }
+  .kicker img { width: 48px; }
+  h1 { background: none; font: 555 90px/1.02 Fraunces; color: #fbf7ef; letter-spacing: -.04em; word-spacing: .06em; }
+  h1 em { font-weight: 490; color: #ffbf69; }
+  .sub { font-size: 24px; max-width: 530px; }
+  .art { width: 490px; transform: translate(-46px,24px); filter: drop-shadow(0 15px 12px rgba(0,0,0,.45)); }
+""",
+        "kicker_svg": '<img src="den.svg" alt="">',
+        "kicker": "StudyDen · Coming to iPhone",
+        "h1": "Your notes,<br><em>brought to life.</em>",
+        "sub": "Turn class notes into flashcards, quizzes and mini lectures. Quill helps you practice what you missed.",
+    },
     "loam": {
         "art": "art/loam_steady.png",
         "css": """
@@ -549,13 +569,19 @@ def signals(name: str) -> dict:
     # card's headline is the page's title in shortened form.
     ogt = re.search(r'<meta property="og:title" content="([^"]*)"', html)
     art = (ROOT / name / CARDS[name]["art"])
-    return {
+    result = {
         "tokens": ["%s:%s" % (k, v.strip()) for k, v in tokens],
         "h1": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h1.group(1))).strip() if h1 else "",
         "og_description": og.group(1) if og else "",
         "og_title": ogt.group(1) if ogt else "",
         "art_sha": hashlib.sha256(art.read_bytes()).hexdigest() if art.exists() else "MISSING",
     }
+
+    if name == "studyden":
+        for asset in ("room.webp", "den.svg", "../fonts/inter.woff2",
+                      "../alder/fonts/Fraunces-Roman.var.woff2", "../alder/fonts/Fraunces-Italic.var.woff2"):
+            result[asset] = hashlib.sha256((ROOT / name / asset).read_bytes()).hexdigest()
+    return result
 
 
 def digest(name: str) -> str:

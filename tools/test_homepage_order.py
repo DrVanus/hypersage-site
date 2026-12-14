@@ -2,12 +2,14 @@
 
 Run with python3 tools/test_homepage_order.py after adding or promoting a product.
 """
+from collections import Counter
 import json
 import re
 import unittest
 from pathlib import Path
 
-HTML = (Path(__file__).resolve().parents[1] / "index.html").read_text()
+ROOT = Path(__file__).resolve().parents[1]
+HTML = (ROOT / "index.html").read_text()
 
 
 def records(name):
@@ -33,6 +35,23 @@ class HomepageOrder(unittest.TestCase):
         live = re.findall(r'<span class="status( live)?">', HTML)
         self.assertEqual(len(live), len(self.ids))
         self.assertEqual(live, sorted(live, reverse=True), "Place available products before previews")
+
+    def test_counts(self):
+        counts = Counter(re.findall(r'<article class="product"[^>]*data-category="([^"]+)"', HTML))
+        counts["all"] = len(self.ids)
+        chips = re.findall(r'class="filter-chip" data-filter="([^"]+)"[^>]*aria-label="[^"]*?, (\d+) [^"]*">'
+                           r'[^<]*<span class="filter-total" aria-hidden="true">(\d+)</span>', HTML)
+        self.assertCountEqual(chips, [(kind, str(n), str(n)) for kind, n in counts.items()])
+        self.assertIn(f'aria-label="App 1 of {len(self.ids)}">1 / {len(self.ids)}</span>', HTML)
+        self.assertIn(f'class="engine-counter" aria-hidden="true">01 / {len(records("cases"))}</span>', HTML)
+
+    def test_catalog_assets(self):
+        # Sources embedded in the enhanced tours are invisible to HTML link crawlers.
+        images = [s["src"] for scene in records("scenes") for s in scene]
+        images += [a["companion"]["src"] for a in records("apps") if "companion" in a]
+        images += [item[key] for item in records("cases") for key in ("icon", "screen", "portrait") if key in item]
+        for src in images:
+            self.assertTrue((ROOT / src.split("?")[0]).is_file(), src)
 
     def test_showcase(self):
         apps, scenes = records("apps"), records("scenes")

@@ -92,7 +92,7 @@ jobs:
           # Every product page must still be there — a bad rsync that published
           # only the root would otherwise sail through the checks above.
           for p in rowan alder quietoak saffra storyvault nightshelf wingmate \
-                   mythkin mythwright hexhunter waddleton holohound loam \
+                   mythkin mythwright hexhunter waddleton holohound loam studyden \
                    hoardling gemburrow; do
             if [ ! -e "_site/$p/index.html" ]; then echo "MISSING product page: $p"; missing=1; fi
           done

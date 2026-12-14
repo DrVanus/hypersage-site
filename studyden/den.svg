@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <title>StudyDen reading nook</title>
+  <defs>
+    <radialGradient id="light" cx=".5" cy=".68" r=".56">
+      <stop stop-color="#925125"/><stop offset="1" stop-color="#1C2C49"/>
+    </radialGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#EE8C39"/><stop offset="1" stop-color="#FFCA5A"/>
+    </linearGradient>
+  </defs>
+  <path fill="#1C2C49" d="M7 71V44a41 41 0 0 1 82 0v27z"/>
+  <path fill="url(#light)" d="M13 70V45a35 35 0 0 1 70 0v25z"/>
+  <path fill="#FFBA4A" d="M33 37 17 63l31 10 31-10-16-26z" opacity=".25"/>
+  <path fill="none" stroke="#E6A455" stroke-width="3.2" d="M10 52V44a38 38 0 0 1 76 0v8"/>
+  <path stroke="#FFBF5A" stroke-width="4" d="M48 5v18"/>
+  <circle cx="48" cy="37" r="7.5" fill="#FFF5C7"/>
+  <path fill="url(#shade)" d="M29 37a19 16 0 0 1 38 0q0 2-2 2H31q-2 0-2-2"/>
+  <path stroke="#1C2C49" stroke-linejoin="round" stroke-width="4" fill="#E78533" d="M3 57q24-1 45 10 21-11 45-10v25q-24-1-45 10Q27 81 3 82z"/>
+  <path fill="#FFF7DC" stroke="#1C2C49" stroke-width="4.5" stroke-linejoin="round" d="M10 51q22-1 38 11 16-12 38-11v24Q63 74 48 85 33 74 10 75z"/>
+  <path stroke="#1C2C49" stroke-width="4.5" d="M48 61v23"/>
+  <path fill="#EE6229" d="M61 79q4-1.7 9-2v13l-4.5-2.7L61 92z"/>
+</svg>

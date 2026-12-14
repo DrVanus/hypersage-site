@@ -61,6 +61,9 @@ links them there, its own privacy, terms and support pages. A playable browser b
 under a product folder is written by that game's own ship script — never hand-edit one
 here.
 
+[StudyDen](https://hypersage.ai/studyden/) is coming to iOS. The studio showcase
+introduces Quill, its study companion, alongside examples from the app.
+
 ## Assets
 
 - `logo.png` / `favicon.png` / `apple-touch-icon.png` — the HyperSage mark
