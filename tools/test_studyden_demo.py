@@ -3,6 +3,7 @@
 
 Run python3 tools/test_studyden_demo.py, optionally followed by a deployed /studyden/ URL.
 """
+import re
 import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -93,7 +94,7 @@ def check_tour(page, url, mobile):
         expect(page).to_have_url(url + fragment)
         expect(loc("#select-screen")).to_have_value(name)
         expect(loc(".stop[aria-pressed=true]")).to_have_attribute("data-page", name)
-        expect(loc("#screen")).to_have_attribute("src", f"shots/{name}.webp")
+        expect(loc("#screen")).to_have_attribute("src", re.compile(rf"^shots/{name}\.webp\?v=[a-z0-9]+$"))
         loc("#screen").scroll_into_view_if_needed()
         loc("#screen").evaluate("image => image.decode()")
 

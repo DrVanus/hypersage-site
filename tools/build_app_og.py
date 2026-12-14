@@ -53,13 +53,14 @@ CARDS = {
   @font-face { font-family: Fraunces; font-style: italic; font-weight: 100 900; src: url('../alder/fonts/Fraunces-Italic.var.woff2'); }
   @font-face { font-family: Inter; font-weight: 100 900; src: url('../fonts/inter.woff2'); }
   .og { background: linear-gradient(90deg, #0b172d, rgba(9,22,43,.86) 36%, transparent 72%),
-                    url('room.webp') center / cover; color: #fbf7ef; }
+                    url('room.webp') 20% center / 136% auto; color: #fbf7ef; }
   .kicker { color: #ffdca0; text-transform: none; letter-spacing: 0; font-weight: 550; }
   .kicker img { width: 48px; }
   h1 { background: none; font: 555 90px/1.02 Fraunces; color: #fbf7ef; letter-spacing: -.04em; word-spacing: .06em; }
   h1 em { font-weight: 490; color: #ffbf69; }
   .sub { font-size: 24px; max-width: 530px; }
-  .art { width: 490px; transform: translate(-46px,24px); filter: drop-shadow(0 15px 12px rgba(0,0,0,.45)); }
+  .og-right { align-self: flex-end; }
+  .art { width: 540px; transform: translateX(-30px); filter: drop-shadow(0 15px 12px rgba(0,0,0,.45)); }
 """,
         "kicker_svg": '<img src="den.svg" alt="">',
         "kicker": "StudyDen · Coming to iPhone",
