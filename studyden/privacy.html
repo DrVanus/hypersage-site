@@ -6,11 +6,11 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#fbf7ef">
   <title>Privacy Policy — StudyDen</title>
-  <meta name="description" content="How the StudyDen iPhone preview handles your notes, scans, Quill conversations, optional online services, backups and launch emails.">
+  <meta name="description" content="How StudyDen handles your notes, scans, study history, library backups and email. Includes separate information for private testers.">
   <link rel="canonical" href="https://hypersage.ai/studyden/privacy.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Privacy Policy — StudyDen">
-  <meta property="og:description" content="How the StudyDen iPhone preview handles your notes, scans, Quill conversations, optional online services, backups and launch emails.">
+  <meta property="og:description" content="How StudyDen handles your notes, scans, study history, library backups and email. Includes separate information for private testers.">
   <meta property="og:url" content="https://hypersage.ai/studyden/privacy.html">
   <meta property="og:site_name" content="StudyDen">
   <meta property="og:image" content="https://hypersage.ai/studyden/og-image.png?v=20261214a">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="StudyDen for iPhone with Quill, your owl study companion">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacy Policy — StudyDen">
-  <meta name="twitter:description" content="How the StudyDen iPhone preview handles your notes, scans, Quill conversations, optional online services, backups and launch emails.">
+  <meta name="twitter:description" content="How StudyDen handles your notes, scans, study history, library backups and email. Includes separate information for private testers.">
   <meta name="twitter:image" content="https://hypersage.ai/studyden/og-image.png?v=20261214a">
   <meta name="twitter:image:alt" content="StudyDen for iPhone with Quill, your owl study companion">
   <link rel="icon" type="image/png" sizes="180x180" href="app-icon-180.png?v=20261214a">
@@ -46,7 +46,7 @@
     <div class="lead">
       <p class="eyebrow">Coming soon to iPhone</p>
       <h1>Privacy policy</h1>
-      <p>StudyDen keeps your library on your iPhone. You choose whether to connect Quill to online services for study help, a reading voice or both. Here’s how the preview and this website handle your information.</p>
+      <p>The App Store version of StudyDen keeps your study library on your iPhone. You don’t need an account. StudyDen doesn’t track you or send study data to HyperSage, third-party AI providers or voice services.</p>
       <p class="date">Updated <time datetime="2026-12-14">December 14, 2026</time></p>
     </div>
 
@@ -56,9 +56,9 @@
         <div>
           <a href="#library">Your library</a>
           <a href="#quill">Quill &amp; chat</a>
-          <a href="#services">Online services</a>
           <a href="#backups">Backups &amp; deletion</a>
           <a href="#site">Website &amp; email</a>
+          <a href="#services">Private testing</a>
         </div>
       </nav>
 
@@ -72,26 +72,14 @@
 
         <section id="quill">
           <h2>What Quill can see</h2>
-          <p>Quill uses your current screen, notes, recent answers, exams and plan to suggest what to practice. It can search locally and use Apple’s on-device model where available. In chat, tap <strong>Context</strong> to check its context, limit a conversation to one course or clear the context. Leaving chat clears the conversation. Cards and study results stay in your library.</p>
-        </section>
-
-        <section id="services">
-          <h2>Optional online services</h2>
-          <p>You can study locally without signing in. In <strong>Reading room → Quill &amp; audio</strong>, you can choose online study help, a reading voice, both or neither. Your choices stay in this iPhone’s Keychain, outside your study backups.</p>
-          <p>In eligible internal TestFlight builds, Apple App Attest verifies your installation when you connect on a supported iPhone with iOS 27 or later. StudyDen receives an installation key identifier and proof. To verify requests and prevent reuse, we keep a hash of that identifier, a public key, the enrolled build number and a counter. The separate developer preview uses a private code held in Keychain and a hash of that code on the service.</p>
-          <ul>
-            <li><strong>OpenAI</strong> can receive your question, selected passages, answers, explanations you type and recent mistakes to explain ideas, write practice questions and prepare lessons. When question writing is on, reviewing a draft or starting practice can trigger several requests automatically. Selected draft lines can be sent before you save. Scanned text can be included. Page images stay in your library.</li>
-            <li><strong>ElevenLabs</strong> receives the text you play, which can include notes, questions, replies and lessons. It returns audio. During practice tests, StudyDen uses the device voice. StudyDen doesn’t record your spoken answers.</li>
-          </ul>
-          <p>Requests pass through StudyDen’s service hosted on Fly.io. The host can process connection details such as your IP address. To manage limits, our service records request times, counts and estimated costs against a hashed identifier. The usage and verification records exclude study text and audio. The service clears daily and monthly usage counters when it next processes usage in a new period.</p>
-          <p>StudyDen asks OpenAI not to store responses. <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI’s data controls</a> describe separate abuse monitoring logs, generally kept for up to 30 days, with exceptions. <a href="https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode">ElevenLabs retains text and generated audio by default</a>. Avoid sharing sensitive material.</p>
-          <p>Choose <strong>Disconnect services</strong> to clear your choices and stop new study and voice requests. The trial verification record stays available for reconnection. To remove that record and end online access for this installation, choose <strong>Delete trial verification</strong> while connected to the internet, before deleting the app. Your notes stay on the device. This does not clear usage counters early, recall text already sent or delete provider records. For help, <a href="mailto:support@hypersage.ai?subject=StudyDen%20privacy">contact support</a> without including notes, access codes or backups.</p>
+          <p>Quill uses your current screen, notes, recent answers, exams and plan to suggest what to practice. In chat, tap <strong>Context</strong> to see what Quill can use, choose one course or clear the context. Leaving chat clears the conversation. Cards and study results stay in your library.</p>
+          <p>Quill searches your notes on your iPhone. On iOS 26 or later, when Apple’s on-device model is available, it can use relevant passages, your question and recent mistakes to explain ideas and write practice questions locally. Your iPhone’s built-in voice reads text aloud. StudyDen doesn’t use the microphone or record spoken answers.</p>
         </section>
 
         <section id="backups">
           <h2>Moving or deleting your notes</h2>
-          <p><strong>Library backup &amp; restore</strong> saves an unencrypted file, including drafts, photos, settings, answers and your study plan. Keep it in a private location. A storage service you choose can receive this file. Restoring replaces the current library.</p>
-          <p>Deleting a note removes it and its linked practice history from the active library. Before deleting the app, disconnect services and export anything you want to keep. Manage original files, exported backups and shared copies separately.</p>
+          <p>You can use <strong>Library backup &amp; restore</strong> to export your library. The file is readable and unencrypted. It can include notes, drafts, scanned pages, photos, settings, answers and study plans. Keep it private. A storage service you choose can receive this file. Restoring a backup replaces the current library.</p>
+          <p>Deleting a note removes it and its linked practice history from the active library. To remove the whole local library, use <strong>Delete App</strong> on your iPhone. <strong>Offload App</strong> keeps your documents and data. Save a backup first if you want to keep your work. Manage original files, exported backups and shared copies separately.</p>
         </section>
 
         <section id="site">
@@ -99,6 +87,20 @@
           <p>The demo uses sample material in your browser. Your demo choices stay in the browser. If you play a sample lecture, the website uses a local voice available on your device. You don’t need to submit your own notes. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a> hosts the site and logs visitor IP addresses for security.</p>
           <p><strong>Request a launch email</strong> opens an email draft. If you send it or contact support, HyperSage receives your email address and what you include. We use that correspondence for your launch notice or support request and keep it as needed to respond and meet recordkeeping obligations.</p>
           <p>To cancel a launch notice, request deletion of correspondence or ask about privacy, email <a href="mailto:support@hypersage.ai?subject=StudyDen%20privacy">support@hypersage.ai</a>. We’ll update this page when our practices change.</p>
+        </section>
+
+        <section id="services">
+          <h2>Online services in private test builds</h2>
+          <p>This section applies only to private test builds. The App Store version has no online study or voice service and no trial.</p>
+          <p>In private builds with <strong>Sharing with AI</strong>, open <strong>Reading room → Quill &amp; audio</strong>. Online study help and narration are separate choices, both off by default. To opt in, check the services you want and tap <strong>Allow selected sharing</strong>. You can also choose <strong>Keep studying on this device</strong>. Your choices stay in this iPhone’s Keychain, outside your study backups.</p>
+          <p>In eligible internal TestFlight builds, Apple App Attest verifies your installation when you connect on a supported iPhone with iOS 27 or later. StudyDen receives an installation key identifier and proof. To verify requests and prevent reuse, we keep a hash of that identifier, a public key, the enrolled build number and a counter. The separate developer preview uses a private code held in Keychain and a hash of that code on the service.</p>
+          <ul>
+            <li><strong>OpenAI</strong> can receive your question, selected passages, answers, explanations you type and recent mistakes to explain ideas, write practice questions and prepare lessons. When question writing is on, reviewing a draft or starting practice can trigger several requests automatically. Selected draft lines can be sent before you save. Scanned text can be included. Page images stay in your library.</li>
+            <li><strong>ElevenLabs</strong> receives the text you play, which can include notes, questions, replies and lessons. It returns audio. During practice tests, StudyDen uses the device voice. StudyDen doesn’t record your spoken answers.</li>
+          </ul>
+          <p>Requests pass through StudyDen’s service hosted on Fly.io. The host can process connection details such as your IP address. To manage limits, our service records request times, counts and estimated costs against a hashed identifier. The usage and verification records exclude study text and audio. The service clears daily and monthly usage counters when it next processes usage in a new period.</p>
+          <p>StudyDen asks OpenAI not to store responses. <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI’s data controls</a> describe separate abuse monitoring logs, generally kept for up to 30 days, with exceptions. <a href="https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode">ElevenLabs retains text and generated audio by default</a>. Avoid sharing sensitive material.</p>
+          <p>Choose <strong>Disconnect services</strong> to clear your choices and stop new study and voice requests. In the TestFlight trial, the verification record stays available for reconnection. To remove that record and end online access for this installation, choose <strong>Delete trial verification</strong> while connected to the internet, before deleting the app. Your notes stay on the device. This does not clear usage counters early, recall text already sent or delete provider records. For help, <a href="mailto:support@hypersage.ai?subject=StudyDen%20privacy">contact support</a> without including notes, access codes or backups.</p>
         </section>
       </div>
     </div>
