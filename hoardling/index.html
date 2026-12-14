@@ -242,7 +242,7 @@
     .screens-note { color: var(--muted); font-size: .92rem; margin-top: 12px; }
     .phone img { display: block; width: 100%; height: auto; border-radius: 32px; }
     /* Composite each shadow with its artwork so WebKit clips it to the right layer. */
-    .hero-wick, .step .art img, .machine .art img, .raider .art img, .wick-crew { transform: translateZ(0); }
+    .hero-wick, .step .art img, .machine .art img, .raider .art img, .cta-wick { transform: translateZ(0); }
     /* Wick stands at the phone's lower-left corner, measured against the phone
        itself so he covers only its bezel at every width, never its screen. */
     .hero-stage .phone .hero-wick {
@@ -445,7 +445,7 @@
       background: radial-gradient(ellipse 70% 100% at 50% 0%, rgba(255, 180, 60, 0.13), transparent 70%);
       border-top: 1px solid var(--line); overflow: hidden;
     }
-    .cta-strip .wick-crew { width: 190px; height: auto; margin: 0 auto 10px; display: block; filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.55)); }
+    .cta-strip .cta-wick { width: 135px; height: auto; margin: 0 auto 10px; display: block; filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.55)); }
     .cta-strip p { color: var(--muted); max-width: 36rem; margin: 14px auto 28px; }
     .cta-strip .row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
@@ -1190,7 +1190,7 @@
     </section>
 
   <section class="cta-strip" id="start" aria-labelledby="start-title">
-    <img class="wick-crew" src="img/wick-crew.webp" width="570" height="450" alt="" loading="lazy">
+    <img class="cta-wick" src="img/wick-ember.webp" width="648" height="720" alt="" loading="lazy">
     <h2 id="start-title">The raiders are already on the road.</h2>
     <p>Hoardling is free in your browser. Questions, bugs, or a complaint about the Hoard King? A real person reads <a href="mailto:support@hypersage.ai?subject=Hoardling">support@hypersage.ai</a>.</p>
     <div class="row">
