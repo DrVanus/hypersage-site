@@ -14595,8 +14595,7 @@ SOFTWARE.
           else if(id==='friends'){if(!post('friends'))view.notice('Game Center is unavailable.');}
           else if(id==='find'){
             var accepting=invited,expired=accepting && invitationUntil<=Date.now();
-            clearInvitation();
-            if(expired)view.notice('Invitation expired. Ask for another.');
+            if(expired){clearInvitation();view.notice('Invitation expired. Ask for another.');}
             else connect(null,false,accepting);
           }
           else home();
@@ -14608,7 +14607,7 @@ SOFTWARE.
       if(!p)return;
       clearInterval(p.timer);clearTimeout(p.launch);
       if(p.sock){p.sock.onopen=p.sock.onmessage=p.sock.onerror=p.sock.onclose=null;p.sock.close();}
-      else if(!p.code)post(p.connected?'leave':'cancel');
+      else if(!p.code && !p.nativeClosed)post(p.connected?'leave':'cancel');
     }
     function lost(reason) {
       var p=peer;
@@ -14719,6 +14718,7 @@ SOFTWARE.
       if(!p || !m || typeof m!=='object')return;
       p.last=Date.now();
       if(m.op==='error'||m.op==='closed'){
+        if(!p.code)p.nativeClosed=true;
         if(p.settled)closePeer();
         else lost(typeof m.reason==='string'?m.reason.slice(0,120):'The match ended.');
         return;
@@ -14732,6 +14732,7 @@ SOFTWARE.
         return;
       }
       if(m.op==='connected' && !p.connected && typeof m.host==='boolean'){
+        if(!p.code)clearInvitation();
         p.host=m.host;p.connected=true;p.phase='ready';readyScreen(p);return;
       }
       if(m.op!=='packet'||!m.data||typeof m.data!=='object')return;
