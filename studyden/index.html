@@ -14,14 +14,14 @@
   <meta property="og:description" content="Turn class notes into flashcards, quizzes and mini lectures. Quill helps you practice what you missed. Coming to iPhone.">
   <meta property="og:url" content="https://hypersage.ai/studyden/">
   <meta property="og:site_name" content="StudyDen">
-  <meta property="og:image" content="https://hypersage.ai/studyden/og-image.png?v=20261214a">
+  <meta property="og:image" content="https://hypersage.ai/studyden/og-image.png?v=20261214b">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Quill, a little owl in an orange scarf, welcomes you to StudyDen.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="StudyDen — Your notes, brought to life.">
   <meta name="twitter:description" content="Turn class notes into flashcards, quizzes and mini lectures. Quill helps you practice what you missed. Coming to iPhone.">
-  <meta name="twitter:image" content="https://hypersage.ai/studyden/og-image.png?v=20261214a">
+  <meta name="twitter:image" content="https://hypersage.ai/studyden/og-image.png?v=20261214b">
   <meta name="twitter:image:alt" content="Quill, a little owl in an orange scarf, welcomes you to StudyDen.">
   <link rel="icon" href="app-icon-180.png" type="image/png" sizes="180x180">
   <link rel="apple-touch-icon" href="app-icon-180.png">
@@ -73,10 +73,10 @@ img{height:auto}
 .link .icon,.btn .icon{pointer-events:none;transition:transform .2s;width:18px;height:18px}
 .link:hover .icon,.btn:hover .arrow{transform:translateX(3px)}
 .link:hover{color:var(--rust)}
-/* The lamp, desk and book stack belong to the same scene as Today. */
+/* Crop the room before its original desk lamp. Quill brings her own perch. */
 .scene{background:var(--deep);color:var(--cream);position:relative;isolation:isolate}
 .room,.light,.sky{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
-.room{background:linear-gradient(0deg,#10090936,transparent 14%),linear-gradient(90deg,#091529 0%,#09162be6 19%,#081327b3 39%,#060d1b12 70%),url(room.webp) 62% 54% / cover}
+.room{background:linear-gradient(0deg,#10090936,transparent 14%),linear-gradient(90deg,#091529 0%,#09162be6 19%,#081327b3 39%,#060d1b12 70%),url(room.webp) 22% 76% / 140% auto no-repeat}
 .sky{background:linear-gradient(180deg,#060f1ed9,transparent 28%)}
 .light i{display:block;position:absolute;background:#ffdf90;filter:drop-shadow(0 0 4px #ffb43f);border-radius:50%;animation:firefly 7s ease-in-out infinite alternate}
 .light i:nth-child(1){width:3px;height:3px;left:52%;top:49%}
@@ -95,8 +95,8 @@ img{height:auto}
 .nav .btn:hover{background:var(--cream);color:var(--ink)}
 .menu{display:none}
 .stage:focus{outline:none}
-.stage{display:grid;grid-template-columns:54% 46%;align-items:center;min-height:clamp(565px,45.2vw,705px);padding:26px 0 clamp(58px,5vw,84px)}
-.copy{position:relative;z-index:1;padding-bottom:14px}
+.stage{display:grid;grid-template-columns:54% 46%;align-items:center;min-height:clamp(565px,45.2vw,705px);padding:26px 0 0}
+.copy{position:relative;z-index:1;padding-bottom:clamp(50px,5vw,80px)}
 .availability{display:inline-flex;align-items:center;gap:9px;color:var(--glow);font-size:14px;font-weight:550;line-height:1.45;letter-spacing:.01em}
 .availability .icon{width:18px;height:19px}
 h1{font-size:clamp(61px,6.8vw,99px);line-height:.995;letter-spacing:-.04em;word-spacing:.06em;font-weight:555;margin:22px 0 30px}
@@ -106,8 +106,8 @@ h1 em svg{position:absolute;width:100%;height:auto;left:1%;top:97%;overflow:visi
 .hero-actions{margin-top:32px;gap:28px;flex-wrap:wrap}
 .hero-actions .btn{min-height:57px}
 .hero-actions .link:hover{color:var(--honey)}
-.perch{width:100%;height:100%;display:grid;place-items:end center;align-self:end;position:relative;pointer-events:none}
-.perch:after{content:'';position:absolute;bottom:-1.4%;left:9%;height:8%;width:80%;background:radial-gradient(ellipse,#0d0402e6 0%,#1006039e 40%,transparent 71%);filter:blur(5px)}
+.perch{width:108%;display:grid;place-items:end center;align-self:end;justify-self:end;position:relative;pointer-events:none}
+.perch:after{content:'';position:absolute;bottom:0;left:0;height:14%;width:43%;background:radial-gradient(ellipse at 50% 82%,#ffde91a1,transparent 69%);filter:blur(8px)}
 .perch img{z-index:1;width:100%;height:auto;filter:drop-shadow(5px 8px 11px #1709044d)}
 .scribble{position:absolute;z-index:2;pointer-events:auto;left:-9%;top:12%;color:var(--glow);font:italic 500 21px/1.2 var(--display);letter-spacing:-.02em;transform:rotate(-9deg);padding:8px}
 .scribble svg{position:absolute;top:90%;left:36%;width:82%;transform:rotate(9deg)}
@@ -182,7 +182,7 @@ h1 em svg{position:absolute;width:100%;height:auto;left:1%;top:97%;overflow:visi
 .answer.retry{background:#fff2db}
 .answer.retry b{color:var(--rust)}
 .answer p{line-height:1.5}
-.answer img{width:54px;float:right;margin:0 -4px 4px 8px}
+.answer img{width:54px;float:right;margin:0 -4px 4px 8px;clip-path:circle(31% at 61% 32%);transform:scale(1.6) translate(-11%,18%)}
 .sheet li.source{position:relative}
 .sheet li.source:before{content:'→';position:absolute;right:102%;font:700 18px/31px var(--body);color:var(--rust)}
 .result-link{min-height:44px;align-self:center;display:flex;align-items:center;gap:7px;font-size:14px;color:var(--rust);font-weight:600}
@@ -223,7 +223,8 @@ h1 em svg{position:absolute;width:100%;height:auto;left:1%;top:97%;overflow:visi
 .device:before{content:'';position:absolute;background:linear-gradient(#f3c490,#e3a66f);inset:6% 2% 2%;border-radius:250px 250px 24px 24px;z-index:-1;opacity:.6}
 .phone{width:min(302px,71%);background:var(--ink);border:7px solid #161e2c;box-shadow:0 0 0 2px #947e65,0 26px 48px -20px #2b201c66;border-radius:37px;overflow:hidden}
 .phone img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;background:var(--cream)}
- .device .reader{position:absolute;width:43%;max-width:225px;bottom:-3%;left:-14%;filter:drop-shadow(2px 10px 10px #592f1f33)}
+.device .reader{position:absolute;width:32%;max-width:153px;bottom:2%;left:-8%;overflow:hidden;aspect-ratio:1;border:4px solid var(--cream);border-radius:50%;background:radial-gradient(circle at 40% 15%,#2f5279,var(--deep));box-shadow:0 6px 18px #592f1f42}
+.reader img{position:absolute;width:138%;max-width:none;top:-1%;left:-34%}
 .tour-controls{display:none}
 .faq .wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:7%;max-width:1120px}
 .faq .link{width:fit-content;color:var(--rust);margin-top:10px}
@@ -251,12 +252,12 @@ footer .brand img{width:36px}
 footer nav{display:flex;flex-wrap:wrap;gap:10px 24px}
 footer a:hover{color:var(--honey)}
 footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-top:20px;font-size:13px}
-@media(min-width:1680px){.room{background-size:100% 100%}}
+@media(min-width:1680px){.room{background-position:center,center,17% 70%;background-size:cover,cover,134% 130%}}
 @media(max-width:1100px){
  .links{gap:22px}.wrap{--edge:5vw}
  .stage{min-height:545px}.essentials small{font-size:13px}.essentials a{gap:11px;padding:6px 8px}
  .formats button{padding-inline:10px;font-size:14px}.formats .icon{display:none}
- .scribble{font-size:18px;left:-11%}
+ .scribble{font-size:18px;left:-4%}
 }
 @media(max-width:920px){
  .links{display:none}.menu{display:block;margin-left:-16px}
@@ -267,9 +268,9 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
  .menu nav{position:absolute;right:0;top:calc(100% - 4px);padding:10px;background:var(--paper);color:var(--ink);border-radius:18px;box-shadow:var(--soft);width:min(295px,100%);display:grid}
  .menu a{padding:13px 16px;font-weight:560;border-radius:10px}
  .menu a:hover{background:#efe6d8}
- .room{background-position:74% center}
- .stage{grid-template-columns:56% 44%;min-height:502px;padding-bottom:42px}
- h1{font-size:7vw}.copy{padding-bottom:2px}
+ .room{background-size:cover,cover,auto 112%;background-position:center,center,34% center}
+ .stage{grid-template-columns:56% 44%;min-height:502px;padding-bottom:0}
+ h1{font-size:7vw}.copy{padding-bottom:36px}.perch{width:113%;justify-self:end}
  .lede{font-size:16px;max-width:25em}
  .hero-actions{gap:17px}.hero-actions a{font-size:14px}.hero-actions .btn{padding:12px 18px;min-height:50px}
  .essentials .wrap{grid-template-columns:repeat(2,1fr);padding:18px 0;gap:12px 0}
@@ -278,7 +279,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
  .formats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
  .formats .icon{display:block}
  .sheet{transform:rotate(-.7deg)}
- .tour .wrap{gap:4%}.phone{width:min(82%,302px)}.device .reader{width:34%;left:-9%}
+ .tour .wrap{gap:4%}.phone{width:min(82%,302px)}.device .reader{width:25%;left:-6%}
  .faq .wrap{gap:5%}
  .launch p{font-size:16px}
 }
@@ -296,12 +297,10 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
  .lede{margin:auto;text-wrap:balance;max-width:475px;line-height:1.5}
  .hero-actions{justify-content:center;margin-top:24px;gap:19px}
  .hero-actions .btn{padding-inline:19px}
- .perch{margin:1px auto 0;width:100%;height:auto;padding-bottom:25px;align-self:center}
- .perch img{width:clamp(242px,70vw,385px)}
- .perch:after{bottom:4.5%;width:68%;left:16%}
- .scene .room{background:linear-gradient(180deg,var(--deep) 0%,#0b172de8 18%,#0b172dd9 45%,#09172c1f 70%),url(room.webp) 91% bottom/auto 65% no-repeat}
+ .perch{margin:1px auto 0;width:clamp(242px,70vw,385px);height:auto;align-self:center}
+ .scene .room{background:linear-gradient(180deg,var(--deep) 0%,#0b172de8 18%,#0b172dd9 45%,#09172c1f 70%),url(room.webp) calc(60% + 20vw - 78px) bottom /auto 68% no-repeat}
  .sky{background:linear-gradient(#0b172d 0% 35%,transparent 61%)}
- .scribble{font-size:16px;left:5%;top:14%}.scribble svg{width:68%}
+ .scribble{font-size:16px;left:-8%;top:14%}.scribble svg{width:68%}
  .light{z-index:0}
  .essentials .wrap{gap:12px 0}
  .essentials a{padding:6px 0 6px 7%;gap:10px}
@@ -340,7 +339,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
  .stop>span,.stop>svg,.stop[aria-pressed] small{display:none}
  .phone{width:min(246px,72%);border-radius:29px;border-width:6px}
  .device:before{inset:4% 4%}
- .device .reader{left:-7%;width:min(32%,156px)}
+ .device .reader{left:-3%;width:min(25%,118px)}
  .stops{display:none}.tour .wrap{gap:22px}
  .choose-page{display:flex;align-items:center;justify-content:center;max-width:370px;margin:19px auto 0;gap:7px}
  .choose-page label{position:relative;min-width:0;flex:1}
@@ -364,7 +363,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
  .nav .btn .icon{display:none}.brand{font-size:23px}
  h1{font-size:11.3vw}.lede{font-size:16px}.stage{padding-top:24px}
  .hero-actions{gap:12px}.hero-actions .btn{padding-inline:17px}.hero-actions .link{gap:5px}
- .scribble{left:-1%}
+ .scribble{left:-9%}
  .essentials b{font-size:15px}.essentials small{font-size:12px}.essentials a svg{width:35px}
  .formats{display:grid;grid-template-columns:1.25fr .84fr .84fr 1fr;gap:2px}
  .formats .icon{display:block}
@@ -379,11 +378,11 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
  .demo .center p:last-child,.faq-head p:last-of-type,.tour-head p:last-of-type{font-size:16px}
 }
 @media(max-width:370px){
- .brand{font-size:21px;gap:5px}.brand img{width:31px}
- .nav>.btn{font-size:12px;padding-inline:10px}
+ .brand{font-size:20px;gap:4px}.brand img{width:29px}
+ .nav>.btn{font-size:12px;padding-inline:8px;white-space:nowrap}
  .essentials a svg{width:30px}.essentials a{gap:6px}.essentials b{font-size:14px}.essentials small{display:none}
  .hero-actions{gap:6px}.hero-actions .link{font-size:13px}.hero-actions .btn{padding-inline:13px;font-size:13px}
- .scribble{font-size:14px;top:9%;left:-3%}.scribble svg{width:57%}
+ .scribble{font-size:14px;top:9%;left:-8%}.scribble svg{width:57%}
  .activity .mini,.activity .btn{font-size:13px;padding-inline:12px}
  .activity{padding:16px;gap:14px;min-height:300px}
  .flash{min-height:156px}
@@ -444,7 +443,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
    </div>
   </div>
   <div class="perch">
-   <img src="quill-hero.webp" srcset="quill.webp 512w, quill-hero.webp 1080w" sizes="(max-width:740px) 70vw, (max-width:1320px) 42vw, 560px" width="1080" height="1080" fetchpriority="high" alt="Quill, a little owl in a knitted orange scarf, perched on two books in a lamplit library.">
+   <img src="quill-hero.webp?v=20261214b" srcset="quill.webp?v=20261214b 512w, quill-hero.webp?v=20261214b 1080w" sizes="(max-width:740px) 70vw, (max-width:1320px) 42vw, 560px" width="1080" height="1080" fetchpriority="high" alt="Quill, a little owl in a knitted orange scarf, perched on a brass reading lamp by the library window.">
    <a class="scribble" href="#quill" data-show="quill">Meet Quill<svg viewBox="0 0 94 51" aria-hidden="true"><path d="M2 2c1 26 27 44 42 29 11-11-6-15-6-3 1 15 28 21 49 10m-13-3 14 2-6 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
  </div>
@@ -538,8 +537,8 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
     </div>
    </div>
    <figure class="device">
-    <div class="phone"><img src="shots/quill.webp" alt="Quill compares storage with retrieval and links to the original lines in a psychology note." id="screen" width="780" height="1688" loading="lazy"></div>
-    <img class="reader" src="reading.webp" width="640" height="640" loading="lazy" alt="">
+    <div class="phone"><img src="shots/quill.webp?v=20261214b" alt="Quill compares storage with retrieval and links to the original lines in a psychology note." id="screen" width="780" height="1688" loading="lazy"></div>
+    <span class="reader"><img src="reading.webp?v=20261214b" width="640" height="640" loading="lazy" alt=""></span>
    </figure>
    <div class="tour-controls">
     <p aria-live="polite" id="caption">Quill can compare the terms you keep mixing up and show you the original lines from class.</p>
@@ -624,7 +623,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
     position = stops.findIndex(el => el.dataset.page === name)
     stops.forEach((el, i) => el.setAttribute('aria-pressed', i === position))
     switcher.value=name
-    $('#screen').src = 'shots/' + name + '.webp'
+    $('#screen').src = 'shots/' + name + '.webp?v=20261214b'
     $('#screen').alt = captions[name]
     $('#caption').textContent = stops[position].querySelector('small').textContent
   }
@@ -813,7 +812,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
       tip = 'Let’s revisit <strong>'+list+'</strong>. Review '+(missed===1?'one card':'these '+missed+' cards')+' and I’ll quiz you on just '+(missed===1?'that idea':'those ideas')+'.'
     }
     return top(round.pass?'Review complete':'Quiz complete',first)+
-      '<div class="response"><img src="'+(missed?'reading':'cheer')+'.webp" alt="Quill" width="74" height="74"><h3>'+score+'</h3></div><p>'+tip+'</p>'+
+      '<div class="response"><img src="'+(missed?'reading':'cheer')+'.webp?v=20261214b" alt="Quill" width="74" height="74"><h3>'+score+'</h3></div><p>'+tip+'</p>'+
       '<div class="row between result-actions">'+action('quiz','New quiz')+next(missed?'Review cards':'See guide',missed?'cards':'guide')+'</div>'+
       '<a class="result-link" href="#launch">'+icon('bell')+'Get an iPhone launch email</a>'
   }
@@ -833,7 +832,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
     const heading = correct ? 'Correct! '+idea.term+'.' : 'The answer is '+idea.term+'.'
     const explanation = correct ? why : data.ideas[choice].reminder+' '+why
     return html+'<div class="answer '+(correct?'':'retry')+'">'+
-      (correct?'':'<img src="quill.webp" width="54" height="54" alt="Quill">')+
+      '<img src="'+(correct?'cheer':'quill')+'.webp?v=20261214b" width="54" height="54" alt="">'+
       '<b>'+heading+'</b><p>'+explanation+'</p></div>' +
       bottom('<span class="label">'+(correct?'Nice work.':'Saved for review')+'</span>',next(at===ids.length-1?'See results':'Next question'))
   }
