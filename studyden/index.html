@@ -237,12 +237,12 @@ summary::-webkit-details-marker{display:none}
 .questions summary:hover{color:var(--rust)}
 .questions p{color:var(--ink2);padding:0 20px 24px 0;font-size:16px}
 .questions p a{text-decoration:underline;text-underline-offset:3px}
-.launch{background:var(--night);color:var(--cream);position:relative;isolation:isolate;overflow:hidden}
-.launch .room{background-position:center 35%;opacity:.75}
-.launch .wrap{position:relative;max-width:990px;display:flex;align-items:center;justify-content:space-between;padding:64px 0;gap:20px}
-.launch img{width:33%;filter:drop-shadow(2px 11px 15px #1109118c)}
-.launch h2{font-size:clamp(38px,4.1vw,60px);margin:12px 0 16px}
-.launch p{max-width:530px;margin-bottom:23px;line-height:1.55}
+.launch{background:#030b1b;color:var(--cream);position:relative;isolation:isolate;overflow:hidden}
+.launch .wrap{position:relative;max-width:1080px;min-height:min(50vw,560px);display:flex;align-items:center;padding-block:32px}
+.launch .wrap>div{width:49%}
+.launch img{position:absolute;z-index:-1;top:0;left:50%;transform:translateX(-50%);height:100%;max-width:none;width:auto;mask-image:linear-gradient(90deg,transparent,#000 26%,#000 92%,#000a 95%,#0002 99%,transparent)}
+.launch h2{font-size:clamp(34px,4.35vw,60px);margin:12px 0 16px}
+.launch p{max-width:530px;margin-bottom:23px;line-height:1.55;text-wrap:pretty}
 footer{background:var(--deep);color:var(--cream);font-size:14px}
 footer .wrap{padding:34px 0}
 footer .row{gap:20px 28px;justify-content:space-between;flex-wrap:wrap}
@@ -280,6 +280,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
  .sheet{transform:rotate(-.7deg)}
  .tour .wrap{gap:4%}.phone{width:min(82%,302px)}.device .reader{width:34%;left:-9%}
  .faq .wrap{gap:5%}
+ .launch p{font-size:16px}
 }
 
 @media(max-width:740px){
@@ -351,8 +352,12 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
 
  .faq .wrap{gap:20px}
  .questions summary{font-size:17px;padding-block:19px}
- .launch .wrap{flex-direction:column;padding:50px 0 27px;text-align:center;gap:24px}
- .launch img{width:180px}.launch .btn{margin-inline:auto}
+ .launch .wrap{min-height:0;padding:46px 0 21px;text-align:center;justify-content:center}
+ .launch .wrap>div{width:100%;max-width:490px}
+ .launch h2{font-size:clamp(32px,9.7vw,42px)}
+ .launch p{text-wrap:balance;margin-inline:auto}
+ .launch img{position:static;transform:none;width:100%;height:min(83vw,480px);object-fit:cover;object-position:96% center;mask-image:linear-gradient(transparent,#000 9%)}
+ .launch .btn{margin-inline:auto}
  footer .row{gap:16px}footer nav{gap:8px 17px}footer nav a{padding:10px 0}
 }
 @media(max-width:470px){
@@ -562,16 +567,15 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
   </div>
  </section>
  <section class="launch" id="launch" aria-labelledby="launch-title">
-  <div class="room"></div>
   <div class="wrap">
    <div>
     <div class="availability"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Coming soon to iPhone</div>
     <h2 id="launch-title">Come study with us.</h2>
-    <p>Send a quick note to <strong>support@hypersage.ai</strong> asking about StudyDen. We’ll email you when it’s ready.</p>
+    <p>Email <strong>support@hypersage.ai</strong> and we’ll let you know when StudyDen is ready.</p>
     <a class="btn" href="mailto:support@hypersage.ai?subject=StudyDen%20launch%20notification&amp;body=Please%20let%20me%20know%20when%20StudyDen%20is%20available%20on%20iPhone."><svg class="icon" aria-hidden="true"><use href="#bell"/></svg>Request a launch email</a>
    </div>
-   <img src="cheer.webp" width="410" height="410" alt="Quill cheering you on" loading="lazy">
   </div>
+  <img src="quill-watch.webp" width="1774" height="887" alt="Quill perched on a brass reading lamp above an open notebook." loading="lazy">
  </section>
 </main>
 <footer>
