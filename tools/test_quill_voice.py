@@ -9,7 +9,7 @@ from urllib.parse import urljoin
 from playwright.sync_api import expect, sync_playwright
 from check_hero_carousel import REPO
 
-CLIP = 'studyden/audio/20261214/quill-quiz.mp3'
+CLIP = 'studyden/audio/20261214/quill-elara-v1.mp3'
 QUESTION = ('You meet a new coworker named Sam on Friday. On Monday, you see him '
             'and his name comes to mind. Is that storage or retrieval?')
 
