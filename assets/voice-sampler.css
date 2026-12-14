@@ -237,14 +237,14 @@
 @media(max-width:700px){#voices .voice-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#voices .voice-option{min-width:0}#voices .voice-option span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 
 /* Companion portraits continue the listening room without another player. */
-#voices .cast-gallery { display:grid; grid-template-columns:6fr 3fr; gap:36px; margin-top:46px; }
+#voices > .container { container:voices / inline-size; }
+#voices .cast-gallery { display:grid; grid-template-columns:1fr; row-gap:32px; margin-top:46px; }
 #voices .cast-gallery[hidden] { display:none; }
-#voices .cast-gallery section { min-width:0; }
+#voices .cast-gallery section { display:grid; grid-template-rows:auto 1fr; min-width:0; }
 #voices .cast-gallery h3 { margin:0 0 24px; font-size:1.3rem; letter-spacing:-.03em; font-weight:550; }
-#voices .cast-list { display:grid; gap:12px; grid-template-columns:repeat(6,minmax(0,1fr)); }
-#voices [data-cast=games] { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#voices .cast-list { display:grid; gap:12px; grid-template-columns:repeat(3,minmax(0,1fr)); }
 #voices .cast-member {
-  --diameter:90px; display:flex; flex-direction:column; align-items:center; min-width:0;
+  --diameter:106px; display:flex; flex-direction:column; align-items:center; min-width:0;
   text-align:center; padding:14px 0; border-radius:18px; overflow-wrap:anywhere;
 }
 #voices .cast-member:hover { background:color-mix(in srgb,var(--tint) 6%,transparent); }
@@ -253,19 +253,34 @@
 #voices .cast-role { color:var(--muted); font-size:.78rem; margin-bottom:12px; text-wrap:balance; }
 #voices .cast-product { margin-top:auto; color:var(--tint); font-size:.82rem; font-weight:550; }
 #voices .cast-status { font-size:.69rem; color:var(--muted); margin-top:3px; }
-@media(max-width:1280px) {
-  #voices .cast-gallery { grid-template-columns:1fr; }
-  #voices .cast-member { --diameter:106px; }
-  #voices [data-cast=games] { grid-template-columns:repeat(6,minmax(0,1fr)); }
+/* Both groups share the same tracks, even when enlarged text wraps. */
+@container voices (width > 77rem) {
+  #voices .cast-gallery { grid-template-columns:2fr 1fr; gap:0 36px; }
+  #voices [data-cast=apps] { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  #voices .cast-member { --diameter:90px; }
+  #voices .cast-member .spotlight-portrait::before { inset:-4px; }
+  #voices .cast-name { font-size:.94rem; }
+  #voices .cast-role { font-size:.76rem; letter-spacing:-.01em; }
+  @supports (grid-template-rows:subgrid) {
+    #voices .cast-gallery section { grid-row:span 6; grid-template-rows:subgrid; }
+    #voices .cast-list, #voices .cast-member {
+      display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0;
+    }
+    #voices .cast-member { justify-items:center; align-items:start; }
+    #voices .cast-product { margin-top:0; }
+  }
 }
-@media(max-width:860px) {
-  #voices .cast-list,#voices [data-cast=games] { grid-template-columns:repeat(3,minmax(0,1fr)); }
-}
+/* Let larger type move to fewer columns before names break mid-word. */
 @media(max-width:570px) {
-  #voices .cast-gallery { gap:32px; margin-top:36px; }
-  #voices .cast-gallery h3 { margin:0 0 12px; }
-  #voices .cast-list,#voices [data-cast=games] { grid-template-columns:1fr; gap:0; }
-  #voices .cast-member { --diameter:62px; display:grid; grid-template-columns:auto 1fr; gap:0 18px; text-align:left; justify-items:start; padding:18px 6px; }
+  #voices .cast-gallery { margin-top:36px; }
+  #voices .cast-list { grid-template-columns:1fr; gap:0; }
+}
+@container voices (width <= 33rem) {
+  #voices .cast-list { grid-template-columns:1fr; gap:0; }
+}
+@container voices (width <= 33rem) or (51rem < width <= 77rem) {
+  #voices .cast-gallery h3 { margin-bottom:12px; }
+  #voices .cast-member { --diameter:clamp(62px,9vw,88px); display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 18px; text-align:left; justify-items:start; padding:18px 6px; }
   #voices .cast-member .spotlight-portrait { grid-row:1/5; margin:0; }
   #voices .cast-role { margin:0 0 4px; }
   #voices .cast-status { margin:0; }
