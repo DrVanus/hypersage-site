@@ -127,6 +127,12 @@ h1 em svg{position:absolute;width:100%;height:auto;left:1%;top:97%;overflow:visi
 .center .eyebrow:after{content:'';width:28px;height:1.5px;background:currentColor}
 .eyebrow+h2{margin:15px 0 20px}
 .center p:last-child,.tour-head>p:last-of-type,.faq-head>p:last-of-type{color:var(--ink2);max-width:600px;margin-inline:auto;text-wrap:pretty}
+.demo{position:relative}
+#session{position:absolute;top:0;left:0}
+@media(max-width:740px),(max-height:780px){
+ .demo-body{position:relative}
+ #session{top:-8px}
+}
 .demo-body{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(34px,5.6vw,88px);max-width:1100px;margin:0 auto;align-items:center}
 .sheet{box-shadow:var(--soft),2px 4px 0 -1px var(--paper),2px 4px 0 var(--line);background:linear-gradient(90deg,transparent 7%,#e99c965c 7%,#e99c965c calc(7% + 1px),transparent calc(7% + 1px)),repeating-linear-gradient(transparent 0 30px,#bcc9db70 30px 31px),var(--paper);background-position:0 0,0 18px,0 0;border:1px solid var(--line);border-radius:5px 12px 6px 8px;padding:32px 7% 28px 11%;position:relative;transform:rotate(-1.5deg);transition:transform .3s}
 .clip{position:absolute;top:-16px;right:8%;width:26px;height:66px;transform:rotate(11deg);border:3px solid #b6803b;border-radius:16px 16px 13px 13px;filter:drop-shadow(1px 2px 1px #77462552)}
@@ -175,12 +181,30 @@ h1 em svg{position:absolute;width:100%;height:auto;left:1%;top:97%;overflow:visi
 .answer p{margin-top:4px}
 .answer.retry{background:#fff2db}
 .answer.retry b{color:var(--rust)}
+.answer p{line-height:1.5}
+.answer img{width:54px;float:right;margin:0 -4px 4px 8px}
+.sheet li.source{position:relative}
+.sheet li.source:before{content:'→';position:absolute;right:102%;font:700 18px/31px var(--body);color:var(--rust)}
+.result-link{min-height:44px;align-self:center;display:flex;align-items:center;gap:7px;font-size:14px;color:var(--rust);font-weight:600}
+.result-link:hover{text-decoration:underline}
+.result-link svg{width:16px}
+.formats [data-mode=quiz] span:first-letter{text-transform:uppercase}
+.activity .result-actions{gap:8px}
+.activity .result-actions button{flex:auto}
+.activity .result-actions .btn{flex-grow:2}
+.activity .round-label{font-size:14px;line-height:1.5;color:var(--ink2)}
+.speech .label{display:block;max-width:19ch}
 .response{display:flex;gap:12px;align-items:center}
 .response img{width:74px;flex:none}
 .lecture{font:400 20px/1.54 Georgia,serif;color:#243552}
 .guide{padding:0;list-style:none}
-.guide li{font-size:16px;border-top:1px solid var(--line);padding:10px 0}
-.guide strong{display:block}
+.guide li{font-size:16px;border-top:1px solid var(--line)}
+.guide summary{display:flex;gap:12px;align-items:center;justify-content:space-between;list-style:none;padding:13px 0;font-weight:560;line-height:1.45}
+.guide summary:after{content:'+';color:var(--rust);font:500 22px/1 var(--body)}
+.guide details[open] summary:after{content:'−'}
+.guide summary:hover{color:var(--rust)}
+.guide p{font-size:15px;padding:0 14px 14px 0;color:var(--ink2)}
+.guide strong{display:block;color:var(--green)}
 .tour{background:#efe6d8;overflow:clip}
 .tour .wrap{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:7%;max-width:1080px}
 .tour-head{grid-column:2}
@@ -289,7 +313,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
  .sheet .clip{display:none}
  .sheet h3{font-size:21px}
  .sheet{position:relative}
- .note-toggle{position:absolute;top:17px;right:5%;padding:8px 6px;font-size:13px;font-weight:650;min-height:40px;color:var(--rust);align-items:center;gap:4px}
+ .note-toggle{position:absolute;top:12px;right:5%;padding:8px 6px;font-size:13px;font-weight:650;min-height:44px;color:var(--rust);align-items:center;gap:4px}
  .note-toggle .icon{width:14px;height:14px;transform:rotate(90deg)}
  .note-toggle[aria-expanded=true] svg{transform:rotate(-90deg)}
  .note-toggle:not([hidden]){display:flex}
@@ -337,8 +361,14 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
  .hero-actions{gap:12px}.hero-actions .btn{padding-inline:17px}.hero-actions .link{gap:5px}
  .scribble{left:-1%}
  .essentials b{font-size:15px}.essentials small{font-size:12px}.essentials a svg{width:35px}
- .formats{display:grid;grid-template-columns:1fr 1fr}
+ .formats{display:grid;grid-template-columns:1.25fr .84fr .84fr 1fr;gap:2px}
  .formats .icon{display:block}
+ .formats button{flex-direction:column;gap:4px;padding:8px 0;font-size:13px;line-height:1.25}
+ .formats .wide-label{display:none}
+ .demo-body{gap:14px}
+ .subject select{font-size:14px}
+ .answer{padding:14px}
+ .activity .btn,.activity .mini{font-size:14px;padding-inline:13px}
  .activity{padding:20px;min-height:329px}
  .btn.small{padding-inline:16px}
  .demo .center p:last-child,.faq-head p:last-of-type,.tour-head p:last-of-type{font-size:16px}
@@ -350,6 +380,19 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
  .hero-actions{gap:6px}.hero-actions .link{font-size:13px}.hero-actions .btn{padding-inline:13px;font-size:13px}
  .scribble{font-size:14px;top:9%;left:-3%}.scribble svg{width:57%}
  .activity .mini,.activity .btn{font-size:13px;padding-inline:12px}
+ .activity{padding:16px;gap:14px;min-height:300px}
+ .flash{min-height:156px}
+ .flash strong{font-size:25px}
+ .formats button{font-size:12px}
+ .answer img{width:42px}
+ .activity .label{font-size:13px}
+ .row.between{gap:8px}
+ .sheet h3{font-size:19px}
+ .subject select{font-size:13px}
+ .sheet li.source:before{font-size:15px}
+ .activity .eyebrow{letter-spacing:.1em}
+ .activity .answer+.row .label{font-size:12px}
+ .activity .answer+.row .btn{padding-inline:10px;gap:6px}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -391,8 +434,8 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
    <h1>Your notes, <br><em>brought to life.<svg viewBox="0 0 600 18" fill="none" aria-hidden="true"><path d="M5 14C120 1 312-4 591 10 438 5 233 3 5 14Z" fill="#ffbf69"/><path d="M278 11Q417 4 547 14" stroke="#ffbf69" stroke-width="2" stroke-linecap="round"/></svg></em></h1>
    <p class="lede">Turn your class notes into flashcards, quizzes, and mini lectures. Quill, your AI study buddy, helps you practice the parts that trip you up.</p>
    <div class="hero-actions row">
-    <a href="#demo" class="btn">Try a study session <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
-    <a href="#tools" data-show="today" class="link">See the app <svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a>
+    <a href="#session" class="btn">Try a study session <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="#tour-today" data-show="today" class="link">See the app <svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a>
    </div>
   </div>
   <div class="perch">
@@ -404,11 +447,11 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
 <main>
  <nav class="essentials" aria-label="What you can do">
   <div class="wrap">
-  <a href="#tools" data-show="notes">
+  <a href="#tour-notes" data-show="notes">
    <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#202c47" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-10 32 32)"><rect x="13" y="8" width="39" height="49" rx="4" fill="#ffd09c"/><rect x="10" y="6" width="39" height="48" rx="4" fill="#fffaf1"/><path d="M16 3v7m9-7v7m9-7v7m9-7v7M18 21h22m-22 8h19m-19 8h10m-10 8h7"/><path fill="#ffbb66" d="m31 47 2-10 21-20 6 6-20 21z"/><path d="m34 37 6 6m9-21 6 6M31 47l3-4 2 2z" fill="#202c47"/></g></svg>
    <span><b>Bring your notes</b><small>Scan, type, or import</small></span>
   </a>
-  <a href="#demo">
+  <a href="#session">
    <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#202c47" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-13 32 32)"><rect x="7" y="10" width="47" height="35" rx="4" fill="#a8c9ff"/><rect x="12" y="16" width="44" height="33" rx="4" fill="#dae9ff"/></g><g transform="rotate(8 32 32)"><rect x="9" y="19" width="48" height="35" rx="4" fill="#fffaf1"/><path d="M15 29h19m-19 8h31m-31 8h14"/><path fill="#ffbf69" d="M40 19v15l5-4 5 4V19z"/></g></svg>
    <span><b>Study your way</b><small>Cards and quizzes</small></span>
   </a>
@@ -416,7 +459,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
    <svg viewBox="0 0 64 64" aria-hidden="true" stroke="#202c47" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#c5dfd3" d="M15 29h23a12 12 0 0 1 12 12v5c0 4 0 9 3 13l-11-5H22C7 54 1 34 15 29Z"/><path fill="#fffaf1" d="M16 22a15 15 0 0 1 15-15h14a15 15 0 0 1 0 30H30l-12 6c3-5-2-14-2-21Z"/><path fill="#ffbf69" d="m38 12 3.5 7.5L49 22l-7.5 3L38 33l-3-8-8-3 8-2.5z"/></svg>
    <span><b>Ask Quill</b><small>Talk through mistakes</small></span>
   </a>
-  <a href="#tools" data-show="plan">
+  <a href="#tour-plan" data-show="plan">
    <svg viewBox="0 0 64 64" aria-hidden="true" stroke="#202c47" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><g transform="rotate(8 32 32)"><rect x="7" y="11" width="49" height="45" rx="5" fill="#fffaf1"/><path d="M7 23v-7q0-5 5-5h39q5 0 5 5v7z" fill="#fc966e"/><path d="M17 6v10M31 6v10M46 6v10M16 32h4m7 0h4m7 0h4m-26 9h4m7 0h4"/><circle fill="#fbd48e" cx="49" cy="46" r="12"/><path d="M49 40v6l4 2"/></g></svg>
    <span><b>Plan your week</b><small>Make time for review</small></span>
   </a>
@@ -427,14 +470,15 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
   <header class="center">
    <p class="eyebrow">Try it here</p>
    <h2 id="demo-title">One page. <em>Four ways to study.</em></h2>
-   <p>Pick a sample class, then flip a card or try the quiz. Miss a question and Quill will put that idea first in your next deck.</p>
+   <p>Pick a sample class and try the quiz. If you mix up two ideas, Quill will explain the difference and give you a new question.</p>
   </header>
   <div class="demo-body">
+   <span id="session" aria-hidden="true"></span>
    <article class="sheet">
     <span class="clip" aria-hidden="true"></span>
     <label class="subject">
-     <select id="classroom" aria-label="Sample class">
-      <option value="psych">Intro to Psychology</option>
+     <select id="classroom" aria-label="Sample class" autocomplete="off">
+      <option value="psych">Psychology</option>
       <option value="bio">Biology</option>
       <option value="econ">Economics</option>
      </select><svg class="icon" aria-hidden="true" style="transform:rotate(90deg)"><use href="#chev"/></svg>
@@ -449,7 +493,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
    <div class="playground" id="practice">
     <div class="formats" role="group" aria-label="Practice format" hidden>
      <button aria-pressed="true" data-mode="cards"><svg class="icon" aria-hidden="true"><use href="#cards"/></svg>Flashcards</button>
-     <button aria-pressed="false" data-mode="quiz"><svg class="icon" aria-hidden="true"><use href="#quiz"/></svg>Quick quiz</button>
+     <button aria-pressed="false" data-mode="quiz"><svg class="icon" aria-hidden="true"><use href="#quiz"/></svg><span><span class="wide-label">Quick </span>quiz</span></button>
      <button aria-pressed="false" data-mode="guide"><svg class="icon" aria-hidden="true"><use href="#guide"/></svg>Guide</button>
      <button aria-pressed="false" data-mode="lecture"><svg class="icon" aria-hidden="true"><use href="#audio"/></svg>Lecture</button>
     </div>
@@ -463,6 +507,11 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
  </section>
 
  <section class="tour" id="tools" aria-labelledby="tools-title">
+  <!-- Keep shared links at the top of the tour on both mobile and desktop. -->
+  <div aria-hidden="true">
+   <div id="tour-notes"></div><div id="tour-lesson"></div><div id="tour-review"></div>
+   <div id="tour-plan"></div><div id="tour-today"></div>
+  </div>
   <div class="wrap" id="quill">
    <div class="tour-head">
     <p class="eyebrow">Inside StudyDen</p>
@@ -518,8 +567,8 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
    <div>
     <div class="availability"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Coming soon to iPhone</div>
     <h2 id="launch-title">Come study with us.</h2>
-    <p>Want to know when StudyDen opens? Send us a quick email and we’ll write back when the app is ready.</p>
-    <a class="btn" href="mailto:support@hypersage.ai?subject=StudyDen%20launch%20notification&amp;body=Please%20let%20me%20know%20when%20StudyDen%20is%20available%20on%20iPhone."><svg class="icon" aria-hidden="true"><use href="#bell"/></svg>Email me at launch</a>
+    <p>Send a quick note to <strong>support@hypersage.ai</strong> asking about StudyDen. We’ll email you when it’s ready.</p>
+    <a class="btn" href="mailto:support@hypersage.ai?subject=StudyDen%20launch%20notification&amp;body=Please%20let%20me%20know%20when%20StudyDen%20is%20available%20on%20iPhone."><svg class="icon" aria-hidden="true"><use href="#bell"/></svg>Request a launch email</a>
    </div>
    <img src="cheer.webp" width="410" height="410" alt="Quill cheering you on" loading="lazy">
   </div>
@@ -564,9 +613,9 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
   const switcher = $('#select-screen')
   const shortNames = ['Class notes','Study options','Ask Quill','Mini lecture','Quiz review','Study calendar','Today']
   stops.forEach((el,i) => switcher.add(new Option(shortNames[i],el.dataset.page)))
-  switcher.onchange = () => show(switcher.value)
+  switcher.onchange = () => selectScreen(switcher.value)
   $('.choose-page').hidden=false
-  let position = 2
+  let position
   function show(name) {
     position = stops.findIndex(el => el.dataset.page === name)
     stops.forEach((el, i) => el.setAttribute('aria-pressed', i === position))
@@ -575,9 +624,21 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
     $('#screen').alt = captions[name]
     $('#caption').textContent = stops[position].querySelector('small').textContent
   }
-  stops.forEach(el => el.onclick = () => show(el.dataset.page))
-  all('[data-show]').forEach(el => el.onclick = () => show(el.dataset.show))
-  const step = n => show(stops[(position + n + stops.length) % stops.length].dataset.page)
+  // Native links scroll to the tour. In-place controls keep the phone still
+  // while saving the chosen screen for Back, Forward, and shared links.
+  const tourHash = name => name==='study' ? '#tools' : name==='quill' ? '#quill' : '#tour-'+name
+  function selectScreen(name) {
+    show(name)
+    const hash = tourHash(name)
+    if (hash!==location.hash) history.pushState(null,'',hash)
+  }
+  function restoreTour() {
+    const match = stops.find(el => tourHash(el.dataset.page)===location.hash)
+    const name = match ? match.dataset.page : 'quill'
+    if (switcher.value!==name || stops[position]?.dataset.page!==name) show(name)
+  }
+  stops.forEach(el => el.onclick = () => selectScreen(el.dataset.page))
+  const step = n => selectScreen(stops[(position + n + stops.length) % stops.length].dataset.page)
   all('[data-step]').forEach(el => el.onclick = () => step(Number(el.dataset.step)))
   let touch
   $('.phone').addEventListener('touchstart', e => {touch = e.touches.length === 1 ? e.touches[0] : null}, {passive:true})
@@ -587,7 +648,9 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
     if (Math.abs(x) > 46 && Math.abs(x) > Math.abs(e.changedTouches[0].clientY - touch.clientY) * 1.5) step(x < 0 ? 1 : -1)
     touch = null
   }, {passive:true})
-  show(location.hash === '#tools'?'study':'quill')
+  window.addEventListener('hashchange',restoreTour)
+  window.addEventListener('pageshow',restoreTour)
+  restoreTour()
 
   // Prepared examples only. The sample quiz and its retry order live in this tab.
   const classes = {
@@ -595,78 +658,209 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
       title:'How memory works',memo:'Think of learning a new name.',
       lecture:'Imagine you meet Sam before class. Saying the name and linking it to a face helps you encode it. Keeping that link over the weekend is storage. On Monday, you see Sam and the name pops into your head. That last step is retrieval.',
       ideas:[
-        ['Encoding','Turning information into a form your brain can store.','You pair a new classmate’s name with a mental picture. Which process are you using?','You’re creating a memory by connecting the name to an image.'],
-        ['Storage','Keeping that information over time.','What lets a name stay in memory from Friday to Monday?','The clue is the passage of time. The memory has to last.'],
-        ['Retrieval','Bringing stored information back to mind.','You see a classmate on campus and remember their name. Which process just happened?','The name was already stored. You brought it back to mind.']
+        {
+          term:'Encoding', clue:'Turning information into a form your brain can store.',
+          reminder:'Encoding gets information into memory.',
+          prompt:'What happens as you learn a new name?',
+          question:'You pair a new classmate’s name with a mental picture. Which process are you using?',
+          why:'Linking a name to an image is encoding. You’re creating the memory.',
+          followUp:'You turn a string of digits into a little tune as you learn it. Which process is this?',
+          explanation:'Setting the digits to music is a way to encode them.'
+        },
+        {
+          term:'Storage', clue:'Keeping that information over time.',
+          reminder:'Storage keeps a memory over time.',
+          prompt:'Which process keeps a memory intact for years?',
+          question:'What lets a name stay in memory from Friday to Monday?',
+          why:'Storage is what keeps the name in memory over the weekend.',
+          followUp:'A song you learned years ago is still in your memory. What kept it there?',
+          explanation:'Keeping the song in memory for years is an example of storage.'
+        },
+        {
+          term:'Retrieval', clue:'Bringing stored information back to mind.',
+          reminder:'Retrieval brings a memory back when you need it.',
+          prompt:'What happens when a familiar face brings a name to mind?',
+          question:'You see a classmate on campus and remember their name. Which process just happened?',
+          why:'Bringing the name back when you see your classmate is retrieval.',
+          followUp:'You close your notes and recite a formula from memory. Which process are you using?',
+          explanation:'Calling up the formula without looking at your notes is retrieval.'
+        }
       ]
     },
     bio: {
       title:'Inside the cell',memo:'Where do cells make proteins?',
       lecture:'Imagine a cell making a new protein. The nucleus houses the DNA instructions. A copy of the instructions travels to a ribosome, which links amino acids into a chain. The cell uses energy for this work. Mitochondria supply much of that energy as ATP.',
       ideas:[
-        ['Nucleus','Houses most of a typical animal cell’s DNA.','Where is most of an animal cell’s genetic information stored?','Most DNA is in the nucleus. Mitochondria have a small amount of their own.'],
-        ['Mitochondria','Produce much of the ATP a cell uses for energy.','A muscle cell needs lots of ATP. Which structures would you expect to find in abundance?','Mitochondria produce much of the ATP that powers muscle contraction.'],
-        ['Ribosomes','Join amino acids to build proteins.','Which structures assemble a protein from amino acids?','Ribosomes follow the instructions in messenger RNA to build a chain of amino acids.']
+        {
+          term:'Nucleus', clue:'Houses most of a typical animal cell’s DNA.',
+          reminder:'The nucleus holds most of the cell’s DNA.',
+          prompt:'Where would you look for the cell’s chromosomes?',
+          question:'Where is most of an animal cell’s genetic information stored?',
+          why:'Most DNA is in the nucleus. Mitochondria have a small amount of their own.',
+          followUp:'A dye marks most of the DNA in a cheek cell. Which structure glows brightest?',
+          explanation:'Most of the cheek cell’s DNA is packed in the nucleus, so that’s where the dye concentrates.'
+        },
+        {
+          term:'Mitochondria', clue:'Produce much of the ATP a cell uses for energy.',
+          reminder:'Mitochondria supply much of a cell’s ATP.',
+          prompt:'Which structures supply energy for muscle contraction?',
+          question:'A muscle cell needs lots of ATP. Which structures would you expect to find in abundance?',
+          why:'Mitochondria produce much of the ATP that powers muscle contraction.',
+          followUp:'A cell can still build proteins, but its aerobic ATP production drops sharply. Which structures might be damaged?',
+          explanation:'Mitochondria use oxygen to make much of the ATP that powers a cell.'
+        },
+        {
+          term:'Ribosomes', clue:'Join amino acids to build proteins.',
+          reminder:'Ribosomes link amino acids together.',
+          prompt:'What reads the message carried by mRNA?',
+          question:'Which structures assemble a protein from amino acids?',
+          why:'Ribosomes follow the instructions in messenger RNA to build a chain of amino acids.',
+          followUp:'An mRNA copy leaves the nucleus. Which structures read it to build a protein?',
+          explanation:'Ribosomes read the message to put amino acids in the right order.'
+        }
       ]
     },
     econ: {
       title:'Everyday trade-offs',memo:'What would you do with a free hour?',
       lecture:'You have an hour before a test. That limited time creates scarcity. You could study or work an extra shift. If you study, the value of the shift is your opportunity cost. An extra payment for taking the shift is an incentive that might change your decision.',
       ideas:[
-        ['Scarcity','Resources are limited compared with what people want.','You have one free hour but three things you’d like to do. What creates the need to choose?','Your time is limited relative to all the ways you want to spend it.'],
-        ['Incentive','A factor that changes the costs or benefits of a choice.','A café offers a bonus for taking a late shift. What role does the bonus play?','The extra pay makes the shift more attractive.'],
-        ['Opportunity cost','The value of the next best option you give up.','You choose a class over your best alternative, a paid shift. What does the value of that shift represent?','It’s the value you forgo by choosing class instead.']
+        {
+          term:'Scarcity', clue:'Resources are limited compared with what people want.',
+          reminder:'Scarcity means you have less than you want.',
+          prompt:'What do we call the gap between what we want and what’s available?',
+          question:'You have one free hour but three things you’d like to do. What creates the need to choose?',
+          why:'One hour isn’t enough for all three activities. That’s scarcity.',
+          followUp:'Six study groups want the library’s two rooms at the same time. What does that illustrate?',
+          explanation:'Two rooms for six groups is a case of scarcity.'
+        },
+        {
+          term:'Incentive', clue:'A factor that changes the costs or benefits of a choice.',
+          reminder:'An incentive changes how attractive a choice is.',
+          prompt:'How could extra pay influence a decision?',
+          question:'A café offers a bonus for taking a late shift. What role does the bonus play?',
+          why:'The bonus is an incentive because it makes the late shift more attractive.',
+          followUp:'A cheaper fare persuades you to take the bus before rush hour. What is the discount?',
+          explanation:'The discount is an incentive to travel earlier.'
+        },
+        {
+          term:'Opportunity cost', clue:'The value of the next best option you give up.',
+          reminder:'Opportunity cost is what your best alternative was worth.',
+          prompt:'What do we call the value of the best alternative you give up?',
+          question:'You choose a class over your best alternative, a paid shift. What does the value of that shift represent?',
+          why:'The pay you give up to attend class is your opportunity cost.',
+          followUp:'You buy lunch instead of a movie ticket. What do economists call the value of the movie you gave up?',
+          explanation:'The movie was your next best choice. Its value is your opportunity cost.'
+        }
       ]
     }
   }
   const exercise = $('#exercise')
   const modes = all('[data-mode]')
   const order = [2,0,1]
-  let mode, data, at, flipped, misses, choice, talking
+  const rounds = new Map()
+  let mode, data, round, cards, cardAt, flipped, reviewing, talking
   const icon = type => '<svg class="icon" aria-hidden="true"><use href="#'+type+'"/></svg>'
   const action = (id,text,cls='mini') => '<button class="'+cls+'" data-do="'+id+'">'+text+'</button>'
-  const progress = () => '<div class="faces" aria-hidden="true">'+order.map((_,i)=>'<span class="'+(i<=at?'on':'')+'"></span>').join('')+'</div>'
-  const top = (text,extra='') => '<div class="row between"><span class="eyebrow">'+ text +'</span>'+extra+'</div>'
+  const progress = (at,ids) => '<div class="faces" aria-hidden="true">'+ids.map((_,i)=>'<span class="'+(i<=at?'on':'')+'"></span>').join('')+'</div>'
+  const top = (text,extra='') => '<div class="row between"><span class="eyebrow">'+text+'</span>'+extra+'</div>'
   const bottom = (left,right) => '<div class="row between">'+left+right+'</div>'
   const next = (label,id='next') => action(id,label+icon('arrow'),'btn small ink')
-  const deck = () => [...misses, ...order.filter(i => !misses.includes(i))]
-  const primary = id => data.ideas[id][0]
-  const clue = id => data.ideas[id][1]
-  const quill = text => '<div class="response"><img src="quill.webp" alt="" width="74" height="74"><h3>'+text+'</h3></div>'
+  const primary = id => data.ideas[id].term
+  const complete = () => round.at === round.ids.length
+  const inProgress = () => !complete() && (round.at > 0 || round.choice !== null || round.pass > 0)
+  const quizButton = () => next(inProgress()?'Resume quiz':complete()?'New quiz':'Quick quiz','quiz')
+
+  // Follow-ups only cover missed concepts. The first score never changes.
+  function startRound(previous) {
+    round = {
+      ids: previous ? previous.misses : order, at:0, choice:null, misses:[],
+      pass: previous ? previous.pass+1 : 0,
+      firstScore: previous ? previous.firstScore ?? order.length-previous.misses.length : null
+    }
+    rounds.set(data,round)
+  }
+  function priorities() {
+    const pending = round.pass ? round.ids.slice(round.at+Number(round.choice!==null)) : []
+    return [...round.misses,...pending]
+  }
+  function deck() {
+    const focus = priorities()
+    return [...focus,...order.filter(i=>!focus.includes(i))]
+  }
+  function flashcard() {
+    const card = data.ideas[cards[cardAt]]
+    const last = cardAt === cards.length-1
+    const label = reviewing?'Review ':'Card '
+    const hint = priorities().length?'Missed ideas first':'Name the term'
+    const left = cardAt ? action('prev','Previous') : reviewing ? action('all','All cards') : '<span class="label">'+hint+'</span>'
+    const right = !last ? next('Next card') : reviewing ? next('Test me','retry') : quizButton()
+    return top(label+(cardAt+1)+' of '+cards.length,progress(cardAt,cards)) +
+      action('flip','<strong>'+ (flipped?card.term:card.clue) +'</strong><small>'+(flipped?'See clue':'Flip for answer')+'</small>','flash'+(flipped?' back':'')) +
+      bottom(left,right)
+  }
+  function results() {
+    const missed = round.misses.length
+    const score = (round.ids.length-missed)+' of '+round.ids.length+' correct'
+    const first = round.pass ? '<span class="round-label">First quiz · '+round.firstScore+' of '+order.length+'</span>' : ''
+    const terms = round.misses.map(i=>primary(i).toLowerCase())
+    const list = new Intl.ListFormat('en').format(terms)
+    let tip = round.pass ? 'You worked through the tricky part. Try teaching it to a friend.' : 'You got all three. Try explaining each idea in your own words.'
+    if (missed) {
+      tip = 'Let’s revisit <strong>'+list+'</strong>. Review '+(missed===1?'one card':'these '+missed+' cards')+' and I’ll quiz you on just '+(missed===1?'that idea':'those ideas')+'.'
+    }
+    return top(round.pass?'Review complete':'Quiz complete',first)+
+      '<div class="response"><img src="'+(missed?'reading':'cheer')+'.webp" alt="Quill" width="74" height="74"><h3>'+score+'</h3></div><p>'+tip+'</p>'+
+      '<div class="row between result-actions">'+action('quiz','New quiz')+next(missed?'Review cards':'See guide',missed?'cards':'guide')+'</div>'+
+      '<a class="result-link" href="#launch">'+icon('bell')+'Get an iPhone launch email</a>'
+  }
+  function question() {
+    const { at, ids, pass, choice } = round
+    const id = ids[at], idea = data.ideas[id]
+    const alternate = pass%2===1
+    let html = top((pass?'Review ':'Question ')+(at+1)+' of '+ids.length,progress(at,ids))+
+      '<h3>'+(alternate?idea.followUp:idea.question)+'</h3>'
+    if (choice===null) {
+      // Move each answer on the second pass, so the student has to read it again.
+      const options = alternate ? [1,2,0] : [0,1,2]
+      return html+'<div class="answers">'+options.map((i,index)=>action('pick'+i,'<span>'+'ABC'[index]+'</span>'+primary(i),'option')).join('')+'</div>'
+    }
+    const correct = id===choice
+    const why = alternate ? idea.explanation : idea.why
+    const heading = correct ? 'Correct! '+idea.term+'.' : 'The answer is '+idea.term+'.'
+    const explanation = correct ? why : data.ideas[choice].reminder+' '+why
+    return html+'<div class="answer '+(correct?'':'retry')+'">'+
+      (correct?'':'<img src="quill.webp" width="54" height="54" alt="Quill">')+
+      '<b>'+heading+'</b><p>'+explanation+'</p></div>' +
+      bottom('<span class="label">'+(correct?'Nice work.':'Saved for review')+'</span>',next(at===ids.length-1?'See results':'Next question'))
+  }
   function render() {
     modes.forEach(b => b.setAttribute('aria-pressed',b.dataset.mode===mode))
-    const id = order[at]
+    const source = mode==='quiz' && round.choice!==null ? round.ids[round.at] :
+                   mode==='cards' && flipped ? cards[cardAt] : null
+    all('#notes li').forEach((el,i)=>el.classList.toggle('source',i===source))
     let html
     if (mode==='cards') {
-      const card = deck()[at]
-      html = top('Card '+(at+1)+' of 3', progress()) +
-        action('flip','<strong>'+ (flipped?primary(card):clue(card)) +'</strong><small>'+(flipped?'See clue':'Flip for answer')+'</small>','flash'+(flipped?' back':'')) +
-        bottom(at ? action('prev','Previous') : '<span class="label">'+(misses.length?'Missed ideas first':'Name the term')+'</span>',at===2?next('Try the quiz','quiz'):next('Next card'))
-    } else if (mode==='quiz' && at===3) {
-      const score = 3-misses.length
-      const feedback = misses.length?'Let’s revisit '+new Intl.ListFormat('en').format(misses.map(i=>primary(i).toLowerCase()))+'.':'You got all three. Can you explain each one in your own words?'
-      html = top('Quiz complete')+quill(score+' of 3 correct')+'<p>'+feedback+'</p>'+
-        bottom(action('quiz','Try again'),next(misses.length?'Review cards':'See guide',misses.length?'cards':'guide'))
+      html = flashcard()
     } else if (mode==='quiz') {
-      html = top('Question '+(at+1)+' of 3',progress())+'<h3>'+data.ideas[id][2]+'</h3>'
-      if (choice===null) {
-        html+='<div class="answers">'+data.ideas.map(([term],i)=>action('pick'+i,'<span>'+'ABC'[i]+'</span>'+term,'option')).join('')+'</div>'
-      } else {
-        const correct = id===choice
-        html+='<div class="answer '+(correct?'':'retry')+'"><b>'+(correct?'Correct! ':'You chose '+primary(choice)+'. The answer is ')+primary(id)+'.</b><p>'+data.ideas[id][3]+'</p></div>' +
-          bottom('<span class="label">'+(correct?'Nice work.':'Saved for review')+'</span>',next(at===2?'See results':'Next question'))
-      }
+      html = complete()?results():question()
     } else if (mode==='guide') {
-      html = top('Study guide','<span class="label">'+(misses.length?'Missed ideas first':'Recall prompts')+'</span>')+
-        '<ul class="guide">'+deck().map(i=>'<li><strong>'+primary(i)+'</strong>'+data.ideas[i][2]+'</li>').join('')+'</ul>'+next('Practice these','quiz')
+      html = top('Study guide','<span class="label">'+(priorities().length?'Missed ideas first':'Tap to reveal')+'</span>')+
+        '<ul class="guide">'+deck().map(i=>{
+          const idea=data.ideas[i]
+          return '<li><details><summary>'+idea.prompt+'</summary><p><strong>'+idea.term+'</strong>'+idea.clue+'</p></details></li>'
+        }).join('')+'</ul>'+quizButton()
     } else {
       html = top('Mini lecture',icon('audio'))+'<p class="lecture">'+data.lecture+'</p>'+
-        bottom('<span class="label">'+(voice()?action('speak','Play · device voice'):'Sample transcript')+'</span>',next('Quick quiz','quiz'))
+        bottom('<div class="speech">'+(voice()?action('speak','Play · device voice'):'<span class="label">Transcript only on this device</span>')+'</div>',quizButton())
     }
     exercise.innerHTML = html
   }
   // Only a voice installed on the visitor's device may narrate this sample.
-  const voice = () => window.speechSynthesis?.getVoices().find(v=>v.localService&&/^en[-_]/i.test(v.lang))
+  function voice() {
+    if (!window.SpeechSynthesisUtterance) return
+    const voices = window.speechSynthesis?.getVoices().filter(v=>v.localService && /^en([-_]|$)/i.test(v.lang)) || []
+    return voices.find(v=>v.default) || voices.find(v=>v.lang===navigator.language) || voices[0]
+  }
   function stop() {
     if (!talking) return
     talking=null
@@ -677,48 +871,83 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
   function speak(btn) {
     if (talking) return stop()
     const local=voice()
-    if (!local) {btn.textContent='Voice unavailable';return}
+    if (!local) {render();return}
     const line=talking=new SpeechSynthesisUtterance(data.lecture)
     line.voice=local
     line.lang=local.lang
-    line.onend=line.onerror=()=>{if(talking===line){talking=null;btn.textContent='Play · device voice'}}
+    line.onend=line.onerror=e=>{
+      if (talking!==line) return
+      talking=null
+      btn.textContent=e.type==='error'?'Retry device audio':'Play · device voice'
+    }
     btn.textContent='Stop audio'
-    speechSynthesis.speak(line)
+    try {speechSynthesis.speak(line)}
+    catch {line.onerror({type:'error'})}
   }
   window.addEventListener('pagehide',stop)
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
-  window.speechSynthesis?.addEventListener('voiceschanged',()=>{if (mode==='lecture'&&!talking&&!exercise.querySelector('[data-do=speak]')&&voice()) render()})
-  function choose(nextMode) {
+  window.speechSynthesis?.addEventListener('voiceschanged',()=>{
+    if (mode==='lecture' && !talking && !!exercise.querySelector('[data-do=speak]')!==!!voice()) render()
+  })
+  function choose(nextMode,focusMisses=false) {
     stop()
     mode=nextMode
-    if (mode==='quiz') misses=[]
-    at=0; flipped=false; choice=null
+    if (mode==='cards') {
+      reviewing=focusMisses
+      cards=reviewing ? round.misses : deck()
+      cardAt=0
+      flipped=false
+    }
     render()
   }
   function subject() {
     data=classes[$('#classroom').value]
-    misses=[]
-    $('#notes').innerHTML='<h3>'+data.title+'</h3><ol>'+data.ideas.map(([word,meaning])=>'<li><mark>'+word+'</mark> '+meaning+'</li>').join('')+'</ol><p class="memo">★ '+data.memo+'</p>'
+    round=rounds.get(data)
+    if (!round) startRound()
+    $('#notes').innerHTML='<h3>'+data.title+'</h3><ol>'+data.ideas.map(({term,clue})=>'<li><mark>'+term+'</mark> '+clue+'</li>').join('')+'</ol><p class="memo">★ '+data.memo+'</p>'
     choose('cards')
   }
+  // Keep the prompt visible when the next step is taller than the last one.
+  function revealExercise() {
+    const area=$('#practice').getBoundingClientRect()
+    const card=exercise.getBoundingClientRect()
+    if (card.top<0 || card.bottom>innerHeight-8) {
+      const target=area.height<=innerHeight-28 ? $('#practice') : exercise
+      target.scrollIntoView({block:card.height>innerHeight-16?'start':'nearest',behavior:'instant'})
+    }
+  }
   $('#classroom').onchange=subject
-  modes.forEach(b=>b.onclick=()=>choose(b.dataset.mode))
+  modes.forEach(b=>b.onclick=()=>{
+    if (mode!==b.dataset.mode) choose(b.dataset.mode)
+    revealExercise()
+  })
   exercise.onclick=e=>{
     const btn=e.target.closest('button')
     if (!btn) return
     const id=btn.dataset.do
-    if(id==='speak')return speak(btn)
-    if(id==='quiz'||id==='guide'||id==='cards')choose(id)
-    else{
-      if (id==='flip') flipped=!flipped
-      else if(id.startsWith('pick')){
-        choice=Number(id.slice(4))
-        if(choice!==order[at]) misses.push(order[at])
-      }else {at+=id==='next'?1:-1;flipped=false;choice=null}
+    if (id==='speak') return speak(btn)
+    if (id==='quiz'||id==='retry') {
+      if (complete()) startRound(id==='retry'?round:null)
+      choose('quiz')
+    } else if (id==='guide'||id==='cards'||id==='all') {
+      choose(id==='guide'?'guide':'cards',id==='cards')
+    } else {
+      if (mode==='cards') {
+        if (id==='flip') flipped=!flipped
+        else {cardAt+=id==='next'?1:-1;flipped=false}
+      } else if (id.startsWith('pick')) {
+        round.choice=Number(id.slice(4))
+        const expected=round.ids[round.at]
+        if (round.choice!==expected) round.misses.push(expected)
+      } else {
+        round.at++
+        round.choice=null
+      }
       render()
     }
-    const focus = exercise.querySelector(id==='flip'?'.flash':'button')
-    if(focus)focus.focus({preventScroll:true})
+    const focus = exercise.querySelector('.result-actions .btn') || exercise.querySelector('button,summary')
+    if (focus) focus.focus({preventScroll:true})
+    revealExercise()
   }
   const toggleNotes = $('.note-toggle')
   toggleNotes.hidden=false
