@@ -17,10 +17,7 @@ const lastByApp = Object.fromEntries(apps.map(app => [app.id, app.defaultVoice])
 const quiz = section.querySelector("#voice-quiz");
 const answers = quiz.querySelectorAll("[data-answer]");
 const feedback = quiz.querySelector(".quiz-feedback");
-const speech = window.speechSynthesis;
-let utterance = null, speechTimer;
 const symbols = {
- stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>',
  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2c.6-.4.6-1.2 0-1.6l-11-7.2c-.7-.5-1.6 0-1.6.8Z"/></svg>',
  pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',
  loading:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle opacity=".25" cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8"/></svg>'
@@ -29,67 +26,19 @@ const expectedURL = () => voice?.src ? new URL(voice.src, document.baseURI).href
 const currentSource = () => Boolean(voice?.src) && (audio.currentSrc === expectedURL() || (!audio.currentSrc && audio.src === expectedURL()));
 const fmt = n => Number.isFinite(n) ? Math.floor(n / 60) + ":" + String(Math.floor(n % 60)).padStart(2,"0") : "0:00";
 function updateTime() {
- if (voice?.deviceVoice) return;
  const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
  progress.value = duration ? Math.min(1, audio.currentTime / duration) : 0;
  section.querySelector("#time").textContent = duration ? fmt(audio.currentTime || 0) + " / " + fmt(duration) : "Short preview";
 }
-// StudyDen 1.0 uses local speech. Never fall back to a remote or unspecified voice.
-function englishVoice() {
- if (!speech || !window.SpeechSynthesisUtterance) return;
- const choices = speech.getVoices().filter(v => v.localService && /^en([-_]|$)/i.test(v.lang));
- return choices.find(v => v.default) || choices.find(v => v.lang === navigator.language) || choices[0];
-}
-function cancelQuestion() {
- if (!utterance) return;
- clearTimeout(speechTimer);
- utterance = null;
- speech.cancel();
-}
-function readQuestion() {
- const local = englishVoice();
- if (!local) { updateSpeech(); return; }
- const line = utterance = new SpeechSynthesisUtterance(voice.transcript);
- line.voice = local;
- line.lang = local.lang;
- line.rate = voice.rate;
- setState("loading");
- line.onstart = () => {
-  if (line === utterance) setState("playing");
- };
- line.onend = line.onerror = event => {
-  if (line !== utterance) return;
-  clearTimeout(speechTimer);
-  utterance = null;
-  setState(event.type === "end" ? "ended" : "error");
- };
- speechTimer = setTimeout(() => {
-  if (line !== utterance) return;
-  cancelQuestion();
-  setState("error");
- }, 30000);
- try { speech.speak(line); }
- catch { line.onerror({type:"error"}); }
-}
-function updateSpeech() {
- if (voice?.deviceVoice && !utterance) {
-  const available = !!englishVoice();
-  section.querySelector(".transport").hidden = !available;
-  section.querySelector("#voice-detail").textContent = available ? voice.note :
-    "Audio needs a local English voice. You can still answer above.";
-  if (available) setState("ready", "Uses a voice on this device");
- }
- renderSample();
-}
-function playbackIcon(mode, item) {
+function playbackIcon(mode) {
  if (mode === "loading") return "loading";
- if (mode === "playing") return item.deviceVoice ? "stop" : "pause";
+ if (mode === "playing") return "pause";
  return "play";
 }
 function sampleLabel(mode, item) {
  const active = mode === "playing" || mode === "loading";
- const action = active ? (item.deviceVoice ? "Stop " : "Pause ") : mode === "error" ? "Retry " : "Play ";
- return action + (item.deviceVoice ? "Quill’s question with a device voice" : item.name + " sample");
+ const action = active ? "Pause " : mode === "error" ? "Retry " : "Play ";
+ return action + (item.quiz ? "Quill’s quiz · StudyDen Plus voice preview for adults" : item.name + " sample");
 }
 function setIcon(button, icon) {
  // Replacing an unchanged SVG can stall WebKit during a showcase transition.
@@ -99,20 +48,20 @@ function setIcon(button, icon) {
 }
 function renderSample() {
  const featured = byId.get(sample.dataset.sample);
- sample.hidden = !featured || (featured.deviceVoice && !englishVoice());
+ sample.hidden = !featured;
  if (!featured) return;
  const mode = voice === featured ? state : "ready";
  const label = sampleLabel(mode, featured);
  sample.dataset.state = mode;
  sample.setAttribute("aria-label", label);
  sample.title = label;
- setIcon(sample, playbackIcon(mode, featured));
+ setIcon(sample, playbackIcon(mode));
 }
 function setState(next, detail) {
  state = next;
  play.disabled = false;
  play.dataset.state = next;
- setIcon(play, playbackIcon(next, voice));
+ setIcon(play, playbackIcon(next));
  play.setAttribute("aria-label", sampleLabel(next, voice));
  section.querySelector("#play-action").textContent = next === "loading" ? "Loading " + voice.name + "…" : next === "playing" ? "Listening to " + voice.name : next === "ended" ? "Listen again" : next === "paused" ? "Continue listening" : "Listen to " + voice.name;
  const labels = { ready:"Ready when you are", loading:"Loading audio…", playing:"Playing", paused:"Paused", ended:"Sample finished", error:"Audio unavailable. Try again." };
@@ -122,16 +71,10 @@ function setState(next, detail) {
 function stop(reason) {
  const wasActive = state === "playing" || state === "loading";
  wantsPlay = false; playRequest++;
- if (utterance) {
-  cancelQuestion();
-  setState("ready", "Stopped");
-  return;
- }
  audio.pause();
  if (wasActive) setState("paused", reason || "Paused");
 }
 function resetAudio() {
- cancelQuestion();
  playingFromHero = false;
  generation++; wantsPlay = false; playRequest++;
  audio.pause(); audio.removeAttribute("src"); audio.load();
@@ -148,12 +91,10 @@ function renderApp(app) {
  section.querySelector("#stage-foot").textContent = app.foot;
  const link = section.querySelector("#app-link"); link.href = app.href; link.textContent = "Explore " + app.name + " →";
  const pending = !app.defaultVoice;
- const question = !!voice?.deviceVoice;
+ const question = !!voice?.quiz;
  quiz.hidden = !question;
  feedback.textContent = "";
  for (const button of answers) button.setAttribute("aria-pressed", "false");
- section.querySelector(".transport").hidden = false;
- section.querySelector(".timeline").hidden = question;
  section.querySelector(".transcript-label").textContent = question ? "Quill’s question" : "Sample transcript";
  section.querySelector("[data-current-art]").hidden = pending;
  section.querySelector("#voice-coaches").hidden = !pending;
@@ -177,7 +118,6 @@ function select(id) {
  section.querySelector("#transcript").textContent = "“" + voice.transcript + "”";
  section.querySelector("#voice-detail").textContent = voice.note;
  setState("ready");
- if (voice.deviceVoice) updateSpeech();
 }
 function selectApp(id) {
  const app = appById.get(id); if (!app) return;
@@ -195,7 +135,6 @@ function selectApp(id) {
 async function toggle() {
  if (!voice) return;
  if (state === "playing" || state === "loading") { stop(); return; }
- if (voice.deviceVoice) { readQuestion(); return; }
  const myGeneration = generation, myRequest = ++playRequest;
  wantsPlay = true;
  if (audio.src !== expectedURL() || state === "error") { audio.src = voice.src; audio.load(); }
@@ -217,14 +156,16 @@ async function toggle() {
 }
 for (const node of section.querySelectorAll("[data-voice]")) node.addEventListener("click",() => select(node.dataset.voice));
 for (const node of section.querySelectorAll("[data-group]")) node.addEventListener("click",() => selectApp(node.dataset.group));
-speech?.addEventListener?.("voiceschanged", updateSpeech);
 for (const button of answers) button.addEventListener("click", () => {
- if (!voice?.deviceVoice) return;
- stop();
+ if (!voice?.quiz) return;
+ if (state === "loading" || state === "playing" || state === "paused") {
+  resetAudio();
+  setState("ready");
+ }
  for (const option of answers) option.setAttribute("aria-pressed", String(option === button));
  feedback.textContent = button.dataset.answer === "retrieval"
-  ? "Exactly. Bringing Sam’s name back to mind is retrieval."
-  : "Storage kept Sam’s name in your memory over the weekend. Bringing it back to mind is retrieval.";
+  ? "Exactly. You retrieved Sam’s name when you saw him. Storage kept it in your memory over the weekend."
+  : "Storage kept Sam’s name in your memory over the weekend. The moment you recall it, you’re using retrieval.";
 });
 play.addEventListener("click", () => { playingFromHero = false; toggle(); });
 sample.addEventListener("samplechange", () => {
@@ -248,7 +189,10 @@ audio.addEventListener("error",() => { if (currentSource() && audio.error) {want
 for (const event of ["timeupdate","durationchange","loadedmetadata"]) audio.addEventListener(event,() => { if (currentSource()) updateTime(); });
 document.addEventListener("visibilitychange",() => { if (document.hidden) stop("Paused while you were away"); });
 window.addEventListener("pagehide",() => stop("Paused"));
-selectApp(section.querySelector("[data-group]").dataset.group);
+// A shared preview can select a voice, but only a user gesture starts playback.
+const requested = new URLSearchParams(location.search).get("voice");
+if (byId.has(requested)) select(requested);
+else selectApp(section.querySelector("[data-group]").dataset.group);
 section.classList.add("voice-ready");
 })();
 /* END HYPERSAGE VOICE SAMPLER CONTROLLER */
