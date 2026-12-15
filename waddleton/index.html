@@ -6,23 +6,23 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b1026">
   <title>Waddleton — free multiplayer penguin game in your browser</title>
-  <meta name="description" content="Dress up a penguin, explore a snowy island with friends and play 17 arcade games. Earn Snowflakes for pets and igloo furniture. Play free in your browser.">
+  <meta name="description" content="Dress up your penguin, ride the gondola with a friend and host an igloo party. Explore the island and play 20 mini-games free in your browser.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hypersage.ai/waddleton/">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Waddleton — a snowy island to waddle around.">
-  <meta property="og:description" content="Dress up a penguin, explore a snowy island with friends and play 17 arcade games. Earn Snowflakes for pets and igloo furniture. Play free in your browser.">
+  <meta property="og:description" content="Dress up your penguin, ride the gondola with a friend and host an igloo party. Explore the island and play 20 mini-games free in your browser.">
   <meta property="og:url" content="https://hypersage.ai/waddleton/">
   <meta property="og:site_name" content="Waddleton">
-  <meta property="og:image" content="https://hypersage.ai/waddleton/og-image.png?v=20261213a">
+  <meta property="og:image" content="https://hypersage.ai/waddleton/og-image.png?v=20261215a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Waddleton — a snowy island to waddle around">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Waddleton — a snowy island to waddle around.">
-  <meta name="twitter:description" content="Dress up a penguin, explore a snowy island with friends and play 17 arcade games. Earn Snowflakes for pets and igloo furniture. Play free in your browser.">
-  <meta name="twitter:image" content="https://hypersage.ai/waddleton/og-image.png?v=20261213a">
+  <meta name="twitter:description" content="Dress up your penguin, ride the gondola with a friend and host an igloo party. Explore the island and play 20 mini-games free in your browser.">
+  <meta name="twitter:image" content="https://hypersage.ai/waddleton/og-image.png?v=20261215a">
   <meta name="twitter:image:alt" content="Waddleton — a snowy island to waddle around">
 
   <link rel="sitemap" type="application/xml" href="sitemap.xml">
@@ -38,8 +38,8 @@
         "@id": "https://hypersage.ai/waddleton/#page",
         "url": "https://hypersage.ai/waddleton/",
         "name": "Waddleton — a snowy island to waddle around.",
-        "description": "Dress up a penguin, explore a snowy island with friends and play 17 arcade games. Earn Snowflakes for pets and igloo furniture. Play free in your browser.",
-        "primaryImageOfPage": "https://hypersage.ai/waddleton/og-image.png?v=20261213a",
+        "description": "Dress up your penguin, ride the gondola with a friend and host an igloo party. Explore the island and play 20 mini-games free in your browser.",
+        "primaryImageOfPage": "https://hypersage.ai/waddleton/og-image.png?v=20261215a",
         "about": { "@id": "https://hypersage.ai/waddleton/#game" }
       },
       {
@@ -49,10 +49,10 @@
         "applicationCategory": "Game",
         "operatingSystem": "Web",
         "gamePlatform": "Web browser",
-        "playMode": "MultiPlayer",
+        "playMode": ["SinglePlayer", "MultiPlayer"],
         "url": "https://waddleton.pages.dev/",
-        "image": "https://hypersage.ai/waddleton/og-image.png?v=20261213a",
-        "description": "Dress up a penguin, explore a snowy island with friends and play 17 arcade games. Earn Snowflakes for pets and igloo furniture. Play free in your browser.",
+        "image": "https://hypersage.ai/waddleton/og-image.png?v=20261215a",
+        "description": "Dress up your penguin, ride the gondola with a friend and host an igloo party. Explore the island and play 20 mini-games free in your browser.",
         "publisher": { "@type": "Organization", "@id": "https://hypersage.ai/#org", "name": "HyperSage AI Labs", "url": "https://hypersage.ai/" },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://waddleton.pages.dev/" },
         "potentialAction": { "@type": "PlayAction", "target": "https://waddleton.pages.dev/" }
@@ -111,7 +111,7 @@
         "name": "How do leaderboards work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sixteen of the seventeen games have a shared board. Lazy Floe has no score to beat. With Online Play on, eligible personal bests are posted automatically after a score check. Teens and adults appear under their chosen name, so pick one you’re happy to make public. Children under 13 appear under a generated name. Purchases never change your score or rank."
+          "text": "Sixteen of the twenty games have a shared board. The four exceptions are Whiteout, Waddle Rally, Floe Frenzy and Lazy Floe. With Online Play on, eligible personal bests are posted automatically after a score check. Teens and adults appear under their chosen name, so pick one you’re happy to make public. Children under 13 appear under a generated name. Purchases never change your score or rank."
         }
       },
       {
@@ -124,10 +124,10 @@
       },
       {
         "@type": "Question",
-        "name": "Is Waddleton finished?",
+        "name": "What can I play today?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "There are 17 mini-games and a shared island to explore today. The iPhone app is being prepared for its first App Store release."
+          "text": "You can explore the island, decorate your igloo and play all 20 mini-games in your browser. The iPhone app is being prepared for its first App Store release."
         }
       }
     ]
@@ -375,28 +375,27 @@
     .place .cap { padding: 16px 18px 18px; }
     .place .cap h3 { font-weight: 800; font-size: 1.1rem; margin-bottom: 4px; }
     .place .cap p { color: var(--muted-fg); font-size: 0.92rem; }
-    .place .tag {
-      z-index: 1; pointer-events: none; position: absolute; top: 12px; left: 12px;
-      padding: 4px 11px; border-radius: 999px; font-size: 0.7rem; font-weight: 800;
-      letter-spacing: 0.06em; text-transform: uppercase;
-      background: rgba(11,16,38,0.78); border: 1px solid var(--border-strong); color: var(--aurora-teal);
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    }
-    .place .tag.secret { color: #d5bfff; }
-
     /* ===== GAMES ===== */
-    .games { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; list-style: none; --cols: 3; }
-    .games > * { flex: 0 0 calc((100% - (var(--cols) - 1) * 14px) / var(--cols) - .05px); min-width: 0; }
-    @media (max-width: 709px) { .games { --cols: 2; } }
-    @media (max-width: 489px) { .games { --cols: 1; } }
-    .game {
-      padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--radius);
-      background: rgba(255,255,255,0.028);
-      transition: transform .2s, border-color .2s, background .2s;
+    .games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; list-style: none; }
+    .game { overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+    .game img { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; }
+    .game .g-name { font-weight: 800; font-size: 1rem; line-height: 1.25; margin: 14px 14px 4px; text-wrap: balance; }
+    .game .g-kind { color: var(--muted-fg); font-size: .88rem; line-height: 1.45; margin: 0 14px 16px; text-wrap: pretty; }
+    @media (max-width: 899px) {
+      .games { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
     }
-    .game:hover { transform: translateY(-3px); border-color: var(--border-strong); background: rgba(255,255,255,0.06); }
-    .game .g-name { font-weight: 800; font-size: 1rem; margin-bottom: 3px; }
-    .game .g-kind { color: var(--faint); font-size: 0.82rem; }
+    @media (max-width: 479px) {
+      .games { gap: 10px; }
+      .game .g-name { margin: 11px 10px 4px; font-size: .92rem; }
+      .game .g-kind { margin: 0 10px 12px; font-size: .82rem; }
+    }
+    @media (max-width: 349px) {
+      .games { grid-template-columns: minmax(0,1fr); }
+      .game { display: grid; grid-template-columns: 38% 1fr; align-items: center; }
+      .game img { grid-row: span 2; align-self: stretch; height: 100%; object-fit: cover; }
+      .game .g-name { align-self: end; }
+      .game .g-kind { align-self: start; }
+    }
 
     /* ===== FEATURES ===== */
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 18px; }
@@ -431,32 +430,6 @@
     .honest-card { padding: 26px 24px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: rgba(255,255,255,0.025); }
     .honest-card h3 { font-weight: 800; font-size: 1.1rem; line-height: 1.3; margin-bottom: 10px; color: var(--aurora-teal); }
     .honest-card p { color: var(--muted-fg); font-size: 0.95rem; }
-
-    /* ===== SHOP SPLIT BAR (decorative) =====
-       Drawn to scale from copy already on this page: 135 + 15 + 4 = 154,
-       and 15 + 4 = the 19 cosmetic premium pieces. The facts live in the
-       honest-card and FAQ text; this only makes the proportions visible.
-       No animation, so the reduced-motion block needs no new rule. */
-    .shop-bar { max-width: 720px; margin: 0 auto 50px; }
-    .shop-bar-title { text-align: center; color: var(--faint); font-size: 0.85rem; margin-bottom: 12px; }
-    .shop-track { display: flex; gap: 3px; height: 46px; }
-    .shop-track .seg { display: flex; align-items: center; justify-content: center; min-width: 4px; border-radius: 6px; }
-    .shop-track .seg:first-child { border-radius: 999px 6px 6px 999px; }
-    .shop-track .seg:last-child { border-radius: 6px 999px 999px 6px; }
-    .shop-track .seg span { font-weight: 800; font-size: 0.85rem; white-space: nowrap; overflow: hidden; }
-    .seg.s-snow { flex: 135; background: linear-gradient(180deg, rgba(89,200,255,0.34), rgba(90,168,232,0.16)); border: 1px solid rgba(89,200,255,0.35); color: var(--snow); }
-    .seg.s-gold { flex: 15; background: linear-gradient(180deg, #ffc678, var(--beak)); color: #221304; }
-    .seg.s-club { flex: 4; background: linear-gradient(180deg, rgba(176,138,255,0.85), rgba(176,138,255,0.5)); }
-    .shop-brace { display: flex; justify-content: flex-end; }
-    .shop-brace > div { width: 12.3%; min-width: 46px; height: 9px; margin-top: 5px; border: 1px solid var(--border-strong); border-top: none; border-radius: 0 0 9px 9px; }
-    .shop-brace-label { text-align: right; color: var(--faint); font-size: 0.8rem; margin-top: 5px; white-space: nowrap; }
-    .shop-key { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; margin-top: 16px; font-size: 0.88rem; color: var(--muted-fg); }
-    .shop-key li { display: flex; align-items: center; gap: 9px; }
-    .shop-key .chip { width: 12px; height: 12px; border-radius: 4px; flex: none; }
-    .shop-key .chip.c-snow { background: rgba(89,200,255,0.5); border: 1px solid var(--ice); }
-    .shop-key .chip.c-gold { background: var(--beak); }
-    .shop-key .chip.c-club { background: var(--aurora-violet); }
-    .shop-key strong { color: var(--fg); }
 
     /* ===== FAQ ===== */
     .faq-list { max-width: 720px; margin: 0 auto; }
@@ -522,7 +495,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .btn-play:hover, .place:hover, .game:hover, .feature-card:hover { transform: none !important; }
+      .btn-play:hover, .place:hover, .feature-card:hover { transform: none !important; }
     }
     /* Fold the links when larger text needs the space, even on wider screens. */
     nav.site { container: game-nav / inline-size; }
@@ -579,7 +552,6 @@
     @container island (max-width: 55rem) {
       .split { grid-template-columns: 1fr; gap: 32px; }
       .places, .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .games { --cols: 2; }
       .honest { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) and (max-width: 600px) {
@@ -587,7 +559,6 @@
     }
     @container island (max-width: 36rem) {
       .places { grid-template-columns: 1fr; }
-      .games { --cols: 1; }
       .hero h1 { font-size: clamp(1.9rem, 9.5vw, 2.4rem); }
       .hero .lede { font-size: 1.04rem; margin-bottom: 24px; text-wrap: balance; }
       .hero-devices { margin-top: 32px; }
@@ -596,8 +567,6 @@
     }
     @container island (max-width: 18rem) {
       .stats { grid-template-columns: 1fr; }
-      .shop-brace-label { white-space: normal; }
-      .shop-track .seg span { display: none; }
       .hero .eyebrow { letter-spacing: .1em; }
       .hero h1 { font-size: 2rem; }
     }
@@ -645,7 +614,7 @@
         <span class="eyebrow">Free browser game</span>
         <h1>A snowy island to <span class="grad">waddle around.</span></h1>
 
-        <p class="lede">Dress up your penguin and meet friends for a snowball fight. Play 17 arcade games, adopt a pet and turn an igloo into your own little hideaway.</p>
+        <p class="lede">Pick a beanie and save a friend a seat on the boat. Race down the mountain, then warm up with cocoa in your very own igloo.</p>
         <div class="hero-buttons">
           <a href="https://waddleton.pages.dev/" class="btn-play" target="_blank" rel="noopener">
             <span>Play Waddleton free</span>
@@ -657,12 +626,12 @@
       </div>
 
       <div class="hero-devices device-gallery landscape" role="group" aria-label="Waddleton screenshots">
-        <a class="desktop-view" href="rooms/plaza-2200.webp?v=20261211a" data-preview="Town Square on desktop" aria-label="Enlarge Town Square in a desktop browser">
+        <a class="desktop-view" href="shots/waddleton-boat-20261215.webp" data-preview="Boat to the Iceberg" aria-label="Enlarge the boat ride">
           <span class="display">
             <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-            <img src="rooms/plaza.jpg?v=20261211a" srcset="rooms/plaza.jpg?v=20261211a 1100w, rooms/plaza-1650.webp?v=20261211a 1650w, rooms/plaza-2200.webp?v=20261211a 2200w" sizes="(min-width: 1416px) 604px, (min-width: 1152px) calc(47vw - 62px), (min-width: 664px) calc(77vw - 37px), calc(100vw - 48px)" width="1100" height="733" fetchpriority="high" alt="Waddleton's Town Square in play: four penguins, two of them in beanies and red scarves, standing on the oval ice rink under a green-and-violet aurora, a glowing ice sculpture of a penguin behind them, lit signs reading COZY BEAK, SHOP and GOLDEN KRILL on the buildings around the square, wooden signposts pointing to the Slopes, the Shore and Snow Forts, an Island Guide button in the corner, and the game's own chat bar along the bottom of the screen">
+            <img src="shots/waddleton-boat-20261215.webp" width="1200" height="800" fetchpriority="high" alt="Two penguins in matching pom-pom hats and scarves wave from a little boat under the northern lights.">
           </span>
-          <span class="screen-label">Desktop browser<small>Town Square</small></span>
+          <span class="screen-label">Desktop browser<small>Boat to the Iceberg</small></span>
         </a>
         <a class="tablet-view" href="shots/ipad-aurora-20261213.webp" data-preview="Aurora City on iPad" aria-label="Enlarge Aurora City in the iPad browser">
           <span class="display">
@@ -679,9 +648,9 @@
       </div>
 
       <div class="stats">
-        <div class="stat"><div class="n">17</div><div class="l">arcade games</div></div>
+        <div class="stat"><div class="n">20</div><div class="l">mini-games</div></div>
         <div class="stat"><div class="n">7</div><div class="l">island areas</div></div>
-        <div class="stat"><div class="n">154</div><div class="l">shop items &amp; gifts</div></div>
+        <div class="stat"><div class="n">162</div><div class="l">wearables</div></div>
         <div class="stat"><div class="n">$0</div><div class="l">free to play, no ads</div></div>
       </div>
     </div>
@@ -691,49 +660,63 @@
     <div class="container">
       <div class="center">
         <div class="section-eyebrow">The island</div>
-        <h2><span class="sentence">Seven places to explore.</span> <em class="sentence">One of them has no name.</em></h2>
-        <p class="lede">Start in Town Square. Stop for coffee at the Cozy Beak, then head down to the shore or race a friend to the slopes. Walk from place to place or tap a pin on the map to jump straight there.</p>
+        <h2><span class="sentence">From the shore</span> <em class="sentence">to the summit.</em></h2>
+        <p class="lede">Walk out of Town Square and follow the signs. At the dock or gondola station, tap the vehicle to ride solo or invite another penguin waiting there.</p>
       </div>
       
       <figure class="tour-stage">
-        <a href="shots/map-2200.webp?v=20261211a" data-preview="The island map" aria-label="Enlarge The island map">
-          <img src="shots/map.jpg?v=20261211a" srcset="shots/map.jpg?v=20261211a 1100w, shots/map-1650.webp?v=20261211a 1650w, shots/map-2200.webp?v=20261211a 2200w" sizes="(min-width: 1028px) 980px, calc(100vw - 48px)" width="1100" height="733" loading="lazy" alt="Waddleton's map panel open in the game, headed WADDLETON MAP: a painted arctic island at night under a green-and-violet aurora, with numbered pins for Town Square, The Slopes, Mountain Peak, The Shore, Snow Forts and Aurora City — Town Square picked out in gold — and one flat floe out on the water carrying no label at all">
+        <a href="shots/waddleton-map-20261215.jpg" data-preview="The island map" aria-label="Enlarge the island map">
+          <img src="shots/waddleton-map-20261215.jpg" width="1200" height="800" loading="lazy" alt="Waddleton map with seven numbered destinations, the boat stop and tabs for games, rooms and igloos.">
         </a>
-        <figcaption>The island map. In the game, tap a pin to travel there. The unlabeled floe out on the water is the one with no name.</figcaption>
+        <figcaption>In a hurry? Open the map to jump straight to a destination. To take the scenic route, start at The Slopes or The Shore.</figcaption>
       </figure>
       <div class="places">
         <figure class="place">
-          <span class="tag" aria-hidden="true">The Shore</span>
-          <a href="rooms/shore.jpg?v=20261211a" data-preview="The Shore" aria-label="Enlarge The Shore">
-            <img src="rooms/shore.jpg?v=20261211a" width="1100" height="733" alt="The Shore in play: four penguins gathered at a driftwood campfire on the snow — one in a pirate hat, one in a horned helmet — a glass-domed aquarium glowing turquoise on the left, painted signs reading AQUARIUM, BONKBERG, LAZY FLOE, ICE FISHING and WADDLE WAVES around the bay, a red-and-white lighthouse and a moonlit sea of drifting ice behind" loading="lazy">
-          </a>
-          <figcaption class="cap">
-            <h3>The Shore</h3>
-            <p>Fishing, surfing, a lazy drift down the floe — and the way into the aquarium.</p>
-          </figcaption>
-        </figure>
-        <figure class="place">
-          <span class="tag" aria-hidden="true">The Slopes</span>
-          <a href="rooms/slopes.jpg?v=20261211a" data-preview="The Slopes" aria-label="Enlarge The Slopes">
-            <img src="rooms/slopes.jpg?v=20261211a" width="1100" height="733" alt="The Slopes in play: three penguins and a scarf-wearing snowman on the snow below a peak with a trail winding to the summit, painted signs reading SLED RUSH, PEAKLING, AVALANCHE ESCAPE, AVALANCHE DASH, MOUNTAIN PEAK and MY IGLOO, a timber lodge with a sled ramp on the left, a cluster of lit igloos on the right, and an Island Guide button in the corner" loading="lazy">
+          <a href="shots/waddleton-gondola-20261215.webp" data-preview="The Slopes" aria-label="Enlarge The Slopes">
+            <img src="shots/waddleton-gondola-20261215.webp" width="1200" height="800" alt="Two penguins ride a red gondola above a snowy village and a moonlit bay." loading="lazy">
           </a>
           <figcaption class="cap">
             <h3>The Slopes</h3>
-            <p>Sledding, climbing, outrunning an avalanche. Your igloo's up here too.</p>
+            <p>Ride up to Mountain Peak together. Leave a little time for a sled race on the way down.</p>
           </figcaption>
         </figure>
         <figure class="place">
-          <span class="tag" aria-hidden="true">Snow Forts</span>
-          <a href="rooms/forts.jpg?v=20261211a" data-preview="Snow Forts" aria-label="Enlarge Snow Forts">
-            <img src="rooms/forts.jpg?v=20261211a" width="1100" height="733" alt="Snow Forts in play: three penguins in the middle of an open snow arena, a turreted fort with a blue flag signed SNOWBALL FIGHT on the left, a bunting-strung archway signed PENGUIN LEAP in the middle, and a domed ice pavilion flying a red flag, its sign reading MELTDOWN, on the right" loading="lazy">
+          <a href="shots/waddleton-dock-20261215.webp" data-preview="The Shore" aria-label="Enlarge The Shore">
+            <img src="shots/waddleton-dock-20261215.webp" width="1200" height="800" alt="The boat to the Iceberg moored beside the fishing dock, with the aquarium dome in the foreground." loading="lazy">
+          </a>
+          <figcaption class="cap">
+            <h3>The Shore</h3>
+            <p>Follow the light from the lighthouse to the fishing dock. The boat leaves from the next pier.</p>
+          </figcaption>
+        </figure>
+        <figure class="place">
+          <a href="shots/waddleton-iceberg-20261215.jpg" data-preview="The Iceberg" aria-label="Enlarge The Iceberg">
+            <img src="shots/waddleton-iceberg-20261215.jpg" width="1200" height="800" alt="Penguins in hats on the ice beside the return boat to The Shore." loading="lazy">
+          </a>
+          <figcaption class="cap">
+            <h3>The Iceberg</h3>
+            <p>Get everyone dancing on the ice. When you’re ready to go, catch the boat back to shore.</p>
+          </figcaption>
+        </figure>
+        <figure class="place">
+          <a href="shots/waddleton-snow-forts-20261215.jpg" data-preview="Snow Forts" aria-label="Enlarge Snow Forts">
+            <img src="shots/waddleton-snow-forts-20261215.jpg" width="1200" height="800" alt="Snow walls surround the entrances to Whiteout, Snowball Fight, Penguin Leap and Meltdown." loading="lazy">
           </a>
           <figcaption class="cap">
             <h3>Snow Forts</h3>
-            <p>Snowball fights, big leaps, and some very thin ice.</p>
+            <p>Duck behind an ice wall in Snowball Fight, or head inside Whiteout to look for a Saboteur.</p>
           </figcaption>
         </figure>
         <figure class="place">
-          <span class="tag" aria-hidden="true">Aurora City</span>
+          <a href="shots/waddleton-coffee-20261215.jpg" data-preview="The Cozy Beak" aria-label="Enlarge The Cozy Beak">
+            <img src="shots/waddleton-coffee-20261215.jpg" width="1200" height="800" alt="A penguin café with armchairs, a fireplace and penguins serving drinks in brown waistcoats." loading="lazy">
+          </a>
+          <figcaption class="cap">
+            <h3>The Cozy Beak</h3>
+            <p>Pull up a chair by the fire. Share a berry waffle or order a hot chocolate with marshmallows.</p>
+          </figcaption>
+        </figure>
+        <figure class="place">
           <a href="rooms/aurora.jpg?v=20261211a" data-preview="Aurora City" aria-label="Enlarge Aurora City">
             <img src="rooms/aurora.jpg?v=20261211a" width="1100" height="733" alt="Aurora City in play: three penguins by a glowing pillar in a neon-lit night square, a driftwood-timbered building signed DRIFTWOOD on the left, a venue signed FLOE ARCADE in the middle and a domed hall edged in pink neon signed CLUB AURORA on the right, strung lights overhead" loading="lazy">
           </a>
@@ -742,29 +725,7 @@
             <p>Where the island stays up late — the arcade, the lounge, and the club.</p>
           </figcaption>
         </figure>
-        <figure class="place">
-          <span class="tag" aria-hidden="true">Step inside</span>
-          <a href="rooms/coffee.jpg?v=20261211a" data-preview="The Cozy Beak" aria-label="Enlarge The Cozy Beak">
-            <img src="rooms/coffee.jpg?v=20261211a" width="1100" height="733" alt="Inside the Cozy Beak coffee house: two penguins in knit beanies standing on the wooden floor, deep armchairs in green, red, blue and mustard around little round tables and patterned rugs, a stone fireplace burning under a framed mountain painting, tall bookshelves with a sliding ladder, and a brass espresso machine steaming on a counter lined with mugs" loading="lazy">
-          </a>
-          <figcaption class="cap">
-            <h3>The Cozy Beak</h3>
-            <p>The coffee house on the Town Square. Deep armchairs, a stone fireplace, and a brass espresso machine.</p>
-          </figcaption>
-        </figure>
-        <figure class="place">
-          <span class="tag secret" aria-hidden="true">Somewhere else</span>
-          
-          <a href="rooms/iceberg.jpg?v=20261211a" data-preview="Unnamed floe" aria-label="Enlarge The place with no name">
-            <img src="rooms/iceberg.jpg?v=20261211a" width="1100" height="733" alt="Four penguins standing together on the wide snowy plateau of a flat-topped floe, two snow-capped driftwood logs and a wooden crate around them, ice cliffs glowing turquoise where they meet the dark ocean, and the moon and a green-and-violet aurora behind" loading="lazy">
-          </a>
-          <figcaption class="cap">
-            <h3>The place with no name</h3>
-            <p>On the map it's just a shimmer out on the water. Tap it once and it finally gets a name, which we won't spoil here.</p>
-          </figcaption>
-        </figure>
       </div>
-      <p style="text-align:center; color: var(--faint); font-size: 0.9rem; margin-top: 26px;">Plus the Mountain Peak, and seven rooms to step inside: the aquarium, the arcade, the coffee house, a restaurant, a lounge, a club, and the loft above it.</p>
     </div>
   </section>
 
@@ -773,51 +734,117 @@
       <div class="split">
         <div>
           <div class="section-eyebrow">The arcade</div>
-          <h2><span class="sentence">Seventeen games.</span> <em class="sentence">Walk right in.</em></h2>
-          <p style="color: var(--muted-fg); font-size: 1.04rem;">Cast a line at the dock, outrun an avalanche or head to Floe Arcade in Aurora City. Open the map to find a favorite or try a new game.</p>
+          <h2><span class="sentence">Pick a game.</span> <em class="sentence">Bring your crew.</em></h2>
+          <p style="color: var(--muted-fg); font-size: 1.04rem;">Step inside Floe Arcade in Aurora City. Try a cabinet or tap All Games above the door to see the full collection.</p>
           <ul class="split-points" role="list">
-            <li><strong>Beat your personal best</strong> in any of the 16 scored games. Online Play shares eligible scores on the leaderboard.</li>
-            <li><strong>Start a party</strong> and launch a game as a group.</li>
+            <li><strong>Chase a high score.</strong> With Online Play on, eligible personal bests appear on shared leaderboards.</li>
+            <li><strong>Start a party</strong> to race for flags in Floe Frenzy or work out who’s sabotaging the crew in Whiteout.</li>
             <li><strong>Lazy Floe</strong> lets you drift down the river and take in the scenery. No score to beat.</li>
           </ul>
         </div>
         <div>
-          <a href="rooms/arcade.jpg?v=20261211a" data-preview="Floe Arcade" aria-label="Enlarge Floe Arcade">
-            <img src="rooms/arcade.jpg?v=20261211a" width="1100" height="733" alt="Inside the Floe Arcade: a penguin in a horned helmet and a puffer vest standing on the glossy ice floor in front of a round red rug, lit arcade cabinets lined up along the wall on either side of an archway that looks out on the aurora, and round porthole windows across the blue ice wall above" loading="lazy">
+          <a href="shots/waddleton-arcade-20261215.jpg" data-preview="Floe Arcade" aria-label="Enlarge Floe Arcade">
+            <img src="shots/waddleton-arcade-20261215.jpg" width="1200" height="800" alt="A penguin in red and yellow stands between seven lit cabinets beneath the All Games sign in Floe Arcade." loading="lazy">
           </a>
         </div>
       </div>
 
       <ul class="games" role="list" style="margin-top: 46px;">
-        <li class="game"><div class="g-name">Peakling</div><div class="g-kind">Climb the mountain</div></li>
-        <li class="game"><div class="g-name">Penguin Leap</div><div class="g-kind">Jump higher</div></li>
-        <li class="game"><div class="g-name">Sled Rush</div><div class="g-kind">Downhill, fast</div></li>
-        <li class="game"><div class="g-name">Snowball Fight</div><div class="g-kind">Aim and duck</div></li>
-        <li class="game"><div class="g-name">Ice Fishing</div><div class="g-kind">Patience, mostly</div></li>
-        <li class="game"><div class="g-name">Jet Pack Adventure</div><div class="g-kind">Fly and collect</div></li>
-        
-        <li class="game"><div class="g-name">Meltdown</div><div class="g-kind">Puzzle, carefully</div></li>
-        <li class="game"><div class="g-name">Aurora Alley</div><div class="g-kind">Under the lights</div></li>
-        <li class="game"><div class="g-name">Arctic Hockey</div><div class="g-kind">Take the shot</div></li>
-        <li class="game"><div class="g-name">Waddle Waves</div><div class="g-kind">Surf the swell</div></li>
-        <li class="game"><div class="g-name">Glimmer Deep</div><div class="g-kind">Down the trench</div></li>
-        <li class="game"><div class="g-name">Cavern Rescue</div><div class="g-kind">Go get them</div></li>
-        <li class="game"><div class="g-name">Igloo Fort</div><div class="g-kind">Hold the igloo</div></li>
-        <li class="game"><div class="g-name">Avalanche Escape</div><div class="g-kind">Don't look back</div></li>
-        <li class="game"><div class="g-name">Avalanche Dash</div><div class="g-kind">Three lanes, one chaser</div></li>
-        <li class="game"><div class="g-name">Bonkberg</div><div class="g-kind">Last penguin on the berg</div></li>
-        <li class="game"><div class="g-name">Lazy Floe</div><div class="g-kind">You cannot lose</div></li>
+        <li class="game">
+          <img src="game-cards/rally.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Waddle Rally</div><div class="g-kind">Race from snow to surf</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/whiteout.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Whiteout</div><div class="g-kind">Find the Saboteur</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/frenzy.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Floe Frenzy</div><div class="g-kind">Steal a flag and race home</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/surf.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Waddle Waves</div><div class="g-kind">Spin above the swell</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/dash.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Avalanche Dash</div><div class="g-kind">Dodge boulders at speed</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/bonkberg.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Bonkberg</div><div class="g-kind">Slide rivals off the ice</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/peakling.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Peakling</div><div class="g-kind">Bounce up the mountain</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/igloofort.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Igloo Fort</div><div class="g-kind">Guard your fish stash</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/sled.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Sled Rush</div><div class="g-kind">Land a flip for a boost</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/rescue.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Cavern Rescue</div><div class="g-kind">Carry fluffs to safety</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/aurora.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Aurora Alley</div><div class="g-kind">Chase stars through a maze</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/hockey.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Arctic Hockey Shootout</div><div class="g-kind">Beat the frost goalie</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/depths.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Glimmer Deep</div><div class="g-kind">Dive for pearls and rays</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/leap.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Penguin Leap</div><div class="g-kind">Aim for the next ledge</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/snowball.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Snowball Fight</div><div class="g-kind">Take cover and throw</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/jetpack.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Jet Pack Adventure</div><div class="g-kind">Fly through ice gates</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/fishing.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Ice Fishing</div><div class="g-kind">Reel in a big catch</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/thinice.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Meltdown</div><div class="g-kind">Solve melting ice puzzles</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/escape.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Avalanche Escape</div><div class="g-kind">Leap across crevasses</div>
+        </li>
+        <li class="game">
+          <img src="game-cards/drift.webp?v=20261215a" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <div class="g-name">Lazy Floe</div><div class="g-kind">Spot wildlife on the river</div>
+        </li>
       </ul>
     </div>
   </section>
 
   <section class="section-block" id="together">
     <div class="container">
-      <div class="center">
-        <div class="section-eyebrow">Together</div>
-        <h2><span class="sentence">The island is live.</span> <em class="sentence">Say hello.</em></h2>
-        
-        <p class="lede">Wave to a passing penguin, invite friends to a game or head home to decorate your igloo.</p>
+      <div class="split" style="margin-bottom: 46px;">
+        <a href="shots/waddleton-igloo-20261215.webp" data-preview="Cocoa with a friend" aria-label="Enlarge a visit to a friend’s igloo">
+          <img src="shots/waddleton-igloo-20261215.webp" width="1152" height="720" alt="Two penguins share a couch beside the fireplace, with mugs of cocoa and cookies on an ice table." loading="lazy">
+        </a>
+        <div>
+          <div class="section-eyebrow">Together</div>
+          <h2>Save me a seat <em>by the fire.</em></h2>
+          <p class="lede" style="margin-bottom: 0;">Set out a couch and a table, then invite friends to your igloo. Tap the table to serve cocoa, pick a record on the jukebox or challenge your guests to a round of Bonkberg.</p>
+        </div>
       </div>
       <div class="features-grid">
         <div class="feature-card">
@@ -838,17 +865,17 @@
         <div class="feature-card">
           <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg></div>
           <h3>Your own igloo</h3>
-          <p>Fill it with furniture, wallpaper, and flooring from the shop. Drag each piece into place, turn it, and redo the whole room whenever you like.</p>
+          <p>Try a new room layout, swap the walls and floor, then drag furniture into place. Your guests can play the piano while you keep control of the decorating.</p>
         </div>
         <div class="feature-card">
           <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="6"/><circle cx="9.6" cy="12" r="1"/><circle cx="14.4" cy="12" r="1"/><path d="M8 7l1.5-3M16 7l-1.5-3"/></svg></div>
-          <h3>Seven pets to adopt</h3>
-          <p>Pick a fluffy one, feed it, and play with it. Nothing bad ever happens to your pet.</p>
+          <h3>Adopt a fluff</h3>
+          <p>Pick a little companion to follow you around the island. Take a break together for a snack or a game.</p>
         </div>
         <div class="feature-card">
           <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6a8 8 0 0 1-16 0z"/><path d="M4 6H2v2a3 3 0 0 0 3 3M20 6h2v2a3 3 0 0 1-3 3"/><path d="M9 20h6M12 18v2"/></svg></div>
           <h3>Badges and levels</h3>
-          <p>Eighteen badges to earn, levels to climb, and a daily bonus for showing up.</p>
+          <p>Collect badges as you explore. Win the Peak Cup in Waddle Rally to bring a trophy home to your igloo.</p>
         </div>
       </div>
     </div>
@@ -859,12 +886,12 @@
       <div class="center">
         <div class="section-eyebrow">Your penguin</div>
         <h2>Pick a color. <em>Make it yours.</em></h2>
-        <p class="lede">Start with 26 penguin colors. Try on hats, glasses, scarves and capes, then pick out furniture, wallpaper and flooring for your igloo.</p>
+        <p class="lede">Try a red beanie with a sunny scarf or dress up for Club Aurora. Mix 26 penguin colors with hats, glasses, scarves, capes, jackets and shoes.</p>
       </div>
       
       <ul class="split-points" role="list" style="max-width: 720px; margin: 26px auto 0;">
         <li><strong>Snowflakes</strong> earned in games unlock outfits and igloo decorations. Watch for free seasonal gifts, too.</li>
-        <li><strong>A shop rotation</strong> brings limited items through the shop.</li>
+        <li><strong>Limited items</strong> rotate through the shop. Check back for seasonal looks.</li>
         <li><strong>The Waddleton Times</strong> is the island's own weekly paper.</li>
         <li><strong>Timed events</strong> come and go, and the ones you played stay in an archive.</li>
       </ul>
@@ -879,25 +906,10 @@
         <p class="lede">Every room and mini-game is free to play.</p>
       </div>
       
-      <div class="shop-bar" aria-hidden="true">
-        <div class="shop-bar-title">154 shop items and gifts, including seasonal and rotating items</div>
-        <div class="shop-track">
-          <div class="seg s-snow"><span>135 · Play &amp; gifts</span></div>
-          <div class="seg s-gold"><span>15</span></div>
-          <div class="seg s-club"></div>
-        </div>
-        <div class="shop-brace"><div></div></div>
-        <div class="shop-brace-label">all 19 are cosmetic</div>
-        <ul class="shop-key">
-          <li><span class="chip c-snow"></span><span><strong>135</strong> — Snowflakes and free event gifts</span></li>
-          <li><span class="chip c-gold"></span><span><strong>15</strong> — Goldfish, when the mobile app ships</span></li>
-          <li><span class="chip c-club"></span><span><strong>4</strong> — Waddleton Club members</span></li>
-        </ul>
-      </div>
       <div class="honest">
         <div class="honest-card">
           <h3>What can Snowflakes buy?</h3>
-          <p>Choose from 135 items available with Snowflakes or as free event gifts. Another 19 change only how things look. They use Goldfish or require Waddleton Club membership, both planned as optional purchases in the mobile app. The browser game has no checkout.</p>
+          <p>Earn Snowflakes for outfits, pets and furniture. Some cosmetics use Goldfish or require Waddleton Club membership, both planned as optional purchases in the iPhone app. The browser game has no checkout.</p>
         </div>
         <div class="honest-card">
           <h3>Choose how to play.</h3>
@@ -946,15 +958,15 @@
         </details>
         <details class="faq">
           <summary>How do leaderboards work?</summary>
-          <p>Sixteen of the seventeen games have a shared board. Lazy Floe has no score to beat. With Online Play on, eligible personal bests are posted automatically after a score check. Teens and adults appear under their chosen name, so pick one you’re happy to make public. Children under 13 appear under a generated name. Purchases never change your score or rank.</p>
+          <p>Sixteen of the twenty games have a shared board. The four exceptions are Whiteout, Waddle Rally, Floe Frenzy and Lazy Floe. With Online Play on, eligible personal bests are posted automatically after a score check. Teens and adults appear under their chosen name, so pick one you’re happy to make public. Children under 13 appear under a generated name. Purchases never change your score or rank.</p>
         </details>
         <details class="faq">
           <summary>What do you collect about me?</summary>
           <p>Your device saves your penguin, age band and progress. Online Play also stores your guest ID, profile, friend connections, shared scores, purchase history and any reports you send, which can include chat. We use signup IP addresses and times to limit abuse. Apple handles iPhone payments. If you choose an available browser sign-in, the provider shares an identifier and email. The game has no ads or third-party analytics. The details are in the <a href="privacy.html">privacy policy</a>.</p>
         </details>
         <details class="faq">
-          <summary>Is Waddleton finished?</summary>
-          <p>There are 17 mini-games and a shared island to explore today. The iPhone app is being prepared for its first App Store release.</p>
+          <summary>What can I play today?</summary>
+          <p>You can explore the island, decorate your igloo and play all 20 mini-games in your browser. The iPhone app is being prepared for its first App Store release.</p>
         </details>
       </div>
     </div>
