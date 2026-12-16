@@ -77,9 +77,10 @@
   <div class="hero">
     <div class="container">
       <h1>Support</h1>
-      <p>Help with Wingmate for iPhone. Updated December 13, 2026</p>
+      <p>Help with Wingmate for iPhone. Updated December 16, 2026</p>
       <nav class="topics" aria-label="On this page">
         <a href="#keyboard">Keyboard setup</a>
+        <a href="#permissions">Sharing choices</a>
         <a href="#saved">Saved replies</a>
         <a href="#live">Live replies</a>
         <a href="#stop">Stop sharing</a>
@@ -97,8 +98,12 @@
       <p>Email <a href="mailto:support@hypersage.ai">support@hypersage.ai</a> and we'll get back to you. It helps if you include your iPhone model, your iOS version, the Wingmate version from <strong>Settings → About → Version</strong>, and what you were doing when the problem happened.</p>
       <p>Please don't send passwords, payment details, or screenshots of other people's private conversations — we don't need any of them to help you.</p>
 
+      <h2 id="permissions">Why did Wingmate ask again after updating?</h2>
+      <p>Check <strong>Settings → About → Version</strong>. Version 1.6.1 uses OpenAI for coaching, Share and keyboard suggestions. Version 1.6 and earlier use Anthropic. Your earlier choices do not allow sending content to a different provider. Review each feature separately under <strong>Settings → Privacy</strong>. You can decline and still read saved chats, type, insert saved replies and hear built-in introductions. <a href="privacy.html#ai-permissions">See what each permission covers</a>.</p>
+      <p><strong>To hear a new reply in 1.6.1</strong>, tap <strong>Listen</strong>, review the ElevenLabs choice and, if you agree, tap <strong>Allow ElevenLabs</strong>. Tap <strong>Listen</strong> again to play the reply. An optional backup voice stays off unless you enable it in <strong>Settings → Privacy → Review OpenAI stand-in</strong>. Turning off read-aloud stops both voices and clears saved spoken replies.</p>
+
       <h2 id="keyboard">Wingmate Keyboard</h2>
-      <p>You can bring a reply from Wingmate into your chat or ask for live suggestions while you’re there. In Wingmate, open <strong>Settings → Wingmate Keyboard</strong>. Version 1.6 has separate guides for <strong>Saved replies</strong> and <strong>Live replies</strong>.</p>
+      <p>You can bring a reply from Wingmate into your chat or ask for live suggestions while you’re there. In Wingmate, open <strong>Settings → Wingmate Keyboard</strong>. Version 1.6 and later have separate guides for <strong>Saved replies</strong> and <strong>Live replies</strong>.</p>
       <p>To add the keyboard, open iPhone <strong>Settings → General → Keyboard → Keyboards → Add New Keyboard → Wingmate</strong>. In a chat, tap the message field, hold the globe key and choose <strong>Wingmate</strong>. Some apps, password fields and phone number fields block custom keyboards.</p>
 
       <h2 id="saved">Use a saved reply without screen sharing</h2>
@@ -110,13 +115,14 @@
       <p>The latest set is available for 30 minutes. If it expires, make the replies available again in Wingmate. Typing and inserting a saved reply don’t need Full Access, screen sharing or Plus and use no coaching requests. If you already have screen assist on, switching to Saved leaves it on.</p>
 
       <h2 id="live">Get live replies in your chat</h2>
-      <p>With optional screen assist, there are no screenshots to take yourself. Wingmate and Anthropic receive one picture of your <strong>whole screen</strong> for each new set of replies. It can include notifications, other apps and a visible draft. Typing alone sends nothing. No video or audio is uploaded.</p>
+      <p>With optional screen assist, there are no screenshots to take yourself. For each new set, Wingmate receives one picture of your <strong>whole screen</strong> and sends it to OpenAI in 1.6.1 or Anthropic in earlier versions. It can include notifications, other apps and a visible draft. Typing alone sends nothing. No video or audio is uploaded.</p>
       <ul>
         <li>In iPhone <strong>Settings → General → Keyboard → Keyboards → Wingmate</strong>, turn on <strong>Allow Full Access</strong>. In Wingmate, open <strong>Settings → Wingmate Keyboard</strong>. If you haven’t allowed Screen AI yet, tap <strong>Review</strong> under <strong>Allow Screen AI</strong> and choose <strong>Allow</strong> if you agree. These permissions alone don’t start sharing.</li>
         <li>In your chat, keep the latest message visible. Switch to Wingmate and tap <strong>Get replies</strong> above the keys (<strong>Replies</strong> in earlier versions). Tap <strong>Turn on</strong> and confirm Apple’s prompt. Choose <strong>Share Entire Screen</strong> or <strong>Start Broadcast</strong>, depending on your iOS version. If Wingmate opens, return to your chat.</li>
         <li>The first set normally loads automatically when Wingmate Keyboard appears after sharing starts, in whichever app that happens to be. This can send the first picture without another tap, at most once per session. If you see keys or Saved instead, open the live panel with <strong>Get replies</strong>. In older versions, tap <strong>Replies</strong> or <strong>Back to coach</strong>.</li>
         <li>Tap a suggestion to add it to your draft. Only you send it. <strong>More replies</strong> or <strong>New reply</strong> requests a fresh picture. If a request fails, <strong>Try again</strong> reuses the same picture and request.</li>
       </ul>
+      <p><strong>Seeing an earlier screen?</strong> A retry can use an image from a previous sharing session. If you changed chats, choose <strong>Discard previous screen</strong> in 1.6.1. Check what’s visible before requesting a new picture.</p>
       <p>Each new set uses one coaching request. If the sharing prompt doesn’t open in your chat, start <strong>Screen assist</strong> in Wingmate under <strong>Settings → Wingmate Keyboard</strong>, then return to the chat. Some apps block screen sharing. You can still use Saved where custom keyboards are allowed.</p>
 
       <h2 id="stop">Stop sharing or change permission</h2>
@@ -125,9 +131,9 @@
 
       <h2>What Wingmate does</h2>
       <p>Wingmate is an AI dating coach for iPhone running iOS 17 or later. Ask Marcus, Jade, Eli or Ava about a conversation you’re having elsewhere. There’s no account to create, public profile, matching or messaging between Wingmate users.</p>
-      <p>In the Coach tab, tap the portrait to choose a coach. <strong>Auto</strong> picks one for your question and keeps that coach for follow-ups. In 1.6, tap the four portraits in a new Auto chat to compare how each coach would answer the same message.</p>
+      <p>In the Coach tab, tap the portrait to choose a coach. <strong>Auto</strong> picks one for your question and keeps that coach for follow-ups. Starting in 1.6, tap the four portraits in a new Auto chat to compare how each coach would answer the same message.</p>
       <p>To get help with a message from any dating app, paste it into Coach or attach a screenshot. You can do this even if the app blocks custom keyboards or screen sharing.</p>
-      <p>The app menu is separate from the coach selector. Choose Tinder, Hinge, Bumble or another listed app to pin it for this chat. Choose <strong>Any app</strong> if yours isn’t listed. In 1.6, choose <strong>Auto-detect app</strong> to let Wingmate recognize changes from the messages and screenshots you send. <a href="./#dating-apps">See example replies for each app</a>.</p>
+      <p>The app menu is separate from the coach selector. Choose Tinder, Hinge, Bumble or another listed app to pin it for this chat. Choose <strong>Any app</strong> if yours isn’t listed. Starting in 1.6, choose <strong>Auto-detect app</strong> to let Wingmate recognize changes from the messages and screenshots you send. <a href="./#dating-apps">See example replies for each app</a>.</p>
 
       <h2>If a Coach Won't Reply</h2>
       <p>To check whether you’ve allowed coaching in the app, open <strong>Settings → Privacy → Main app AI sharing</strong>. If it’s off, select <strong>Review AI permission</strong>. You can still read saved conversations with sharing off.</p>
@@ -168,20 +174,23 @@
       <p>You can attach a conversation screenshot from your photo library, or paste one straight into the message box. The photo picker needs no permission. If the microphone button doesn't respond, check <strong>iOS Settings → Wingmate</strong> (Microphone, Speech Recognition).</p>
 
       <h2>About You and Your Texting Voice</h2>
-      <p>Since version 1.5.9, Settings &gt; You separates About you (optional facts a coach can use when asked about you) from Your texting voice (examples of how you write). Saved profiles go with coaching requests to Wingmate and Anthropic. Clear in either editor asks once and removes the saved profile from the device and new requests. Existing conversations, prepared replies and retries retain their original content. Both are kept in the app's preferences on your iPhone, which iCloud and computer backups include; clearing them in Wingmate does not remove copies from backups already made. Before 1.5.9, Your texting voice is under Settings &gt; Communication.</p>
+      <p>Since version 1.5.9, <strong>Settings → You</strong> separates About you (optional facts) from Your texting voice (examples of how you write). Saved profiles accompany requests for replies in Coach, Share and the keyboard to Wingmate and OpenAI in 1.6.1 or Anthropic in earlier versions. Clear either profile in its editor to remove it from your phone and future requests. This leaves prepared replies, saved conversations and past backups in place. In 1.6.1 the keyboard and Share check for profile changes before retrying. Earlier versions can retry with the original details. In 1.5.8, Your texting voice is under <strong>Settings → Communication</strong>.</p>
+
+      <h2>Can I keep a connection’s coach memories empty?</h2>
+      <p>In 1.6.1, clearing memories and reopening a connection leaves them empty. To rebuild them, tap <strong>Create memories from chat</strong> on the connection. With coaching allowed, this sends the name and recent messages from your latest eligible saved chat to OpenAI through Wingmate. New coaching conversations can add new memories. In 1.6 and earlier versions with this feature, opening a connection with empty memories can send the saved conversation to Anthropic automatically while coaching is on.</p>
 
       <h2>Your Data</h2>
       <p>This section is a plain-language summary of the <a href="privacy.html">Privacy Policy</a>. If the two ever disagree, the Privacy Policy is authoritative.</p>
       <ul>
         <li><strong>Your saved conversations, connections and openers live on your device</strong>, with iOS file protection. Relevant content is included in coaching requests as described below; there is no server-synced conversation library.</li>
-        <li><strong>When you send a message</strong>, that message, any screenshots you attached, and the details you've saved about the person you're discussing are sent over HTTPS to our server, which relays them to our AI provider (Anthropic's Claude) to write the reply. Submitted images and request text are not written to our server storage. For Share and keyboard requests, generated replies and summaries are retained for up to 30 minutes so retries do not spend another request.</li>
-        <li><strong>Read-aloud</strong> sends the text of a coach's reply to ElevenLabs to generate the audio in that coach's voice. If ElevenLabs can't answer, the same text goes to OpenAI instead and the app tells you a stand-in voice is reading. Versions before 1.5.7 use OpenAI for all read-aloud.</li>
+        <li><strong>Coaching.</strong> Wingmate sends your messages, chosen screenshots, recent history, preferences and relevant saved connection details over HTTPS through our server to OpenAI in 1.6.1 or Anthropic in earlier versions. Our server does not save your original images or message text. It keeps generated Share and keyboard replies, guidance and summaries for up to 30 minutes so retries do not spend another request.</li>
+        <li><strong>Read-aloud.</strong> ElevenLabs receives the reply text and voice choice to make new audio. If it cannot provide audio, OpenAI can read the same reply in a stand-in voice. In 1.6.1 that backup needs your separate permission. Versions 1.5.7 through 1.6 include it in the main AI choice. Before 1.5.7, OpenAI provided all read-aloud audio.</li>
         <li><strong>There is no account.</strong> A random identifier kept in the iOS Keychain identifies your device for coaching allowance and retry checks. Subscription proof is used to verify Plus. Saved About you facts and other content sent for coaching can include names or locations, so the absence of an account does not make that content anonymous.</li>
         <li>Wingmate doesn’t use IDFA or a third-party measurement SDK. We don’t sell or rent your data.</li>
       </ul>
 
       <h2>Optional ad measurement</h2>
-      <p>In Wingmate 1.6, <strong>Measure ad performance</strong> is available only in <strong>Settings → Ad measurement</strong>. Earlier versions may also show an optional prompt. Measurement is off unless you allow it. It links Apple ad campaign details with verified purchases, trials and refunds. Your conversations and screenshots aren’t used for this.</p>
+      <p>Starting in Wingmate 1.6, <strong>Measure ad performance</strong> is available only in <strong>Settings → Ad measurement</strong>. Earlier versions may also show an optional prompt. Measurement is off unless you allow it. It links Apple ad campaign details with verified purchases, trials and refunds. Your conversations and screenshots aren’t used for this.</p>
       <p>Turn the setting off before uninstalling to stop measurement and request deletion of linked records. If deletion is pending, reconnect and tap <strong>Retry deletion</strong>. <a href="privacy.html#optional-ad-measurement">See what’s retained and how deletion works</a>.</p>
 
       <h2 id="delete">Deleting Your Data</h2>
