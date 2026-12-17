@@ -37,6 +37,7 @@
     .help-item .help-title { min-width: 0; }
     .help-answer { padding: 0 20px 20px 60px; }
     .help-answer p { color: var(--muted-fg); font-size: .95rem; margin-bottom: 0; }
+    .help-answer p + p { margin-top: .75em; }
     .help-answer strong { display: inline; }
     @media (max-width: 420px) {
       .help-item > summary { padding-inline: 16px; gap: 10px; }
@@ -81,25 +82,41 @@
       <details class="help-item">
         <summary><span class="glyph" aria-hidden="true">💬</span><span class="help-title">Companion not replying?</span></summary>
         <div class="help-answer">
-          <p>Replies are generated live. If a reply fails, check your connection and use the retry control. Do not delete the app as a troubleshooting step: that can remove local data. The written diary, skills, chains, plans and bundled crisis resources remain available without AI.</p>
+          <p>Check your connection and open <strong>Me → AI data sharing → Review AI data sharing</strong>. If you updated from 1.0 to 1.0.1, chat starts off. You can choose chat and reflections with Anthropic while leaving backup text replies, transcription and premium speech off.</p>
+          <p>If a reply stops, tap <strong>Try again</strong> when offered. If the original photo is unavailable, attach it to a new message. Deleting the app could erase your local records. Your written diary, skills, chains, plans and bundled crisis resources work without AI.</p>
         </div>
       </details>
       <details class="help-item">
         <summary><span class="glyph" aria-hidden="true">⭐</span><span class="help-title">Restore Quietoak Plus?</span></summary>
         <div class="help-answer">
-          <p>In the iPhone app, open the Plus screen and tap <strong>Restore Purchases</strong>. If your Apple ID has an active subscription, it re-links in seconds.</p>
+          <p>Open the Plus screen and tap <strong>Restore purchases</strong>. If Plus is still unavailable, check Settings → your name → Subscriptions on your iPhone before buying again. If your subscription is active, contact us for help.</p>
         </div>
       </details>
       <details class="help-item">
         <summary><span class="glyph" aria-hidden="true">🪶</span><span class="help-title">Hit the free chat limit?</span></summary>
         <div class="help-answer">
-          <p>Companion chat includes 5 messages a day on the free tier, resetting each day; Quietoak Plus raises that to 100. A message with a photo attached counts as three, because the image goes through a separate safety check first. The Crisis Survival Kit has no message allowance and stays free, as do the skills library and written diary. Chat is not an emergency service.</p>
+          <p>Free includes <strong>10 companion messages a day</strong>. Quietoak Plus includes 100. A message with an accepted photo counts as three. If you have one or two messages left, you can still send text. Limits reset at midnight UTC. The app shows your local reset time.</p>
+          <p>The Crisis Survival Kit, skills library and written diary stay free without a message limit. Chat is not an emergency service.</p>
         </div>
       </details>
       <details class="help-item">
         <summary><span class="glyph" aria-hidden="true">🎙️</span><span class="help-title">Voice dictation isn't working?</span></summary>
         <div class="help-answer">
-          <p>Diary dictation needs microphone permission: iOS Settings → Quietoak → Microphone. The audio is sent to our backend and on to OpenAI only to produce the text, then discarded — it isn't stored.</p>
+          <p>Allow Quietoak to use the microphone in your iPhone settings. In version 1.0.1, open <strong>Me → AI data sharing → Review voice transcription</strong>. With permission, finishing a recording sends it to OpenAI through our service. You can edit the text in your diary. Hands-free conversation also needs chat permission and sends the transcript automatically.</p>
+          <p>Version 1.0 has a single AI sharing choice. You can always type instead.</p>
+        </div>
+      </details>
+      <details class="help-item">
+        <summary><span class="glyph" aria-hidden="true">🔊</span><span class="help-title">Why do I hear my device’s voice?</span></summary>
+        <div class="help-answer">
+          <p>Premium spoken replies need Quietoak Plus and a connection. In version 1.0.1, open <strong>Me → AI data sharing → Review premium spoken replies</strong> to choose whether ElevenLabs may receive reply text for speech. Quietoak may use your device’s voice if premium speech is unavailable or you reach a voice limit. Device speech, bundled greetings and guided practices work without that choice.</p>
+        </div>
+      </details>
+      <details class="help-item">
+        <summary><span class="glyph" aria-hidden="true">🔐</span><span class="help-title">Can I change what I share?</span></summary>
+        <div class="help-answer">
+          <p>Open <strong>Me → AI data sharing</strong>. Version 1.0.1 lets you review chat and reflections, backup text replies, voice transcription and premium spoken replies separately. Backup text replies appear only when chat is on. To turn off chat and its backup while keeping your voice choices, tap <strong>Review AI data sharing</strong> and choose <strong>Not now</strong>.</p>
+          <p><strong>Turn off AI data sharing</strong> stops all new AI requests. That cannot recall data already sent. To remove saved records, review the separate <strong>Delete all my data</strong> option in Me.</p>
         </div>
       </details>
       <details class="help-item">
@@ -129,7 +146,8 @@
 
     <h2>Where your data goes</h2>
     
-    <p>The full data flow is in our <a href="privacy.html">privacy policy</a>. In short, your diary and practice are stored on your device, and we keep no copy of your diary on our servers. There's no account and no login. We don't run ads or third-party trackers on your diary or chat. To generate replies, your messages are sent to our backend and an AI provider — together with a short recap of your last 7 logged diary days, including your urge ratings and the first 120 characters of each day's note, so the reply fits your week. Under that provider's current API terms, those messages aren't used to train their models.</p>
+    <p>The original diary and written chains are stored on your device. With chat enabled, Anthropic can receive your messages, summaries of up to seven logged diary days including urge and risk ratings and short note excerpts, and recent chain summaries through our service. A complete chain is sent only when you ask for a reflection.</p>
+    <p>If Anthropic is unavailable, OpenAI can check text for safety or write a chat reply. In version 1.0, your single sharing choice covers this backup, which can include chat history, captions and personal context. In version 1.0.1, backup needs separate permission and uses only the current text or transcript with built-in instructions for chat. It excludes photo messages and captions. For a requested reflection, OpenAI can check chain text for safety. Only Anthropic writes the reflection. The <a href="privacy.html">privacy policy</a> explains provider access, saved chats, retention and deletion.</p>
   </main>
 
   <footer class="legal-footer">
