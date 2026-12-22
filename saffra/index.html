@@ -525,24 +525,11 @@
       .adapt-arrow { transform: rotate(90deg); margin: -2px auto; }
     }
 
-    /* Completeness track — companion to .adapt-flow: what is already IN a
-       recipe before you ask, as against what adaptation does to it.
-       Reuses .adapt-flow / .adapt-card / .adapt-stage-label; only the track,
-       .build-w bars, chips and fan arrows are new.
-       REPURPOSED 2026-08-19: these were weighting bars carrying
-       fabricated percentages for a sourcing pipeline that does not exist. The
-       --w values are now REAL measured coverage rates. A drawn bar reads as
-       evidence, so it must never carry a number nobody measured. The old
-       .build-chip.outlier rule below is dead with the CORE/VARIATION/OUTLIER
-       scoring it styled; left in place only because nothing else claims it. */
+    /* Follow the same aglio e olio recipe shown in Cooking Mode below. */
     .build-track {
       display: grid; grid-template-columns: 1fr 34px 1fr 44px 1.05fr 44px 1.2fr;
       gap: 14px; align-items: center; margin-top: 6px;
     }
-    .build-src { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-    .build-src:first-child { margin-top: 2px; }
-    .build-src-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); opacity: .7; flex-shrink: 0; }
-    .build-w { height: 5px; border-radius: 3px; width: var(--w); background: linear-gradient(90deg, #F5C088, #B8651C); opacity: .85; }
     .build-note { font-size: .68rem; color: var(--muted-fg); margin-top: 10px; line-height: 1.45; }
     .build-chips { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
     .build-chip {
@@ -551,7 +538,6 @@
       font-size: .72rem; font-weight: 600; color: #F5C088;
     }
     .build-chip.core { background: rgba(91,161,95,0.10); border-color: rgba(91,161,95,0.22); color: #8FCB93; }
-    .build-chip.outlier { color: rgba(154,142,128,0.75); text-decoration: line-through; background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.07); }
     .build-fan { width: 44px; height: 88px; color: var(--primary); opacity: .8; }
     .build-fan path { stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .build-fan .adapt-flow-dash { stroke-dasharray: 4 6; animation: adapt-dash 1.4s linear infinite; }
@@ -1042,7 +1028,7 @@
       "name": "How does Saffra use AI?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The core assistant uses a multimodal AI model, with a faster utility model for tasks such as parsing receipt text and condensing the older part of a long chat. Recipe search uses vector embeddings over the curated library. Her voice is a natural-sounding AI voice, and lines she has spoken before are kept ready to replay, while speech recognition uses Apple's Speech framework, which is server-backed — the audio reaches Apple, not us. In Cooking Mode the clip is also re-transcribed by OpenAI's Whisper, for every spoken question rather than only noisy ones, then discarded. Receipt text is read on-device through Apple's Vision framework; shelf photos are sent to the server for vision analysis and are not stored. The recipe catalog is written ahead of time rather than improvised per request, and every recipe carries allergen flags."
+        "text": "With AI sharing on, ask Saffra to suggest a dinner, adapt a recipe or explain a cooking step. She can also help interpret a pantry photo or the text your iPhone reads from a receipt. With sharing off, you can still search by title or ingredient, browse recipes, manage lists and set timers."
       }
     },
     {
@@ -1082,7 +1068,7 @@
       "name": "Do I have to use voice?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. You can use text chat or turn on voice for a session. The “Hey Saffra” wake phrase works only in Cooking Mode. Set timers by voice and follow them on the Lock Screen and, on supported iPhones, in the Dynamic Island. A free account includes one hands-free cooking session. Pro adds unlimited voice cooking."
+        "text": "No. You can use text chat or turn on voice for a session. The “Hey Saffra” wake phrase works only in Cooking Mode. Set timers by voice and follow them on the Lock Screen and, on supported iPhones, in the Dynamic Island. A free account includes one hands-free cooking session. Pro lets you keep cooking hands-free. If you switch off Premium voice or reach its daily allowance, the iOS voice reads the steps instead."
       }
     },
     {
@@ -1098,7 +1084,7 @@
       "name": "What’s included for free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Try a sample kitchen before signing in. A free Apple or Google sign-in gives you access to the recipe library, saved recipes, pantry, grocery list and meal planner. You get 10 chef messages in total, one recipe adaptation, one voice cooking session and the same allergen flags as Pro. Each month you can scan five barcodes and take three fridge photos. Pro adds more chat under fair-use limits, unlimited voice cooking, recipe adaptations, barcode and photo scans, plus receipt scanning, recipe imports from supported sites and weekly meal planning by Saffra."
+        "text": "Try a sample kitchen before signing in. A free Apple or Google sign-in gives you access to the recipe library, saved recipes, pantry, grocery list and meal planner. You get 10 chef messages in total, one recipe adaptation, one voice cooking session and the same allergen flags as Pro. Each month you can scan five barcodes and take three fridge photos. Pro lifts the starter limits on chat, voice cooking and recipe adaptations, and the monthly limits on barcode and fridge scans. It adds receipt scanning, weekly meal planning by Saffra and recipe imports from supported websites, cookbook photos or pasted text. Chat and the premium voice have daily limits."
       }
     },
     {
@@ -1106,7 +1092,7 @@
       "name": "How are Saffra's flagship recipes made?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Saffra separates recipe writing from real-time adaptation. The flagship catalog is drafted in advance, with allergen flags on every recipe. What that buys you is completeness: a measured amount on 99.8% of ingredients, a prep note on 97.2%, an equipment list on every recipe, and a sensory cue for the finish on 99.3% (measured across the shipped catalog on August 19, 2026). When you ask for a dish, Saffra starts from that catalog entry and adapts it to your pantry, equipment, allergies, and skill level."
+        "text": "The recipes are written in advance. In aglio e olio, for example, the instructions tell you to slice the garlic thinly and cook it until it turns pale gold. To try an illustrated recipe, choose “Try Saffra,” search for Guava Duff and tap “Let’s cook.” The sample kitchen includes 760 step illustrations across 200 recipes."
       }
     },
     {
@@ -1122,7 +1108,7 @@
       "name": "What about my data?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sign in with Apple or Google, or try a sample kitchen first without an account. We never sell data. We never use your conversations to train models. We never track you across apps or websites. When you use voice mode, audio is transcribed by Apple's Speech framework, which is server-backed — the audio reaches Apple, not us. In Cooking Mode the clip is also sent to OpenAI's Whisper for a second, more accurate transcription — every spoken question, not only the noisy ones — and discarded afterwards. Receipt photos run through Apple's Vision framework on your phone — only the extracted text leaves the device. Other photos leave only when you send them: a shelf photo you take to stock your pantry is sent to our server, read by OpenAI's vision model, and not stored; a photo you attach in chat goes to the AI model with your message; and a photo you add to one of your own recipes is stored privately with your account. You can delete your account and all of your data from Profile / Me at any time. Read the full Privacy Policy."
+        "text": "Try a sample kitchen without signing in. In your own kitchen, you can search by title or ingredient and manage lists with AI sharing off. If you allow sharing, our server sends OpenAI the content needed for the feature, such as chef messages, pantry details, selected photos or reviewed cookbook text. Apple may process voice commands. In Cooking Mode, OpenAI also transcribes spoken questions and commands the app cannot recognize. Premium voice sends narration text to ElevenLabs or OpenAI, as shown in the app. Turn off AI sharing in Me → Settings → Privacy & Data. Read the full Privacy Policy."
       }
     }
   ]
@@ -1232,9 +1218,9 @@
     <div class="stats-grid">
       <div class="stat-item"><div class="stat-number gradient-text-warm">2,300+</div><div class="stat-label">Searchable recipes</div></div>
       
-      <div class="stat-item"><div class="stat-number gradient-text-warm">99.8%</div><div class="stat-label">Ingredients with measured amounts</div></div>
+      <div class="stat-item"><div class="stat-number gradient-text-warm">200</div><div class="stat-label">Illustrated recipes</div></div>
       <div class="stat-item"><div class="stat-number gradient-text-warm">25+</div><div class="stat-label">Cuisines</div></div>
-      <div class="stat-item"><div class="stat-number gradient-text-warm">99.3%</div><div class="stat-label">Recipes with cues for doneness</div></div>
+      <div class="stat-item"><div class="stat-number gradient-text-warm">760</div><div class="stat-label">Step illustrations</div></div>
     </div>
   </div>
 </div>
@@ -1410,7 +1396,7 @@
         <div class="icon-box green"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
         <h3>A catalog written before you ask</h3>
         
-        <p><strong>2,300+ recipes</strong> across 25+ cuisines, each flagged for allergens and searchable by what you're craving. <strong>99.8%</strong> of ingredients carry a measured amount, <strong>97.2%</strong> say how to prep it, every recipe lists the equipment it needs, and <strong>99.3%</strong> name a cue for what done looks like. Then she adapts the one you pick to your pantry, your skill, and your equipment.</p>
+        <p>Browse <strong>2,300+ recipes</strong> across 25+ cuisines. Check the ingredients, equipment and cooking cues before you start. Ask Saffra to adapt a dish to your pantry and skill level with AI sharing turned on.</p>
       </div>
       <div class="intelligence-card anim anim-d3">
         <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
@@ -1431,33 +1417,33 @@
         <div class="icon-box green"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg></div>
         
         <h3>A voice for a busy kitchen</h3>
-        <p>Saffra speaks in a <strong>natural-sounding AI voice</strong>. In Cooking Mode she listens for "hey saffra", and voice timers show up on your Lock Screen and in the Dynamic Island.</p>
+        <p>Say “Hey Saffra” in Cooking Mode to ask for the next step or set a timer. Pro includes a daily allowance of premium narration. You can also listen with the iOS voice.</p>
       </div>
     </div>
 
     <div class="adapt-flow anim anim-d2">
-      <div class="chat-label">What's in a Saffra recipe</div>
+      <div class="chat-label">Inside the aglio e olio recipe</div>
       <div class="build-track">
         <div>
           <div class="adapt-stage-label">Ingredients</div>
           <div class="adapt-card">
-            <div aria-hidden="true">
-              <div class="build-src"><span class="build-src-dot"></span><span class="build-w" style="--w:99.8%"></span></div>
-              <div class="build-src"><span class="build-src-dot"></span><span class="build-w" style="--w:97.7%"></span></div>
-              <div class="build-src"><span class="build-src-dot"></span><span class="build-w" style="--w:97.2%"></span></div>
+            <div class="build-chips">
+              <span class="build-chip core">Garlic</span>
+              <span class="build-chip">10 cloves</span>
+              <span class="build-chip">Thinly sliced</span>
             </div>
-            <p class="build-note">An amount, a unit, and how to prep it</p>
+            <p class="build-note">Prep for four servings</p>
           </div>
         </div>
         <svg class="adapt-arrow" viewBox="0 0 34 24" aria-hidden="true" focusable="false"><path class="adapt-flow-dash" d="M2 12h22"/><path d="M22 6l6 6-6 6"/></svg>
         <div>
-          <div class="adapt-stage-label">Every recipe</div>
+          <div class="adapt-stage-label">Before you start</div>
           <div class="adapt-card">
             <div class="build-chips">
-              <span class="build-chip core">Equipment listed</span>
-              <span class="build-chip">Allergens flagged</span>
+              <span class="build-chip core">Large skillet</span>
+              <span class="build-chip">Tongs</span>
             </div>
-            <p class="build-note">The kit you need, before you start</p>
+            <p class="build-note">Set out your equipment</p>
           </div>
         </div>
         <svg class="adapt-arrow" viewBox="0 0 34 24" aria-hidden="true" focusable="false"><path class="adapt-flow-dash" d="M2 12h22"/><path d="M22 6l6 6-6 6"/></svg>
@@ -1465,11 +1451,11 @@
           <div class="adapt-stage-label">The finish</div>
           <div class="adapt-card">
             <div class="build-chips">
-              <span class="build-chip">Golden</span>
-              <span class="build-chip">Fragrant</span>
-              <span class="build-chip">Pulls away</span>
+              <span class="build-chip">Glossy</span>
+              <span class="build-chip">Creamy</span>
+              <span class="build-chip">Coats the pasta</span>
             </div>
-            <p class="build-note">What done looks like, not just how long</p>
+            <p class="build-note">How to tell the sauce is ready</p>
           </div>
         </div>
         <svg class="adapt-arrow" viewBox="0 0 34 24" aria-hidden="true" focusable="false"><path class="adapt-flow-dash" d="M2 12h22"/><path d="M22 6l6 6-6 6"/></svg>
@@ -1485,8 +1471,8 @@
 
     <div class="intel-stats anim anim-d3">
       <div class="intel-stat">
-        <div class="intel-stat-num gradient-text-warm">97.2%</div>
-        <div class="intel-stat-label">Ingredients With Prep Notes</div>
+        <div class="intel-stat-num gradient-text-warm">760</div>
+        <div class="intel-stat-label">Step illustrations</div>
       </div>
       <div class="intel-stat">
         <div class="intel-stat-num gradient-text-warm">11</div>
@@ -1507,7 +1493,7 @@
     <div style="text-align:center" class="anim">
       <span class="section-label">Cooking Mode</span>
       <h2 class="section-title">One step at a time.<br><span class="gradient-text-warm">Your hands stay free.</span></h2>
-      <p class="section-desc" style="margin:14px auto 0">Tap “Let’s cook” to see one step at a time, with just the ingredients you need for that step. On illustrated recipes you’ll also see a picture to follow.</p>
+      <p class="section-desc" style="margin:14px auto 0">Tap “Let’s cook” to see one step at a time. Follow pictures in 200 illustrated recipes, even offline. If you stop, tap “Resume cooking” to pick up where you left off.</p>
     </div>
 
     <div class="fd-grid">
@@ -1515,7 +1501,7 @@
         <ul class="fd-points">
           <li>
             <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 1v22M19 12a7 7 0 0 1-14 0M9 8a3 3 0 0 1 6 0v4a3 3 0 0 1-6 0V8z"/></svg></div>
-            <div><h3>She reads every step aloud</h3><p>Saffra narrates in her signature voice, then listens. "Hey saffra, next step." "Replay that." "How long on the timer?"</p></div>
+            <div><h3>She reads every step aloud</h3><p>Saffra reads the step, then listens. "Hey saffra, next step." "Replay that." "How long on the timer?"</p></div>
           </li>
           <li>
             <div class="icon-box green"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M8 6V4M16 6V4"/></svg></div>
@@ -1742,7 +1728,7 @@
       <div class="feature-card anim anim-d4">
         <div class="icon-box"><svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></div>
         <h3>Your own recipes, too</h3>
-        <p>Type in a family favorite, with a photo if you like, or write one with Saffra in chat. With Pro, import recipes from supported websites. They stay private to your account.</p>
+        <p>Type in a family favorite or write one with Saffra in chat. With Pro, import from a supported website, a cookbook photo or pasted text. Review the text before you send it.</p>
       </div>
       <div class="feature-card anim anim-d1">
         <div class="icon-box green"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h10M7 17h6"/></svg></div>
@@ -1777,7 +1763,7 @@
       <h2 class="section-title">Cook with Saffra in <span class="gradient-text-warm">4 steps.</span></h2>
     </div>
     <div class="steps">
-      <div class="step anim"><div class="step-num">1</div><h3>Describe your kitchen</h3><p>A one-minute chat covers your diet, allergies, equipment, skill, and the cuisines you love.</p></div>
+      <div class="step anim"><div class="step-num">1</div><h3>Choose your setup</h3><p>Sign in and share your food preferences, or tap “Set up later.” You can add them anytime in Me → Food preferences.</p></div>
       <div class="step anim"><div class="step-num">2</div><h3>Ask what to cook</h3><p>She checks your pantry and your time, then picks a dish from the catalog that fits you.</p></div>
       <div class="step anim"><div class="step-num">3</div><h3>Cook hands-free</h3><p>Hands-free cooking reads you each step. Set timers by voice. Ask "why does this matter?" any time.</p></div>
       <div class="step anim"><div class="step-num">4</div><h3>Save what you loved</h3><p>Rate the result. She remembers. Future suggestions lean into what worked, and quietly skip what didn't.</p></div>
@@ -1792,7 +1778,7 @@
     <div style="text-align:center" class="anim">
       <span class="section-label">Pricing</span>
       <h2 class="section-title">Simple <span class="gradient-text-warm">pricing.</span></h2>
-      <p class="section-desc" style="margin:14px auto 0">Start free. Upgrade when you're ready to cook with her every day.</p>
+      <p class="section-desc" style="margin:14px auto 0">Prices shown in US dollars. The App Store shows your local price and any eligible trial before you subscribe.</p>
       <div class="pricing-toggle-wrap">
         <div class="pricing-toggle" role="group" aria-label="Billing period">
           <button class="toggle-btn" id="toggleMonthly" aria-pressed="false" onclick="setPricing('monthly')">Monthly</button>
@@ -1823,14 +1809,14 @@
         <h3>Pro</h3><p class="price-sub">For everyday cooks</p>
         <div class="price-amount gradient-text-warm">$29.99</div><div class="price-period">/year</div>
         <ul class="price-features">
-          <li>Keep chatting after your first 10 messages</li>
-          <li>Cook hands-free with Saffra's signature voice, every time</li>
-          <li>Unlimited recipe adaptations</li>
-          <li>Import recipes from supported websites</li>
-          <li>Receipt scanning, unlimited barcode &amp; photo scans</li>
+          <li>More chef messages, subject to daily limits</li>
+          <li>Hands-free cooking with a daily premium voice allowance</li>
+          <li>Adapt more recipes to your kitchen</li>
+          <li>Import from links, cookbook photos or pasted text</li>
+          <li>Receipt scanning and no monthly cap on barcode or fridge scans</li>
           <li>Saffra fills your week's meal plan</li>
           <li>Voice timers in the Dynamic Island</li>
-          <li id="proTrialLine">7-day free trial · cancel anytime</li>
+          <li id="proTrialLine">7-day trial for eligible new subscribers</li>
         </ul>
         <a href="https://apps.apple.com/app/id6792760857" class="btn-warm" target="_blank" rel="noopener">Download on the App Store</a>
       </div>
@@ -1849,7 +1835,7 @@
     <div class="faq-list">
       <div class="faq-item"><button class="faq-q">How is Saffra different from a recipe site or a general chatbot?<span class="faq-icon">+</span></button><div class="faq-a"><p>Saffra starts with a library of recipes written in advance. She looks at your pantry, equipment and available time before suggesting a dish. In Cooking Mode you can ask questions about the step you’re on, request a swap or start a timer with your voice.</p></div></div>
 
-      <div class="faq-item"><button class="faq-q">How does Saffra use AI?<span class="faq-icon">+</span></button><div class="faq-a"><p>The core assistant uses a <strong>multimodal AI model</strong>, with a faster utility model for tasks such as parsing receipt text and condensing the older part of a long chat. Recipe search uses <strong>vector embeddings</strong> over the curated library. Her voice is a natural-sounding AI voice, and lines she has spoken before are kept ready to replay, while speech recognition uses <strong>Apple's Speech framework</strong>, which is server-backed — the audio reaches Apple, not us. In Cooking Mode the clip is also re-transcribed by OpenAI's Whisper, for every spoken question rather than only noisy ones, then discarded. Receipt text is read on-device through Apple's Vision framework; shelf photos are sent to the server for vision analysis and are not stored. The recipe catalog is written ahead of time rather than improvised per request, and every recipe carries allergen flags.</p></div></div>
+      <div class="faq-item"><button class="faq-q">How does Saffra use AI?<span class="faq-icon">+</span></button><div class="faq-a"><p>With AI sharing on, ask Saffra to suggest a dinner, adapt a recipe or explain a cooking step. She can also help interpret a pantry photo or the text your iPhone reads from a receipt. With sharing off, you can still search by title or ingredient, browse recipes, manage lists and set timers.</p></div></div>
 
       <div class="faq-item"><button class="faq-q">How accurate is the cooking advice?<span class="faq-icon">+</span></button><div class="faq-a"><p>Saffra searches her recipe catalog and uses dedicated tools for techniques and substitutions. She can still make mistakes. Check ingredient labels, allergens and cooking temperatures yourself.</p></div></div>
 
@@ -1859,18 +1845,18 @@
 
       <div class="faq-item"><button class="faq-q">How does she know what's in my pantry?<span class="faq-icon">+</span></button><div class="faq-a"><p>You tell her, and it's quick. Snap a grocery receipt and your phone reads the lines, then a lightweight AI model turns them into clean items (the photo never leaves your phone). Scan a barcode and she looks it up in Open Food Facts, so the item lands in your pantry pre-tagged with category, expiration, and allergen flags. Photograph a shelf and she names what she sees. That photo does go to our server, where a vision model reads it before you confirm the list, and it isn't stored. Or just type things in. As you cook, she tracks what's used and what's running low, and anything going off gets pitched for tonight's dinner instead of the trash.</p></div></div>
 
-      <div class="faq-item"><button class="faq-q">Do I have to use voice?<span class="faq-icon">+</span></button><div class="faq-a"><p>No. You can use text chat or turn on voice for a session. The “Hey Saffra” wake phrase works only in Cooking Mode. Set timers by voice and follow them on the Lock Screen and, on supported iPhones, in the Dynamic Island. A free account includes one hands-free cooking session. Pro adds unlimited voice cooking.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Do I have to use voice?<span class="faq-icon">+</span></button><div class="faq-a"><p>No. You can use text chat or turn on voice for a session. The “Hey Saffra” wake phrase works only in Cooking Mode. Set timers by voice and follow them on the Lock Screen and, on supported iPhones, in the Dynamic Island. A free account includes one hands-free cooking session. Pro lets you keep cooking hands-free. If you switch off Premium voice or reach its daily allowance, the iOS voice reads the steps instead.</p></div></div>
 
       <div class="faq-item"><button class="faq-q">What about allergies and food safety?<span class="faq-icon">+</span></button><div class="faq-a"><p>Allergies you declare are <strong>hard rules</strong>. Saffra either names a substitution or declines the recipe and offers an alternative. For serious allergies (peanut, tree nut, shellfish, sesame, and gluten for celiac users), it also flags cross-contamination risks in shared oils, fryers, and cutting boards. Adapted recipes carry a persistent allergen notice, and recipes include target internal temperatures where appropriate. Saffra is an AI, so always verify allergens and cooking temperatures yourself, and don't treat it as medical or dietary advice.</p></div></div>
 
       <div class="faq-item"><button class="faq-q">What’s included for free?<span class="faq-icon">+</span></button><div class="faq-a"><p>Try a sample kitchen before signing in. A free Apple or Google sign-in gives you access to the recipe library, saved recipes, pantry, grocery list and meal planner. You get <strong>10 chef messages in total</strong>, one recipe adaptation, one voice cooking session and the same allergen flags as Pro. Each month you can scan five barcodes and take three fridge photos.</p>
-          <p>Pro adds more chat under fair-use limits, unlimited voice cooking, recipe adaptations, barcode and photo scans, plus receipt scanning, recipe imports from supported sites and weekly meal planning by Saffra.</p></div></div>
+          <p>Pro lifts the starter limits on chat, voice cooking and recipe adaptations, and the monthly limits on barcode and fridge scans. It adds receipt scanning, weekly meal planning by Saffra and recipe imports from supported websites, cookbook photos or pasted text. Chat and the premium voice have daily limits.</p></div></div>
 
-      <div class="faq-item"><button class="faq-q">How are Saffra's flagship recipes made?<span class="faq-icon">+</span></button><div class="faq-a"><p>Saffra separates recipe writing from real-time adaptation. The flagship catalog is drafted in advance, with allergen flags on every recipe. What that buys you is completeness: a measured amount on 99.8% of ingredients, a prep note on 97.2%, an equipment list on every recipe, and a sensory cue for the finish on 99.3% (measured across the shipped catalog on August 19, 2026). When you ask for a dish, Saffra starts from that catalog entry and adapts it to your pantry, equipment, allergies, and skill level.</p></div></div>
+      <div class="faq-item"><button class="faq-q">How are Saffra's flagship recipes made?<span class="faq-icon">+</span></button><div class="faq-a"><p>The recipes are written in advance. In aglio e olio, for example, the instructions tell you to slice the garlic thinly and cook it until it turns pale gold. To try an illustrated recipe, choose “Try Saffra,” search for Guava Duff and tap “Let’s cook.” The sample kitchen includes 760 step illustrations across 200 recipes.</p></div></div>
 
       <div class="faq-item"><button class="faq-q">Is Saffra available now?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes. Saffra is out now on the App Store for iPhone and needs iOS 18.6 or later. No timing has been announced for other platforms.</p></div></div>
 
-      <div class="faq-item"><button class="faq-q">What about my data?<span class="faq-icon">+</span></button><div class="faq-a"><p>Sign in with Apple or Google, or try a sample kitchen first without an account. We never sell data. We never use your conversations to train models. We never track you across apps or websites. When you use voice mode, audio is transcribed by <strong>Apple's Speech framework</strong>, which is server-backed — the audio reaches Apple, not us. In Cooking Mode the clip is also sent to OpenAI's Whisper for a second, more accurate transcription — every spoken question, not only the noisy ones — and discarded afterwards. Receipt photos run through Apple's Vision framework on your phone — only the extracted text leaves the device. Other photos leave only when you send them: a shelf photo you take to stock your pantry is sent to our server, read by OpenAI's vision model, and not stored; a photo you attach in chat goes to the AI model with your message; and a photo you add to one of your own recipes is stored privately with your account. You can delete your account and all of your data from Profile / Me at any time. Read the full <a href="privacy.html" style="color:#F5C088;text-decoration:underline">Privacy Policy</a>.</p></div></div>
+      <div class="faq-item"><button class="faq-q">What about my data?<span class="faq-icon">+</span></button><div class="faq-a"><p>Try a sample kitchen without signing in. In your own kitchen, you can search by title or ingredient and manage lists with AI sharing off. If you allow sharing, our server sends OpenAI the content needed for the feature, such as chef messages, pantry details, selected photos or reviewed cookbook text. Apple may process voice commands. In Cooking Mode, OpenAI also transcribes spoken questions and commands the app cannot recognize. Premium voice sends narration text to ElevenLabs or OpenAI, as shown in the app. Turn off AI sharing in Me → Settings → Privacy &amp; Data. Read the full <a href="privacy.html" style="color:#F5C088;text-decoration:underline">Privacy Policy</a>.</p></div></div>
     </div>
   </div>
 </section>
@@ -2003,7 +1989,7 @@
     var trialBadge = document.getElementById('proTrialBadge');
     var trialLine = document.getElementById('proTrialLine');
     if (trialBadge) trialBadge.style.display = mode === 'yearly' ? '' : 'none';
-    if (trialLine) trialLine.textContent = mode === 'yearly' ? '7-day free trial · cancel anytime' : 'Cancel anytime';
+    if (trialLine) trialLine.textContent = mode === 'yearly' ? '7-day trial for eligible new subscribers' : 'Cancel anytime';
     ['Monthly', 'Yearly'].forEach(function (label) {
       var button = document.getElementById('toggle' + label);
       var active = mode === label.toLowerCase();

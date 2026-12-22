@@ -1,0 +1,102 @@
+{
+  "schema": "wingmate-website-screenshots/v1",
+  "preparedDate": "2026-12-22",
+  "sourceRepository": "Wingmate",
+  "version": "1.6.1",
+  "build": 51,
+  "sourceCommit": "32406dd0b4310f8c3274fd89e317aa092d6ec24e",
+  "description": "Fictional conversations in the iPhone simulator. The keyboard and Ava examples from 1.6 also appear in the 1.6.1 release gallery. Jade, memory, and texting voice are from 1.6.1.",
+  "frames": [
+    {
+      "id": "keyboard-main-first",
+      "sourceDimensions": [
+        1320,
+        2868
+      ],
+      "alt": "In a sample chat with Sophia, Wingmate Keyboard shows Eli’s flirty and playful replies. Screen assist is on.",
+      "output": [
+        {
+          "path": "assets/showcase/wingmate-keyboard-main-first-20261222.webp",
+          "width": 420,
+          "height": 913,
+          "sha256": "eda537087050854631d63f693c0b8a303bcba032daae3185b710b0fd4f9b18ec"
+        }
+      ],
+      "sourceRawSHA256": "988c90a455eeaf63460ccf6e0bc7366d185bf1de9da22a9063fbc02953aedd16"
+    },
+    {
+      "id": "reply-example",
+      "sourceDimensions": [
+        1320,
+        2868
+      ],
+      "alt": "Ava suggests answering Olivia’s Tinder question about a perfect Sunday with a walk for coffee and a nod to her pancake joke.",
+      "output": [
+        {
+          "path": "assets/showcase/wingmate-reply-example-20261222.webp",
+          "width": 420,
+          "height": 913,
+          "sha256": "e9b96e44b37a56154fcae20ae3c547304108ea7a7436b41b2a56961510481455"
+        }
+      ],
+      "sourceRawSHA256": "63aea253658a7571782bbb9ecb16151ce66598e406ad107f57d39e228fc8d4fe"
+    },
+    {
+      "id": "jade",
+      "sourceDimensions": [
+        1320,
+        2868
+      ],
+      "alt": "Jade turns a vague invitation into a date with Emma on Hinge, suggesting a wine bar with a patio on Thursday.",
+      "output": [
+        {
+          "path": "wingmate/assets/v161/jade.webp",
+          "width": 828,
+          "height": 1799,
+          "sha256": "f6ed6971f5a4ebeeca1d545df666be692a9ba902dcc11f61625fd27fea20c8f5"
+        },
+        {
+          "path": "assets/showcase/wingmate-jade-20261222.webp",
+          "width": 420,
+          "height": 913,
+          "sha256": "b06a20771154daf2b11f669ad934f818deb1a302ae9081102f20e194a28e5150"
+        }
+      ],
+      "sourceRawSHA256": "579d525c063691c142547969ec45c9e98dc3bab43af42ce99efdf953823c3e7d"
+    },
+    {
+      "id": "voice",
+      "sourceDimensions": [
+        1320,
+        2868
+      ],
+      "alt": "Your texting voice, with four sample texts and a note asking for lowercase, playful replies without periods.",
+      "output": [
+        {
+          "path": "wingmate/assets/v161/voice.webp",
+          "width": 828,
+          "height": 1799,
+          "sha256": "13e48447afc0804cb3da6d04145eba272eda370ade30c0b0ac2af33a71063ef3"
+        }
+      ],
+      "sourceRawSHA256": "2fdb21f38a35577bc4410e2277411efccbbca3dfe569bc6084fddd7ce7e721af"
+    },
+    {
+      "id": "memory",
+      "sourceDimensions": [
+        1320,
+        2868
+      ],
+      "alt": "Coach Memory lists five details about Olivia, including her Sunday runs and favorite iced oat latte, above five saved chats.",
+      "output": [
+        {
+          "path": "wingmate/assets/v161/memory.webp",
+          "width": 828,
+          "height": 1799,
+          "sha256": "f9a0d1c0d206c134c19830b8cdfb177b2393331dc125b3fde29720f62199fd62"
+        }
+      ],
+      "sourceRawSHA256": "dae80c17e9799c67c590fe20bcf6b31d7db191fb43f094938651d77f5453e237"
+    }
+  ]
+}

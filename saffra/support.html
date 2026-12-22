@@ -41,7 +41,7 @@
 <main id="main" tabindex="-1">
   <div class="container">
     <h1>Support</h1>
-    <p class="last-updated">Last updated: December 12, 2026</p>
+    <p class="last-updated">Last updated: December 22, 2026</p>
 
     <div class="draft-note">
       Email <a href="mailto:support@hypersage.ai">support@hypersage.ai</a> for a reply from the Saffra team. We offer support by email only.
@@ -59,6 +59,16 @@
       <li>Whether you were on Wi-Fi or cellular, if it looked like a connection problem.</li>
     </ul>
 
+    <h2>Getting started</h2>
+    <p>Choose <strong>Try Saffra</strong> to explore a sample kitchen without signing in. Search for <strong>Guava Duff</strong> and tap <strong>Let’s cook</strong> to see the illustrated steps. To return to a recipe you started, reopen it and tap <strong>Resume cooking</strong>.</p>
+    <p>Sign in for your own pantry, recipes and lists. Tap <strong>Set up later</strong> to skip food preferences. Add them anytime under <strong>Me → Food preferences</strong>.</p>
+
+    <h3>How do I import a cookbook page with Pro?</h3>
+    <p>Open <strong>Recipes → Import → Import from a photo or text</strong>. Choose a photo or paste the recipe. Review the text and correct any mistakes. With AI sharing enabled, tapping <strong>Import recipe</strong> sends the text through our server to OpenAI. The cookbook photo stays on your iPhone.</p>
+
+    <h3>Why did Saffra’s voice change?</h3>
+    <p>Pro includes a daily allowance of premium narration. When you reach it, the iOS voice reads the remaining steps. You can also switch off <strong>Premium voice</strong> in <strong>Me → Settings → Voice</strong>.</p>
+
     <h2>If Saffra isn't working</h2>
 
     <h3>Start here</h3>
@@ -74,7 +84,7 @@
     <p>For a receipt, you can choose an existing image with the photo picker. If a page is unreadable, lay it flat in good light and rescan. For a multipage receipt in version 1.4, you can also continue with just the readable pages.</p>
 
     <h3>Voice cooking doesn't hear me</h3>
-    <p>Hands-free cooking needs two permissions, both in iPhone Settings → Saffra: <strong>Microphone</strong> and <strong>Speech Recognition</strong>. If either is off, Saffra can't listen. Speech recognition is handled by Apple's Speech framework, which is server-backed — see "Where your data goes" below.</p>
+    <p>Hands-free cooking needs two permissions, both in iPhone Settings → Saffra: <strong>Microphone</strong> and <strong>Speech Recognition</strong>. If either is off, Saffra can't listen. Voice cooking also needs AI sharing enabled in Me → Settings → Privacy &amp; Data. See “Where your data goes” below for details.</p>
 
     <h3>My grocery list won't save to Reminders</h3>
     <p>The export needs <strong>Reminders</strong> access in iPhone Settings → Saffra. You can also share the list as plain text, or send it to Instacart if that app is installed.</p>
@@ -94,9 +104,9 @@
     <p>Saffra is free to use with limits. <strong>Saffra Pro</strong> is optional and is sold only through the App Store, in two forms: a <strong>monthly</strong> subscription and an <strong>annual</strong> subscription. Prices are shown in-app on the upgrade screen, in your local currency, before you buy anything.</p>
 
     <h3>Restoring a purchase</h3>
-    <p>If you already paid and Saffra is showing you as free — after reinstalling, changing phones, or restoring a backup — open <strong>Settings → Saffra Pro → Restore purchases</strong>.</p>
+    <p>If you already paid and Saffra is showing you as free — after reinstalling, changing phones, or restoring a backup — sign in to the original Saffra account and open <strong>Me → Settings → Saffra Pro → Restore purchases</strong>.</p>
     <ul>
-      <li>You must be signed in to the <strong>same Apple ID</strong> that made the purchase. Restore checks Apple's records for that Apple ID, not your Saffra account.</li>
+      <li>Use the <strong>same Apple Account</strong> that made the purchase. Apple checks its purchase records for that account.</li>
       <li>If you see "No previous purchases found on this Apple ID", you're on a different Apple ID than the one that paid.</li>
       <li>If you see that we found a purchase but couldn't reach our server, that's a connection problem on our side of the handshake — check your connection and tap Restore again.</li>
       <li>If Restore still doesn't re-unlock Pro, email us with your App Store receipt or order ID and we'll sort it out.</li>
@@ -141,8 +151,8 @@
       <li><strong>OpenAI (chat)</strong> — your chat messages, plus a summary of your profile and pantry, are sent to OpenAI to generate and adapt the chef's replies. With AI sharing enabled, online search can send your search words to OpenAI to find recipes with a similar meaning. In version 1.4, searches with AI sharing off run on your iPhone. With your permission, OpenAI also processes text for recipe imports.</li>
       <li><strong>ElevenLabs or OpenAI (premium voice)</strong> — the text Saffra reads aloud with the premium voice. If you've accepted the updated voice disclosure in the app, that provider is ElevenLabs; otherwise, including on earlier versions of the app, it is OpenAI. Turn off Premium voice in Settings → Voice to use on-device iOS voices only, in which case no text leaves your device to be spoken.</li>
       
-      <li><strong>Apple (speech recognition)</strong> — the audio you speak in voice mode. The app does not request on-device recognition, so Apple's Speech framework runs server-backed and the audio reaches Apple; it does not reach us.</li>
-      <li><strong>OpenAI (Whisper)</strong> — the audio you speak in Cooking Mode, sent for a second, more accurate transcription. It runs for <em>every</em> spoken question, not only when Apple's transcript is poor, and also whenever Apple returns nothing or something Saffra can't parse; a cleanly recognized &ldquo;next&rdquo; or &ldquo;back&rdquo; is not sent, and composer dictation is never sent. The audio is not retained.</li>
+      <li><strong>Apple (speech recognition)</strong> — the audio you speak in voice mode. Apple’s Speech framework may send audio to Apple for recognition. This recognition stream does not pass through our servers.</li>
+      <li><strong>OpenAI (Whisper)</strong> — the audio you speak in Cooking Mode, sent for a second, more accurate transcription. It runs for <em>every</em> spoken question, not only when Apple's transcript is poor, and also whenever Apple returns nothing or something Saffra can't parse; a cleanly recognized &ldquo;next&rdquo; or &ldquo;back&rdquo; is not sent, and composer dictation is never sent. Our transcription service does not save the raw audio after the request. See the <a href="privacy.html">Privacy Policy</a> for provider retention.</li>
       <li><strong>OpenAI (vision)</strong> — the photo you take of a fridge or pantry shelf when you ask Saffra to identify what's on it, and any photo you attach to a message in the chat tab. With your AI data-sharing permission, our server sends the selected image to OpenAI for that request. See the Privacy Policy for provider retention details.</li>
       <li><strong>Apple and Google</strong> — sign-in.</li>
       <li><strong>USDA FoodData Central</strong> (ingredient names, for nutrition) and <strong>Open Food Facts</strong> (just the barcode number). No personal data either way.</li>

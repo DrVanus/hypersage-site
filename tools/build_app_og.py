@@ -363,7 +363,7 @@ CARDS = {
         "sub": "Debate Cleopatra and Socrates. Solve a case with Sherlock Holmes. Meet 470 AI characters or create your own.",
     },
     "gemburrow": {
-        "art": "shots/shot-20261211-career.webp",
+        "art": "shots/shot-20261222-career.webp",
         "css": """
   @font-face { font-family: Baloo; src: url('fonts/baloo-2-latin.woff2') format('woff2'); font-weight: 500 800; font-display: block; }
   @font-face { font-family: Inter; src: url('fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-display: block; }

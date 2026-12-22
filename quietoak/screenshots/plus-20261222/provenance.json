@@ -1,0 +1,202 @@
+{
+  "schema": "quietoak-website-screenshots/v1",
+  "preparedDate": "2026-12-22",
+  "sourceRepository": "anchor-ios",
+  "configuration": "Debug",
+  "description": "iPhone 17 simulator running Quietoak Plus with a local StoreKit Test monthly subscription. The app verified the subscription before and after the gallery. All example entries and conversation content are fictional. Full-screen WebP renditions.",
+  "builds": {
+    "38": {
+      "version": "1.0.2",
+      "sourceCommit": "69ea93aa53625f076abcf8827ae13438420df35e",
+      "captured": "2026-12-22"
+    }
+  },
+  "frames": [
+    {
+      "id": "01-chat",
+      "alt": "In Quietoak Plus, Willow is labeled as an AI companion. After a hard day, she offers a paced breathing practice with four steps and a one-minute recording.",
+      "sourceBuild": "38",
+      "sourceDimensions": [
+        1206,
+        2622
+      ],
+      "output": [
+        {
+          "path": "quietoak/screenshots/plus-20261222/01-chat.webp",
+          "width": 1206,
+          "height": 2622,
+          "sha256": "9cdac3fa75e50768c9c8ab1cb37c284634fa93a7ddb17e3735156105daee2b94"
+        },
+        {
+          "path": "quietoak/screenshots/plus-20261222/01-chat-720.webp",
+          "width": 720,
+          "height": 1565,
+          "sha256": "a52a30737a21406e2c8eb13420138391353c87d767213c73e620aa31210bc6c4"
+        },
+        {
+          "path": "assets/showcase/quietoak-plus-01-chat-20261222.webp",
+          "width": 420,
+          "height": 913,
+          "sha256": "d5f768a76258aaf72dd8d53c661105e237edf55b8398e83b04bf7c4ed62f502c"
+        }
+      ],
+      "sourceRawSHA256": "38ae923c91de070de805c6326f42e8b219f5b2a27f8ccee295f879d4a6811a6c"
+    },
+    {
+      "id": "02-exhale",
+      "alt": "Paced Breathing with Willow on a lake, showing the breathing circle and Pause button.",
+      "sourceBuild": "38",
+      "sourceDimensions": [
+        1206,
+        2622
+      ],
+      "output": [
+        {
+          "path": "quietoak/screenshots/plus-20261222/02-exhale.webp",
+          "width": 1206,
+          "height": 2622,
+          "sha256": "73e3070b0c828f3e4786dc94cd2e89f17678cdc6b6d2dd7b6e968bfc49fde56a"
+        },
+        {
+          "path": "quietoak/screenshots/plus-20261222/02-exhale-720.webp",
+          "width": 720,
+          "height": 1565,
+          "sha256": "a519cba213b46a1a8e303dc22f09baf964f297afdc1945fbf0fd687af1f0c2bd"
+        },
+        {
+          "path": "assets/showcase/quietoak-plus-02-exhale-20261222.webp",
+          "width": 420,
+          "height": 913,
+          "sha256": "cd20840b573c576d8527c9c99f413f97ee98e1602a5ec68352379ab9399f5dc2"
+        }
+      ],
+      "sourceRawSHA256": "9b6437921700dc185b1d825f1adde19be58b88f37675601bd346cd741b82c175"
+    },
+    {
+      "id": "03-today",
+      "alt": "Quietoak in dark mode showing a completed Wise Mind practice, today’s mood and the option to edit it.",
+      "sourceBuild": "38",
+      "sourceDimensions": [
+        1206,
+        2622
+      ],
+      "output": [
+        {
+          "path": "quietoak/screenshots/plus-20261222/03-today.webp",
+          "width": 1206,
+          "height": 2622,
+          "sha256": "747d7f41d742961c494ab39bd7523e65eb9b86242077f5fec9968e577e50a1ae"
+        },
+        {
+          "path": "quietoak/screenshots/plus-20261222/03-today-720.webp",
+          "width": 720,
+          "height": 1565,
+          "sha256": "c97c22d0dedc9d60e8cdc0d0620a6e2650ec2bc04a56ac0374a60130fd0154d0"
+        },
+        {
+          "path": "assets/showcase/quietoak-plus-03-today-20261222.webp",
+          "width": 420,
+          "height": 913,
+          "sha256": "405de2faa070a92359f35c9e72e0d37f184fddec9135a7166c2b31826043b90e"
+        }
+      ],
+      "sourceRawSHA256": "0fed40283b8e77906bc48be1fe7f58eb2bdbd859f7633ae5c6e83557f12566b9"
+    },
+    {
+      "id": "04-audio",
+      "alt": "The Skills tab shows Wise Mind and STOP practices, with guided audio led by Willow.",
+      "sourceBuild": "38",
+      "sourceDimensions": [
+        1206,
+        2622
+      ],
+      "output": [
+        {
+          "path": "quietoak/screenshots/plus-20261222/04-audio.webp",
+          "width": 1206,
+          "height": 2622,
+          "sha256": "fb20491b0b0f238169d30501e2bbfa58fc6d93b9038277744cedda12323f7be3"
+        },
+        {
+          "path": "quietoak/screenshots/plus-20261222/04-audio-720.webp",
+          "width": 720,
+          "height": 1565,
+          "sha256": "11ab1705495e070c640c407db88d620e1af1803e6ab9f94ffbee269fbb94ea49"
+        }
+      ],
+      "sourceRawSHA256": "e68d66075ebd93acbc0c1e8da6823c16dc365ae2ffce5a2fdec6c7763b867c93"
+    },
+    {
+      "id": "05-starters",
+      "alt": "Willow offers conversation starters and a short daily practice. The active Quietoak Plus plan includes 100 messages a day.",
+      "sourceBuild": "38",
+      "sourceDimensions": [
+        1206,
+        2622
+      ],
+      "output": [
+        {
+          "path": "quietoak/screenshots/plus-20261222/05-starters.webp",
+          "width": 1206,
+          "height": 2622,
+          "sha256": "dd55705798121d8ae8d5d0a891b5320fa41d4b81c9d8a3de5295dbcdf53b9e9b"
+        },
+        {
+          "path": "quietoak/screenshots/plus-20261222/05-starters-720.webp",
+          "width": 720,
+          "height": 1565,
+          "sha256": "c77adfd12f4135b74ffbf711a851472c10ebd2121e3b0f27e83b30c5d9fcecb6"
+        }
+      ],
+      "sourceRawSHA256": "8a85a79ac49527f89d4b39df2b498ec2f1762244dcb47335288012b2b7e691e6"
+    },
+    {
+      "id": "06-editor",
+      "alt": "A daily card with a mood selection and individual ratings for sadness, anger, fear, shame and joy.",
+      "sourceBuild": "38",
+      "sourceDimensions": [
+        1206,
+        2622
+      ],
+      "output": [
+        {
+          "path": "quietoak/screenshots/plus-20261222/06-editor.webp",
+          "width": 1206,
+          "height": 2622,
+          "sha256": "2c1f5321a5b7c78c4305e813c81615017e17ea7c1e908ba828e638d8be962162"
+        },
+        {
+          "path": "quietoak/screenshots/plus-20261222/06-editor-720.webp",
+          "width": 720,
+          "height": 1565,
+          "sha256": "dff7e687c19acf8e1066fb6c46afadba5fd14e62ea7647e414c6b0e638d9b2d1"
+        }
+      ],
+      "sourceRawSHA256": "46a839ce334374e5fa82c104cca1729799f8fd11ce5af0ed523e13be4dcce9bf"
+    },
+    {
+      "id": "07-diary",
+      "alt": "The Diary tab showing six check-ins in the past week and a line chart of personal mood ratings.",
+      "sourceBuild": "38",
+      "sourceDimensions": [
+        1206,
+        2622
+      ],
+      "output": [
+        {
+          "path": "quietoak/screenshots/plus-20261222/07-diary.webp",
+          "width": 1206,
+          "height": 2622,
+          "sha256": "cbf8475b51de6807c2678155c565943234a41dcbd8ec235ef613710559a8e7df"
+        },
+        {
+          "path": "quietoak/screenshots/plus-20261222/07-diary-720.webp",
+          "width": 720,
+          "height": 1565,
+          "sha256": "5eb0add734cee0fbed42bc005df743e59ec0330931222fd7d4ad89dd9a1adebd"
+        }
+      ],
+      "sourceRawSHA256": "01cc1d93b1acb33d293120e70c71721ecac350f27f769034d1627d17bdd62c6b"
+    }
+  ]
+}

@@ -14,14 +14,14 @@
   <meta property="og:description" content="How Gemburrow stores progress, uses a random installation ID for leaderboards, handles purchases, and receives reports from Apple.">
   <meta property="og:url" content="https://hypersage.ai/gemburrow/privacy.html">
   <meta property="og:site_name" content="Gemburrow">
-  <meta property="og:image" content="https://hypersage.ai/gemburrow/og-image.png?v=20261213a">
+  <meta property="og:image" content="https://hypersage.ai/gemburrow/og-image.png?v=20261222a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Gemburrow: gem digging, customer orders and optional specimen excavations">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Gemburrow: Privacy Policy">
   <meta name="twitter:description" content="How Gemburrow stores progress, uses a random installation ID for leaderboards, handles purchases, and receives reports from Apple.">
-  <meta name="twitter:image" content="https://hypersage.ai/gemburrow/og-image.png?v=20261213a">
+  <meta name="twitter:image" content="https://hypersage.ai/gemburrow/og-image.png?v=20261222a">
   <meta name="twitter:image:alt" content="Gemburrow: gem digging, customer orders and optional specimen excavations">
   <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
   <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
@@ -47,17 +47,14 @@
 
   <main class="legal" id="main" tabindex="-1">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: October 30, 2026</p>
+    <p class="updated">Last updated December 22, 2026</p>
 
     <div class="callout">
-      <strong>The short version.</strong> Gemburrow has no account and no third-party analytics
-      or advertising SDK. The iPhone app has one in-app purchase, and Apple runs it: we
-      never see or store a card, a name or a billing address. Your progress lives
-      on your device. For the <strong>Daily Dig leaderboard</strong>, the game
-      sends a random ID made on your device, an auto-generated name like
-      <code>MOLE-4F2A</code>, and the numbers from that run. It also uses the same
-      random installation ID to look up your own standing. The public board shows names
-      and scores, not that ID.
+      <strong>The short version.</strong> Gemburrow saves your progress on your device.
+      In the iPhone app from version 1.1.1, you choose whether to share Daily Dig scores
+      each time you start the app. The browser game and earlier iPhone versions post
+      Daily Dig results automatically. Players see a generated name and score.
+      <a href="#daily">See how sharing works and how to remove a score.</a>
     </div>
 
     <h2>What is stored on your device</h2>
@@ -100,41 +97,50 @@
       or Apple ID; the game never has any of those. It is pseudonymous: it links results from the same installation without naming you. It is the key your
       Daily Dig scores are stored under: every score posted from one install
       carries the same identifier and <code>MOLE-</code> name, so the board can
-      tell those scores belong together. It is not shared with anyone else and it
-      is not used to track you across apps or websites. Deleting the iPhone app,
+      tell those scores belong together. The leaderboard service processes this ID. We do not use it to track you across apps or websites. Deleting the iPhone app,
       or clearing your browser's data for this site, discards it; the game then
       generates a new one.
     </p>
 
-    <h2>Daily Dig scores and leaderboard reads</h2>
+    <h2 id="daily">Daily Dig scores and leaderboard reads</h2>
     <p>
-      When you finish a <strong>Daily Dig</strong>, the game posts that run to our
-      leaderboard, hosted on Supabase. The message contains only:
-    </p>
-    <ul>
-      <li>the day the jar belongs to, and that day's shared jar seed;</li>
-      <li>your auto-generated <code>MOLE-</code> name and the random identifier above;</li>
-      <li>the run's results: coins earned and pieces extracted.</li>
-    </ul>
-    <p>
-      Opening <strong>SCORES</strong> fetches leaderboard data and looks up your
-      own standing; refreshing its boards repeats those reads. The personal
-      lookup sends the same installation ID to our leaderboard service and
-      returns your own score and rank. The ID is not displayed on the public board;
-      this lookup does not create a score or a public profile. The League adds
-      together your Daily scores from the last 14 days.
+      <strong>iPhone version 1.1.1 and later.</strong> Sharing starts off.
+      Open <strong>Scores → Daily → Online scores</strong> to read the details.
+      Choose <strong>Keep private</strong> to continue with personal records only.
+      If you choose <strong>Turn on</strong>, the game looks up your ranking and
+      posts new Daily Dig results for the rest of that session. It does not
+      upload runs you finished before turning sharing on.
     </p>
     <p>
-      If a Daily score cannot be
-      sent, the game holds it on your device and retries on launch, reconnection
-      or resume while that Daily is still current. Pending scores expire at the
-      next UTC day. <strong>Excavation, Career, Free Dig and archive results are not
-      uploaded.</strong> A pending Daily score may retry while another mode is
-      open. The game does not send individual tap timings or custom session and career telemetry to our leaderboard service.
+      To stop sharing and cancel retries, go to <strong>Scores → Daily → Turn off</strong>.
+      Sharing also ends when you restart the app. While sharing is on, a failed
+      post can retry when you reconnect or return to the game during that session.
+      Turning sharing off leaves previously posted results on the board.
     </p>
     <p>
-      Scores are stored for the leaderboard and are visible to other players as a
-      name and a number. They are kept until you ask us to remove them. If you would like a score row removed, email
+      <strong>Browser game and earlier iPhone versions.</strong> Finishing today’s
+      Daily Dig automatically submits your result. If delivery fails, the game
+      stores the pending score on your device and can retry when you launch,
+      reconnect or return to the game, even while you play another mode.
+      You can play Career, Free Dig or Excavations without submitting those results.
+    </p>
+    <p>
+      <strong>What the leaderboard receives.</strong> We use Supabase to host the
+      leaderboard. A Daily post includes the day, the seed that generates that
+      day’s jar, your random installation ID, your generated <code>MOLE-</code>
+      name, coins earned and pieces extracted. Pending scores expire at midnight UTC.
+      The game does not post Career, Excavation, Free Dig or archive results.
+    </p>
+    <p>
+      When online scores are active, opening <strong>Scores</strong> or refreshing the
+      boards requests the leaderboard and your own standing. Rank lookups send the
+      installation ID, day and board to Supabase. They do not create a score.
+      Players see generated names and scores. The installation ID stays hidden
+      from the public board. The League combines your posted Daily scores from the
+      past 14 days.
+    </p>
+    <p>
+      We keep posted scores until you ask us to remove them. To request deletion, email
       <a href="mailto:support@hypersage.ai?subject=Gemburrow%20leaderboard%20row">support@hypersage.ai</a>
       with the <code>MOLE-</code> name, day and score shown in the game so we can
       help identify and remove the right rows. Generated names can be shared by more than one player, so we may need to clarify which results are yours.
