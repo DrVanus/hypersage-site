@@ -1,0 +1,207 @@
+{
+  "schema": "quietoak-website-screenshots/v1",
+  "preparedDate": "2026-12-21",
+  "sourceRepository": "anchor-ios",
+  "configuration": "Debug",
+  "description": "Full iPhone simulator captures with fictional data. The example chat uses a scripted reply. Responsive WebP copies preserve the entire app screen.",
+  "builds": {
+    "37": {
+      "version": "1.0.1",
+      "sourceCommit": "9e286b91db662d219a8af99537459501f4f0e741",
+      "captured": "2026-12-17"
+    },
+    "38": {
+      "version": "1.0.2",
+      "sourceCommit": "69ea93aa53625f076abcf8827ae13438420df35e",
+      "captured": "2026-12-21"
+    }
+  },
+  "frames": [
+    {
+      "id": "01-chat",
+      "alt": "Willow, labeled as an AI companion, replies to a message about a hard day. Read aloud and See Plus appear below.",
+      "sourceBuild": "38",
+      "sourceRawSHA256": "44596a23e20364ba6f87cdc26b31899555c7650942c0943ddde2c4581a67959a",
+      "sourceDimensions": [
+        1206,
+        2622
+      ],
+      "output": [
+        {
+          "path": "quietoak/screenshots/release-20261221/01-chat.webp",
+          "width": 1206,
+          "height": 2622,
+          "sha256": "8c2d008d0a3a7e7dc173e6718f68865ce3d382e43b56542adcca680f35f71168"
+        },
+        {
+          "path": "quietoak/screenshots/release-20261221/01-chat-720.webp",
+          "width": 720,
+          "height": 1565,
+          "sha256": "588e68f18cce8371fe28a30bbe292f573b20de2da9b75a318c81ac546fc0f501"
+        },
+        {
+          "path": "assets/showcase/quietoak-journey-1-20261221.webp",
+          "width": 420,
+          "height": 913,
+          "sha256": "0d37c4bee8160cf678ce63f112dc4148069f7cfcbdbe4b1ef90b1e8cb5aaeb78"
+        }
+      ]
+    },
+    {
+      "id": "02-exhale",
+      "alt": "Paced Breathing with Willow on a lake, showing the breathing circle and Pause button.",
+      "sourceBuild": "37",
+      "sourceRawSHA256": "22dccf9aa9d18ebba922f3e5bb198848c311fb945352cc6e64b27c4d8bf4b15e",
+      "sourceDimensions": [
+        1206,
+        2622
+      ],
+      "output": [
+        {
+          "path": "quietoak/screenshots/release-20261221/02-exhale.webp",
+          "width": 1206,
+          "height": 2622,
+          "sha256": "fdfcf2a785fbc3505d0153f8cda40dbd4832e05d5335ad3c8aa11d249e8ad9b1"
+        },
+        {
+          "path": "quietoak/screenshots/release-20261221/02-exhale-720.webp",
+          "width": 720,
+          "height": 1565,
+          "sha256": "5d6dec3bf5f3746c7613e569020ac1922bdaf35849bf216179bf9387646c4fad"
+        },
+        {
+          "path": "assets/showcase/quietoak-journey-2-20261221.webp",
+          "width": 420,
+          "height": 913,
+          "sha256": "bcb7de23b8c155e13349c0afda65294b1de23dfcaebd261e2806ed6adb07b61e"
+        }
+      ]
+    },
+    {
+      "id": "03-today",
+      "alt": "Quietoak in dark mode showing a completed Wise Mind practice, today’s mood and the option to edit it.",
+      "sourceBuild": "38",
+      "sourceRawSHA256": "ad9a8168f23d81db41d3011a1d780b31cd8b3a5e0d372809572c8bc4171df5cd",
+      "sourceDimensions": [
+        1206,
+        2622
+      ],
+      "output": [
+        {
+          "path": "quietoak/screenshots/release-20261221/03-today.webp",
+          "width": 1206,
+          "height": 2622,
+          "sha256": "24d46734bd6952e93ae4ce65a845ce82234d58b15d8255616a843ebe7f5fa35f"
+        },
+        {
+          "path": "quietoak/screenshots/release-20261221/03-today-720.webp",
+          "width": 720,
+          "height": 1565,
+          "sha256": "8017738bfbbd02a70367cd34890a036802ce5490c54a8842058c27b2cc6d9776"
+        },
+        {
+          "path": "assets/showcase/quietoak-journey-3-20261221.webp",
+          "width": 420,
+          "height": 913,
+          "sha256": "0044e6d1d42645416955843061ce90cada040f2de72f73b393f8485053e02551"
+        }
+      ]
+    },
+    {
+      "id": "04-audio",
+      "alt": "The Skills library with guided audio, four short exercises and the Mindfulness collection.",
+      "sourceBuild": "37",
+      "sourceRawSHA256": "b6a40034c42ded384068023e3b7497082f859e95a6ef0841cf0a2d8045d41782",
+      "sourceDimensions": [
+        1206,
+        2622
+      ],
+      "output": [
+        {
+          "path": "quietoak/screenshots/release-20261221/04-audio.webp",
+          "width": 1206,
+          "height": 2622,
+          "sha256": "25438b8971d4f475782a363153101928f9f88b1666870f4f789d5c93322a8f85"
+        },
+        {
+          "path": "quietoak/screenshots/release-20261221/04-audio-720.webp",
+          "width": 720,
+          "height": 1565,
+          "sha256": "293afa5f8455c1e9eb0b2077e8e96b694dd7eaa1851835512e77e16cab14c769"
+        }
+      ]
+    },
+    {
+      "id": "05-plan",
+      "alt": "A practice plan for waiting for a reply, with a cue, a response and the option to practice STOP.",
+      "sourceBuild": "37",
+      "sourceRawSHA256": "c76c153bfcd9cc9d175bca9edc1748cd4eb9667de8b01604c48cf23caab87b3d",
+      "sourceDimensions": [
+        1206,
+        2622
+      ],
+      "output": [
+        {
+          "path": "quietoak/screenshots/release-20261221/05-plan.webp",
+          "width": 1206,
+          "height": 2622,
+          "sha256": "5a442f5c834c34293136b964b1912346aebded001fa1d4d4a2e29458e2d66e5b"
+        },
+        {
+          "path": "quietoak/screenshots/release-20261221/05-plan-720.webp",
+          "width": 720,
+          "height": 1565,
+          "sha256": "23a1c25724cf0fcdbfe9b9f655839c24b80e38cd87b1c96effba9d0aa2aae292"
+        }
+      ]
+    },
+    {
+      "id": "06-editor",
+      "alt": "A daily card with a mood selection and individual ratings for sadness, anger, fear, shame and joy.",
+      "sourceBuild": "38",
+      "sourceRawSHA256": "455331d78e71bcfd6fec291ac3f66a758031e0f09eac36ca86edc3a838673934",
+      "sourceDimensions": [
+        1206,
+        2622
+      ],
+      "output": [
+        {
+          "path": "quietoak/screenshots/release-20261221/06-editor.webp",
+          "width": 1206,
+          "height": 2622,
+          "sha256": "32fb0f2b2d5c450a7e0e14838aa39a89fd7951eb1d5feadcbb198c27343726f6"
+        },
+        {
+          "path": "quietoak/screenshots/release-20261221/06-editor-720.webp",
+          "width": 720,
+          "height": 1565,
+          "sha256": "7d9c004adf3574d9516f0094342ffaaab21c8bf4612ac87e61a81230d6661544"
+        }
+      ]
+    },
+    {
+      "id": "07-diary",
+      "alt": "The Diary tab showing six check-ins in the past week and a line chart of personal mood ratings.",
+      "sourceBuild": "38",
+      "sourceRawSHA256": "838e4b1ec51209dbb86c9272755742ec3dcd81b522457045a9ca6de99e241080",
+      "sourceDimensions": [
+        1206,
+        2622
+      ],
+      "output": [
+        {
+          "path": "quietoak/screenshots/release-20261221/07-diary.webp",
+          "width": 1206,
+          "height": 2622,
+          "sha256": "1337296cd8d505778713fd35bbf51f0eb6f371dcaaa996f79a923ef676d47a71"
+        },
+        {
+          "path": "quietoak/screenshots/release-20261221/07-diary-720.webp",
+          "width": 720,
+          "height": 1565,
+          "sha256": "b4540e0a655edf82dff7c2e2abd43a509dff5c4e8ee828aa666c1513101bdfaf"
+        }
+      ]
+    }
+  ]
+}

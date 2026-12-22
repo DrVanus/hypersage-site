@@ -76,7 +76,7 @@
     clearTimeout(delay);
     status.textContent = '';
     const opening = !dialog.open;
-    const preview = new Image(720, 1564);
+    const preview = new Image(720, 1565);
     // Offscreen gallery thumbnails may not have a currentSrc yet.
     const small = thumb.srcset.split(',')[0].trim().split(' ')[0];
     preview.src = small || thumb.currentSrc || thumb.src;
@@ -84,7 +84,7 @@
     picture.setAttribute('aria-busy', 'true');
     delay = setTimeout(() => { status.textContent = 'Loading full-size screen…'; }, 500);
     try {
-      const image = new Image(720, 1564);
+      const image = new Image(720, 1565);
       image.src = link.href;
       await decodeWithin(image, 10000);
       if (ticket !== version || !dialog.open) return;

@@ -4,7 +4,7 @@
 'use strict';
 const N=384, feather=.0015, cache=new Map(), surfaces=[];
 const media=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
-const base='motion/', version='?v=20260909a';
+const base='motion/', version='?v=f8bd741c030a';
 let selected='willow', paused=false, raf=null, audioContext=null, analyser=null, waveform=null, audioID=null, audioButton=null, audioGeneration=0, meterPending=null;
 // Media remains usable when the optional portrait or Web Audio helpers fail.
 let audio=null;try{audio=new Audio();audio.preload='none';}catch(_){}
@@ -19,7 +19,7 @@ const torsos={
  sage:{center:[.5,.66],radius:[.46,.17],rise:.008,expansion:.1},
  river:{center:[.49,.61],radius:[.33,.16],rise:.009,expansion:.1},
  sol:{center:[.49,.67],radius:[.235,.125],rise:.009,expansion:.1},
- stone:{center:[.31,.65],radius:[.23,.085],rise:.006,expansion:.085},
+ stone:{center:[.31,.65],radius:[.23,.085],rise:.006,expansion:0.10},
  fern:{center:[.52,.68],radius:[.235,.1],rise:.009,expansion:.1}
 };
 const makeCanvas=()=>{const c=document.createElement('canvas');c.width=c.height=N;return c;};

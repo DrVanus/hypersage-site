@@ -578,6 +578,10 @@ def signals(name: str) -> dict:
         "art_sha": hashlib.sha256(art.read_bytes()).hexdigest() if art.exists() else "MISSING",
     }
 
+    if name == "quietoak":
+        # The card draws Willow over the woodland background.
+        portrait = ROOT / name / "motion/art/willow-dimensional.webp"
+        result["portrait_sha"] = hashlib.sha256(portrait.read_bytes()).hexdigest()
     if name == "studyden":
         for asset in ("room.webp", "den.svg", "../fonts/inter.woff2",
                       "../alder/fonts/Fraunces-Roman.var.woff2", "../alder/fonts/Fraunces-Italic.var.woff2"):
@@ -591,6 +595,9 @@ def digest(name: str) -> str:
     for part in ("\n".join(s["tokens"]), s["h1"], s["og_title"],
                  s["og_description"], s["art_sha"]):
         h.update(part.encode())
+        h.update(b"\0")
+    if "portrait_sha" in s:
+        h.update(s["portrait_sha"].encode())
         h.update(b"\0")
     return h.hexdigest()
 

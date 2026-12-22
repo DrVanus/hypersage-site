@@ -5,6 +5,9 @@ const smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t);};
 function valid(r){return r&&['smooth','linear'].includes(r.interpolation)&&Number.isFinite(r.exponent)&&r.exponent>0&&Number.isFinite(r.lipRing)&&r.lipRing>=0&&r.lipRing<=.01&&Array.isArray(r.points)&&r.points.length>=3&&r.points.every((p,i)=>Array.isArray(p)&&p.length===4&&p.every(v=>Number.isFinite(v)&&v>=0&&v<=1)&&p[2]>p[1]&&(!i||p[0]>r.points[i-1][0]));}
 function create(source,rig,fit,side){
  const config=rig.mouthAperture;if(!valid(config))return null;
+ // Keep Stone's painted olive cheeks and smile corners in place, even at full volume.
+ const contourOnly=config.followsSmile===true;
+ const jaw=Number.isFinite(config.jawExtension)?Math.max(0,Math.min(.5,config.jawExtension)):0;
  const pts=config.points.map(p=>[fit.x+p[0]*fit.width,...p.slice(1).map(y=>fit.y+y*fit.height)]);
  const m=rig.mouth,rect={x:fit.x+m.x*fit.width,y:fit.y+m.y*fit.height,width:m.width*fit.width,height:m.height*fit.height};
  if(pts[0][0]<=rect.x||pts.at(-1)[0]>=rect.x+rect.width||pts.some(p=>p.slice(1).some(y=>y<=rect.y||y>=rect.y+rect.height)))return null;
@@ -25,7 +28,7 @@ function create(source,rig,fit,side){
  }
  function rebuild(p){
   cached=p;wc.globalCompositeOperation='source-over';wc.clearRect(0,0,side,side);wc.imageSmoothingQuality='high';
-  if(p>=1){wc.drawImage(source,0,0);wc.globalCompositeOperation='destination-in';wc.drawImage(ellipse,0,0);oc.globalCompositeOperation='source-over';oc.clearRect(0,0,side,side);return;}
+  if(!contourOnly&&p>=1&&jaw===0){wc.drawImage(source,0,0);wc.globalCompositeOperation='destination-in';wc.drawImage(ellipse,0,0);oc.globalCompositeOperation='source-over';oc.clearRect(0,0,side,side);return;}
   wc.drawImage(source,0,0);wc.clearRect(Math.floor(rect.x),rect.y,Math.ceil(rect.x+rect.width)-Math.floor(rect.x),rect.height);
   const amount=Math.pow(p,config.exponent),width=1,outline=[];
   // Integer backing-pixel columns avoid translucent seams from fractional
@@ -33,14 +36,21 @@ function create(source,rig,fit,side){
   for(let x=Math.floor(rect.x);x<Math.ceil(rect.x+rect.width);x++){
    const mid=x+width/2,[top,bottom,rest]=sample(mid);
    const weight=smooth((mid-rect.x)/(pts[0][0]-rect.x))*(1-smooth((mid-pts.at(-1)[0])/(rect.x+rect.width-pts.at(-1)[0])));
-   const mix=1-(1-amount)*weight,dTop=rest+(top-rest)*mix,dBottom=rest+(bottom-rest)*mix;
+   const mix=1-(1-amount)*weight;
+   // Attach the oral contour to the resting smile as the jaw opens.
+   const cornerWeight=contourOnly?Math.max(smooth((pts[1][0]-mid)/(pts[1][0]-pts[0][0])),
+     smooth((mid-pts.at(-2)[0])/(pts.at(-1)[0]-pts.at(-2)[0]))):0;
+   const lift=(rest-top)*mix*cornerWeight, dTop=rest+(top-rest)*mix+lift;
+   // Match the native lower jaw travel on small smiles. Keep the upper lip and corners fixed.
+   const travel=Math.min(jaw*(bottom-top)*amount*weight,.5*(rect.y+rect.height-bottom));
+   const dBottom=rest+(bottom-rest)*mix+travel+lift;
    wc.drawImage(source,x,rect.y,width,top-rect.y,x,rect.y,width,dTop-rect.y);
    wc.drawImage(source,x,top,width,bottom-top,x,dTop,width,dBottom-dTop);
    wc.drawImage(source,x,bottom,width,rect.y+rect.height-bottom,x,dBottom,width,rect.y+rect.height-dBottom);
    if(mid>=pts[0][0]&&mid<=pts.at(-1)[0])outline.push([mid,dTop,dBottom]);
   }
   wc.globalCompositeOperation='destination-in';wc.drawImage(ellipse,0,0);
-  mc.clearRect(0,0,side,side);mc.filter='blur('+(side*.0013)+'px)';mc.fillStyle='white';mc.beginPath();
+  mc.clearRect(0,0,side,side);mc.filter='blur('+(side*(contourOnly ? .002 : .0013))+'px)';mc.fillStyle='white';mc.beginPath();
   const pad=config.lipRing*fit.height;
   outline.forEach(([x,y],i)=>i?mc.lineTo(x,y-pad):mc.moveTo(x,y-pad));
   outline.slice().reverse().forEach(([x,y,bottom])=>mc.lineTo(x,bottom+pad));mc.closePath();mc.fill();
@@ -48,7 +58,7 @@ function create(source,rig,fit,side){
  }
  return {draw(ctx,value){const p=Math.min(1,Math.max(0,Number(value)||0));if(p<=0)return;
   if(p!==cached)rebuild(p);
-  ctx.save();ctx.globalAlpha=p*p;ctx.drawImage(warp,0,0);ctx.globalAlpha=Math.min(1,p/.08);ctx.drawImage(oral,0,0);ctx.restore();
+  ctx.save();if(!contourOnly){ctx.globalAlpha=p*p;ctx.drawImage(warp,0,0);}ctx.globalAlpha=Math.min(1,p/.08);ctx.drawImage(oral,0,0);ctx.restore();
  }};
 }
 root.CompanionMouthAperture={create,valid};
