@@ -484,7 +484,7 @@ CARDS = {
         # previews; the page's own hero eyebrow is the source of this string.
         "kicker": "Hexhunter · iOS",
         "h1": 'Survive the Horde.<br>Draft Your <span class="grad">Doom.</span>',
-        "sub": "Pick one of nine hunters. Choose an upgrade at each level and survive a 15-minute hunt.",
+        "sub": "Play free with Vess or Kael. Add seven more hunters with a one-time purchase.",
     },
 }
 

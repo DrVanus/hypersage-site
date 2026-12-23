@@ -8,30 +8,28 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0C0A14">
   <title>Hexhunter — gothic horde-survivor game for iOS</title>
-  <meta name="description" content="Choose from nine hunters and evolve 18 weapons on iPhone. Survive a 15-minute hunt, then take a pact into Endless or tackle three Ascension tiers.">
+  <meta name="description" content="Play free with Vess or Kael on iPhone. Evolve 18 weapons, survive 15 minutes and head into Endless. One Unlock All purchase adds seven more hunters.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hypersage.ai/hexhunter/">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hexhunter — Survive the Horde. Draft Your Doom.">
-  <meta property="og:description" content="Choose from nine hunters and evolve 18 weapons on iPhone. Survive a 15-minute hunt, then take a pact into Endless or tackle three Ascension tiers.">
+  <meta property="og:description" content="Play free with Vess or Kael on iPhone. Evolve 18 weapons, survive 15 minutes and head into Endless. One Unlock All purchase adds seven more hunters.">
   <meta property="og:url" content="https://hypersage.ai/hexhunter/">
   <meta property="og:site_name" content="Hexhunter">
-  <meta property="og:image" content="https://hypersage.ai/hexhunter/og-image.png?v=20261213b">
+  <meta property="og:image" content="https://hypersage.ai/hexhunter/og-image.png?v=20261222c">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Vess faces a horde beneath a moonlit cathedral in Hexhunter.">
+  <meta property="og:image:alt" content="A hooded hunter faces a horde beneath a moonlit cathedral in Hexhunter.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hexhunter — Survive the Horde. Draft Your Doom.">
-  <meta name="twitter:description" content="Choose from nine hunters and evolve 18 weapons on iPhone. Survive a 15-minute hunt, then take a pact into Endless or tackle three Ascension tiers.">
-  <meta name="twitter:image" content="https://hypersage.ai/hexhunter/og-image.png?v=20261213b">
-  <meta name="twitter:image:alt" content="Vess faces a horde beneath a moonlit cathedral in Hexhunter.">
+  <meta name="twitter:description" content="Play free with Vess or Kael on iPhone. Evolve 18 weapons, survive 15 minutes and head into Endless. One Unlock All purchase adds seven more hunters.">
+  <meta name="twitter:image" content="https://hypersage.ai/hexhunter/og-image.png?v=20261222c">
+  <meta name="twitter:image:alt" content="A hooded hunter faces a horde beneath a moonlit cathedral in Hexhunter.">
 
   <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
   <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
@@ -209,7 +207,7 @@
     .btn-primary {
       display: inline-flex; align-items: center; gap: 10px;
       padding: 15px 28px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: linear-gradient(135deg, #7748e7, var(--primary-dark));
       color: #fff; font-weight: 800; font-size: 1rem;
       border-radius: var(--radius);
       letter-spacing: 0.02em;
@@ -231,7 +229,7 @@
     /* The column must carry the width: its only content (the carousel) is
        absolutely-positioned images with no intrinsic size, so a shrink-to-fit
        flex item would collapse to nothing without an explicit width. */
-    .hero-art .carousel-column { width: 100%; max-width: 252px; }
+    .hero-art .carousel-column { width: 100%; max-width: 298px; }
     .hero-art .device {
       width: 100%; padding: 12px; display: block;
       background: linear-gradient(160deg, #241b3a, #100b1b);
@@ -248,7 +246,7 @@
     /* Hero carousel — crossfades gameplay screenshots inside the phone frame. */
     .hero-art .carousel {
       position: relative; overflow: hidden;
-      border-radius: 32px; aspect-ratio: 900 / 1955;
+      border-radius: 32px; aspect-ratio: 750 / 1334;
       background: #0C0A14; isolation: isolate;
     }
     .hero-art .carousel img {
@@ -454,6 +452,7 @@
     }
     .hunter-info p { color: var(--muted-fg); margin: 12px 0; line-height: 1.55; }
     .hunter-info b { font-weight: 600; color: var(--fg); }
+    .hunter-info .access { display: block; margin-top: 8px; color: var(--gold-bright); font-size: .91rem; font-weight: 600; }
     .hunter-info .stat-line { color: var(--primary-bright); font-size: .84rem; font-weight: 600; }
     .clip-link {
       display: inline-flex; align-items: center; gap: 10px; margin-top: 8px;
@@ -465,7 +464,7 @@
     .clip-link:hover { color: #140e1f; background: var(--gold-bright); }
     @container hunters (max-width: 54rem) {
       .roster { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-      .roster button { flex-direction: row; padding: 3px 6px; }
+      .roster button { flex-direction: row; padding: 3px 6px; gap: 3px; }
       .roster img { width: 42px; }
     }
     @container hunters (max-width: 39rem) {
@@ -477,8 +476,9 @@
       .hunter-info p { font-size: .94rem; margin: 10px 0; }
       .roster img { width: 34px; }
     }
-    @container hunters (max-width: 23rem) {
-      .roster img { display: none; }
+    @container hunters (max-width: 24rem) {
+      .roster button { flex-direction: column; padding: 2px 3px 6px; font-size: .8rem; }
+      .roster img { width: 40px; }
     }
 
     /* ===== BIOMES ===== */
@@ -645,7 +645,7 @@
     /* Single-phone showcases (e.g. Biomes) center one comfortably-sized frame. */
     .phone-row.single { justify-content: center; }
     .phone-row.single .screen-card { max-width: 268px; }
-    .phone-row .screen-frame img { aspect-ratio: 900 / 1955; }
+    .phone-row .screen-frame img { aspect-ratio: auto; }
     .phone-row .screen-kind { margin-top: 14px; }
     .phone-row .screen-name { font-size: 0.94rem; }
     .phone-row figcaption { position: relative; z-index: 1; } /* above the phone's drop shadow */
@@ -714,6 +714,7 @@
       line-height: 1; flex: 0 0 auto; transition: transform .2s;
     }
     details.faq[open] summary::after { transform: rotate(45deg); }
+    details.faq p a, #unlocks .lede a { text-decoration: underline; text-underline-offset: .18em; }
     details.faq p { margin-top: 12px; color: var(--muted-fg); font-size: 0.98rem; line-height: 1.7; }
     /* The whole row reacts to a tap, not only the words. */
     details.faq summary { position: relative; }
@@ -810,7 +811,7 @@
     .arcane-seal { position: absolute; width: 490px; height: 490px; left: 50%; top: 43%; transform: translate(-50%,-50%); stroke: var(--gold); stroke-width: .8; opacity: .26; pointer-events: none; z-index: -1; }
     .hero-art::before { content: ''; position: absolute; width: 400px; height: 400px; border-radius: 50%; top: 43%; left: 50%; transform: translate(-50%,-50%); z-index: -1; background: radial-gradient(circle, rgba(139,92,246,.23), transparent 69%); pointer-events: none; }
     .hero-art .device { padding: 7px; border-radius: 30px; box-shadow: 0 28px 70px rgba(0,0,0,.68), 0 0 45px rgba(139,92,246,.18); }
-    .hero-art .carousel, .hero-art .carousel img { border-radius: 23px; }
+    .hero-art .carousel, .hero-art .carousel img { border-radius: 16px; }
     .hero-art .carousel img { object-fit: contain; }
     .hero-art .shot-link { display: block; width: 100%; border-radius: 30px; cursor: zoom-in; }
     .preview-caption { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; font-size: .8rem; letter-spacing: .025em; color: var(--fg); }
@@ -848,7 +849,7 @@
     .cta-strip::before { content: ''; position: absolute; width: 500px; height: 500px; border: 1px solid rgba(212,175,55,.16); border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: -1; box-shadow: 0 0 0 24px rgba(212,175,55,.025), 0 0 0 25px rgba(212,175,55,.10); }
     @media (min-width: 901px) and (max-height: 780px) {
       section.hero { padding-top: 28px; padding-bottom: 28px; }
-      .hero-art .carousel-column { max-width: 218px; }
+      .hero-art .carousel-column { max-width: 252px; }
       .hero-text h1 { font-size: 3.25rem; }
       .arcane-seal { width: 430px; height: 430px; }
     }
@@ -907,7 +908,10 @@
     nav.site .brand { font-size: min(1.2rem, 6.7cqi); }
     .mobile-links { width: min(14rem, 100vw - 48px); }
     .shot-dialog .dialog-top { flex-wrap: wrap; gap: 4px 12px; }
-    .shot-dialog h2 { flex: 1 1 6em; }
+    .shot-dialog h2 { flex: 1 1 6em; line-height: 1.25; text-wrap: balance; }
+    @media (max-width: 400px) {
+      .shot-dialog h2 { font: 700 .9rem/1.3 'Inter', sans-serif; }
+    }
     .dialog-actions { margin-left: auto; flex-shrink: 1; }
     @media (max-height: 420px) { .shot-dialog .dialog-top { position: static; } }
     .biome-card { min-height: 408px; }
@@ -933,6 +937,12 @@
       border-radius: 12px; max-height: calc(96dvh - 118px); background: #090712;
     }
     .shot-dialog:has(video) { width: min(96vw, 480px); }
+    .shot-dialog:has(video) h2 { font: 700 .9rem/1.3 'Inter', sans-serif; }
+    .shot-dialog:has(video) h2 span { display: block; color: var(--gold-bright); font-size: .8rem; font-weight: 500; }
+    @media (max-width: 400px) {
+      .shot-dialog .dialog-actions { gap: 8px; }
+      .shot-dialog .dialog-actions button { padding-inline: 10px; }
+    }
     .shot-dialog .clip-error { padding: 18px; color: var(--muted-fg); }
     @media (max-height: 420px) {
       .shot-dialog:has(video) { padding: 0 10px 10px; }
@@ -960,8 +970,9 @@
   "@type": "SoftwareApplication",
   "name": "Hexhunter",
   "applicationCategory": "GameApplication",
-  "operatingSystem": "iOS",
-  "description": "Choose from nine hunters and evolve 18 weapons on iPhone. Survive a 15-minute hunt, then take a pact into Endless or tackle three Ascension tiers.",
+  "operatingSystem": "iOS 17 or later",
+  "downloadUrl": "https://apps.apple.com/app/id6792798732",
+  "description": "Play free with Vess or Kael on iPhone. Evolve 18 weapons, survive 15 minutes and head into Endless. One Unlock All purchase adds seven more hunters.",
   "url": "https://hypersage.ai/hexhunter/",
   "author": {
     "@type": "Organization",
@@ -988,15 +999,15 @@
       "name": "Do I need an internet connection to play?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Hexhunter plays fully offline, with no account and no server. You only need a connection to use Game Center or buy or restore an unlock on the App Store. Your progress lives on your phone either way."
+        "text": "You can play offline, including Daily and Weekly challenges. Progress stays on your iPhone. Connect to the internet to sync with Game Center, buy or restore Unlock All, or verify earlier App Store access."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I earn every hunter, arena and relic by playing?",
+      "name": "Which hunters can I play for free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Start free with Vess and Kael, then earn the other seven hunters through their challenges: defeat a boss, survive long enough, evolve a weapon, kill 1,000 in one run, or win on The Ashlands. Earned essence buys relics, and deeper arenas open as you survive longer. If you'd rather skip ahead, Unlock All is a one-time purchase that opens all 9 hunters, all 3 arenas and all 12 relics at maximum level, plus three supporter crests. Every hunter, arena and relic in it can also be earned by playing. No subscriptions, no ads, no currency packs to keep buying. Purchase and restore details are on the support page."
+        "text": "Vess and Kael are free. Version 1.5 lets you earn additional hunters through achievements. Starting with 1.6, you need the one-time Unlock All purchase for any of the other seven you don’t already have. Daily and Weekly challenges lend everyone the same hunter and gear. You can open every arena through survival and upgrade relics with Essence. Unlock All also opens all three arenas immediately, adds three supporter crests and lets you switch all 12 relics to maximum power. Update on your original iPhone first to keep the hunters you earned. See earlier hunter unlocks or restore a purchase for help."
       }
     },
     {
@@ -1004,7 +1015,7 @@
       "name": "Does Hexhunter have leaderboards?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Two Game Center leaderboards track longest survival and most kills. There are also 33 Game Center achievements, plus an on-device trophy for winning as Silas. Game Center is optional, and the whole game plays without it. If you play signed out, your best regular score for each board waits on your phone until you sign in. Daily, Weekly, Ascension and Endless records stay on your device."
+        "text": "Yes. Game Center’s Longest Survival and Most Kills boards combine all standard difficulties and both earned and maximum relic power. Daily, Weekly, Ascension and the Endless extension stay off these boards. Game Center is optional. In version 1.6, sign in before a hunt to submit results. Signed-out hunts stay on your phone. Of 34 trophies, 33 support Game Center and the Silas victory trophy is local. See Game Center support."
       }
     },
     {
@@ -1012,7 +1023,7 @@
       "name": "What does Hexhunter collect about me?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The app has no ads, no analytics, no tracking, no account to create, and no server of its own. Your progress, unlocks, and best times are stored on your phone. If you use Game Center or buy an unlock, Apple handles those optional services under its own terms."
+        "text": "The game saves progress on your iPhone. It has no ads, analytics or tracking. If you sign in, the game uses your Game Center player ID to keep submissions separate on a shared device. Apple handles Game Center and purchases. Read the Privacy Policy."
       }
     },
     {
@@ -1020,7 +1031,7 @@
       "name": "Is the art hand-drawn?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. We use AI to generate the character artwork, then select and refine it for the game."
+        "text": "We use AI to create character artwork during development and refine it for the game. The finished art ships with the app. Playing Hexhunter sends nothing to an AI service."
       }
     }
   ]
@@ -1034,7 +1045,7 @@
   <nav class="site" id="top">
     <div class="container">
       <a class="brand" href="#top" aria-label="Hexhunter — back to top">
-        <img src="app-icon-192.png?v=20261211b" alt="" width="512" height="512">
+        <img src="app-icon-192.png?v=20261211b" alt="" width="192" height="192">
         Hexhunter
       </a>
       <div class="links">
@@ -1073,17 +1084,19 @@
         <div class="hero-text">
           <span class="eyebrow">Horde survival · <span style="text-transform:none">iOS</span></span>
           <h1>Survive the <span class="glow">Horde.</span><br>Draft Your <span class="doom">Doom.</span></h1>
-          <p class="lede">Dodge the horde, draft a card each level and evolve your weapons. Survive 15 minutes to win. How long can you last in Endless?</p>
+          <p class="lede">Dodge the horde, evolve your weapons and survive 15 minutes to reach Endless. Play free with Vess or Kael. One purchase adds seven more hunters.</p>
           <div class="hero-buttons">
             <a href="https://apps.apple.com/app/id6792798732" class="btn-primary" target="_blank" rel="noopener">
               <span>Download on the App Store</span>
             </a>
-            <a href="assets/hunt15/gameplay.mp4" class="btn-ghost" data-video data-title="Inside the hunt" data-description="Kael fights in the Ashlands, Vess evolves Arcane Bolt into Runestorm and Maugrim faces the Frost Lich.">
-              <span>Watch gameplay · 22s</span>
+            <a href="assets/hunt16/gameplay.mp4" class="btn-ghost" data-video data-reel
+               data-chapters='[[0,"Kael","Ember Titan"],[120,"Vess","Plague Miasma"],[240,"Vess","Warding Ritual"],[330,"Nyx · Unlock All","Reaper’s Round"],[420,"Maugrim · Unlock All","Ember Titan"],[540,"Lyra · Unlock All","Frost Lich"],[660,"Vess","Plague Abbot"]]'
+               data-title="Five hunters in three arenas" data-description="Kael dashes through the Ember Titan’s volley in the Ashlands. In the Ossuary, Vess evolves Plague Miasma and completes a Warding Ritual. Nyx uses Reaper’s Round in the Frostvault, Maugrim faces the Ember Titan and Lyra dodges the Frost Lich. Vess finishes the Plague Abbot with Runestorm. Nyx, Maugrim and Lyra are included with the Unlock All in-app purchase.">
+              <span>Watch gameplay · 28s</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
-          <div class="hero-proof" aria-label="Game highlights"><span>9 hunters</span><span>18 weapons</span><span>3 bosses</span></div>
+          <div class="hero-proof" aria-label="Game highlights"><span>2 free hunters</span><span>18 weapons</span><span>3 bosses</span></div>
         </div>
         <div class="hero-art">
           <svg class="arcane-seal" viewBox="0 0 600 600" fill="none" aria-hidden="true">
@@ -1094,18 +1107,18 @@
             <path d="m300 70 8 14-8 14-8-14Zm230 216 8 14-8 14-8-14ZM300 502l8 14-8 14-8-14ZM70 286l8 14-8 14-8-14Z"/>
           </svg>
           <div class="carousel-column">
-            <a class="shot-link" href="assets/hunt15/ashlands.webp" aria-label="Enlarge screenshot of The Ashlands">
+            <a class="shot-link" href="assets/hunt16/frost-lich.jpg" aria-label="Enlarge screenshot of Kael and the Frost Lich">
               <div class="device">
                 <div class="carousel" id="heroCarousel" role="group" aria-roledescription="carousel" aria-label="Hexhunter screenshots">
-                  <img class="active" fetchpriority="high" data-caption="The Ashlands" decoding="async" src="assets/hunt15/ashlands.webp" srcset="assets/hunt15/ashlands-sm.webp 450w, assets/hunt15/ashlands.webp 900w" sizes="240px" width="900" height="1955" alt="Kael stands in a golden ring of light with volleys of bolts flying across the Ashlands.">
-                  <img loading="lazy" data-caption="Evolution" decoding="async" src="assets/hunt15/runestorm.webp" srcset="assets/hunt15/runestorm-sm.webp 450w, assets/hunt15/runestorm.webp 900w" sizes="240px" width="900" height="1955" alt="At level 25 the draft offers Runestorm, a new Lodestone or a final upgrade to Wardstone.">
-                  <img loading="lazy" data-caption="The Frostvault" decoding="async" src="assets/hunt15/frost-lich.webp" srcset="assets/hunt15/frost-lich-sm.webp 450w, assets/hunt15/frost-lich.webp 900w" sizes="240px" width="900" height="1955" alt="Maugrim faces the Frost Lich in its second phase with three icy circles closing in.">
-                  <img loading="lazy" data-caption="The Plague Abbot" decoding="async" src="assets/hunt15/abbot.webp" srcset="assets/hunt15/abbot-sm.webp 450w, assets/hunt15/abbot.webp 900w" sizes="240px" width="900" height="1955" alt="Vess faces the Plague Abbot in its second phase, surrounded by a violet circle and a trail of glowing crystals.">
+                  <img class="active" fetchpriority="high" data-caption="Kael and the Frost Lich" decoding="async" src="assets/hunt16/frost-lich.jpg" width="750" height="1334" alt="Kael slips between icy pools as the Frost Lich summons a frost nova.">
+                  <img loading="lazy" aria-hidden="true" data-caption="Vess in the Ashlands" decoding="async" src="assets/hunt16/ember-titan.jpg" width="750" height="1334" alt="Orbiting blades guard Vess as a horde closes in and the Ember Titan arrives.">
+                  <img loading="lazy" aria-hidden="true" data-caption="Evolve your blades" decoding="async" src="assets/hunt16/bladestorm.jpg" width="750" height="1334" alt="At level 22, the draft offers Bladestorm Halo, a Soul Whip upgrade and Runic Might.">
+                  <img loading="lazy" aria-hidden="true" data-caption="The final seal" decoding="async" src="assets/hunt16/warding-ritual.jpg" width="750" height="1334" alt="Kael stands on the last of three ritual seals with 22 seconds left in the Daily Challenge.">
                 </div>
               </div>
               <p class="preview-caption">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
-                <span>The Ashlands</span>
+                <span>Kael and the Frost Lich</span>
               </p>
             </a>
             <div class="carousel-dots" id="heroDots" role="group" aria-label="Choose a screenshot"></div>
@@ -1120,17 +1133,18 @@
     <div class="container" id="heroes">
       <div class="section-eyebrow">Meet the hunters</div>
       <h2 id="preview-title">Nine hunters. <em>Nine opening moves.</em></h2>
-      <p class="lede">Pick a hunter to see their starting weapon and abilities. Watch Vess, Kael or Maugrim fight in their arena.</p>
+      <p class="lede">Choose a hunter to see their starting weapon. Play free with Vess and Kael. Unlock All adds seven more hunters in one purchase.</p>
       <div id="lineup">
         <article id="hunter-huntress" class="hunter ossuary" data-name="Vess">
           <div class="hunter-art"><img src="assets/hunt14/huntress.webp" alt="Brown leather, a hood and a crossbow held in both hands" width="512" height="512" loading="lazy"></div>
           <div class="hunter-info">
             <h3><span>the Huntress</span>Vess</h3>
+            <span class="access">Free to play</span>
             <p><b>Arcane Bolt.</b> Vess raises her crossbow and fires at the nearest enemy. Keep moving to bring the next target into range.</p>
             <p class="stat-line">Standard stats</p>
             <a class="clip-link" data-video href="assets/hunt15/huntress.mp4" data-title="Vess · Ossuary">
               <svg width="13" height="16" viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M1 1v14l11-7Z"/></svg>
-              Watch Vess
+              Watch Vess · 1.5
             </a>
           </div>
         </article>
@@ -1138,11 +1152,12 @@
           <div class="hunter-art"><img src="assets/hunt14/pyromancer.webp" alt="A red hood and a flame hovering over one palm" width="512" height="512" loading="lazy"></div>
           <div class="hunter-info">
             <h3><span>the Pyromancer</span>Kael</h3>
+            <span class="access">Free to play</span>
             <p><b>Venom Cloud.</b> Kael turns Venom Cloud into a pool of fire. Draw a pack through the flames and circle back for another pass.</p>
             <p class="stat-line">+20% DMG · −15% HP</p>
             <a class="clip-link" data-video href="assets/hunt15/pyromancer.mp4" data-title="Kael · Ashlands">
               <svg width="13" height="16" viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M1 1v14l11-7Z"/></svg>
-              Watch Kael
+              Watch Kael · 1.5
             </a>
           </div>
         </article>
@@ -1150,11 +1165,12 @@
           <div class="hunter-art"><img src="assets/hunt14/gravewarden.webp" alt="A hooded knight carrying an axe and lantern" width="512" height="512" loading="lazy"></div>
           <div class="hunter-info">
             <h3><span>the Gravewarden</span>Maugrim</h3>
+            <span class="access">Included with Unlock All</span>
             <p><b>Cleaving Arc.</b> Maugrim shoulders his axe, then swings through a crowd. His extra health buys time to line up the next sweep.</p>
             <p class="stat-line">+40% HP · +10% DMG · −12% SPD</p>
-            <a class="clip-link" data-video href="assets/hunt15/gravewarden.mp4" data-title="Maugrim · Frostvault">
+            <a class="clip-link" data-video href="assets/hunt15/gravewarden.mp4" data-title="Maugrim · Unlock All">
               <svg width="13" height="16" viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M1 1v14l11-7Z"/></svg>
-              Watch Maugrim
+              Watch Maugrim · 1.5
             </a>
           </div>
         </article>
@@ -1162,22 +1178,25 @@
           <div class="hunter-art"><img src="assets/hunt14/warden.webp" alt="A knight with a blue shield and a mace" width="512" height="512" loading="lazy"></div>
           <div class="hunter-info">
             <h3><span>the Warden</span>Thorne</h3>
+            <span class="access">Included with Unlock All</span>
             <p><b>Nova Pulse.</b> Thorne braces his shield and sends a shockwave through nearby enemies. Let the pack close in before you slip away.</p>
-            <p class="stat-line">+30% HP · +15% MAG · −10% SPD</p>
+            <p class="stat-line">+30% HP · +15% pickup · −10% SPD</p>
           </div>
         </article>
         <article id="hunter-swift" class="hunter ossuary" data-name="Lyra">
           <div class="hunter-art"><img src="assets/hunt14/swift.webp" alt="A green cloak and a curved knife in each hand" width="512" height="512" loading="lazy"></div>
           <div class="hunter-info">
             <h3><span>the Swift</span>Lyra</h3>
+            <span class="access">Included with Unlock All</span>
             <p><b>Orbiting Blades.</b> Lyra skirts the horde with blades circling her. She moves faster and gets an extra choice in every draft.</p>
-            <p class="stat-line">+25% SPD · +1 draft · −10% DMG</p>
+            <p class="stat-line">+25% SPD · +1 choice · −10% DMG</p>
           </div>
         </article>
         <article id="hunter-hexweaver" class="hunter ossuary" data-name="Nyx">
           <div class="hunter-art"><img src="assets/hunt14/hexweaver.webp" alt="A green robe, a staff and lightning in one hand" width="512" height="512" loading="lazy"></div>
           <div class="hunter-info">
             <h3><span>the Hexweaver</span>Nyx</h3>
+            <span class="access">Included with Unlock All</span>
             <p><b>Chain Lightning.</b> Lightning jumps from Nyx’s fingertips through tightly packed enemies. Nyx can evolve weapons at level five.</p>
             <p class="stat-line">Evolve early · +10% XP · −10% HP</p>
           </div>
@@ -1186,6 +1205,7 @@
           <div class="hunter-art"><img src="assets/hunt14/witch.webp" alt="A witch riding a broom with a purple rune in hand" width="512" height="512" loading="lazy"></div>
           <div class="hunter-info">
             <h3><span>the Witch</span>Ravenna</h3>
+            <span class="access">Included with Unlock All</span>
             <p><b>Runic Missile.</b> Ravenna casts a spinning rune from her broom. Shorter cooldowns keep the missiles coming as she circles the horde.</p>
             <p class="stat-line">+15% SPD · −20% CD · −20% HP</p>
           </div>
@@ -1194,6 +1214,7 @@
           <div class="hunter-art"><img src="assets/hunt14/revenant.webp" alt="A skeletal figure with a scarlet lash" width="512" height="512" loading="lazy"></div>
           <div class="hunter-info">
             <h3><span>the Revenant</span>Ashborne</h3>
+            <span class="access">Included with Unlock All</span>
             <p><b>Soul Whip.</b> Ashborne sweeps the horde with a spectral lash. Each kill in the past ten seconds adds 2% damage, up to 100%.</p>
             <p class="stat-line">Kill-streak DMG · −25% pickup</p>
           </div>
@@ -1202,6 +1223,7 @@
           <div class="hunter-art"><img src="assets/hunt14/pilgrim.webp" alt="A masked hunter in a feathered cloak with a crescent blade" width="512" height="512" loading="lazy"></div>
           <div class="hunter-info">
             <h3><span>the Pilgrim</span>Silas</h3>
+            <span class="access">Included with Unlock All</span>
             <p><b>Boomerang.</b> Silas throws his curved blade and catches it on the return. Move past the pack to pull the blade back through it.</p>
             <p class="stat-line">+30% DMG · −20% HP · −8% SPD</p>
           </div>
@@ -1226,7 +1248,7 @@
           <div class="card-label">Item</div>
         </div>
       </div>
-      <p class="draft-note">At each level, <b>choose a weapon, upgrade or item.</b> Lyra and the Arcane Lens relic add draft choices.</p>
+      <p class="draft-note">At each level, <b>choose a weapon, upgrade or item.</b> The Arcane Lens relic adds a draft choice. So does Lyra, included with Unlock All.</p>
       <p class="draft-tally">9 hunters · 18 weapons · 3 arenas</p>
     </div>
   </section>
@@ -1241,7 +1263,7 @@
           <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.2 4.5 6 7.4 6 10.5a6 6 0 0 1-12 0C6 10.4 8.8 7.5 12 3z"/></svg></div>
           <h3>9 Unique Hunters</h3>
           <p>Each hunter starts with a different weapon and ability. Vess is the all-rounder. Ashborne gets stronger on a kill streak.</p>
-          <span class="stat">9 hunters</span>
+          <span class="stat">2 free · 7 with Unlock All</span>
         </div>
         <div class="feature-card">
           <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 3v8.5h-4V6z"/><line x1="8" y1="14.5" x2="16" y2="14.5"/><line x1="12" y1="14.5" x2="12" y2="20"/><circle cx="12" cy="21" r="1.1"/></svg></div>
@@ -1273,18 +1295,18 @@
           <h2>Keep moving. <em>Let the hexes fly.</em></h2>
           <p class="lede">Lead the horde into a tight pack, draw it through your bolts and slip through a gap before it closes.</p>
           <ul class="showcase-points">
-            <li><b>Play with one thumb.</b> Drag to move while your hunter takes aim. Turn on Shorter drags in Settings to reach full speed with less movement.</li>
+            <li><b>Drag to move.</b> Your hunter aims and fires automatically. Sweep up gems to level up. Turn on Shorter drags in Settings for less thumb movement.</li>
             <li><b>Hunt a bounty.</b> Defeat the marked foes before time runs out for healing and an extra reroll.</li>
-            <li><b>Hex Step</b> — a short, protected dash for when the pack closes in. Its button goes wherever your thumb wants it.</li>
+            <li><b>Tap Hex Step</b> to dash through an incoming bolt and clear it. Move the button in Settings to keep your hunter in sight.</li>
           </ul>
         </div>
         <div class="showcase-media">
           <div class="phone-row single">
             <figure class="screen-card">
-              <div class="screen-frame"><a class="shot-link" href="assets/hunt15/ashlands.webp" aria-label="Enlarge Kael in the fire screenshot">
-                <img loading="lazy" decoding="async" src="assets/hunt15/ashlands.webp" srcset="assets/hunt15/ashlands-sm.webp 450w, assets/hunt15/ashlands.webp 900w" sizes="(max-width: 600px) 68vw, 260px" width="900" height="1955" alt="Kael stands in a golden ring of light with volleys of bolts flying across the Ashlands.">
+              <div class="screen-frame"><a class="shot-link" href="assets/hunt16/bounty.jpg" aria-label="Enlarge the bounty screenshot with Vess">
+                <img loading="lazy" decoding="async" src="assets/hunt16/bounty.jpg" width="750" height="1334" alt="At 13:42, Vess has 22 seconds to defeat 32 Carrion Clerics for healing and a reroll.">
               </a></div>
-              <figcaption><div class="screen-kind">The Ashlands</div><div class="screen-name">Kael in the fire</div></figcaption>
+              <figcaption><div class="screen-kind">The Ossuary</div><div class="screen-name">Vess hunts a bounty</div></figcaption>
             </figure>
           </div>
         </div>
@@ -1297,13 +1319,13 @@
       <div class="showcase reverse">
         <div class="showcase-copy">
           <div class="section-eyebrow">The Roster</div>
-          <h2>Earn your <em>next hunter.</em></h2>
+          <h2>Choose your <em>hunter.</em></h2>
           
-          <p class="lede">Start free with Vess and Kael. Earn the other seven hunters and collect 21 Hunter Auras, including eight you can craft with Essence.</p>
+          <p class="lede">Start with Vess and her crossbow or draw enemies through Kael’s fire. Coming from 1.5? Update and open the game on your original iPhone first to <a href="support.html#previous-unlocks">keep the hunters you earned</a>.</p>
           <ul class="showcase-points">
-            <li>Choose a hunter for their starting weapon or a special ability, like Lyra’s extra card at every level.</li>
-            <li><b>Each locked hunter has its own challenge</b> — defeat a boss, survive five minutes, evolve a weapon. Or open the full roster at once with Unlock All.</li>
-            <li><b>Silas the Pilgrim</b> starts with a Boomerang and trades health and speed for 30% more damage. Win on The Ashlands to unlock him.</li>
+            <li><b>Preview a locked hunter</b> to compare weapons and stats. Tap Unlock Silas to see the offer or Back to Vess to return without starting a hunt.</li>
+            <li><b>Try the Daily or Weekly Challenge.</b> Everyone borrows the same hunter for that challenge, even if the hunter is locked in the roster.</li>
+            <li><b>Silas the Pilgrim</b> throws a returning blade and trades health and speed for 30% more damage.</li>
             <li><b>Set the difficulty</b> above Enter the Hunt. A standard win on Hard earns 10% more Essence.</li>
           </ul>
         </div>
@@ -1311,10 +1333,10 @@
           
           <div class="phone-row single">
             <figure class="screen-card">
-              <div class="screen-frame"><a class="shot-link" href="assets/hunt15/difficulty.webp" aria-label="Enlarge Pick your difficulty screenshot">
-                <img loading="lazy" decoding="async" src="assets/hunt15/difficulty.webp" srcset="assets/hunt15/difficulty-sm.webp 450w, assets/hunt15/difficulty.webp 900w" sizes="(max-width: 600px) 68vw, 260px" width="900" height="1955" alt="The illustrated Easy, Normal and Hard choices on the standard hunt difficulty menu. Normal is selected.">
+              <div class="screen-frame"><a class="shot-link" href="assets/hunt16/silas.jpg" aria-label="Enlarge the locked Silas preview">
+                <img loading="lazy" decoding="async" src="assets/hunt16/silas.jpg" width="750" height="1334" alt="Silas is locked. You can inspect his returning blade and stats, open the offer or go back to Vess.">
               </a></div>
-              <figcaption><div class="screen-kind">Standard hunt</div><div class="screen-name">Pick your difficulty</div></figcaption>
+              <figcaption><div class="screen-kind">Unlock All</div><div class="screen-name">Preview Silas</div></figcaption>
             </figure>
 
           </div>
@@ -1339,10 +1361,10 @@
         <div class="showcase-media">
           <div class="phone-row single">
             <figure class="screen-card">
-              <div class="screen-frame"><a class="shot-link" href="assets/hunt15/frost-lich.webp" aria-label="Enlarge Frost Lich · Phase II screenshot">
-                <img loading="lazy" decoding="async" src="assets/hunt15/frost-lich.webp" srcset="assets/hunt15/frost-lich-sm.webp 450w, assets/hunt15/frost-lich.webp 900w" sizes="(max-width: 600px) 68vw, 260px" width="900" height="1955" alt="Maugrim faces the Frost Lich in its second phase with three icy circles closing in.">
+              <div class="screen-frame"><a class="shot-link" href="assets/hunt15/frost-lich.webp" data-title="Maugrim · Unlock All" aria-label="Enlarge Frost Lich · Phase II screenshot with Maugrim from Unlock All">
+                <img loading="lazy" decoding="async" src="assets/hunt15/frost-lich.webp" srcset="assets/hunt15/frost-lich-sm.webp 450w, assets/hunt15/frost-lich.webp 900w" sizes="(max-width: 600px) 68vw, 260px" width="900" height="1955" alt="Maugrim from Unlock All faces the Frost Lich in its second phase as icy circles close in.">
               </a></div>
-              <figcaption><div class="screen-kind">The Frostvault</div><div class="screen-name">Frost Lich · Phase II</div></figcaption>
+              <figcaption><div class="screen-kind">Maugrim · Unlock All</div><div class="screen-name">Frost Lich · Phase II</div></figcaption>
             </figure>
           </div>
         </div>
@@ -1583,7 +1605,7 @@
     <div class="container">
       <div class="section-eyebrow">Beyond the first hunt</div>
       <h2 id="daily-title">What comes <em>after victory?</em></h2>
-      <p class="lede">Keep your build in Endless, try a new rule each Monday or earn the Solar Crown by clearing every Ascension tier.</p>
+      <p class="lede">Carry your build into Endless, take on a new rule each Monday or collect 21 Hunter Auras, including eight you can craft with Essence.</p>
       <div class="features-grid">
         <div class="feature-card">
           <h3>Endless</h3>
@@ -1592,22 +1614,22 @@
         </div>
         <div class="feature-card">
           <h3>Ascension</h3>
-          <p>Go beyond Hard with Dire, Nightmare and Eclipse. Each tier has a seal for every hunter and arena pairing. Earn all 81 for the Solar Crown.</p>
+          <p>Try Dire, Nightmare and Eclipse. Vess and Kael can earn 18 seals across the three tiers. The Solar Crown takes all 81 seals and all nine hunters.</p>
           <span class="stat">3 tiers · 81 seals</span>
         </div>
         <div class="feature-card">
           <h3>Weekly Challenge</h3>
-          <p>Every Monday brings a new tradeoff. Iron Oath gives you more health but slows you down. Win to earn its mark, then collect the other six in any order.</p>
+          <p>A new rule arrives each Monday at midnight UTC. Iron Oath gives you more health but slows you down. Win to earn its mark. Your marks carry over from version 1.5.</p>
           <span class="stat">7 weekly marks</span>
         </div>
         <div class="feature-card">
           <h3>Daily Challenge</h3>
-          <p>Everyone gets the same hunter and arena on Normal, with auto-aim and all 12 relics at level one. Try again until midnight UTC. Your best time stays on this device. Kills break ties.</p>
+          <p>Everyone gets the same hunter and arena on Normal, with auto-aim and all 12 relics at level one. A new hunt arrives at midnight UTC. Kills break ties.</p>
           <span class="stat">Daily · equal footing</span>
         </div>
         <div class="feature-card">
           <h3>Hunter Mastery</h3>
-          <p>Win a regular hunt with each of the nine hunters in all three arenas to collect 27 seals. Normal and Hard award stronger seals. Earn five mastery crests and choose one to show on your scorecard.</p>
+          <p>Earn six seals with Vess and Kael. Win in all three arenas on Hard for the Iron Resolve crest. All 27 pairings take the full roster.</p>
           <span class="stat">27 seals · 5 crests</span>
         </div>
         <div class="feature-card">
@@ -1618,10 +1640,10 @@
       </div>
       <div class="phone-row" style="margin-top: 48px;">
         <figure class="screen-card">
-              <div class="screen-frame"><a class="shot-link" href="assets/hunt15/campaign.webp" aria-label="Enlarge Hold off the horde screenshot">
-                <img loading="lazy" decoding="async" src="assets/hunt15/campaign.webp" srcset="assets/hunt15/campaign-sm.webp 450w, assets/hunt15/campaign.webp 900w" sizes="(max-width: 600px) 68vw, 260px" width="900" height="1955" alt="Maugrim swings his axe as the horde gathers around him in the Frostvault.">
+              <div class="screen-frame"><a class="shot-link" href="assets/hunt15/campaign.webp" data-title="Maugrim · Unlock All" aria-label="Enlarge Hold off the horde screenshot with Maugrim from Unlock All">
+                <img loading="lazy" decoding="async" src="assets/hunt15/campaign.webp" srcset="assets/hunt15/campaign-sm.webp 450w, assets/hunt15/campaign.webp 900w" sizes="(max-width: 600px) 68vw, 260px" width="900" height="1955" alt="Maugrim from Unlock All swings his axe as the horde gathers in the Frostvault.">
               </a></div>
-              <figcaption><div class="screen-kind">The Frostvault</div><div class="screen-name">Hold off the horde</div></figcaption>
+              <figcaption><div class="screen-kind">Maugrim · Unlock All</div><div class="screen-name">Hold off the horde</div></figcaption>
             </figure>
         <figure class="screen-card">
               <div class="screen-frame"><a class="shot-link" href="assets/hunt15/victory.webp" aria-label="Enlarge Ember Titan defeated screenshot">
@@ -1630,7 +1652,7 @@
               <figcaption><div class="screen-kind">The Ashlands</div><div class="screen-name">Ember Titan defeated</div></figcaption>
             </figure>
       </div>
-      <p class="gallery-hint">Select a screenshot for a closer look. We recorded the gameplay clips in Hexhunter using staged hunts.</p>
+      <p class="gallery-hint">Select a screenshot for a closer look. The 28-second video and opening gallery show version 1.6. The individual hunter clips and taller screenshots show staged hunts from version 1.5.</p>
     </div>
   </section>
 
@@ -1645,23 +1667,26 @@
         </details>
         <details class="faq">
           <summary>Do I need an internet connection to play?</summary>
-          <p>No. Hexhunter plays fully offline, with no account and no server. You only need a connection to use Game Center or buy or restore an unlock on the App Store. Your progress lives on your phone either way.</p>
+          <p>You can play offline, including Daily and Weekly challenges. Progress stays on your iPhone. Connect to the internet to sync with Game Center, buy or restore Unlock All, or verify earlier App Store access.</p>
         </details>
         <details class="faq">
-          <summary>Can I earn every hunter, arena and relic by playing?</summary>
-          <p>Yes. Start free with Vess and Kael, then earn the other seven hunters through their challenges: defeat a boss, survive long enough, evolve a weapon, kill 1,000 in one run, or win on The Ashlands. Earned essence buys relics, and deeper arenas open as you survive longer. If you'd rather skip ahead, Unlock All is a one-time purchase that opens all 9 hunters, all 3 arenas and all 12 relics at maximum level, plus three supporter crests. Every hunter, arena and relic in it can also be earned by playing. No subscriptions, no ads, no currency packs to keep buying. Purchase and restore details are on the <a href="support.html">support page</a>.</p>
+          <summary>Which hunters can I play for free?</summary>
+          <p>Vess and Kael are free. Version 1.5 lets you earn additional hunters through achievements. Starting with 1.6, you need the one-time Unlock All purchase for any of the other seven you don’t already have. Daily and Weekly challenges lend everyone the same hunter and gear.</p>
+          <p>You can open every arena through survival and upgrade relics with Essence. Unlock All also opens all three arenas immediately, adds three supporter crests and lets you switch all 12 relics to maximum power.</p>
+          <p>Update on your original iPhone first to keep the hunters you earned. See <a href="support.html#previous-unlocks">earlier hunter unlocks</a> or <a href="support.html#restore">restore a purchase</a> for help.</p>
         </details>
         <details class="faq">
           <summary>Does Hexhunter have leaderboards?</summary>
-          <p>Yes. Two Game Center leaderboards track longest survival and most kills. There are also 33 Game Center achievements, plus an on-device trophy for winning as Silas. Game Center is optional, and the whole game plays without it. If you play signed out, your best regular score for each board waits on your phone until you sign in. Daily, Weekly, Ascension and Endless records stay on your device.</p>
+          <p>Yes. Game Center’s Longest Survival and Most Kills boards combine all standard difficulties and both earned and maximum relic power. Daily, Weekly, Ascension and the Endless extension stay off these boards.</p>
+          <p>Game Center is optional. In version 1.6, sign in before a hunt to submit results. Signed-out hunts stay on your phone. Of 34 trophies, 33 support Game Center and the Silas victory trophy is local. See <a href="support.html#game-center">Game Center support</a>.</p>
         </details>
         <details class="faq">
           <summary>What does Hexhunter collect about me?</summary>
-          <p>The app has no ads, no analytics, no tracking, no account to create, and no server of its own. Your progress, unlocks, and best times are stored on your phone. If you use Game Center or buy an unlock, Apple handles those optional services under its own terms.</p>
+          <p>The game saves progress on your iPhone. It has no ads, analytics or tracking. If you sign in, the game uses your Game Center player ID to keep submissions separate on a shared device. Apple handles Game Center and purchases. Read the <a href="privacy-policy.html">Privacy Policy</a>.</p>
         </details>
         <details class="faq">
           <summary>Is the art hand-drawn?</summary>
-          <p>No. We use AI to generate the character artwork, then select and refine it for the game.</p>
+          <p>We use AI to create character artwork during development and refine it for the game. The finished art ships with the app. Playing Hexhunter sends nothing to an AI service.</p>
         </details>
       </div>
     </div>
@@ -1670,11 +1695,11 @@
   <section class="section-block" id="about">
     <div class="container">
       <div class="about-card">
-        <img src="app-icon-252.webp?v=20261211b" width="512" height="512" loading="lazy" alt="Hexhunter icon">
+        <img src="app-icon-252.webp?v=20261211b" width="252" height="252" loading="lazy" alt="Hexhunter icon">
         <div>
           <div class="section-eyebrow">The studio</div>
           <h3>From HyperSage</h3>
-          <p>Hexhunter comes from <a href="https://hypersage.ai/" style="color:var(--primary-bright)">HyperSage</a>, an independent studio making apps and games. The game has no account, no server and no tracking. Game Center leaderboards are optional. Just the hunt. <a href="https://hypersage.ai/">See the&nbsp;studio <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+          <p>Hexhunter comes from <a href="https://hypersage.ai/" style="color:var(--primary-bright)">HyperSage</a>, an independent studio making apps and games. Play offline without a studio account or sign in to Game Center to compare scores. <a href="https://hypersage.ai/">See the&nbsp;studio <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
       </div>
     </div>
@@ -1682,7 +1707,7 @@
 
   <section class="cta-strip" id="download">
     <h2>The horde is waiting.</h2>
-    <p>Play free on iPhone.</p>
+    <p>Vess and Kael are free on iPhone. Unlock All adds seven hunters in one purchase.</p>
     <a href="https://apps.apple.com/app/id6792798732" class="btn-primary" target="_blank" rel="noopener">
       <span>Download on the App Store</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -1692,7 +1717,7 @@
   </main>
 
   <dialog class="shot-dialog" aria-labelledby="shot-title">
-    <div class="dialog-top"><h2 id="shot-title">Inside the hunt</h2><div class="dialog-actions"><a href="assets/hunt15/ashlands.webp" target="_blank" rel="noopener">Full size ↗</a><button type="button" autofocus>Close</button></div></div>
+    <div class="dialog-top"><h2 id="shot-title">Inside the hunt</h2><div class="dialog-actions"><a href="assets/hunt16/frost-lich.jpg" target="_blank" rel="noopener">Full size ↗</a><button type="button" autofocus>Close</button></div></div>
     <div class="dialog-image"></div>
   </dialog>
 
@@ -1715,7 +1740,7 @@
       var roster = document.createElement('div');
       roster.className = 'roster';
       roster.setAttribute('role', 'group');
-      roster.setAttribute('aria-label', 'Choose a hunter');
+      roster.setAttribute('aria-label', 'Preview a hunter');
       function select(index) {
         hunters.forEach(function (hunter, i) {
           hunter.hidden = i !== index;
@@ -1726,6 +1751,7 @@
         var button = document.createElement('button');
         button.type = 'button';
         button.setAttribute('aria-controls', hunter.id);
+        button.setAttribute('aria-label', hunter.dataset.name + ', ' + hunter.querySelector('.access').textContent);
         var icon = hunter.querySelector('img').cloneNode(false);
         icon.alt = '';
         button.append(icon, hunter.dataset.name);
@@ -1756,12 +1782,33 @@
           var clip = link.hasAttribute('data-video');
           external.href = link.href;
           external.textContent = clip ? 'Open video ↗' : 'Full size ↗';
-          title.textContent = clip ? link.dataset.title : 'Inside the hunt';
+          title.textContent = link.dataset.title || link.querySelector('img.active')?.dataset.caption ||
+              link.closest('figure')?.querySelector('.screen-name')?.textContent || 'Inside the hunt';
           if (clip) {
             video = document.createElement('video');
-            video.controls = video.playsInline = video.muted = video.loop = true;
-            video.width = 432;
-            video.height = link.classList.contains('clip-link') ? 939 : 936;
+            video.controls = video.playsInline = video.muted = true;
+            video.loop = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var reel = link.hasAttribute('data-reel');
+            video.width = reel ? 444 : 440;
+            video.height = reel ? 962 : 956;
+            if (reel) {
+              // Chapter boundaries are frame numbers in the 30 fps gameplay clip.
+              var chapters = JSON.parse(link.dataset.chapters);
+              var chapter, film = video;
+              function labelScene() {
+                if (video !== film) return;
+                var next = chapters[0];
+                for (var part of chapters) if (part[0] <= film.currentTime * 30) next = part;
+                if (next === chapter) return;
+                chapter = next;
+                var detail = document.createElement('span');
+                detail.textContent = chapter[2];
+                title.replaceChildren(chapter[1], detail);
+              }
+              film.addEventListener('timeupdate', labelScene);
+              film.addEventListener('seeked', labelScene);
+              labelScene();
+            }
             video.setAttribute('aria-label', link.dataset.title + '. ' + (link.dataset.description || link.closest('article').querySelector('p').textContent));
             video.addEventListener('error', function () {
               if (video !== this) return;
@@ -1834,7 +1881,7 @@
       var caption = previewLink.querySelector('.preview-caption span');
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
       var visible = !('IntersectionObserver' in window), hovered = false, paused = false;
-      var i = 0, timer, fade, request = 0, pointerPause = null;
+      var i = 0, target = 0, timer, fade, request = 0, pointerPause = null, touch = null;
       var dots = slides.map(function (slide, idx) {
         var b = document.createElement('button');
         b.type = 'button';
@@ -1876,7 +1923,7 @@
       }
 
       function rotating() {
-        return visible && !reduce.matches && !paused && !hovered && !document.hidden;
+        return visible && !reduce.matches && !paused && !hovered && !touch && !document.hidden;
       }
       function sync() {
         clearTimeout(timer);
@@ -1889,6 +1936,7 @@
       }
       async function pick(n, manual) {
         var ticket = ++request;
+        target = n;
         // A failed screenshot cannot block the remainder of the automatic tour.
         for (var step = 0; step < slides.length; step++) {
           var img = slides[n];
@@ -1906,8 +1954,40 @@
           if (manual) break;
           n = (n + 1) % slides.length;
         }
+        target = i;
         sync();
       }
+      // Swipes change pictures. Keep vertical scrolling, pinch zoom and taps native.
+      function move(direction, focusDot) {
+        var n = target;
+        do {
+          n = (n + direction + slides.length) % slides.length;
+          if (n === target) return;
+        } while (dots[n].disabled);
+        if (focusDot) dots[n].focus({preventScroll:true});
+        dots[n].click();
+      }
+      carouselColumn.addEventListener('keydown', function (event) {
+        if (event.target === pauseBtn || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        move(event.key === 'ArrowLeft' ? -1 : 1, dotsWrap.contains(event.target));
+      });
+      previewLink.addEventListener('touchstart', function (event) {
+        touch = event.touches.length === 1 ? event.touches[0] : null;
+        sync();
+      }, {passive:true});
+      previewLink.addEventListener('touchcancel', function () { touch = null; sync(); }, {passive:true});
+      previewLink.addEventListener('touchend', function (event) {
+        var start = touch, end = event.changedTouches[0];
+        touch = null;
+        sync();
+        if (!start || !end || event.touches.length || start.identifier !== end.identifier) return;
+        var dx = end.clientX - start.clientX, dy = end.clientY - start.clientY;
+        if (Math.abs(dx) < Math.max(36, 1.6 * Math.abs(dy))) return;
+        if (event.cancelable) event.preventDefault();
+        move(dx < 0 ? 1 : -1, false);
+      }, {passive:false});
       slides.forEach(function (slide, idx) {
         function unavailable() {
           dots[idx].disabled = true;

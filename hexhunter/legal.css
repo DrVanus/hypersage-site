@@ -134,3 +134,27 @@ footer.legal-footer {
 }
 footer.legal-footer a { color: var(--muted-fg); margin: 0 12px; font-weight: 600; }
 footer.legal-footer a:hover { color: var(--gold-bright); }
+
+/* Keep linked help headings clear of the sticky navigation. */
+main.legal h2[id] { scroll-margin-top: 5.75rem; }
+@media (max-width: 36rem), (max-height: 30rem) {
+  main.legal h2[id] { scroll-margin-top: 1rem; }
+  main.legal { padding-top: 32px; }
+  main.legal h1 { font-size: clamp(1.85rem, 9vw, 2.5rem); }
+  main.legal .updated { margin-bottom: 20px; }
+}
+main.legal :is(p, li, .callout) a { text-decoration: underline; text-underline-offset: .16em; }
+.topics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .55rem; margin-bottom: 1.5rem;
+}
+.topics a {
+  display: flex; align-items: center; min-height: 46px;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px;
+  padding: .65rem .85rem; font-size: .9rem; font-weight: 600; color: var(--fg);
+}
+.topics a:hover, .topics a:focus-visible { color: var(--gold-bright); border-color: var(--gold); }
+@media (min-width: 22rem) and (max-width: 42rem) {
+  .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topics a { padding-inline: .5rem; font-size: .83rem; }
+}
