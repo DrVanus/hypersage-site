@@ -18,3 +18,12 @@ main{min-width:0;outline:none}.eyebrow{margin:0 0 19px}h1{font-family:var(--seri
 @media(max-width:700px){.contents{padding:6px 18px}.contents-label{min-height:44px}.contents nav{display:grid;gap:0}.contents nav a{display:flex;align-items:center;min-height:44px;padding:10px 0;font-size:12px}.contents-disclosure[open] .contents-label{margin-bottom:0}.contents-disclosure[open]{padding-bottom:8px}.legal-header{row-gap:8px}}
 
 .legal-header nav a,.legal-footer nav a{min-width:44px;justify-content:center}
+
+/* Match the wordmark used on the Nightshelf homepage. */
+.brand img.wordmark, .footer-brand img.wordmark {
+  display:block;
+  width:clamp(120px,33vw,152px);
+  height:auto;
+  border-radius:0;
+  box-shadow:none;
+}
