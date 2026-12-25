@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080b11">
+  <meta name="description" content="How HyperSage AI Labs uses Fleet Growth to review private, read-only YouTube channel reports on a Mac.">
+  <link rel="canonical" href="https://hypersage.ai/fleet-growth/">
+  <title>Fleet Growth · HyperSage AI Labs</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #080b11; color: #becad6; font: 1.05rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; overflow-wrap: anywhere }
+    header, footer, main { width: min(100% - 2.5rem, 58rem); margin-inline: auto }
+    header, footer { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; justify-content: space-between; align-items: center; padding-block: 1.5rem; font-size: .94rem }
+    header { border-bottom: 1px solid #26313c }
+    footer { border-top: 1px solid #26313c; color: #9cabbc; padding-bottom: 3rem }
+    nav { display: flex; gap: .5rem 1.4rem; flex-wrap: wrap }
+    a { color: #8cdece; text-decoration-thickness: 1px; text-underline-offset: .2em }
+    a:hover, a:focus-visible { color: white; text-decoration-thickness: 2px }
+    a:focus-visible { outline: 2px solid #8cdece; outline-offset: 5px; border-radius: 2px }
+    .brand { color: #f2f6fa; text-decoration: none; font-size: 1.15rem; letter-spacing: -.035em; font-weight: 740 }
+    [aria-current] { color: #f2f6fa; text-decoration: none }
+    main { padding-block: clamp(2.4rem, 7vw, 5.5rem) }
+    h1, h2, strong { color: #f2f6fa }
+    h1, h2, p, ul, ol { margin: 0 }
+    h1 { font-size: clamp(2.6rem, 7.6vw, 4.8rem); letter-spacing: -.055em; line-height: 1.04; text-wrap: balance }
+    h2 { font-size: clamp(1.32rem, 3.2vw, 1.68rem); line-height: 1.25; letter-spacing: -.025em }
+    section { margin-top: 2.4rem; padding-top: 1.8rem; border-top: 1px solid #26313c }
+    p, ul, ol { max-width: 72ch }
+    p + p, h2 + p, ul, ol, ul + p, ol + p { margin-top: .9rem }
+    ul, ol { padding-left: 1.3rem }
+    li { padding-left: .32rem }
+    li + li { margin-top: .65rem }
+    li::marker { color: #8cdece }
+    .kicker { color: #8cdece; text-transform: uppercase; font: 600 .82rem/1.6 ui-monospace, monospace; letter-spacing: .09em; margin-bottom: 1.2rem }
+    .intro { max-width: 56ch; font-size: clamp(1.15rem, 2.5vw, 1.36rem); line-height: 1.5; margin-top: 1.4rem; color: #d7e1eb }
+    .notice { padding: 1.25rem 1.5rem; background: #101c22; border-left: 3px solid #8cdece; border-radius: 0 .7rem .7rem 0; margin-top: 1.8rem }
+    code { color: #d8ede9; font-size: .94em }
+    @media (max-width: 30rem) { header { flex-direction: column; align-items: flex-start } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://hypersage.ai/">HyperSage</a>
+    <nav aria-label="Fleet Growth">
+      <a href="/fleet-growth/" aria-current="page">Fleet Growth</a>
+      <a href="/fleet-growth/privacy/">Privacy policy</a>
+    </nav>
+  </header>
+  <main>
+    <p class="kicker">Private analytics by HyperSage AI Labs</p>
+    <h1>Fleet Growth</h1>
+    <p class="intro">Our studio uses Fleet Growth to see how people watch and engage with videos about our apps. The YouTube connection gives our channel owners a read-only report on their Mac.</p>
+    <p class="notice">Fleet Growth is an internal tool. This site explains how the connection works. There is no public installation or sign-in.</p>
+
+    <section>
+      <h2>What the report shows</h2>
+      <p>Channel owners can check subscriber and view counts, find recent public uploads and see which tracked videos people watch longest. Fleet Growth uses YouTube API Services to show current counts alongside a separate 28-day YouTube Analytics report.</p>
+      <p>Owners can review watch time, average percentage viewed, shares and subscribers gained. Each report shows its date range because YouTube can take time to process recent activity.</p>
+    </section>
+
+    <section>
+      <h2>How a channel connects</h2>
+      <ol>
+        <li>In the local Fleet Growth app, the owner opens <strong>Connections</strong> and selects a studio channel.</li>
+        <li>Google asks the owner to approve read-only access to YouTube and YouTube Analytics. Fleet Growth checks that the channel matches before saving the connection.</li>
+        <li>The Mac can then refresh the report on a schedule without keeping a browser signed in. The owner can disconnect at any time.</li>
+      </ol>
+      <p>The connection cannot upload or edit videos, post comments, change channel settings or buy ads. Authorized reports stay on the Mac and are excluded from AI processing.</p>
+    </section>
+
+    <section>
+      <h2>Privacy and control</h2>
+      <p>Read the <a href="/fleet-growth/privacy/">Fleet Growth privacy policy</a> for the permissions, data handling and deletion steps. Owners can also <a href="https://security.google.com/settings/security/permissions">review or revoke access at Google</a>.</p>
+      <p>By using the YouTube connection, you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See also the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 HyperSage AI Labs LLC</span>
+    <a href="mailto:support@hypersage.ai">support@hypersage.ai</a>
+  </footer>
+</body>
+</html>

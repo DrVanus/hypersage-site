@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080b11">
+  <meta name="description" content="What the Fleet Growth YouTube connection reads and stores, how to disconnect a channel, and how to revoke Google access.">
+  <link rel="canonical" href="https://hypersage.ai/fleet-growth/privacy/">
+  <title>Fleet Growth privacy policy · HyperSage AI Labs</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #080b11; color: #becad6; font: 1.05rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; overflow-wrap: anywhere }
+    header, footer, main { width: min(100% - 2.5rem, 58rem); margin-inline: auto }
+    header, footer { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; justify-content: space-between; align-items: center; padding-block: 1.5rem; font-size: .94rem }
+    header { border-bottom: 1px solid #26313c }
+    footer { border-top: 1px solid #26313c; color: #9cabbc; padding-bottom: 3rem }
+    nav { display: flex; gap: .5rem 1.4rem; flex-wrap: wrap }
+    a { color: #8cdece; text-decoration-thickness: 1px; text-underline-offset: .2em }
+    a:hover, a:focus-visible { color: white; text-decoration-thickness: 2px }
+    a:focus-visible { outline: 2px solid #8cdece; outline-offset: 5px; border-radius: 2px }
+    .brand { color: #f2f6fa; text-decoration: none; font-size: 1.15rem; letter-spacing: -.035em; font-weight: 740 }
+    [aria-current] { color: #f2f6fa; text-decoration: none }
+    main { padding-block: clamp(2.4rem, 7vw, 5.5rem) }
+    h1, h2, strong { color: #f2f6fa }
+    h1, h2, p, ul, ol { margin: 0 }
+    h1 { font-size: clamp(2.6rem, 7.6vw, 4.8rem); letter-spacing: -.055em; line-height: 1.04; text-wrap: balance }
+    h2 { font-size: clamp(1.32rem, 3.2vw, 1.68rem); line-height: 1.25; letter-spacing: -.025em }
+    section { margin-top: 2.4rem; padding-top: 1.8rem; border-top: 1px solid #26313c }
+    p, ul, ol { max-width: 72ch }
+    p + p, h2 + p, ul, ol, ul + p, ol + p { margin-top: .9rem }
+    ul, ol { padding-left: 1.3rem }
+    li { padding-left: .32rem }
+    li + li { margin-top: .65rem }
+    li::marker { color: #8cdece }
+    .kicker { color: #8cdece; text-transform: uppercase; font: 600 .82rem/1.6 ui-monospace, monospace; letter-spacing: .09em; margin-bottom: 1.2rem }
+    .intro { max-width: 56ch; font-size: clamp(1.15rem, 2.5vw, 1.36rem); line-height: 1.5; margin-top: 1.4rem; color: #d7e1eb }
+    .notice { padding: 1.25rem 1.5rem; background: #101c22; border-left: 3px solid #8cdece; border-radius: 0 .7rem .7rem 0; margin-top: 1.8rem }
+    code { color: #d8ede9; font-size: .94em }
+    @media (max-width: 30rem) { header { flex-direction: column; align-items: flex-start } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://hypersage.ai/">HyperSage</a>
+    <nav aria-label="Fleet Growth">
+      <a href="/fleet-growth/">Fleet Growth</a>
+      <a href="/fleet-growth/privacy/" aria-current="page">Privacy policy</a>
+    </nav>
+  </header>
+  <main>
+    <p class="kicker">Fleet Growth by HyperSage AI Labs</p>
+    <h1>Privacy policy</h1>
+    <p class="intro">This policy covers the private Fleet Growth YouTube connection. HyperSage AI Labs LLC uses it to show our studio’s channel owners how their videos perform.</p>
+    <p>Updated <time datetime="2026-12-24">December 24, 2026</time></p>
+
+    <section>
+      <h2>What Google permissions allow</h2>
+      <p>Fleet Growth uses YouTube API Services. A channel owner starts setup on the Mac and grants two read-only permissions on Google’s consent screen. Google handles sign-in. Fleet Growth does not receive the owner’s Google password.</p>
+      <ul>
+        <li><strong>YouTube Data API</strong> (<code>youtube.readonly</code>). Fleet Growth checks channel ownership and reads the channel handle, channel and upload identifiers, subscriber and video counts, and views. It checks video visibility and reads titles, publication dates, views, likes and comment counts. Only verified public uploads appear in the video list.</li>
+        <li><strong>YouTube Analytics API</strong> (<code>yt-analytics.readonly</code>). Fleet Growth requests channel and video reports covering views, engaged views, estimated watch time, average view duration, average percentage viewed, likes, comments, shares and subscribers gained. It displays channel totals and results for matched public videos.</li>
+      </ul>
+      <p>These permissions allow scheduled reads while the browser is closed. They cannot change content, publish posts, manage ads or spend money. Fleet Growth does not request revenue data, viewer identities or comment text.</p>
+    </section>
+
+    <section>
+      <h2>How we use and protect the data</h2>
+      <p>Fleet Growth sends authorization requests, channel and video identifiers, and report parameters directly to Google and YouTube. It uses the results only to verify the connection and show reports to authorized studio users on the Mac.</p>
+      <p>The macOS login Keychain holds OAuth credentials, including access and refresh tokens. The local dashboard and its private cache hold the reports separately from the general analytics database and its backups. Public channel feeds supply separate public counts and publication dates.</p>
+      <p>We do not sell authorized YouTube data, share it with advertisers or other analytics services, use it for ad targeting, or send it to AI systems for processing or training.</p>
+      <p>Fleet Growth’s use and transfer of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+    </section>
+
+    <section>
+      <h2>Retention and deletion</h2>
+      <p>While sync is running, Fleet Growth refreshes or clears cached YouTube reports within 28 days. If the Mac is offline or sync is paused, cleanup runs when syncing resumes. The local connection remains until disconnected, and Google can expire or revoke permission sooner.</p>
+      <ol>
+        <li>In Fleet Growth, open <strong>Connections</strong>, select the channel and choose <strong>Disconnect this profile</strong>. This stops direct checks, removes the channel’s local authorization and cached reports, and requests revocation from Google.</li>
+        <li>To check or revoke permission directly, open <a href="https://security.google.com/settings/security/permissions">Google Account connections</a>, select Fleet Growth and remove access. This can affect other channels authorized under the same Google login. If you revoke at Google first, Fleet Growth clears its local reports when a scheduled check confirms the revocation. Disconnect locally for immediate removal.</li>
+      </ol>
+      <p>Disconnecting leaves the original YouTube content and independent public feed records intact. For help with access or deletion, contact <a href="mailto:support@hypersage.ai">support@hypersage.ai</a>. Please keep passwords and authorization codes out of email.</p>
+    </section>
+
+    <section>
+      <h2>About these pages</h2>
+      <p>The public <a href="/fleet-growth/">Fleet Growth overview</a> and this policy contain no sign-in form, tracking scripts or embedded players. They do not set cookies or use browser storage. The hosting provider may process routine web requests, including IP addresses, to deliver and secure the site.</p>
+      <p>By using the YouTube connection, you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google describes its own data practices in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 HyperSage AI Labs LLC</span>
+    <a href="mailto:support@hypersage.ai">support@hypersage.ai</a>
+  </footer>
+</body>
+</html>
